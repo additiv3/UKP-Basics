@@ -153,6 +153,11 @@
       "titel": "Getting started: first studies on fused silica and COC",
       "kurz": "Profile of both materials, threshold and incubation, area ablation, heat in COC, defect patterns, six-week plan",
       "bezug": "Your first own studies: fused silica and COC, built on the publications of the AG alp on exactly these materials."
+    },
+    "k24": {
+      "titel": "From crater to area: evaluating experiments",
+      "kurz": "Stating fluence unambiguously, D² and depth method with validity check, incubation, from crater to area, efficiency, roughness, self-checking experiments",
+      "bezug": "This is where your first craters and areas become reliable figures."
     }
   }
 }

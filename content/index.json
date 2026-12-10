@@ -278,6 +278,18 @@
       ]
     },
     {
+      "id": "k24",
+      "datei": "chapters/24-versuche-auswerten.json",
+      "stufe": "F",
+      "titel": "Vom Krater zur Fläche: Versuche auswerten",
+      "kurz": "Fluenz eindeutig angeben, D²- und Tiefenmethode mit Gültigkeitsprüfung, Inkubation, vom Krater zur Fläche, Effizienz, Rauheit, selbstprüfende Versuche",
+      "bezug": "Hier werden aus deinen ersten Kratern und Flächen belastbare Kennwerte.",
+      "voraussetzungen": [
+        "k07",
+        "k09"
+      ]
+    },
+    {
       "id": "k20",
       "datei": "chapters/20-qualitaet-forschung.json",
       "stufe": "G",
