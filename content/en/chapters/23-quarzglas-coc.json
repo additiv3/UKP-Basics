@@ -1,6 +1,6 @@
 {
   "titel": "Getting started: first studies on fused silica and COC",
-  "einleitung": "Your first own studies will probably run on two transparent materials: fused silica and the plastic COC. Both absorb only nonlinearly but behave in opposite ways in the process. The chapter builds on the publications of the AG alp on exactly these materials and turns them into three starter experiments, typical defect patterns and a plan for the first six weeks. Numbers from the literature carry their source, numbers in calculation exercises are examples. Which samples, lasers and wavelengths are actually available in the lab is something you clarify in the first week.",
+  "einleitung": "Your first own studies run on two transparent materials: fused silica and the plastic COC. Both absorb only nonlinearly but behave in opposite ways in the process. The chapter builds on the publications of the AG alp on exactly these materials and turns them into three starter experiments, typical defect patterns and a plan for the first six weeks. Numbers from the literature carry their source, numbers in calculation exercises are examples. How to evaluate your own craters and areas and compare them with each other is shown afterwards in K24.",
   "ziele": [
     "Classify fused silica and COC by band gap, heat balance and main risk in the ultrashort pulse process",
     "Plan a threshold measurement on a transparent material and evaluate incubation with saturation",
@@ -95,7 +95,7 @@
     },
     "k23.l02.b01": {
       "inhalt": [
-        "Experiment A is the threshold measurement from K22, transferred to a transparent material. You determined the beam radius beforehand on the silicon wafer (K22, experiment 1). With glass there are four additional things to be prepared for:",
+        "Experiment A is the threshold measurement from K22, transferred to a transparent material. You determine the beam radius beforehand on the silicon wafer (K22, experiment 1) or directly on the glass: a field of single pulses ($N=1$) over an energy series gives $w_0$ and $F_\\mathrm{th}(1)$ at once with the D² method (K24). With glass there are four additional things to be prepared for:",
         "1. **Finding the focal position:** the surface of a polished, clear sample is hardly visible. A focus series directly on the sample (K14) or touching off on a roughened corner has proved useful.\n2. **Shallow craters:** single-pulse craters in glass are often only a few tens to a hundred nanometres deep and hard to see in a light microscope. Plan for the laser scanning microscope or an atomic force microscope.\n3. **The rear side:** most of the pulse energy passes through the sample. After each experiment also check the rear side and the support for damage ([[rueckseitenabtrag|backside ablation]]).\n4. **Cleanliness:** dust and fingerprints absorb linearly and lower the threshold locally. Clean the samples and only touch them at the edge.",
         "Formulate these as hypotheses and check them against your first images."
       ]
@@ -120,7 +120,7 @@
     "k23.l02.b03": {
       "titel": "Two routes to the threshold",
       "sammlung": "Experiments",
-      "erklaerung": "Top: the diameter method after Liu for single-pulse craters (K07). Bottom: the depth method: the crater depth $h$ grows linearly with $\\ln F_0$; the slope is the effective penetration depth $\\alpha_\\mathrm{eff}^{-1}$, the axis intercept the multi-pulse threshold (Ben-Yakar and Byer 2004)."
+      "erklaerung": "Top: the diameter method after Liu for single-pulse craters (K07). Bottom: the depth method: the crater depth $z$ grows linearly with $\\ln F_0$; the slope is the effective penetration depth $\\delta$ ($\\alpha_\\mathrm{eff}^{-1}$ in Ben-Yakar and Byer), the axis intercept the multi-pulse threshold (Ben-Yakar and Byer 2004)."
     },
     "k23.q06": {
       "frage": "Numerical example: you measure $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$ on the workpiece and determined $w_0=10\\,\\mu\\mathrm{m}$ on the Si wafer. What is the peak fluence in J/cm²?",
@@ -177,7 +177,7 @@
     },
     "k23.c04": {
       "vorne": "Diameter method and depth method: which gives what?",
-      "hinten": "$D^2$ versus $\\ln F_0$: beam radius and single-pulse threshold. Crater depth $h$ versus $\\ln F_0$: effective penetration depth $\\alpha_\\mathrm{eff}^{-1}$ and multi-pulse threshold."
+      "hinten": "$D^2$ versus $\\ln F_0$: beam radius and single-pulse threshold. Crater depth $z$ versus $\\ln F_0$: effective penetration depth $\\delta$ and multi-pulse threshold."
     },
     "k23.l03.b01": {
       "inhalt": [
@@ -197,18 +197,18 @@
     "k23.l03.b02": {
       "titel": "Pulse spacing, removal rate and efficiency",
       "sammlung": "Experiments",
-      "erklaerung": "Pulse spacing $P_\\mathrm{d}$ from overlap $O$ and focus diameter $d_\\mathrm{f}$. Removal per pulse $V_\\mathrm{sp}$ from total depth $d$, line spacing $H_\\mathrm{d}$, pulse spacing and number of layers $N_\\mathrm{l}$. Removal rate MRR with the repetition rate $f$, [[abtragseffizienz|ablation efficiency]] AE with the average power on the workpiece, usually in $\\mathrm{mm^3/(min\\,W)}$. This is how the AG alp papers evaluate."
+      "erklaerung": "Pulse spacing $\\Delta x$ from overlap $O$ and focus diameter $d=2w_0$ ($1/e^2$). Removal per pulse $V_\\mathrm{sp}$ from total depth $z_\\mathrm{ges}$, line spacing $h$, pulse spacing and number of layers $N_\\mathrm{l}$. Removal rate MRR with the repetition rate $f$, [[abtragseffizienz|ablation efficiency]] AE with the average power on the workpiece, usually in $\\mathrm{mm^3/(min\\,W)}$. This is how the AG alp papers evaluate; there the quantities are called $P_\\mathrm{d}$, $d_\\mathrm{f}$ and $H_\\mathrm{d}$."
     },
     "k23.q12": {
-      "frage": "Focus diameter $d_\\mathrm{f}=15\\,\\mu\\mathrm{m}$, overlap 65 %. What is the pulse spacing in µm?",
-      "erklaerung": "$P_\\mathrm{d}=(1-0.65)\\cdot15\\,\\mu\\mathrm{m}=5.25\\,\\mu\\mathrm{m}$. The line spacing is chosen equal."
+      "frage": "Focus diameter $d=15\\,\\mu\\mathrm{m}$ ($1/e^2$), overlap 65 %. What is the pulse spacing in µm?",
+      "erklaerung": "$\\Delta x=(1-0.65)\\cdot15\\,\\mu\\mathrm{m}=5.25\\,\\mu\\mathrm{m}$. The line spacing is chosen equal."
     },
     "k23.q13": {
       "frage": "With this pulse spacing of $5.25\\,\\mu\\mathrm{m}$ and $f=50\\,\\mathrm{kHz}$: which scan speed do you set? Answer in mm/s.",
-      "erklaerung": "$v=P_\\mathrm{d}\\cdot f=5.25\\cdot10^{-3}\\,\\mathrm{mm}\\cdot5\\cdot10^{4}\\,\\mathrm{s^{-1}}=262.5\\,\\mathrm{mm/s}$."
+      "erklaerung": "$v=\\Delta x\\cdot f=5.25\\cdot10^{-3}\\,\\mathrm{mm}\\cdot5\\cdot10^{4}\\,\\mathrm{s^{-1}}=262.5\\,\\mathrm{mm/s}$."
     },
     "k23.q14": {
-      "frage": "Numerical example: after $N_\\mathrm{l}=10$ layers a field is $d=20\\,\\mu\\mathrm{m}$ deep. $H_\\mathrm{d}=P_\\mathrm{d}=5.25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0.5\\,\\mathrm{W}$. What is the ablation efficiency in mm³/(min·W)?",
+      "frage": "Numerical example: after $N_\\mathrm{l}=10$ layers a field is $z_\\mathrm{ges}=20\\,\\mu\\mathrm{m}$ deep. $h=\\Delta x=5.25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0.5\\,\\mathrm{W}$. What is the ablation efficiency in mm³/(min·W)?",
       "erklaerung": "$V_\\mathrm{sp}=20\\cdot5.25\\cdot5.25/10=55.1\\,\\mu\\mathrm{m}^3=5.51\\cdot10^{-8}\\,\\mathrm{mm^3}$. $\\mathrm{MRR}=5.51\\cdot10^{-8}\\cdot5\\cdot10^{4}\\cdot60=0.165\\,\\mathrm{mm^3/min}$. $\\mathrm{AE}=0.165/0.5=0.33\\,\\mathrm{mm^3/(min\\,W)}$. For orientation: Schwarz et al. (2021) report a maximum of 0.41 for fused silica without burst.",
       "tipp": "$1\\,\\mu\\mathrm{m}^3=10^{-9}\\,\\mathrm{mm^3}$; per minute means times 60."
     },
@@ -446,9 +446,9 @@
       "hinten": "When the pulse travels through the glass and its peak power exceeds $P_\\mathrm{cr}=3.77\\lambda^2/(8\\pi n_0n_2)$. For fused silica at 1030 nm about 4 MW by calculation, so at 250 fs already from about 1 µJ."
     },
     "k23.l06.b01": {
-      "titel": "Questions for the first week",
+      "titel": "Questions for every new machine",
       "inhalt": [
-        "This chapter knows the literature but not your lab. So clarify early, ideally with a prepared list:",
+        "The literature does not know your lab. So for every new machine and every new material clarify early, ideally with a prepared list:",
         "- **Machine:** which lasers are available? Wavelengths (1030, 515, 343 nm), pulse duration range, repetition rate, burst mode?\n- **Optics:** which focal lengths and focus diameters? Is there a beam camera or does the group use the Liu method?\n- **Samples:** which glass exactly (fused silica grade, Borofloat 33 or another), which thickness, polished or not? Which COC grade?\n- **Recipes:** are there proven parameter sets of the group, for instance for roughening and area ablation?\n- **Metrology:** which microscopes (LSM, SEM), who gives the introduction, how are data stored?\n- **Safety:** instruction, laser safety goggles per wavelength, extraction. Ablation products of glass and polymer are fine dust."
       ]
     },
@@ -464,7 +464,7 @@
     "k23.l06.b02": {
       "titel": "Six weeks, six results",
       "inhalt": [
-        "1. **Week 1:** instruction, getting to know the machine, clarifying the list of questions, reading the first two papers of the reading list.\n2. **Week 2:** calibration: power on the workpiece, focal position, beam radius on the silicon wafer (K22, experiment 1).\n3. **Week 3:** experiment A: threshold and incubation on fused silica.\n4. **Week 4:** experiment B: area ablation in fused silica, fluence series with depth, efficiency and roughness.\n5. **Week 5:** experiment C: COC, variation of fluence and cooling time.\n6. **Week 6:** evaluate, compare with the group's papers, present in ten minutes, record the next questions.",
+        "1. **Week 1:** instruction, getting to know the machine, clarifying the list of questions, reading the first two papers of the reading list.\n2. **Week 2:** calibration: power on the workpiece, focal position, beam radius (on the Si wafer, K22, or directly on the glass, K24).\n3. **Week 3:** experiment A: threshold and incubation on fused silica.\n4. **Week 4:** experiment B: area ablation in fused silica, fluence series with depth, efficiency and roughness.\n5. **Week 5:** experiment C: COC, variation of fluence and cooling time.\n6. **Week 6:** evaluate, compare with the group's papers, present in ten minutes, record the next questions.",
         "The plan is a suggestion. If the samples or the machine time dictate something else, swap the weeks, but keep the order calibrate, threshold, area."
       ]
     },
@@ -472,7 +472,7 @@
       "frage": "Put the building blocks of the first weeks into a sensible order.",
       "items": [
         "Instruction and list of questions",
-        "Calibration on the silicon wafer",
+        "Calibration: power, focus, beam radius",
         "Threshold on fused silica",
         "Area ablation in fused silica",
         "Ablation of COC",

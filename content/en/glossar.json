@@ -369,8 +369,8 @@
     "definition": "Preprints are available early but not peer reviewed. If possible cite the peer-reviewed version."
   },
   "pulsabstand": {
-    "kurz": "Distance between two consecutive pulses on the workpiece, $d=v/f$.",
-    "definition": "The pulse spacing $d=v/f$ follows from scan speed $v$ and repetition rate $f$. Compared with the spot diameter $2w_0$ it determines the pulse overlap."
+    "kurz": "Distance between two consecutive pulses on the workpiece, $\\Delta x=v/f$.",
+    "definition": "The pulse spacing $\\Delta x=v/f$ follows from scan speed $v$ and repetition rate $f$. Compared with the spot diameter $2w_0$ it determines the pulse overlap."
   },
   "pulsdauer": {
     "kurz": "Temporal width of the pulse (usually full width at half maximum), symbol $\\tau$.",
@@ -541,7 +541,7 @@
   },
   "ueberlapp": {
     "kurz": "Fraction of the spot diameter that consecutive pulses cover jointly.",
-    "definition": "The linear overlap $O=1-d/(2w_0)$ describes how far consecutive spots lie on top of each other. High overlap means many pulses per spot and thus incubation and heat accumulation.",
+    "definition": "The linear overlap $O=1-\\Delta x/(2w_0)$ describes how far consecutive spots lie on top of each other. High overlap means many pulses per spot and thus incubation and heat accumulation.",
     "mehr": "At 0 % the spots just touch. At 90 % each pulse moves on by only a tenth of the diameter, so every point on the line is hit by about ten pulses. Overlap is the lever with which you control the number of pulses per spot, incubation and heat accumulation. Careful: some papers calculate it with the crater diameter instead of $2w_0$."
   },
   "ukp": {

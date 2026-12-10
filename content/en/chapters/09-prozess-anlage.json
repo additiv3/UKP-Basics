@@ -19,21 +19,21 @@
   "blocks": {
     "k09.l01.b01": {
       "inhalt": [
-        "In line ablation the focus moves at the speed $v$ while the laser pulses at the rate $f$. The **pulse spacing** ([[pulsabstand]]) is $d=v/f$. Compared with the spot diameter $2w_0$ it gives the **overlap** and the number of pulses that hit each spot of the track."
+        "In line ablation the focus moves at the speed $v$ while the laser pulses at the rate $f$. The **pulse spacing** ([[pulsabstand]]) is $\\Delta x=v/f$. Compared with the spot diameter $2w_0$ it gives the **overlap** and the number of pulses that hit each spot of the track."
       ]
     },
     "k09.l01.b02": {
       "titel": "Pulse spacing, overlap, pulse number",
       "sammlung": "Process",
-      "erklaerung": "Pulse spacing $d$, linear overlap $O$ (between 0 and 1) and mean pulse number per spot for track width $2w_0$. Refer to the spot diameter at $1/e^2$; the ablated diameter is smaller."
+      "erklaerung": "Pulse spacing $\\Delta x$, linear overlap $O$ (between 0 and 1) and mean pulse number per spot for track width $2w_0$. Refer to the spot diameter at $1/e^2$; the ablated diameter is smaller."
     },
     "k09.l01.b04": {
       "titel": "Worked example",
       "aufgabe": "A scanner moves at $v=2\\,\\mathrm{m/s}$, the laser pulses at $f=500\\,\\mathrm{kHz}$, the beam radius is $w_0=10\\,\\mu\\mathrm{m}$. Determine pulse spacing, overlap and pulse number.",
       "schritte": [
-        "$d=v/f=2\\,\\mathrm{m/s}/(5\\cdot10^{5}\\,\\mathrm{s^{-1}})=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$",
+        "$\\Delta x=v/f=2\\,\\mathrm{m/s}/(5\\cdot10^{5}\\,\\mathrm{s^{-1}})=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$",
         "$O=1-4/20=0.8$",
-        "$N\\approx2w_0/d=20/4=5$"
+        "$N\\approx2w_0/\\Delta x=20/4=5$"
       ],
       "ergebnis": "4 µm pulse spacing, 80 % overlap, about 5 pulses per spot in the track."
     },
@@ -42,11 +42,11 @@
     },
     "k09.q01": {
       "frage": "$v=1\\,\\mathrm{m/s}$, $f=250\\,\\mathrm{kHz}$: what is the pulse spacing in µm?",
-      "erklaerung": "$d=v/f=1/(2.5\\cdot10^{5})\\,\\mathrm{m}=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$."
+      "erklaerung": "$\\Delta x=v/f=1/(2.5\\cdot10^{5})\\,\\mathrm{m}=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$."
     },
     "k09.q02": {
-      "frage": "At $w_0=12\\,\\mu\\mathrm{m}$ and $d=6\\,\\mu\\mathrm{m}$: what is the overlap in percent?",
-      "erklaerung": "$O=1-d/(2w_0)=1-6/24=0.75$."
+      "frage": "At $w_0=12\\,\\mu\\mathrm{m}$ and $\\Delta x=6\\,\\mu\\mathrm{m}$: what is the overlap in percent?",
+      "erklaerung": "$O=1-\\Delta x/(2w_0)=1-6/24=0.75$."
     },
     "k09.q03": {
       "frage": "You double the scan speed, everything else equal. What happens to the number of pulses per spot?",
@@ -56,11 +56,11 @@
         "It stays the same",
         "It quadruples"
       ],
-      "erklaerung": "$d=v/f$ doubles, $N\\propto1/d$ halves."
+      "erklaerung": "$\\Delta x=v/f$ doubles, $N\\propto1/\\Delta x$ halves."
     },
     "k09.c01": {
       "vorne": "How do you calculate pulse spacing and overlap?",
-      "hinten": "$d=v/f$ and $O=1-d/(2w_0)$; pulse number in the track $N\\approx2w_0/d$."
+      "hinten": "$\\Delta x=v/f$ and $O=1-\\Delta x/(2w_0)$; pulse number in the track $N\\approx2w_0/\\Delta x$."
     },
     "k09.l02.b01": {
       "inhalt": [
@@ -74,9 +74,9 @@
     },
     "k09.l02.b03": {
       "titel": "Worked example",
-      "aufgabe": "A process uses $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$, $d=5\\,\\mu\\mathrm{m}$ and $h=10\\,\\mu\\mathrm{m}$. Calculate the accumulated fluence and the area rate at $v=1\\,\\mathrm{m/s}$.",
+      "aufgabe": "A process uses $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$, $\\Delta x=5\\,\\mu\\mathrm{m}$ and $h=10\\,\\mu\\mathrm{m}$. Calculate the accumulated fluence and the area rate at $v=1\\,\\mathrm{m/s}$.",
       "schritte": [
-        "$\\Phi=E_\\mathrm{p}/(d\\,h)=10\\cdot10^{-6}\\,\\mathrm{J}/(5\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm})=10^{-5}/(5\\cdot10^{-7})\\,\\mathrm{J/cm^2}=20\\,\\mathrm{J/cm^2}$",
+        "$\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)=10\\cdot10^{-6}\\,\\mathrm{J}/(5\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm})=10^{-5}/(5\\cdot10^{-7})\\,\\mathrm{J/cm^2}=20\\,\\mathrm{J/cm^2}$",
         "$\\dot A=v\\,h=1000\\,\\mathrm{mm/s}\\cdot0.01\\,\\mathrm{mm}=10\\,\\mathrm{mm^2/s}$"
       ],
       "ergebnis": "Around 20 J/cm² total dose and 10 mm²/s area rate. Note: that is a multiple of the fluence of a single pulse, because of the overlap."
@@ -100,7 +100,7 @@
     },
     "k09.c02": {
       "vorne": "How do you calculate the accumulated fluence in area ablation?",
-      "hinten": "$\\Phi=E_\\mathrm{p}/(d\\,h)=P_\\mathrm{avg}/(v\\,h)$, energy per area."
+      "hinten": "$\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)=P_\\mathrm{avg}/(v\\,h)$, energy per area."
     },
     "k09.l03.b01": {
       "inhalt": [
@@ -210,7 +210,7 @@
     },
     "k09.l05.b02": {
       "inhalt": [
-        "**Factors (settings):** pulse energy $E_\\mathrm{p}$ or peak fluence $F_0$ (better: $F_0/F_\\mathrm{th}$), pulse overlap $O$ or $d$, hatch $h$, rate $f$, focus position $z$, pulse duration $\\tau$, wavelength, burst parameters.",
+        "**Factors (settings):** pulse energy $E_\\mathrm{p}$ or peak fluence $F_0$ (better: $F_0/F_\\mathrm{th}$), pulse overlap $O$ or $\\Delta x$, hatch $h$, rate $f$, focus position $z$, pulse duration $\\tau$, wavelength, burst parameters.",
         "**Responses:** ablation depth, removal rate (mm³/min), roughness $Sa$ (ISO 25178), heat-affected zone, crack density (for ceramics and glass), edge quality, process time."
       ]
     },
@@ -255,20 +255,20 @@
     },
     "k09.q13": {
       "frage": "Build the formula for the pulse spacing and calculate it for $v=3\\,\\mathrm{m/s}$ and $f=300\\,\\mathrm{kHz}$. Answer in µm.",
-      "erklaerung": "$d=v/f=3\\,\\mathrm{m/s}/(3\\cdot10^{5}\\,\\mathrm{s^{-1}})=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$."
+      "erklaerung": "$\\Delta x=v/f=3\\,\\mathrm{m/s}/(3\\cdot10^{5}\\,\\mathrm{s^{-1}})=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$."
     },
     "k09.q14": {
-      "frage": "Build the formula for the linear overlap and calculate it for $d=6\\,\\mu\\mathrm{m}$ and $w_0=10\\,\\mu\\mathrm{m}$. Answer in %.",
-      "erklaerung": "$O=1-d/(2w_0)=1-6/20=0.7=70\\,\\%$. The denominator holds the spot diameter $2w_0$, not the radius."
+      "frage": "Build the formula for the linear overlap and calculate it for $\\Delta x=6\\,\\mu\\mathrm{m}$ and $w_0=10\\,\\mu\\mathrm{m}$. Answer in %.",
+      "erklaerung": "$O=1-\\Delta x/(2w_0)=1-6/20=0.7=70\\,\\%$. The denominator holds the spot diameter $2w_0$, not the radius."
     },
     "k09.q15": {
-      "frage": "Build the formula for the accumulated fluence and calculate it for $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$, $d=4\\,\\mu\\mathrm{m}$ and $h=10\\,\\mu\\mathrm{m}$. Answer in J/cm².",
-      "erklaerung": "$\\Phi=\\dfrac{E_\\mathrm{p}}{d\\,h}=\\dfrac{2\\cdot10^{-5}\\,\\mathrm{J}}{4\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm}}=50\\,\\mathrm{J/cm^2}$.",
+      "frage": "Build the formula for the accumulated fluence and calculate it for $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$, $\\Delta x=4\\,\\mu\\mathrm{m}$ and $h=10\\,\\mu\\mathrm{m}$. Answer in J/cm².",
+      "erklaerung": "$\\Phi=\\dfrac{E_\\mathrm{p}}{\\Delta x\\,h}=\\dfrac{2\\cdot10^{-5}\\,\\mathrm{J}}{4\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm}}=50\\,\\mathrm{J/cm^2}$.",
       "tipp": "Lengths in cm: 4 µm $=4\\cdot10^{-4}$ cm, 10 µm $=10^{-3}$ cm."
     },
     "k09.q16": {
       "frage": "What repetition rate do you need to reach a pulse spacing of $5\\,\\mu\\mathrm{m}$ at $v=5\\,\\mathrm{m/s}$? Answer in MHz.",
-      "erklaerung": "$f=v/d=5\\,\\mathrm{m/s}/(5\\cdot10^{-6}\\,\\mathrm{m})=10^{6}\\,\\mathrm{Hz}=1\\,\\mathrm{MHz}$."
+      "erklaerung": "$f=v/\\Delta x=5\\,\\mathrm{m/s}/(5\\cdot10^{-6}\\,\\mathrm{m})=10^{6}\\,\\mathrm{Hz}=1\\,\\mathrm{MHz}$."
     },
     "k09.q17": {
       "frage": "What is the area rate $\\dot A=v\\,h$ at $v=2\\,\\mathrm{m/s}$ and $h=15\\,\\mu\\mathrm{m}$ in mm²/s?",
@@ -298,11 +298,11 @@
     },
     "k09.c06": {
       "vorne": "How do you reliably calculate pulse spacing, overlap and dose?",
-      "hinten": "$d=v/f$ (m), $O=1-d/(2w_0)$, $\\Phi=E_\\mathrm{p}/(d\\,h)$ (lengths in cm for J/cm²), $\\dot A=v\\,h$."
+      "hinten": "$\\Delta x=v/f$ (m), $O=1-\\Delta x/(2w_0)$, $\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)$ (lengths in cm for J/cm²), $\\dot A=v\\,h$."
     },
     "k09.l02.fig1": {
       "alt": "Two scan tracks of overlapping circles: pulse spacing along the track d equals v over f, track spacing h, spot diameter 2 w0",
-      "unterschrift": "Pulse spacing $d=v/f$ along the track and hatch $h$ between tracks, each compared with the spot diameter $2w_0$."
+      "unterschrift": "Pulse spacing $\\Delta x=v/f$ along the track and hatch $h$ between tracks, each compared with the spot diameter $2w_0$."
     }
   }
 }

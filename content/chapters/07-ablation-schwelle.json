@@ -26,17 +26,17 @@
           "id": "k07.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Die [[ablationsschwelle]] $F_\\mathrm{th}$ ist die Fluenz, unterhalb der ein Puls kein Material dauerhaft entfernt. Oberhalb trägt er eine Schicht ab, deren Tiefe $\\delta$ mit der Fluenz wächst, aber **nicht linear**.",
-            "Eine häufige Näherung für den Einzelpuls im mittleren Fluenzbereich ist ein logarithmisches Gesetz mit der charakteristischen Länge $\\ell$ (Größenordnung der Energieeindringtiefe, abhängig von Material und Wellenlänge):"
+            "Die [[ablationsschwelle]] $F_\\mathrm{th}$ ist die Fluenz, unterhalb der ein Puls kein Material dauerhaft entfernt. Oberhalb trägt er eine Schicht ab, deren Tiefe $z$ mit der Fluenz wächst, aber **nicht linear**.",
+            "Eine häufige Näherung für den Einzelpuls im mittleren Fluenzbereich ist ein logarithmisches Gesetz mit der **effektiven Eindringtiefe** $\\delta$ (*effective penetration depth*; Größenordnung der Energieeindringtiefe, abhängig von Material, Wellenlänge und Pulszahl):"
           ]
         },
         {
           "id": "k07.l01.b02",
           "typ": "formel",
-          "latex": "\\begin{gathered}\\delta(F)=\\ell\\,\\ln\\frac{F}{F_\\mathrm{th}}\\\\(F>F_\\mathrm{th})\\end{gathered}",
+          "latex": "\\begin{gathered}z(F)=\\delta\\,\\ln\\frac{F}{F_\\mathrm{th}}\\\\(F>F_\\mathrm{th})\\end{gathered}",
           "titel": "Logarithmisches Abtraggesetz",
           "sammlung": "Ablation",
-          "erklaerung": "Abtragtiefe pro Puls. Bei $F=F_\\mathrm{th}$ ist die Tiefe null, bei $F=e\\,F_\\mathrm{th}$ gerade $\\ell$. Für große Fluenzbereiche werden in der Literatur oft **zwei** Regime mit verschiedenen $\\ell$ beobachtet (Nolte et al. 1997, an Metallen).",
+          "erklaerung": "Abtragtiefe pro Puls. Bei $F=F_\\mathrm{th}$ ist die Tiefe null, bei $F=e\\,F_\\mathrm{th}$ gerade $\\delta$. Für große Fluenzbereiche werden in der Literatur oft **zwei** Regime mit verschiedenen $\\delta$ beobachtet (Nolte et al. 1997, an Metallen).",
           "verifiziert": false,
           "quelle": "nolte1997"
         },
@@ -60,7 +60,7 @@
           "latex": "\\frac{V}{E_\\mathrm{p}}\\propto\\frac{\\ln^2(F_0/F_\\mathrm{th})}{F_0/F_\\mathrm{th}}\\ \\Rightarrow\\ F_\\mathrm{opt}=e^{2}F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}",
           "titel": "Energieeffizienteste Fluenz",
           "sammlung": "Ablation",
-          "erklaerung": "Abgetragenes Volumen pro Pulsenergie für einen Gauß-Strahl mit dem logarithmischen Gesetz: Das Maximum liegt bei $F_0=e^2F_\\mathrm{th}$. Herleitung: $V=\\tfrac{\\pi}{4}\\ell w_0^2\\ln^2(F_0/F_\\mathrm{th})$, $E_\\mathrm{p}=\\tfrac{\\pi}{2}w_0^2F_0$.",
+          "erklaerung": "Abgetragenes Volumen pro Pulsenergie für einen Gauß-Strahl mit dem logarithmischen Gesetz: Das Maximum liegt bei $F_0=e^2F_\\mathrm{th}$. Herleitung: $V=\\tfrac{\\pi}{4}\\delta w_0^2\\ln^2(F_0/F_\\mathrm{th})$, $E_\\mathrm{p}=\\tfrac{\\pi}{2}w_0^2F_0$.",
           "verifiziert": true,
           "quelle": "Herleitung (log. Gesetz, Gauß-Profil)"
         },
@@ -75,7 +75,7 @@
           "id": "k07.q01",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Bei $F=3\\,F_\\mathrm{th}$ ist die Tiefe $\\ell\\ln3$. Bei welcher Fluenz (in Vielfachen von $F_\\mathrm{th}$) erreichst du die **doppelte** Tiefe?",
+          "frage": "Bei $F=3\\,F_\\mathrm{th}$ ist die Tiefe $\\delta\\ln3$. Bei welcher Fluenz (in Vielfachen von $F_\\mathrm{th}$) erreichst du die **doppelte** Tiefe?",
           "antwort": 9,
           "einheit": "· F_th",
           "toleranz": 0.02,
@@ -99,7 +99,7 @@
           "id": "k07.c01",
           "typ": "karte",
           "vorne": "Wie hängt die Abtragtiefe pro Puls von der Fluenz ab?",
-          "hinten": "Im einfachsten Modell logarithmisch: $\\delta=\\ell\\ln(F/F_\\mathrm{th})$.",
+          "hinten": "Im einfachsten Modell logarithmisch: $z=\\delta\\ln(F/F_\\mathrm{th})$.",
           "verifiziert": false,
           "quelle": "nolte1997"
         },
@@ -593,7 +593,7 @@
           "frage": "Ordne Gleichung und Aussage zu.",
           "paare": [
             [
-              "$\\delta=\\ell\\ln(F/F_\\mathrm{th})$",
+              "$z=\\delta\\ln(F/F_\\mathrm{th})$",
               "Abtragtiefe pro Puls"
             ],
             [
@@ -641,7 +641,7 @@
           "antwort": 0.5,
           "einheit": "J/cm²",
           "toleranz": 0.08,
-          "erklaerung": "$d=\\ell\\ln(F/F_\\mathrm{th})$ ist im halblogarithmischen Plot eine Gerade, die bei $F_\\mathrm{th}=0{,}5\\,\\mathrm{J/cm^2}$ die Nulllinie schneidet.",
+          "erklaerung": "$z=\\delta\\ln(F/F_\\mathrm{th})$ ist im halblogarithmischen Plot eine Gerade, die bei $F_\\mathrm{th}=0{,}5\\,\\mathrm{J/cm^2}$ die Nulllinie schneidet.",
           "plot": {
             "x": {
               "label": "F / (J/cm²)",
@@ -651,15 +651,15 @@
               "sym": "F"
             },
             "y": {
-              "label": "d / nm",
+              "label": "z / nm",
               "min": 0,
               "max": 90
             },
             "kurven": [
               {
                 "f": "20*ln(x/0.5)",
-                "label": "d(F)",
-                "sym": "d"
+                "label": "z(F)",
+                "sym": "z"
               }
             ],
             "cursor": true,
@@ -670,11 +670,11 @@
           "id": "k07.q20",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Mit derselben Kurve: Lies $d$ bei $F=5\\,\\mathrm{J/cm^2}$ ab und bestimme die effektive Eindringtiefe $\\ell$ in nm.",
+          "frage": "Mit derselben Kurve: Lies $z$ bei $F=5\\,\\mathrm{J/cm^2}$ ab und bestimme die effektive Eindringtiefe $\\delta$ in nm.",
           "antwort": 20,
           "einheit": "nm",
           "toleranz": 0.05,
-          "erklaerung": "$d(5)\\approx46\\,\\mathrm{nm}$, $\\ln(5/0{,}5)=\\ln10=2{,}303$, also $\\ell=46/2{,}303\\approx20\\,\\mathrm{nm}$.",
+          "erklaerung": "$z(5)\\approx46\\,\\mathrm{nm}$, $\\ln(5/0{,}5)=\\ln10=2{,}303$, also $\\delta=46/2{,}303\\approx20\\,\\mathrm{nm}$.",
           "plot": {
             "x": {
               "label": "F / (J/cm²)",
@@ -684,15 +684,15 @@
               "sym": "F"
             },
             "y": {
-              "label": "d / nm",
+              "label": "z / nm",
               "min": 0,
               "max": 90
             },
             "kurven": [
               {
                 "f": "20*ln(x/0.5)",
-                "label": "d(F)",
-                "sym": "d"
+                "label": "z(F)",
+                "sym": "z"
               }
             ],
             "cursor": true,
@@ -790,7 +790,7 @@
           "id": "k07.c09",
           "typ": "karte",
           "vorne": "Welche Achsen braucht welcher Abtragsplot?",
-          "hinten": "$d$ über $\\ln F$: Gerade, Schnitt = $F_\\mathrm{th}$, Steigung = $\\ell$. $F_\\mathrm{th}$ über $N$ doppellogarithmisch: Steigung $S-1$. Effizienz über $F_0$: Maximum bei $e^2F_\\mathrm{th}$.",
+          "hinten": "$z$ über $\\ln F$: Gerade, Schnitt = $F_\\mathrm{th}$, Steigung = $\\delta$. $F_\\mathrm{th}$ über $N$ doppellogarithmisch: Steigung $S-1$. Effizienz über $F_0$: Maximum bei $e^2F_\\mathrm{th}$.",
           "verifiziert": true,
           "quelle": "Herleitung"
         }

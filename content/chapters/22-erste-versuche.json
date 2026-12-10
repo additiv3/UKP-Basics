@@ -241,7 +241,7 @@
           "id": "k22.l03.b02",
           "typ": "text",
           "inhalt": [
-            "**Versuch 3: Abtragsfelder (Taschen).** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $\\Delta y$ über eine quadratische Fläche, mehrere Lagen übereinander (K09). Gemessen werden Tiefe pro Lage, Rauheit am Boden ($S_a$, K11), Abtragrate und Effizienz.",
+            "**Versuch 3: Abtragsfelder (Taschen).** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $h$ über eine quadratische Fläche, mehrere Lagen übereinander (K09). Gemessen werden Tiefe pro Lage, Rauheit am Boden ($S_a$, K11), Abtragrate und Effizienz.",
             "Ein kleiner Versuchsplan (K09, DoE): drei Fluenzstufen und drei Pulsabstände, Hatch gleich Pulsabstand. Das sind neun Felder, jedes mindestens doppelt. So siehst du, ob die Effizienz ein Maximum hat und wie die Rauheit mitläuft."
           ],
           "verifiziert": true,

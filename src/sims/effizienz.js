@@ -6,7 +6,7 @@ import { t } from '../core/i18n.js';
 
 export const meta = { titel: 'Abtragtiefe und Effizienz', kurz: 'Warum mehr Fluenz nicht mehr Effizienz bedeutet' };
 export const formel = [
-  '\\delta_0=\\ell\\,\\ln\\frac{F_0}{F_\\mathrm{th}}',
+  'z_0=\\delta\\,\\ln\\frac{F_0}{F_\\mathrm{th}}',
   '\\frac{V}{E_\\mathrm{p}}\\propto\\frac{\\ln^2(F_0/F_\\mathrm{th})}{F_0/F_\\mathrm{th}}\\;\\Rightarrow\\;F_\\mathrm{opt}=e^2F_\\mathrm{th}',
 ];
 export const aufgaben = [
@@ -28,7 +28,7 @@ export function mount(root) {
     aspect: 0.5,
     draw(ctx, W, H, pal) {
       const p = new Plot(ctx, pal, { x: 46, y: 22, w: W - 62, h: H - 58 }, { xmin: 1, xmax: 100, ymin: 0, ymax: Math.log(100) * 1.05, xlog: true });
-      p.axes({ xlabel: 'F₀ / F_th', ylabel: 'Tiefe im Zentrum δ₀ in Einheiten von ℓ', yfmt: (v) => num(v, 2), xfmt: (v) => num(v, 3) });
+      p.axes({ xlabel: 'F₀ / F_th', ylabel: 'Tiefe im Zentrum z₀ in Einheiten von δ', yfmt: (v) => num(v, 2), xfmt: (v) => num(v, 3) });
       p.curve((v) => Math.log(v), { color: pal.accent, width: 3 });
       p.dot(x, Math.log(x), { color: pal.laser, r: 6.5 });
     },
@@ -54,7 +54,7 @@ export function mount(root) {
   function update() {
     const rel = eta(x) / ETA_MAX;
     out.update([
-      { label: 'Tiefe im Zentrum δ₀/ℓ = ln(F₀/F_th)', value: num(Math.log(x), 3) },
+      { label: 'Tiefe im Zentrum z₀/δ = ln(F₀/F_th)', value: num(Math.log(x), 3) },
       { label: 'Relative Effizienz', value: `${num(rel * 100, 3)} %`, tone: rel > 0.9 ? 'ok' : '' },
       { label: 'Energie relativ zu F_th', value: `${num(x, 3)} ×` },
       { label: 'Abstand zum Optimum', value: `${num(x / E2, 3)} × F_opt`, tone: 'accent' },

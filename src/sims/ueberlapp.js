@@ -79,7 +79,7 @@ export function mount(root) {
       ctx.font = '700 11.5px system-ui, sans-serif';
       ctx.textAlign = 'left';
       const y1 = cy0 - w0 * s - 8;
-      ctx.fillText(t('Pulsabstand d = {d} µm', { d: num(c.d, 3) }), 10, Math.max(16, y1));
+      ctx.fillText(t('Pulsabstand Δx = {d} µm', { d: num(c.d, 3) }), 10, Math.max(16, y1));
       ctx.restore();
       // scale bar
       const bar = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((b) => b * s > W * 0.14) ?? 1000;
@@ -95,7 +95,7 @@ export function mount(root) {
   function update() {
     const c = calc();
     out.update([
-      { label: 'Pulsabstand d = v/f', value: si(c.d * 1e-6, 'm'), tone: 'accent' },
+      { label: 'Pulsabstand Δx = v/f', value: si(c.d * 1e-6, 'm'), tone: 'accent' },
       { label: 'Überlapp in der Spur', value: `${num(c.oLine * 100, 3)} %` },
       { label: 'Pulse pro Punkt (Spur)', value: num(c.nLine, 3) },
       { label: 'Überlapp zwischen Spuren', value: `${num(c.oHatch * 100, 3)} %` },

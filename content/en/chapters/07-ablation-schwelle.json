@@ -20,14 +20,14 @@
   "blocks": {
     "k07.l01.b01": {
       "inhalt": [
-        "The [[ablationsschwelle|ablation threshold]] $F_\\mathrm{th}$ is the fluence below which a pulse does not permanently remove material. Above it, the pulse removes a layer whose depth $\\delta$ grows with fluence, but **not linearly**.",
-        "A common approximation for a single pulse in the medium fluence range is a logarithmic law with the characteristic length $\\ell$ (order of magnitude of the energy penetration depth, depending on material and wavelength):"
+        "The [[ablationsschwelle|ablation threshold]] $F_\\mathrm{th}$ is the fluence below which a pulse does not permanently remove material. Above it, the pulse removes a layer whose depth $z$ grows with fluence, but **not linearly**.",
+        "A common approximation for a single pulse in the medium fluence range is a logarithmic law with the **effective penetration depth** $\\delta$ (order of magnitude of the energy penetration depth, depending on material, wavelength and number of pulses):"
       ]
     },
     "k07.l01.b02": {
       "titel": "Logarithmic ablation law",
       "sammlung": "Ablation",
-      "erklaerung": "Ablation depth per pulse. At $F=F_\\mathrm{th}$ the depth is zero, at $F=e\\,F_\\mathrm{th}$ it is exactly $\\ell$. Over large fluence ranges the literature often observes **two** regimes with different $\\ell$ (Nolte et al. 1997, on metals)."
+      "erklaerung": "Ablation depth per pulse. At $F=F_\\mathrm{th}$ the depth is zero, at $F=e\\,F_\\mathrm{th}$ it is exactly $\\delta$. Over large fluence ranges the literature often observes **two** regimes with different $\\delta$ (Nolte et al. 1997, on metals)."
     },
     "k07.l01.b03": {
       "inhalt": [
@@ -37,13 +37,13 @@
     "k07.l01.b05": {
       "titel": "Most energy-efficient fluence",
       "sammlung": "Ablation",
-      "erklaerung": "Removed volume per pulse energy for a Gaussian beam with the logarithmic law: the maximum is at $F_0=e^2F_\\mathrm{th}$. Derivation: $V=\\tfrac{\\pi}{4}\\ell w_0^2\\ln^2(F_0/F_\\mathrm{th})$, $E_\\mathrm{p}=\\tfrac{\\pi}{2}w_0^2F_0$."
+      "erklaerung": "Removed volume per pulse energy for a Gaussian beam with the logarithmic law: the maximum is at $F_0=e^2F_\\mathrm{th}$. Derivation: $V=\\tfrac{\\pi}{4}\\delta w_0^2\\ln^2(F_0/F_\\mathrm{th})$, $E_\\mathrm{p}=\\tfrac{\\pi}{2}w_0^2F_0$."
     },
     "k07.l01.b06": {
       "inhalt": "More energy per pulse is not automatically more efficient. In the model the most energy-efficient peak fluence is about $7.4\\,F_\\mathrm{th}$. Above it the depth only increases logarithmically while the energy increases linearly, and quality often suffers (more melt, plasma shielding). The statement holds for this model; real processes deviate."
     },
     "k07.q01": {
-      "frage": "At $F=3\\,F_\\mathrm{th}$ the depth is $\\ell\\ln3$. At what fluence (in multiples of $F_\\mathrm{th}$) do you reach **double** the depth?",
+      "frage": "At $F=3\\,F_\\mathrm{th}$ the depth is $\\delta\\ln3$. At what fluence (in multiples of $F_\\mathrm{th}$) do you reach **double** the depth?",
       "erklaerung": "Double depth: $\\ln x=2\\ln3=\\ln9\\Rightarrow x=9$."
     },
     "k07.q02": {
@@ -58,7 +58,7 @@
     },
     "k07.c01": {
       "vorne": "How does the ablation depth per pulse depend on the fluence?",
-      "hinten": "In the simplest model logarithmically: $\\delta=\\ell\\ln(F/F_\\mathrm{th})$."
+      "hinten": "In the simplest model logarithmically: $z=\\delta\\ln(F/F_\\mathrm{th})$."
     },
     "k07.c02": {
       "vorne": "At which peak fluence is the Gaussian beam model most energy-efficient?",
@@ -287,7 +287,7 @@
       "frage": "Match equation and statement.",
       "paare": [
         [
-          "$\\delta=\\ell\\ln(F/F_\\mathrm{th})$",
+          "$z=\\delta\\ln(F/F_\\mathrm{th})$",
           "Ablation depth per pulse"
         ],
         [
@@ -314,11 +314,11 @@
     },
     "k07.q19": {
       "frage": "Ablation depth per pulse over fluence (x logarithmic). Where is the threshold fluence? Answer in J/cm².",
-      "erklaerung": "$d=\\ell\\ln(F/F_\\mathrm{th})$ is a straight line in the semi-log plot that crosses zero at $F_\\mathrm{th}=0.5\\,\\mathrm{J/cm^2}$."
+      "erklaerung": "$z=\\delta\\ln(F/F_\\mathrm{th})$ is a straight line in the semi-log plot that crosses zero at $F_\\mathrm{th}=0.5\\,\\mathrm{J/cm^2}$."
     },
     "k07.q20": {
-      "frage": "With the same curve: read $d$ at $F=5\\,\\mathrm{J/cm^2}$ and determine the effective penetration depth $\\ell$ in nm.",
-      "erklaerung": "$d(5)\\approx46\\,\\mathrm{nm}$, $\\ln(5/0.5)=\\ln10=2.303$, so $\\ell=46/2.303\\approx20\\,\\mathrm{nm}$."
+      "frage": "With the same curve: read $z$ at $F=5\\,\\mathrm{J/cm^2}$ and determine the effective penetration depth $\\delta$ in nm.",
+      "erklaerung": "$z(5)\\approx46\\,\\mathrm{nm}$, $\\ln(5/0.5)=\\ln10=2.303$, so $\\delta=46/2.303\\approx20\\,\\mathrm{nm}$."
     },
     "k07.q21": {
       "frage": "Threshold over number of pulses, log-log. Determine the incubation coefficient $S$ from $F_\\mathrm{th}(N)=F_\\mathrm{th}(1)N^{S-1}$.",
@@ -331,7 +331,7 @@
     },
     "k07.c09": {
       "vorne": "Which axes does which ablation plot need?",
-      "hinten": "$d$ over $\\ln F$: straight line, intercept = $F_\\mathrm{th}$, slope = $\\ell$. $F_\\mathrm{th}$ over $N$ log-log: slope $S-1$. Efficiency over $F_0$: maximum at $e^2F_\\mathrm{th}$."
+      "hinten": "$z$ over $\\ln F$: straight line, intercept = $F_\\mathrm{th}$, slope = $\\delta$. $F_\\mathrm{th}$ over $N$ log-log: slope $S-1$. Efficiency over $F_0$: maximum at $e^2F_\\mathrm{th}$."
     },
     "k07.l02.fig1": {
       "alt": "Plot of D squared versus ln of pulse energy: example points lie on a straight line with slope 2 w0 squared that crosses the axis at ln E_th",

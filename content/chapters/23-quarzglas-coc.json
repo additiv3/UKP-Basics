@@ -1,7 +1,7 @@
 {
   "id": "k23",
   "titel": "Einstieg: erste Studien an Quarzglas und COC",
-  "einleitung": "Deine ersten eigenen Studien laufen voraussichtlich an zwei transparenten Werkstoffen: Quarzglas und dem Kunststoff COC. Beide absorbieren nur nichtlinear, verhalten sich im Prozess aber gegensätzlich. Das Kapitel baut auf den Veröffentlichungen der AG alp zu genau diesen Werkstoffen auf und macht daraus drei Einstiegsversuche, typische Fehlerbilder und einen Plan für die ersten sechs Wochen. Zahlen aus der Literatur tragen ihre Quelle, Zahlen in Rechenaufgaben sind Beispiele. Welche Proben, Laser und Wellenlängen im Labor tatsächlich verfügbar sind, klärst du in der ersten Woche.",
+  "einleitung": "Deine ersten eigenen Studien laufen an zwei transparenten Werkstoffen: Quarzglas und dem Kunststoff COC. Beide absorbieren nur nichtlinear, verhalten sich im Prozess aber gegensätzlich. Das Kapitel baut auf den Veröffentlichungen der AG alp zu genau diesen Werkstoffen auf und macht daraus drei Einstiegsversuche, typische Fehlerbilder und einen Plan für die ersten sechs Wochen. Zahlen aus der Literatur tragen ihre Quelle, Zahlen in Rechenaufgaben sind Beispiele. Wie du deine eigenen Krater und Flächen auswertest und miteinander vergleichst, zeigt danach K24.",
   "ziele": [
     "Quarzglas und COC nach Bandlücke, Wärmehaushalt und Hauptrisiko im UKP-Prozess einordnen",
     "Eine Schwellenmessung an einem transparenten Werkstoff planen und Inkubation mit Sättigung auswerten",
@@ -166,7 +166,7 @@
           "verifiziert": false,
           "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft",
           "inhalt": [
-            "Versuch A ist die Schwellenmessung aus K22, übertragen auf einen transparenten Werkstoff. Den Strahlradius hast du vorher am Silizium-Wafer bestimmt (K22, Versuch 1). An Glas kommen vier Dinge hinzu, auf die du dich einstellen solltest:",
+            "Versuch A ist die Schwellenmessung aus K22, übertragen auf einen transparenten Werkstoff. Den Strahlradius bestimmst du vorher am Silizium-Wafer (K22, Versuch 1) oder direkt am Glas: Ein Feld mit Einzelpulsen ($N=1$) über eine Energiereihe liefert mit der D²-Methode $w_0$ und $F_\\mathrm{th}(1)$ zugleich (K24). An Glas kommen vier Dinge hinzu, auf die du dich einstellen solltest:",
             "1. **Fokuslage finden:** Die Oberfläche einer polierten, klaren Probe sieht man kaum. Bewährt ist eine Fokusserie direkt auf der Probe (K14) oder ein Antasten auf einer aufgerauten Ecke.\n2. **Flache Krater:** Einzelpulskrater sind in Glas oft nur wenige zehn bis hundert Nanometer tief und im Lichtmikroskop schwer zu erkennen. Plane das Laser-Scanning-Mikroskop oder ein Rasterkraftmikroskop ein.\n3. **Die Rückseite:** Der größte Teil der Pulsenergie geht durch die Probe hindurch. Prüfe nach jedem Versuch auch die Rückseite und die Auflage auf Schäden ([[rueckseitenabtrag|Rückseitenabtrag]]).\n4. **Sauberkeit:** Staub und Fingerabdrücke absorbieren linear und senken die Schwelle lokal. Proben reinigen und nur am Rand anfassen.",
             "Formuliere das als Hypothesen und prüfe sie an deinen ersten Bildern."
           ]
@@ -205,8 +205,8 @@
           "typ": "formel",
           "titel": "Zwei Wege zur Schwelle",
           "sammlung": "Versuche",
-          "latex": "\\begin{gathered}D^2=2w_0^2\\,\\ln\\frac{F_0}{F_\\mathrm{th}(1)},\\\\ h=\\alpha_\\mathrm{eff}^{-1}\\,\\ln\\frac{F_0}{F_\\mathrm{th}(N)}\\end{gathered}",
-          "erklaerung": "Oben die Durchmesser-Methode nach Liu für Einzelpulskrater (K07). Unten die Tiefen-Methode: Die Kratertiefe $h$ wächst linear mit $\\ln F_0$; die Steigung ist die effektive Eindringtiefe $\\alpha_\\mathrm{eff}^{-1}$, der Achsenschnitt die Mehrpulsschwelle (Ben-Yakar und Byer 2004).",
+          "latex": "\\begin{gathered}D^2=2w_0^2\\,\\ln\\frac{F_0}{F_\\mathrm{th}(1)},\\\\ z=\\delta\\,\\ln\\frac{F_0}{F_\\mathrm{th}(N)}\\end{gathered}",
+          "erklaerung": "Oben die Durchmesser-Methode nach Liu für Einzelpulskrater (K07). Unten die Tiefen-Methode: Die Kratertiefe $z$ wächst linear mit $\\ln F_0$; die Steigung ist die effektive Eindringtiefe $\\delta$ (bei Ben-Yakar und Byer $\\alpha_\\mathrm{eff}^{-1}$), der Achsenschnitt die Mehrpulsschwelle (Ben-Yakar und Byer 2004).",
           "verifiziert": true,
           "quelle": "benyakar2004"
         },
@@ -363,7 +363,7 @@
           "verifiziert": true,
           "quelle": "benyakar2004",
           "vorne": "Durchmesser-Methode und Tiefen-Methode: was liefert welche?",
-          "hinten": "$D^2$ über $\\ln F_0$: Strahlradius und Einzelpulsschwelle. Kratertiefe $h$ über $\\ln F_0$: effektive Eindringtiefe $\\alpha_\\mathrm{eff}^{-1}$ und Mehrpulsschwelle."
+          "hinten": "$D^2$ über $\\ln F_0$: Strahlradius und Einzelpulsschwelle. Kratertiefe $z$ über $\\ln F_0$: effektive Eindringtiefe $\\delta$ und Mehrpulsschwelle."
         }
       ]
     },
@@ -400,8 +400,8 @@
           "typ": "formel",
           "titel": "Pulsabstand, Abtragrate und Effizienz",
           "sammlung": "Versuche",
-          "latex": "\\begin{gathered}P_\\mathrm{d}=(1-O)\\,d_\\mathrm{f},\\qquad V_\\mathrm{sp}=\\frac{d\\,H_\\mathrm{d}\\,P_\\mathrm{d}}{N_\\mathrm{l}},\\\\ \\mathrm{MRR}=V_\\mathrm{sp}\\,f,\\qquad \\mathrm{AE}=\\frac{\\mathrm{MRR}}{P_\\mathrm{av}}\\end{gathered}",
-          "erklaerung": "Pulsabstand $P_\\mathrm{d}$ aus Überlapp $O$ und Fokusdurchmesser $d_\\mathrm{f}$. Abtrag pro Puls $V_\\mathrm{sp}$ aus Gesamttiefe $d$, Linienabstand $H_\\mathrm{d}$, Pulsabstand und Zahl der Lagen $N_\\mathrm{l}$. Abtragrate MRR mit der Repetitionsrate $f$, [[abtragseffizienz|Abtragseffizienz]] AE mit der mittleren Leistung am Werkstück, üblich in $\\mathrm{mm^3/(min\\,W)}$. So werten die Arbeiten der AG alp aus.",
+          "latex": "\\begin{gathered}\\Delta x=(1-O)\\,d,\\qquad V_\\mathrm{sp}=\\frac{z_\\mathrm{ges}\\,h\\,\\Delta x}{N_\\mathrm{l}},\\\\ \\mathrm{MRR}=V_\\mathrm{sp}\\,f,\\qquad \\mathrm{AE}=\\frac{\\mathrm{MRR}}{P_\\mathrm{av}}\\end{gathered}",
+          "erklaerung": "Pulsabstand $\\Delta x$ aus Überlapp $O$ und Fokusdurchmesser $d=2w_0$ ($1/e^2$). Abtrag pro Puls $V_\\mathrm{sp}$ aus Gesamttiefe $z_\\mathrm{ges}$, Linienabstand $h$, Pulsabstand und Zahl der Lagen $N_\\mathrm{l}$. Abtragrate MRR mit der Repetitionsrate $f$, [[abtragseffizienz|Abtragseffizienz]] AE mit der mittleren Leistung am Werkstück, üblich in $\\mathrm{mm^3/(min\\,W)}$. So werten die Arbeiten der AG alp aus; dort heißen die Größen $P_\\mathrm{d}$, $d_\\mathrm{f}$ und $H_\\mathrm{d}$.",
           "verifiziert": true,
           "quelle": "bischoff2022"
         },
@@ -412,8 +412,8 @@
           "antwort": 5.25,
           "einheit": "µm",
           "toleranz": 0.02,
-          "frage": "Fokusdurchmesser $d_\\mathrm{f}=15\\,\\mu\\mathrm{m}$, Überlapp 65 %. Wie groß ist der Pulsabstand in µm?",
-          "erklaerung": "$P_\\mathrm{d}=(1-0{,}65)\\cdot15\\,\\mu\\mathrm{m}=5{,}25\\,\\mu\\mathrm{m}$. Der Linienabstand wird gleich groß gewählt."
+          "frage": "Fokusdurchmesser $d=15\\,\\mu\\mathrm{m}$ ($1/e^2$), Überlapp 65 %. Wie groß ist der Pulsabstand in µm?",
+          "erklaerung": "$\\Delta x=(1-0{,}65)\\cdot15\\,\\mu\\mathrm{m}=5{,}25\\,\\mu\\mathrm{m}$. Der Linienabstand wird gleich groß gewählt."
         },
         {
           "id": "k23.q13",
@@ -423,7 +423,7 @@
           "einheit": "mm/s",
           "toleranz": 0.02,
           "frage": "Mit diesem Pulsabstand von $5{,}25\\,\\mu\\mathrm{m}$ und $f=50\\,\\mathrm{kHz}$: Welche Scangeschwindigkeit stellst du ein? Antwort in mm/s.",
-          "erklaerung": "$v=P_\\mathrm{d}\\cdot f=5{,}25\\cdot10^{-3}\\,\\mathrm{mm}\\cdot5\\cdot10^{4}\\,\\mathrm{s^{-1}}=262{,}5\\,\\mathrm{mm/s}$."
+          "erklaerung": "$v=\\Delta x\\cdot f=5{,}25\\cdot10^{-3}\\,\\mathrm{mm}\\cdot5\\cdot10^{4}\\,\\mathrm{s^{-1}}=262{,}5\\,\\mathrm{mm/s}$."
         },
         {
           "id": "k23.q14",
@@ -432,7 +432,7 @@
           "antwort": 0.331,
           "einheit": "mm³/(min·W)",
           "toleranz": 0.04,
-          "frage": "Zahlenbeispiel: Nach $N_\\mathrm{l}=10$ Lagen ist ein Feld $d=20\\,\\mu\\mathrm{m}$ tief. $H_\\mathrm{d}=P_\\mathrm{d}=5{,}25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0{,}5\\,\\mathrm{W}$. Wie groß ist die Abtragseffizienz in mm³/(min·W)?",
+          "frage": "Zahlenbeispiel: Nach $N_\\mathrm{l}=10$ Lagen ist ein Feld $z_\\mathrm{ges}=20\\,\\mu\\mathrm{m}$ tief. $h=\\Delta x=5{,}25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0{,}5\\,\\mathrm{W}$. Wie groß ist die Abtragseffizienz in mm³/(min·W)?",
           "erklaerung": "$V_\\mathrm{sp}=20\\cdot5{,}25\\cdot5{,}25/10=55{,}1\\,\\mu\\mathrm{m}^3=5{,}51\\cdot10^{-8}\\,\\mathrm{mm^3}$. $\\mathrm{MRR}=5{,}51\\cdot10^{-8}\\cdot5\\cdot10^{4}\\cdot60=0{,}165\\,\\mathrm{mm^3/min}$. $\\mathrm{AE}=0{,}165/0{,}5=0{,}33\\,\\mathrm{mm^3/(min\\,W)}$. Zum Einordnen: Schwarz et al. (2021) berichten für Quarzglas ohne Burst maximal 0,41.",
           "tipp": "$1\\,\\mu\\mathrm{m}^3=10^{-9}\\,\\mathrm{mm^3}$; pro Minute heißt mal 60."
         },
@@ -821,11 +821,11 @@
         {
           "id": "k23.l06.b01",
           "typ": "text",
-          "titel": "Fragen für die erste Woche",
+          "titel": "Fragen an jede neue Anlage",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
           "inhalt": [
-            "Dieses Kapitel kennt die Literatur, aber nicht euer Labor. Kläre deshalb früh, am besten mit einer vorbereiteten Liste:",
+            "Die Literatur kennt dein Labor nicht. Kläre deshalb bei jeder neuen Anlage und jedem neuen Werkstoff früh, am besten mit einer vorbereiteten Liste:",
             "- **Anlage:** Welche Laser stehen zur Verfügung? Wellenlängen (1030, 515, 343 nm), Pulsdauerbereich, Repetitionsrate, Burst-Modus?\n- **Optik:** Welche Brennweiten und Fokusdurchmesser? Gibt es eine Strahlkamera oder nutzt die Gruppe die Liu-Methode?\n- **Proben:** Welches Glas genau (Quarzglas-Sorte, Borofloat 33 oder ein anderes), welche Dicke, poliert oder nicht? Welcher COC-Typ?\n- **Rezepte:** Gibt es bewährte Parametersätze der Gruppe, etwa für das Aufrauen und den Flächenabtrag?\n- **Messtechnik:** Welche Mikroskope (LSM, REM), wer weist ein, wie werden Daten abgelegt?\n- **Sicherheit:** Unterweisung, Laserschutzbrille je Wellenlänge, Absaugung. Abtragsprodukte von Glas und Polymer sind Feinstaub."
           ]
         },
@@ -849,7 +849,7 @@
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
           "inhalt": [
-            "1. **Woche 1:** Unterweisung, Anlage kennenlernen, Fragenliste klären, die ersten zwei Arbeiten der Leseliste lesen.\n2. **Woche 2:** Kalibrierung: Leistung am Werkstück, Fokuslage, Strahlradius am Silizium-Wafer (K22, Versuch 1).\n3. **Woche 3:** Versuch A: Schwelle und Inkubation an Quarzglas.\n4. **Woche 4:** Versuch B: Flächenabtrag in Quarzglas, Fluenzreihe mit Tiefe, Effizienz und Rauheit.\n5. **Woche 5:** Versuch C: COC, Variation von Fluenz und Abkühlzeit.\n6. **Woche 6:** Auswerten, mit den Arbeiten der Gruppe vergleichen, in zehn Minuten vorstellen, nächste Fragen festhalten.",
+            "1. **Woche 1:** Unterweisung, Anlage kennenlernen, Fragenliste klären, die ersten zwei Arbeiten der Leseliste lesen.\n2. **Woche 2:** Kalibrierung: Leistung am Werkstück, Fokuslage, Strahlradius (am Si-Wafer, K22, oder direkt am Glas, K24).\n3. **Woche 3:** Versuch A: Schwelle und Inkubation an Quarzglas.\n4. **Woche 4:** Versuch B: Flächenabtrag in Quarzglas, Fluenzreihe mit Tiefe, Effizienz und Rauheit.\n5. **Woche 5:** Versuch C: COC, Variation von Fluenz und Abkühlzeit.\n6. **Woche 6:** Auswerten, mit den Arbeiten der Gruppe vergleichen, in zehn Minuten vorstellen, nächste Fragen festhalten.",
             "Der Plan ist ein Vorschlag. Wenn die Proben oder die Anlagenzeit etwas anderes vorgeben, tausche die Wochen, aber behalte die Reihenfolge Kalibrieren, Schwelle, Fläche bei."
           ]
         },
@@ -860,7 +860,7 @@
           "frage": "Bringe die Bausteine der ersten Wochen in eine sinnvolle Reihenfolge.",
           "items": [
             "Unterweisung und Fragenliste",
-            "Kalibrierung am Silizium-Wafer",
+            "Kalibrierung: Leistung, Fokus, Strahlradius",
             "Schwelle an Quarzglas",
             "Flächenabtrag in Quarzglas",
             "Abtrag von COC",

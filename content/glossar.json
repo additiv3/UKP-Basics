@@ -1169,8 +1169,8 @@
       "id": "pulsabstand",
       "begriff": "Pulsabstand",
       "englisch": "pulse spacing",
-      "kurz": "Strecke zwischen zwei aufeinanderfolgenden Pulsen auf dem Werkstück, $d=v/f$.",
-      "definition": "Der Pulsabstand $d=v/f$ ergibt sich aus Scangeschwindigkeit $v$ und Repetitionsrate $f$. Verglichen mit dem Spotdurchmesser $2w_0$ legt er den Pulsüberlapp fest.",
+      "kurz": "Strecke zwischen zwei aufeinanderfolgenden Pulsen auf dem Werkstück, $\\Delta x=v/f$.",
+      "definition": "Der Pulsabstand $\\Delta x=v/f$ ergibt sich aus Scangeschwindigkeit $v$ und Repetitionsrate $f$. Verglichen mit dem Spotdurchmesser $2w_0$ legt er den Pulsüberlapp fest.",
       "siehe": [
         "hatch",
         "repetitionsrate",
@@ -1236,7 +1236,7 @@
       "begriff": "Pulsüberlapp",
       "englisch": "pulse overlap",
       "kurz": "Anteil des Spotdurchmessers, den aufeinanderfolgende Pulse gemeinsam bedecken.",
-      "definition": "Der lineare Überlapp $O=1-d/(2w_0)$ beschreibt, wie weit aufeinanderfolgende Spots übereinanderliegen. Hoher Überlapp bedeutet viele Pulse pro Stelle und damit Inkubation und Wärmeakkumulation.",
+      "definition": "Der lineare Überlapp $O=1-\\Delta x/(2w_0)$ beschreibt, wie weit aufeinanderfolgende Spots übereinanderliegen. Hoher Überlapp bedeutet viele Pulse pro Stelle und damit Inkubation und Wärmeakkumulation.",
       "siehe": [
         "pulsabstand",
         "inkubation"

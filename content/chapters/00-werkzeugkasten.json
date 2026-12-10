@@ -256,7 +256,7 @@
           "id": "k00.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Drei Funktionen begegnen dir im ganzen Skript: die **Exponentialfunktion** $e^x$ (Lambert-Beer, Gauß-Profil), der **natürliche Logarithmus** $\\ln$ (Abtragtiefe $\\delta=\\ell\\ln(F/F_\\mathrm{th})$) und die **Wurzel** (Diffusionslänge $\\sqrt{D\\tau}$). Ln und $e^x$ sind Umkehrfunktionen: $\\ln(e^x)=x$.",
+            "Drei Funktionen begegnen dir im ganzen Skript: die **Exponentialfunktion** $e^x$ (Lambert-Beer, Gauß-Profil), der **natürliche Logarithmus** $\\ln$ (Abtragtiefe $z=\\delta\\ln(F/F_\\mathrm{th})$) und die **Wurzel** (Diffusionslänge $\\sqrt{D\\tau}$). Ln und $e^x$ sind Umkehrfunktionen: $\\ln(e^x)=x$.",
             "Wichtige Regeln: $\\ln(ab)=\\ln a+\\ln b$, $\\ln(a/b)=\\ln a-\\ln b$, $\\ln(a^n)=n\\ln a$. Der Zehnerlogarithmus $\\log$ ist $\\log x=\\ln x/\\ln10$."
           ],
           "verifiziert": true,

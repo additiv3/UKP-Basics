@@ -124,7 +124,7 @@
     },
     "k00.l03.b01": {
       "inhalt": [
-        "Three functions meet you throughout the course: the **exponential function** $e^x$ (Beer–Lambert, Gaussian profile), the **natural logarithm** $\\ln$ (ablation depth $\\delta=\\ell\\ln(F/F_\\mathrm{th})$) and the **square root** (diffusion length $\\sqrt{D\\tau}$). $\\ln$ and $e^x$ are inverse functions: $\\ln(e^x)=x$.",
+        "Three functions meet you throughout the course: the **exponential function** $e^x$ (Beer–Lambert, Gaussian profile), the **natural logarithm** $\\ln$ (ablation depth $z=\\delta\\ln(F/F_\\mathrm{th})$) and the **square root** (diffusion length $\\sqrt{D\\tau}$). $\\ln$ and $e^x$ are inverse functions: $\\ln(e^x)=x$.",
         "Important rules: $\\ln(ab)=\\ln a+\\ln b$, $\\ln(a/b)=\\ln a-\\ln b$, $\\ln(a^n)=n\\ln a$. The common logarithm $\\log$ is $\\log x=\\ln x/\\ln10$."
       ]
     },

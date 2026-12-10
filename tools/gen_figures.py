@@ -460,7 +460,7 @@ def scanraster():
     xa, xb = x_start + 2 * d, x_start + 3 * d
     for xx in (xa, xb):
         p.append(f'<line class="fg-soft" x1="{xx}" y1="{ys[1]}" x2="{xx}" y2="{yb + 4}" stroke-dasharray="2 3"/>')
-    p.append(dim(xa, xb, yb, "d = v/f", "fg-line", "fg-text fg-bold"))
+    p.append(dim(xa, xb, yb, "Δx = v/f", "fg-line", "fg-text fg-bold"))
     xc = x_start + 6 * d
     for xx in (xc - r, xc + r):
         p.append(f'<line class="fg-soft" x1="{xx}" y1="{ys[1]}" x2="{xx}" y2="{yb + 4}" stroke-dasharray="2 3"/>')
@@ -468,7 +468,7 @@ def scanraster():
     hx = 322
     p.append(arrow(hx, ys[1], hx, ys[0], "fg-line", 6) + arrow(hx, ys[0], hx, ys[1], "fg-line", 6))
     p.append(f'<text class="fg-text fg-bold" x="{hx + 8}" y="{(ys[0] + ys[1]) / 2 + 4}">h</text>')
-    p.append(f'<text class="fg-small" x="8" y="{yb + 26}">{L("Pulsabstand d entlang der Spur, Hatch h zwischen den Spuren", "Pulse spacing d along the track, hatch h between tracks")}</text>')
+    p.append(f'<text class="fg-small" x="8" y="{yb + 26}">{L("Pulsabstand Δx entlang der Spur, Hatch h zwischen den Spuren", "Pulse spacing Δx along the track, hatch h between tracks")}</text>')
     return svg(360, yb + 34, "".join(p),L("Scanraster mit Pulsabstand d = v/f entlang der Spur und Hatch h zwischen zwei Spuren", "Scan pattern with pulse spacing d = v/f along the track and hatch h between two tracks"))
 
 

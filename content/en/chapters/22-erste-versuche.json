@@ -136,7 +136,7 @@
     },
     "k22.l03.b02": {
       "inhalt": [
-        "**Experiment 3: ablation fields (pockets).** You scan lines with pulse distance $\\Delta x$ and line distance ([[hatch|hatch]]) $\\Delta y$ over a square area, several layers on top of each other (K09). You measure depth per layer, roughness at the bottom ($S_a$, K11), removal rate and efficiency.",
+        "**Experiment 3: ablation fields (pockets).** You scan lines with pulse distance $\\Delta x$ and line distance ([[hatch|hatch]]) $h$ over a square area, several layers on top of each other (K09). You measure depth per layer, roughness at the bottom ($S_a$, K11), removal rate and efficiency.",
         "A small design (K09, DoE): three fluence levels and three pulse distances, hatch equal to pulse distance. That is nine fields, each at least twice. This shows whether efficiency has a maximum and how roughness follows."
       ]
     },

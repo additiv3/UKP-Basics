@@ -23,16 +23,16 @@
           "id": "k09.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Beim Linienabtrag bewegt sich der Fokus mit der Geschwindigkeit $v$, während der Laser mit der Rate $f$ pulst. Der **Pulsabstand** ([[pulsabstand]]) ist $d=v/f$. Verglichen mit dem Spotdurchmesser $2w_0$ ergibt sich der **Überlapp** und die Zahl der Pulse, die jede Stelle der Spur trifft."
+            "Beim Linienabtrag bewegt sich der Fokus mit der Geschwindigkeit $v$, während der Laser mit der Rate $f$ pulst. Der **Pulsabstand** ([[pulsabstand]]) ist $\\Delta x=v/f$. Verglichen mit dem Spotdurchmesser $2w_0$ ergibt sich der **Überlapp** und die Zahl der Pulse, die jede Stelle der Spur trifft."
           ]
         },
         {
           "id": "k09.l01.b02",
           "typ": "formel",
-          "latex": "\\begin{gathered}d=\\frac{v}{f},\\\\ O=1-\\frac{d}{2w_0},\\\\ N_\\mathrm{Spur}\\approx\\frac{2w_0}{d}\\end{gathered}",
+          "latex": "\\begin{gathered}\\Delta x=\\frac{v}{f},\\\\ O=1-\\frac{\\Delta x}{2w_0},\\\\ N_\\mathrm{Spur}\\approx\\frac{2w_0}{\\Delta x}\\end{gathered}",
           "titel": "Pulsabstand, Überlapp, Pulszahl",
           "sammlung": "Prozess",
-          "erklaerung": "Pulsabstand $d$, linearer Überlapp $O$ (zwischen 0 und 1) und mittlere Pulszahl pro Stelle bei der Spurbreite $2w_0$. Beziehe dich auf den Spotdurchmesser bei $1/e^2$; der abgetragene Durchmesser ist kleiner.",
+          "erklaerung": "Pulsabstand $\\Delta x$, linearer Überlapp $O$ (zwischen 0 und 1) und mittlere Pulszahl pro Stelle bei der Spurbreite $2w_0$. Beziehe dich auf den Spotdurchmesser bei $1/e^2$; der abgetragene Durchmesser ist kleiner.",
           "verifiziert": true,
           "quelle": "Herleitung (Geometrie)"
         },
@@ -47,9 +47,9 @@
           "titel": "Rechenbeispiel",
           "aufgabe": "Ein Scanner fährt mit $v=2\\,\\mathrm{m/s}$, der Laser pulst mit $f=500\\,\\mathrm{kHz}$, der Strahlradius beträgt $w_0=10\\,\\mu\\mathrm{m}$. Bestimme Pulsabstand, Überlapp und Pulszahl.",
           "schritte": [
-            "$d=v/f=2\\,\\mathrm{m/s}/(5\\cdot10^{5}\\,\\mathrm{s^{-1}})=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$",
+            "$\\Delta x=v/f=2\\,\\mathrm{m/s}/(5\\cdot10^{5}\\,\\mathrm{s^{-1}})=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$",
             "$O=1-4/20=0{,}8$",
-            "$N\\approx2w_0/d=20/4=5$"
+            "$N\\approx2w_0/\\Delta x=20/4=5$"
           ],
           "ergebnis": "4 µm Pulsabstand, 80 % Überlapp, etwa 5 Pulse pro Stelle in der Spur.",
           "verifiziert": true,
@@ -70,17 +70,17 @@
           "antwort": 4,
           "einheit": "µm",
           "toleranz": 0.05,
-          "erklaerung": "$d=v/f=1/(2{,}5\\cdot10^{5})\\,\\mathrm{m}=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$."
+          "erklaerung": "$\\Delta x=v/f=1/(2{,}5\\cdot10^{5})\\,\\mathrm{m}=4\\cdot10^{-6}\\,\\mathrm{m}=4\\,\\mu\\mathrm{m}$."
         },
         {
           "id": "k09.q02",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Bei $w_0=12\\,\\mu\\mathrm{m}$ und $d=6\\,\\mu\\mathrm{m}$: Wie groß ist der Überlapp in Prozent?",
+          "frage": "Bei $w_0=12\\,\\mu\\mathrm{m}$ und $\\Delta x=6\\,\\mu\\mathrm{m}$: Wie groß ist der Überlapp in Prozent?",
           "antwort": 75,
           "einheit": "%",
           "toleranz": 0.05,
-          "erklaerung": "$O=1-d/(2w_0)=1-6/24=0{,}75$."
+          "erklaerung": "$O=1-\\Delta x/(2w_0)=1-6/24=0{,}75$."
         },
         {
           "id": "k09.q03",
@@ -95,13 +95,13 @@
           ],
           "richtig": 1,
           "fest": true,
-          "erklaerung": "$d=v/f$ verdoppelt sich, $N\\propto1/d$ halbiert sich."
+          "erklaerung": "$\\Delta x=v/f$ verdoppelt sich, $N\\propto1/\\Delta x$ halbiert sich."
         },
         {
           "id": "k09.c01",
           "typ": "karte",
           "vorne": "Wie berechnest du Pulsabstand und Überlapp?",
-          "hinten": "$d=v/f$ und $O=1-d/(2w_0)$; Pulszahl in der Spur $N\\approx2w_0/d$.",
+          "hinten": "$\\Delta x=v/f$ und $O=1-\\Delta x/(2w_0)$; Pulszahl in der Spur $N\\approx2w_0/\\Delta x$.",
           "verifiziert": true,
           "quelle": "Herleitung"
         }
@@ -125,13 +125,13 @@
           "src": "assets/figures/scanraster.svg",
           "src_en": "assets/figures/scanraster.en.svg",
           "alt": "Zwei Scanspuren aus überlappenden Kreisen: Abstand der Pulse entlang der Spur d gleich v durch f, Abstand der Spuren h, Spotdurchmesser 2 w0",
-          "unterschrift": "Pulsabstand $d=v/f$ entlang der Spur und Hatch $h$ zwischen den Spuren, jeweils verglichen mit dem Spotdurchmesser $2w_0$.",
+          "unterschrift": "Pulsabstand $\\Delta x=v/f$ entlang der Spur und Hatch $h$ zwischen den Spuren, jeweils verglichen mit dem Spotdurchmesser $2w_0$.",
           "quelle": "selbst erzeugt (tools/gen_figures.py)"
         },
         {
           "id": "k09.l02.b02",
           "typ": "formel",
-          "latex": "\\begin{gathered}N_\\mathrm{Fl}\\approx\\frac{\\pi w_0^2}{d\\,h},\\\\ \\Phi=\\frac{E_\\mathrm{p}}{d\\,h},\\\\ \\dot A=v\\,h\\end{gathered}",
+          "latex": "\\begin{gathered}N_\\mathrm{Fl}\\approx\\frac{\\pi w_0^2}{\\Delta x\\,h},\\\\ \\Phi=\\frac{E_\\mathrm{p}}{\\Delta x\\,h},\\\\ \\dot A=v\\,h\\end{gathered}",
           "titel": "Flächenabtrag: Pulszahl, Dosis, Flächenrate",
           "sammlung": "Prozess",
           "einheit": "J/cm^2",
@@ -143,9 +143,9 @@
           "id": "k09.l02.b03",
           "typ": "beispiel",
           "titel": "Rechenbeispiel",
-          "aufgabe": "Ein Prozess nutzt $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$, $d=5\\,\\mu\\mathrm{m}$ und $h=10\\,\\mu\\mathrm{m}$. Berechne die kumulierte Fluenz und die Flächenrate bei $v=1\\,\\mathrm{m/s}$.",
+          "aufgabe": "Ein Prozess nutzt $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$, $\\Delta x=5\\,\\mu\\mathrm{m}$ und $h=10\\,\\mu\\mathrm{m}$. Berechne die kumulierte Fluenz und die Flächenrate bei $v=1\\,\\mathrm{m/s}$.",
           "schritte": [
-            "$\\Phi=E_\\mathrm{p}/(d\\,h)=10\\cdot10^{-6}\\,\\mathrm{J}/(5\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm})=10^{-5}/(5\\cdot10^{-7})\\,\\mathrm{J/cm^2}=20\\,\\mathrm{J/cm^2}$",
+            "$\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)=10\\cdot10^{-6}\\,\\mathrm{J}/(5\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm})=10^{-5}/(5\\cdot10^{-7})\\,\\mathrm{J/cm^2}=20\\,\\mathrm{J/cm^2}$",
             "$\\dot A=v\\,h=1000\\,\\mathrm{mm/s}\\cdot0{,}01\\,\\mathrm{mm}=10\\,\\mathrm{mm^2/s}$"
           ],
           "ergebnis": "Rund 20 J/cm² Gesamtdosis und 10 mm²/s Flächenrate. Beachte: Das ist ein Vielfaches der Fluenz eines einzelnen Pulses, wegen des Überlapps.",
@@ -188,7 +188,7 @@
           "id": "k09.c02",
           "typ": "karte",
           "vorne": "Wie berechnest du die kumulierte Fluenz beim Flächenabtrag?",
-          "hinten": "$\\Phi=E_\\mathrm{p}/(d\\,h)=P_\\mathrm{avg}/(v\\,h)$, Energie pro Fläche.",
+          "hinten": "$\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)=P_\\mathrm{avg}/(v\\,h)$, Energie pro Fläche.",
           "verifiziert": true,
           "quelle": "Herleitung"
         }
@@ -383,7 +383,7 @@
           "id": "k09.l05.b02",
           "typ": "text",
           "inhalt": [
-            "**Faktoren (Einstellgrößen):** Pulsenergie $E_\\mathrm{p}$ oder Spitzenfluenz $F_0$ (besser: $F_0/F_\\mathrm{th}$), Pulsüberlapp $O$ bzw. $d$, Hatch $h$, Rate $f$, Fokuslage $z$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter.",
+            "**Faktoren (Einstellgrößen):** Pulsenergie $E_\\mathrm{p}$ oder Spitzenfluenz $F_0$ (besser: $F_0/F_\\mathrm{th}$), Pulsüberlapp $O$ bzw. $\\Delta x$, Hatch $h$, Rate $f$, Fokuslage $z$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter.",
             "**Antworten:** Abtragtiefe, Abtragrate (mm³/min), Rauheit $Sa$ (ISO 25178), Wärmeeinflusszone, Rissdichte (bei Keramik und Glas), Kantenqualität, Prozesszeit."
           ],
           "verifiziert": false,
@@ -392,7 +392,7 @@
         {
           "id": "k09.l05.b03",
           "typ": "formel",
-          "latex": "\\dot V=f\\cdot V_\\mathrm{p}\\approx f\\cdot\\frac{\\pi}{4}\\,\\ell\\,w_0^2\\,\\ln^2\\frac{F_0}{F_\\mathrm{th}}",
+          "latex": "\\dot V=f\\cdot V_\\mathrm{p}\\approx f\\cdot\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\,\\ln^2\\frac{F_0}{F_\\mathrm{th}}",
           "titel": "Abtragrate (Modell)",
           "sammlung": "Prozess",
           "erklaerung": "Modell der Abtragrate aus dem logarithmischen Abtraggesetz (Kapitel 7), ideal und ohne Überlapp-Effekte. $V_\\mathrm{p}$ ist das Volumen pro Puls.",
@@ -414,7 +414,7 @@
           "typ": "merke",
           "inhalt": "Wähle Faktoren so, dass sie **entkoppelt** sind: Fluenzverhältnis $F_0/F_\\mathrm{th}$, Überlapp $O$, Hatchüberlapp. Wenn du stattdessen $v$, $f$ und $E_\\mathrm{p}$ variierst, verändern sich mehrere physikalische Größen gleichzeitig, und die Effekte lassen sich nicht trennen.",
           "verifiziert": true,
-          "quelle": "Folgerung aus d = v/f und F₀ ∝ E_p"
+          "quelle": "Folgerung aus Δx = v/f und F₀ ∝ E_p"
         },
         {
           "id": "k09.q10",
@@ -482,12 +482,12 @@
           "typ": "quiz",
           "art": "rechenweg",
           "frage": "Baue die Formel für den Pulsabstand und berechne ihn für $v=3\\,\\mathrm{m/s}$ und $f=300\\,\\mathrm{kHz}$. Antwort in µm.",
-          "vorlage": "$d=$ {{ [] // [] }}",
+          "vorlage": "$\\Delta x=$ {{ [] // [] }}",
           "richtig": [
             "$v$",
             "$f$"
           ],
-          "erklaerung": "$d=v/f=3\\,\\mathrm{m/s}/(3\\cdot10^{5}\\,\\mathrm{s^{-1}})=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$.",
+          "erklaerung": "$\\Delta x=v/f=3\\,\\mathrm{m/s}/(3\\cdot10^{5}\\,\\mathrm{s^{-1}})=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$.",
           "ablenker": [
             "$w_0$",
             "$h$"
@@ -500,13 +500,13 @@
           "id": "k09.q14",
           "typ": "quiz",
           "art": "rechenweg",
-          "frage": "Baue die Formel für den linearen Überlapp und berechne ihn für $d=6\\,\\mu\\mathrm{m}$ und $w_0=10\\,\\mu\\mathrm{m}$. Antwort in %.",
+          "frage": "Baue die Formel für den linearen Überlapp und berechne ihn für $\\Delta x=6\\,\\mu\\mathrm{m}$ und $w_0=10\\,\\mu\\mathrm{m}$. Antwort in %.",
           "vorlage": "$O=1-$ {{ [] // [] }}",
           "richtig": [
-            "$d$",
+            "$\\Delta x$",
             "$2w_0$"
           ],
-          "erklaerung": "$O=1-d/(2w_0)=1-6/20=0{,}7=70\\,\\%$. Im Nenner steht der Spotdurchmesser $2w_0$, nicht der Radius.",
+          "erklaerung": "$O=1-\\Delta x/(2w_0)=1-6/20=0{,}7=70\\,\\%$. Im Nenner steht der Spotdurchmesser $2w_0$, nicht der Radius.",
           "ablenker": [
             "$w_0$",
             "$h$"
@@ -519,14 +519,14 @@
           "id": "k09.q15",
           "typ": "quiz",
           "art": "rechenweg",
-          "frage": "Baue die Formel für die kumulierte Fluenz und berechne sie für $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$, $d=4\\,\\mu\\mathrm{m}$ und $h=10\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
+          "frage": "Baue die Formel für die kumulierte Fluenz und berechne sie für $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$, $\\Delta x=4\\,\\mu\\mathrm{m}$ und $h=10\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
           "vorlage": "$\\Phi=$ {{ [] // [] $\\cdot$ [] }}",
           "richtig": [
             "$E_\\mathrm{p}$",
-            "$d$",
+            "$\\Delta x$",
             "$h$"
           ],
-          "erklaerung": "$\\Phi=\\dfrac{E_\\mathrm{p}}{d\\,h}=\\dfrac{2\\cdot10^{-5}\\,\\mathrm{J}}{4\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm}}=50\\,\\mathrm{J/cm^2}$.",
+          "erklaerung": "$\\Phi=\\dfrac{E_\\mathrm{p}}{\\Delta x\\,h}=\\dfrac{2\\cdot10^{-5}\\,\\mathrm{J}}{4\\cdot10^{-4}\\,\\mathrm{cm}\\cdot10^{-3}\\,\\mathrm{cm}}=50\\,\\mathrm{J/cm^2}$.",
           "ablenker": [
             "$\\tau$",
             "$w_0^2$"
@@ -550,7 +550,7 @@
           "antwort": 1,
           "einheit": "MHz",
           "toleranz": 0.05,
-          "erklaerung": "$f=v/d=5\\,\\mathrm{m/s}/(5\\cdot10^{-6}\\,\\mathrm{m})=10^{6}\\,\\mathrm{Hz}=1\\,\\mathrm{MHz}$."
+          "erklaerung": "$f=v/\\Delta x=5\\,\\mathrm{m/s}/(5\\cdot10^{-6}\\,\\mathrm{m})=10^{6}\\,\\mathrm{Hz}=1\\,\\mathrm{MHz}$."
         },
         {
           "id": "k09.q17",
@@ -610,7 +610,7 @@
           "id": "k09.c06",
           "typ": "karte",
           "vorne": "Wie rechnest du Pulsabstand, Überlapp und Dosis sicher?",
-          "hinten": "$d=v/f$ (m), $O=1-d/(2w_0)$, $\\Phi=E_\\mathrm{p}/(d\\,h)$ (Längen in cm für J/cm²), $\\dot A=v\\,h$.",
+          "hinten": "$\\Delta x=v/f$ (m), $O=1-\\Delta x/(2w_0)$, $\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)$ (Längen in cm für J/cm²), $\\dot A=v\\,h$.",
           "verifiziert": true,
           "quelle": "Herleitung"
         }
