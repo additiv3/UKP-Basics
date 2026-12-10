@@ -8,6 +8,7 @@
 | **GitHub Pages** | Repo ist öffentlich, Pages aus `main`. Persönliche Projektnotizen (Stelle, Betreuung, Vorwissen) liegen nur lokal und sind nicht im Repo. |
 | **Grafiken** | Alle Grafiken entstehen als selbst erzeugte SVGs (`tools/gen_figures.py`) oder Canvas-Simulationen (`src/sims/`). Fotos oder Mikroskopaufnahmen (Ablationsstrukturen, Anlage) brauchen eine klare Lizenz bzw. deine eigenen Bilder. |
 | **Kapitel K08, K10, K12** | Seit Version 0.3 ausgearbeitet. K08 und K10 nennen Größenordnungen (Bandlücken, LIPSS, SLE-Selektivität, Wellenleiter) aus allgemeiner Literaturkenntnis; alle diese Aussagen tragen das Badge „ungeprüft“ und sollten aus der Literatur belegt werden. Gerechnet wird mit frei gewählten Zahlenbeispielen. |
+| **Eigene Messwerte** | Unveröffentlichte Werte aus den eigenen Versuchen kommen nicht ins öffentliche Repo, sondern in das private Inhaltspaket (ADR 0009), das im Wissensordner liegt und auf dem Gerät importiert wird. Öffentliche Kapitel (K22 bis K24) rechnen mit frei gewählten Zahlen. |
 | **Englische Texte** | Die Übersetzungen sind Fachübersetzungen (Fachbegriffe nach Glossar). Auffällige Formulierungen bitte direkt in `content/en/` korrigieren. |
 
 ## Stand der Faktenprüfung (Version 0.8, November 2026)

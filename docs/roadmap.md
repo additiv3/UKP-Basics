@@ -79,6 +79,16 @@ Offen aus Phase 2e: Kapitel zur Anlage selbst, sobald Aufbau und Datenblätter v
 
 Offen aus Phase 2g: Angaben zur eigenen Anlage und zu den Proben (Glassorte, COC-Typ) in K23 eintragen, sobald sie bekannt sind; eigene Messbilder der Einstiegsversuche.
 
+## Phase 2h · Version 0.9 (erledigt)
+
+- [x] Neues Kapitel K24 „Vom Krater zur Fläche: Versuche auswerten“ (6 Lektionen, 23 Fragen, 14 Karten, zweisprachig): Fluenz eindeutig angeben, D²- und Tiefenmethode mit Gültigkeitsprüfung, Inkubation, Tiefe pro Überfahrt aus Kraterkennwerten, Effizienz und flaches Optimum, Rauheit, Textur und Defokus, selbstprüfende Versuche
+- [x] Erklär-Karten (`karte` mit `punkte`): erst selbst erklären, dann Kernpunkte abhaken, Bewertungsvorschlag
+- [x] Schwachstellen üben (Wiederholen-Tab und Startseite) und „Kapitel üben“ auf der Kapitelseite; Übungsrunden verschieben den SM-2-Plan nur bei Fehlern
+- [x] Privates Inhaltspaket: eigene Kapitel aus einer lokalen Datei importieren (Etappe P), mit Validator (`--paket`), siehe ADR 0009
+- [x] Einheitliche Notation: Pulsabstand $\Delta x$, Hatch $h$, Abtragtiefe $z$, effektive Eindringtiefe $\delta$ (K00, K07, K09, K22, K23, Glossar, Abbildung Scanraster, Simulationen); K23 an den Stand nach den ersten Versuchen angepasst
+
+Offen aus Phase 2h: Erklär-Karten auch in älteren Kapiteln ergänzen; Quelle für den Vergleich von Krater-, Linien- und Flächenabtrag (Lauer et al. 2015) in die Quellenliste aufnehmen und in K24 zitieren.
+
 ## Phase 3 · Vertiefung
 
 - Weitere Simulationen: Bessel-Strahl und Filamentation, LIPSS-Periode, Wärmeakkumulation über Pulsfolgen

@@ -6,8 +6,9 @@
 
 Persönliche Lern-App für den Einstieg in das Promotionsthema **Ultrakurzpuls-(UKP-)Laserablation im Halbleiter-Packaging**. Statische PWA ohne Backend, offline-fähig, iPhone-first.
 
+- **Neu in 0.9:** K24 „Vom Krater zur Fläche: Versuche auswerten“ (Fluenz eindeutig angeben, D²- und Tiefenmethode mit Gültigkeitsprüfung, Flächenabtrag aus Kraterkennwerten, Effizienz, Rauheit, selbstprüfende Versuche); Erklär-Karten (erst selbst erklären, dann Kernpunkte abhaken); Schwachstellen üben und „Kapitel üben“; privates Inhaltspaket für eigene Messwerte (Profil → Privates Inhaltspaket, bleibt auf dem Gerät); einheitliche Notation ($\Delta x$, $h$, $z$, $\delta$)
 - **Neu in 0.8:** K23 „Einstieg: erste Studien an Quarzglas und COC“ (Steckbrief, Schwelle und Inkubation, Flächenabtrag, Wärme in COC, Fehlerbilder, Sechs-Wochen-Plan), aufgebaut auf den Veröffentlichungen der AG alp; Faktencheck aller Kapitel gegen die Literatur, Quellenliste mit geprüften DOIs (76 Einträge)
-- **Forschungspfad (ab Version 0.6):** 24 Kapitel in sieben Etappen mit rotem Faden, von der Orientierung (Was ist mein Thema, was braucht das Packaging?) über Laser-Fundament, UKP-Physik, Abtrag und Werkstoffe und Laser im Packaging bis ins Labor und zur Forschungsfrage; jedes Kapitel zeigt, wofür du es brauchst
+- **Forschungspfad (ab Version 0.6):** 25 Kapitel in sieben Etappen mit rotem Faden, von der Orientierung (Was ist mein Thema, was braucht das Packaging?) über Laser-Fundament, UKP-Physik, Abtrag und Werkstoffe und Laser im Packaging bis ins Labor und zur Forschungsfrage; jedes Kapitel zeigt, wofür du es brauchst
 - **Neu in 0.6:** K21 „Dein Forschungsthema“ (Einstieg, Kette vom Thema zur Forschungsfrage, Fahrplan) und K22 „Erste Versuche“ (Bohrstrategien, Schwelle am Si-Wafer, Bohrungs- und Abtragsreihen, Werkstoffvergleich, Protokoll und Messtechnik)
 - **Zweisprachig (DE/EN-Schalter):** Oberfläche, alle Kapitel, Fragen und das Glossar; Vokabelkarten DE ↔ EN aus allen Fachbegriffen
 - Fast 1000 Fragen und Karten, 186 Glossarbegriffe

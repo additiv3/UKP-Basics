@@ -1,6 +1,6 @@
 // Service worker: precache app shell and content, serve cache-first (offline-capable).
 // VERSION and the PRECACHE block are maintained by tools/release.py - do not edit by hand.
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 const CACHE = `ukp-basics-${VERSION}`;
 
 // BEGIN PRECACHE
@@ -27,6 +27,7 @@ const PRECACHE = [
   'src/core/exportimport.js',
   'src/core/format.js',
   'src/core/i18n.js',
+  'src/core/pack.js',
   'src/core/paginate.js',
   'src/core/progress.js',
   'src/core/richtext.js',
@@ -107,6 +108,7 @@ const PRECACHE = [
   'content/chapters/21-forschungsthema.json',
   'content/chapters/22-erste-versuche.json',
   'content/chapters/23-quarzglas-coc.json',
+  'content/chapters/24-versuche-auswerten.json',
   'content/en/chapters/00-werkzeugkasten.json',
   'content/en/chapters/01-pulsgroessen.json',
   'content/en/chapters/02-strahloptik.json',
@@ -131,6 +133,7 @@ const PRECACHE = [
   'content/en/chapters/21-forschungsthema.json',
   'content/en/chapters/22-erste-versuche.json',
   'content/en/chapters/23-quarzglas-coc.json',
+  'content/en/chapters/24-versuche-auswerten.json',
   'content/en/glossar.json',
   'content/en/index.json',
   'content/en/quellen.json',
