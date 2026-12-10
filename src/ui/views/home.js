@@ -3,6 +3,7 @@ import { h } from '../dom.js';
 import { icon } from '../icons.js';
 import * as store from '../../core/store.js';
 import { levelInfo, totalXp, streak, todayXp, dueIds, chapterStatus, chapterStats, lessonDone } from '../../core/progress.js';
+import { weakCount } from './review.js';
 import { toDay, diffDays, addDays } from '../../core/dates.js';
 import { t, getLang } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
@@ -81,7 +82,7 @@ function chapterNode(meta, data, state, nr) {
     h(
       'span',
       { class: 'tl-card' },
-      h('span', { class: 'chapter-kicker' }, `${meta.id.toUpperCase()} · ${t(STATUS_LABEL[status])}`),
+      h('span', { class: 'chapter-kicker' }, `${meta.id.toUpperCase()} · ${t(STATUS_LABEL[status])}${meta.privat ? ` · ${t('privat')}` : ''}`),
       h('strong', { class: 'chapter-title' }, meta.titel),
       h('span', { class: 'chapter-kurz' }, meta.kurz),
       stats
@@ -116,6 +117,7 @@ export async function render(_params, app) {
   const lv = levelInfo(totalXp(state));
   const due = dueIds(state, today).filter((id) => data.items.has(id));
   const dueVocab = due.filter((id) => id.startsWith('v.')).length;
+  const weak = weakCount(state, data);
   const days = streak(state, today);
   const hasActivity = Object.keys(state.days).length > 0;
   const lastExport = state.profile.lastExport;
@@ -171,7 +173,10 @@ export async function render(_params, app) {
     h(
       'div',
       { class: 'qa-grid' },
-      tile('#/wiederholen', 'review', t('Wiederholen'), due.length ? t('{n} fällig', { n: due.length }) : t('Nichts fällig'), 'var(--accent)', due.length || null),
+      // nothing due: offer the weak spots instead, so a free minute still trains what you got wrong
+      !due.length && weak
+        ? tile('#/wiederholen/schwach', 'review', t('Schwachstellen'), t('{n} zum Üben', { n: weak }), 'var(--accent)', weak)
+        : tile('#/wiederholen', 'review', t('Wiederholen'), due.length ? t('{n} fällig', { n: due.length }) : t('Nichts fällig'), 'var(--accent)', due.length || null),
       tile('#/vokabeln', 'vocab', t('Vokabeln'), dueVocab ? t('{n} fällig', { n: dueVocab }) : t('Englisch trainieren'), 'var(--st-c)', dueVocab || null),
       tile('#/labor/spiel/rechenwerkstatt', 'calc', t('Rechenwerkstatt'), t('Aufgaben mit Taschenrechner'), 'var(--laser)'),
       tile('#/labor', 'flask', t('Labor'), t('Simulationen und Formeln'), 'var(--st-f)'),

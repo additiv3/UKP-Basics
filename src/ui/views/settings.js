@@ -9,6 +9,8 @@ import { maturity } from '../../core/sm2.js';
 import { t } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
 import { APP_VERSION } from '../../version.js';
+import { parsePack, loadPack, savePack, clearPack, packSummary } from '../../core/pack.js';
+import { loadAll, resetContentCache } from '../../core/content.js';
 
 function select(label, value, options, onChange) {
   return h(
@@ -16,6 +18,56 @@ function select(label, value, options, onChange) {
     { class: 'setting' },
     h('span', {}, label),
     h('select', { class: 'select', onChange: (e) => onChange(Number(e.target.value)) }, options.map((o) => h('option', { value: o, selected: o === value }, String(o)))),
+  );
+}
+
+/** Re-read the content after the pack changed, then redraw. */
+async function reloadContent(app) {
+  resetContentCache();
+  app.data = await loadAll(store.get().settings.lang);
+  app.rerender();
+}
+
+/** Private content pack: chapters from a local file (own lab, own data) that never go into the public repo. */
+function packSection(app) {
+  const info = packSummary(loadPack());
+  const msg = h('div', { class: 'import-box', hidden: true });
+  const input = h('input', {
+    type: 'file',
+    accept: 'application/json,.json',
+    hidden: true,
+    onChange: async () => {
+      const file = input.files[0];
+      input.value = '';
+      if (!file) return;
+      try {
+        const pack = parsePack(await file.text());
+        if (!savePack(pack)) throw new Error(t('Das Paket ließ sich nicht speichern (Speicher voll?).'));
+        const s = packSummary(pack);
+        toast(t('Paket installiert: {n} Kapitel.', { n: s.chapters }));
+        await reloadContent(app);
+      } catch (e) {
+        msg.hidden = false;
+        msg.replaceChildren(h('p', { class: 'verdict bad' }, t(e.message)));
+      }
+    },
+  });
+  return h(
+    'section',
+    {},
+    h('h2', {}, t('Privates Inhaltspaket')),
+    h('p', { class: 'hint' }, t('Eigene Kapitel aus einer Datei, z. B. zu deinem Labor und deinen Messwerten. Das Paket bleibt nur auf diesem Gerät und ist nicht Teil der öffentlichen App. Dein Lernstand zu den Paketfragen steckt im normalen Backup.')),
+    info
+      ? h('p', {}, h('strong', {}, info.titel), ' · ', t('Stand {d}', { d: info.stand || '–' }), ' · ', t('{c} Kapitel, {l} Lektionen', { c: info.chapters, l: info.lessons }))
+      : h('p', { class: 'hint' }, t('Kein Paket installiert.')),
+    h('div', { class: 'quiz-actions' }, [
+      h('button', { type: 'button', class: 'btn btn-ghost', onClick: () => input.click() }, info ? t('Paket aktualisieren') : t('Paket importieren')),
+      info
+        ? h('button', { type: 'button', class: 'btn btn-danger', onClick: async () => { if (confirm(t('Paket entfernen? Dein Lernstand zu den Paketfragen bleibt erhalten und gilt wieder, sobald du das Paket erneut importierst.'))) { clearPack(); toast(t('Paket entfernt.')); await reloadContent(app); } } }, t('Paket entfernen'))
+        : null,
+    ]),
+    input,
+    msg,
   );
 }
 
@@ -98,6 +150,7 @@ export async function render(_params, app) {
       importBox,
       h('p', { class: 'hint' }, persisted === null ? t('Dauerhafter Speicher: vom Browser nicht gemeldet.') : persisted ? t('Dauerhafter Speicher: aktiv.') : t('Dauerhafter Speicher: nicht zugesagt, daher Backups wichtig.')),
     ),
+    packSection(app),
     h(
       'section',
       {},

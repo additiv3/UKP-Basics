@@ -161,6 +161,9 @@
 .hm-continue[data-stage='H'] {
   --stage: var(--st-h);
 }
+.hm-continue[data-stage='P'] {
+  --stage: var(--st-p);
+}
 .hm-continue .play {
   flex: none;
   display: grid;

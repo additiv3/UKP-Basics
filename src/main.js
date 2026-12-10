@@ -21,7 +21,7 @@ import * as labor from './ui/views/labor.js';
 const root = document.getElementById('app');
 
 // calculator button on pages where people calculate
-const WITH_CALCULATOR = /^\/(kapitel\/[^/]+\/[^/]+|wiederholen|vokabeln|labor.*)$/;
+const WITH_CALCULATOR = /^\/(kapitel\/[^/]+\/[^/]+|wiederholen(\/schwach)?|ueben\/[^/]+|vokabeln|labor.*)$/;
 // full-screen pages without the tab bar (lessons are paged and bring their own bottom bar)
 const IMMERSIVE = /^\/kapitel\/[^/]+\/[^/]+$/;
 
@@ -64,6 +64,8 @@ async function boot() {
   route('/kapitel/:id', chapter.render, 'pfad');
   route('/kapitel/:id/:lektion', lesson.render, 'pfad');
   route('/wiederholen', review.render, 'wiederholen');
+  route('/wiederholen/schwach', review.renderWeak, 'wiederholen');
+  route('/ueben/:id', review.renderChapterPractice, 'pfad');
   route('/vokabeln', vocab.render, 'wiederholen');
   route('/labor', labor.render, 'labor');
   route('/labor/sim/:id', labor.renderSimPage, 'labor');

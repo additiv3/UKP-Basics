@@ -241,6 +241,10 @@
 .page[data-stage='H'] {
   --stage: var(--st-h);
 }
+.stage[data-stage='P'],
+.page[data-stage='P'] {
+  --stage: var(--st-p);
+}
 .callout.bezug {
   margin: 4px 0 18px;
   background: color-mix(in srgb, var(--stage, var(--accent)) 12%, var(--surface));

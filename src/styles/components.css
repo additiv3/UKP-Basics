@@ -715,6 +715,52 @@ figcaption {
 .grade-5 {
   border-color: var(--ok);
 }
+/* explain card: own answer first, then the model answer with key points to tick */
+.explain-input {
+  min-height: 110px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.explain-input[readonly] {
+  opacity: 0.8;
+}
+.explain-points-title {
+  margin: 10px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.explain-point {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.explain-point input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.explain-point span p {
+  margin: 0;
+}
+.grade.suggested {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.practice-btn {
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 14px;
+}
 
 /* ---------- Calculator ---------- */
 .calc-row {

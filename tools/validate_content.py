@@ -2,6 +2,8 @@
 
   python tools/validate_content.py            # check (exit 1 on errors)
   python tools/validate_content.py --update   # also append new quiz/karte IDs to content/id-registry.json
+  python tools/validate_content.py --paket <datei.json> [--update]
+      # check a private content pack (docs/adr/0009); its stable IDs live in <datei>.ids.json next to it
 
 Question/card IDs are stable and never reassigned (Projektregel): every ID that was ever registered must still exist.
 """
@@ -18,10 +20,10 @@ GAMES = ROOT / "src" / "games"
 
 QUIZ_ARTEN = {"multiple-choice", "zuordnung", "luecke", "sortieren", "zahl", "rechenweg"}
 # fields of a block that an English overlay may translate (everything else stays in the German file)
-TRANSLATABLE = {"inhalt", "titel", "erklaerung", "alt", "unterschrift", "aufgabe", "schritte", "ergebnis", "frage", "optionen", "paare", "text", "luecken", "items", "oben", "unten", "vorne", "hinten", "tipp", "gegeben", "sammlung", "vorlage", "richtig", "ablenker"}
+TRANSLATABLE = {"inhalt", "titel", "erklaerung", "alt", "unterschrift", "aufgabe", "schritte", "ergebnis", "frage", "optionen", "paare", "text", "luecken", "items", "oben", "unten", "vorne", "hinten", "tipp", "gegeben", "sammlung", "vorlage", "richtig", "ablenker", "punkte"}
 # Unit-bearing numbers that must carry a source or verifiziert flag (heuristic).
 QUANTITY_RE = re.compile(r"\d[\d.,]*\s*(?:fs|ps|ns|µs|ms|µm|nm|mm|eV|J/cm|W/cm|MW|GW|kW|TW|GHz|MHz|kHz|%)(?![A-Za-z])")
-TEXT_FIELDS = ("inhalt", "vorne", "hinten", "erklaerung", "aufgabe", "ergebnis", "frage")
+TEXT_FIELDS = ("inhalt", "vorne", "hinten", "erklaerung", "aufgabe", "ergebnis", "frage", "punkte")
 
 errors, warnings = [], []
 
@@ -96,55 +98,124 @@ def check_quiz(b, where):
             err(f"{where}: 'antwort' must be a number")
 
 
+def check_chapter_blocks(ch, cid, seen_blocks, ctx):
+    """Check the lessons and blocks of one chapter. Returns its quiz/karte ids. ctx: source_ids, block_modules, rechner_models."""
+    source_ids, block_modules, rechner_models = ctx["source_ids"], ctx["block_modules"], ctx["rechner_models"]
+    item_ids = []
+    lesson_ids = set()
+    for lesson in ch["lektionen"]:
+        if lesson["id"] in lesson_ids:
+            err(f"{cid}: duplicate lesson id {lesson['id']}")
+        lesson_ids.add(lesson["id"])
+        for b in lesson["blocks"]:
+            where = f"{lesson['id']}/{b.get('id')}"
+            bid = b.get("id")
+            if not bid:
+                err(f"{where}: block without id")
+            elif bid in seen_blocks:
+                err(f"{where}: duplicate block id")
+            seen_blocks.add(bid)
+            typ = b.get("typ")
+            if typ not in block_modules:
+                err(f"{where}: unknown block type {typ!r}")
+                continue
+            if typ == "quiz":
+                check_quiz(b, where)
+                item_ids.append(bid)
+            elif typ == "karte":
+                item_ids.append(bid)
+                if "vorne" not in b or "hinten" not in b:
+                    err(f"{where}: karte needs 'vorne' and 'hinten'")
+                if "punkte" in b and not (isinstance(b["punkte"], list) and len(b["punkte"]) >= 2 and all(isinstance(x, str) and x.strip() for x in b["punkte"])):
+                    err(f"{where}: 'punkte' (explain card) must be a list of >= 2 non-empty strings")
+            elif typ == "bild":
+                if not (ROOT / b.get("src", "")).exists():
+                    err(f"{where}: image {b.get('src')} missing")
+                if b.get("src_en") and not (ROOT / b["src_en"]).exists():
+                    err(f"{where}: English image {b['src_en']} missing")
+                if not b.get("alt"):
+                    err(f"{where}: image needs 'alt'")
+            elif typ == "rechner" and b.get("modell") not in rechner_models:
+                err(f"{where}: unknown calculator model {b.get('modell')!r}")
+            elif typ == "sim" and not (SIMS / f"{b.get('modell')}.js").exists():
+                err(f"{where}: unknown simulation {b.get('modell')!r}")
+            elif typ == "spiel" and not (GAMES / f"{b.get('spiel')}.js").exists():
+                err(f"{where}: unknown game {b.get('spiel')!r}")
+            elif typ == "formel" and b.get("sammlung") and not b.get("titel"):
+                err(f"{where}: formula in the collection needs a 'titel'")
+            elif typ == "quelle":
+                for ref in b.get("refs", []):
+                    if ref not in source_ids:
+                        err(f"{where}: unknown source {ref}")
+            if "verifiziert" in b and not isinstance(b["verifiziert"], bool):
+                err(f"{where}: 'verifiziert' must be true/false")
+            if b.get("quelle") in source_ids:
+                pass
+            # Rule: quantities need a source or an explicit verifiziert flag.
+            if typ in {"text", "merke", "karte"} and "verifiziert" not in b and "quelle" not in b:
+                if any(QUANTITY_RE.search(b.get(f, "") if isinstance(b.get(f, ""), str) else " ".join(b.get(f, []))) for f in TEXT_FIELDS):
+                    err(f"{where}: quantity without 'quelle' or 'verifiziert'")
+    return item_ids
+
+
+def check_chapter_overlay(ch, ov, label):
+    """English overlay of one chapter: ids must exist, structure must match. Returns (translatable blocks, missing)."""
+    translatable_types = {"text", "merke", "formel", "bild", "beispiel", "rechner", "sim", "quiz", "karte"}
+    total = missing = 0
+    blocks = {b["id"]: b for l in ch["lektionen"] for b in l["blocks"]}
+    for bid, fields in ov.get("blocks", {}).items():
+        if bid not in blocks:
+            err(f"en/{label}: unknown block id {bid}")
+            continue
+        de = blocks[bid]
+        for f, v in fields.items():
+            if f not in TRANSLATABLE:
+                err(f"en/{bid}: field {f!r} must not be translated (stays in the German file)")
+                continue
+            if f in ("optionen", "items", "punkte") and isinstance(v, list) and len(v) != len(de.get(f, [])):
+                err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
+            if f == "paare" and len(v) != len(de.get("paare", [])):
+                err(f"en/{bid}: paare count differs")
+            if f == "luecken":
+                if len(v) != len(de["luecken"]) or any(len(a["optionen"]) != len(b["optionen"]) or a["richtig"] != b["richtig"] for a, b in zip(v, de["luecken"])):
+                    err(f"en/{bid}: luecken structure (options, richtig) differs from the German file")
+            if f == "text" and de.get("art") == "luecke" and v.count("___") != de["text"].count("___"):
+                err(f"en/{bid}: number of ___ differs")
+            if f == "vorlage" and v.count("[]") != de["vorlage"].count("[]"):
+                err(f"en/{bid}: number of [] slots in vorlage differs")
+            if f in ("richtig", "ablenker") and de.get("art") != "rechenweg":
+                err(f"en/{bid}: {f} may only be translated for rechenweg tiles (indices must stay German)")
+            if f in ("richtig", "ablenker") and len(v) != len(de.get(f, [])):
+                err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
+    for l in ch["lektionen"]:
+        if l["id"] not in ov.get("lektionen", {}):
+            warnings.append(f"en/{label}: lesson title {l['id']} not translated")
+        for b in l["blocks"]:
+            if b["typ"] in translatable_types and b["typ"] not in ("rechner", "sim", "bild", "formel"):
+                total += 1
+                if b["id"] not in ov.get("blocks", {}):
+                    missing += 1
+                    warnings.append(f"en/{label}: block {b['id']} has no English translation")
+    for key in ("titel", "einleitung", "ziele"):
+        if key not in ov:
+            warnings.append(f"en/{label}: chapter {key} not translated")
+    return total, missing
+
+
 def check_english(index, chapters_data, glossar):
     """English overlays (content/en): ids must exist and structure (option counts, pair counts) must match the German file."""
     en_dir = CONTENT / "en"
     if not en_dir.exists():
         return
-    translatable_types = {"text", "merke", "formel", "bild", "beispiel", "rechner", "sim", "quiz", "karte"}
     total = missing = 0
     for cid, (k, ch) in chapters_data.items():
         ov = load_opt(en_dir / k["datei"])
         if ov is None:
             warnings.append(f"{cid}: no English overlay content/en/{k['datei']}")
             continue
-        blocks = {b["id"]: b for l in ch["lektionen"] for b in l["blocks"]}
-        for bid, fields in ov.get("blocks", {}).items():
-            if bid not in blocks:
-                err(f"en/{k['datei']}: unknown block id {bid}")
-                continue
-            de = blocks[bid]
-            for f, v in fields.items():
-                if f not in TRANSLATABLE:
-                    err(f"en/{bid}: field {f!r} must not be translated (stays in the German file)")
-                    continue
-                if f in ("optionen", "items") and isinstance(v, list) and len(v) != len(de.get(f, [])):
-                    err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
-                if f == "paare" and len(v) != len(de.get("paare", [])):
-                    err(f"en/{bid}: paare count differs")
-                if f == "luecken":
-                    if len(v) != len(de["luecken"]) or any(len(a["optionen"]) != len(b["optionen"]) or a["richtig"] != b["richtig"] for a, b in zip(v, de["luecken"])):
-                        err(f"en/{bid}: luecken structure (options, richtig) differs from the German file")
-                if f == "text" and de.get("art") == "luecke" and v.count("___") != de["text"].count("___"):
-                    err(f"en/{bid}: number of ___ differs")
-                if f == "vorlage" and v.count("[]") != de["vorlage"].count("[]"):
-                    err(f"en/{bid}: number of [] slots in vorlage differs")
-                if f in ("richtig", "ablenker") and de.get("art") != "rechenweg":
-                    err(f"en/{bid}: {f} may only be translated for rechenweg tiles (indices must stay German)")
-                if f in ("richtig", "ablenker") and len(v) != len(de.get(f, [])):
-                    err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
-        for l in ch["lektionen"]:
-            if l["id"] not in ov.get("lektionen", {}):
-                warnings.append(f"en/{k['datei']}: lesson title {l['id']} not translated")
-            for b in l["blocks"]:
-                if b["typ"] in translatable_types and b["typ"] not in ("rechner", "sim", "bild", "formel"):
-                    total += 1
-                    if b["id"] not in ov.get("blocks", {}):
-                        missing += 1
-                        warnings.append(f"en/{k['datei']}: block {b['id']} has no English translation")
-        for key in ("titel", "einleitung", "ziele"):
-            if key not in ov:
-                warnings.append(f"en/{k['datei']}: chapter {key} not translated")
+        t_, m_ = check_chapter_overlay(ch, ov, k["datei"])
+        total += t_
+        missing += m_
     en_idx = load_opt(en_dir / "index.json")
     if en_idx is None:
         warnings.append("content/en/index.json missing")
@@ -165,8 +236,82 @@ def check_english(index, chapters_data, glossar):
     print(f"English coverage: {total - missing}/{total} translatable blocks")
 
 
+def check_pack(path, update):
+    """Private content pack (docs/adr/0009): same block rules as the public chapters, plus prefix and ID rules."""
+    pack = load(path)
+    index, glossar, quellen = load(CONTENT / "index.json"), load(CONTENT / "glossar.json"), load(CONTENT / "quellen.json")
+    if not (pack and index and glossar and quellen):
+        return finish()
+    if pack.get("format") != "UKP-Basics-Paket":
+        err("pack: 'format' must be 'UKP-Basics-Paket'")
+    stufe = pack.get("stufe") or {}
+    if not re.fullmatch(r"[A-Z]", stufe.get("id", "")) or not stufe.get("titel"):
+        err("pack: 'stufe' needs a one-letter 'id' and a 'titel'")
+    if stufe.get("id") in {x["id"] for x in index["stufen"]}:
+        err(f"pack: stage id {stufe.get('id')} is already used by the public content")
+    block_modules = {p.stem for p in BLOCKS.glob("*.js")} - {"registry", "scoring"}
+    rechner_models = set(re.findall(r"^  (\w+): \{\n    titel:", (BLOCKS / "rechner.js").read_text(encoding="utf-8"), re.M))
+    ctx = {"source_ids": {q["id"] for q in quellen["quellen"]}, "block_modules": block_modules, "rechner_models": rechner_models}
+    public_ids = {k["id"] for k in index["kapitel"]}
+    pack_ids = [ch.get("id") for ch in pack.get("kapitel", [])]
+    if len(pack_ids) != len(set(pack_ids)):
+        err("pack: duplicate chapter ids")
+    seen_blocks, item_ids, total, missing = set(), [], 0, 0
+    en = (pack.get("en") or {}).get("kapitel", {})
+    for ch in pack.get("kapitel", []):
+        cid = ch.get("id", "")
+        if not re.fullmatch(r"p\d{2}", cid):
+            err(f"pack: chapter id {cid!r} must look like p01")
+            continue
+        for key in ("titel", "kurz", "einleitung", "ziele", "lektionen"):
+            if not ch.get(key):
+                err(f"{cid}: missing {key!r}")
+        for pre in ch.get("voraussetzungen", []):
+            if pre not in public_ids and pre not in pack_ids:
+                err(f"{cid}: unknown prerequisite {pre}")
+        for ref in ch.get("weiterlesen", []):
+            if ref not in ctx["source_ids"]:
+                err(f"{cid}: unknown source in weiterlesen: {ref}")
+        for lesson in ch.get("lektionen", []):
+            if not lesson.get("id", "").startswith(cid + "."):
+                err(f"{cid}: lesson id {lesson.get('id')} must start with '{cid}.'")
+            for b in lesson.get("blocks", []):
+                if not b.get("id", "").startswith(cid + "."):
+                    err(f"{cid}: block id {b.get('id')} must start with '{cid}.'")
+        item_ids += check_chapter_blocks(ch, cid, seen_blocks, ctx)
+        if cid in en:
+            t_, m_ = check_chapter_overlay(ch, en[cid], f"pack/{cid}")
+            total, missing = total + t_, missing + m_
+        else:
+            warnings.append(f"{cid}: no English overlay in pack.en.kapitel")
+    term_ids = {t["id"] for t in glossar["begriffe"]}
+    for text in strings(pack):
+        for ref in re.findall(r"\[\[([a-z0-9-]+)", text):
+            if ref not in term_ids:
+                err(f"pack: unknown glossary reference [[{ref}]]")
+    reg_path = Path(str(path) + ".ids.json") if not str(path).endswith(".json") else Path(str(path)[:-5] + ".ids.json")
+    registry = json.loads(reg_path.read_text(encoding="utf-8"))["ids"] if reg_path.exists() else []
+    for rid in registry:
+        if rid not in item_ids:
+            err(f"registered pack ID {rid} no longer exists (IDs are stable)")
+    new = [i for i in item_ids if i not in registry]
+    if new and update:
+        reg_path.write_text(json.dumps({"ids": registry + new}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"registered {len(new)} new pack IDs in {reg_path.name}")
+    elif new:
+        warnings.append(f"{len(new)} pack IDs not yet registered (run with --update)")
+    print(f"pack: {len(pack_ids)} chapters, {len(seen_blocks)} blocks, {len(item_ids)} items, English {total - missing}/{total}")
+    finish()
+
+
 def main():
     update = "--update" in sys.argv
+    if "--paket" in sys.argv:
+        i = sys.argv.index("--paket")
+        if i + 1 >= len(sys.argv):
+            err("--paket needs a file path")
+            return finish()
+        return check_pack(Path(sys.argv[i + 1]), update)
     index = load(CONTENT / "index.json")
     glossar = load(CONTENT / "glossar.json")
     quellen = load(CONTENT / "quellen.json")
@@ -224,6 +369,7 @@ def main():
             err(f"glossar {t['id']}: needs 'verifiziert' true/false")
 
     seen_blocks, item_ids, texts = set(), [], list(strings(glossar))
+    ctx = {"source_ids": source_ids, "block_modules": block_modules, "rechner_models": rechner_models}
     chapters_data = {}
     for k in index["kapitel"]:
         if "datei" not in k:
@@ -237,57 +383,8 @@ def main():
         for ref in ch.get("weiterlesen", []):
             if ref not in source_ids:
                 err(f"{k['id']}: unknown source in weiterlesen: {ref}")
-        lesson_ids = set()
-        for lesson in ch["lektionen"]:
-            if lesson["id"] in lesson_ids:
-                err(f"{k['id']}: duplicate lesson id {lesson['id']}")
-            lesson_ids.add(lesson["id"])
-            for b in lesson["blocks"]:
-                where = f"{lesson['id']}/{b.get('id')}"
-                bid = b.get("id")
-                if not bid:
-                    err(f"{where}: block without id")
-                elif bid in seen_blocks:
-                    err(f"{where}: duplicate block id")
-                seen_blocks.add(bid)
-                typ = b.get("typ")
-                if typ not in block_modules:
-                    err(f"{where}: unknown block type {typ!r}")
-                    continue
-                if typ == "quiz":
-                    check_quiz(b, where)
-                    item_ids.append(bid)
-                elif typ == "karte":
-                    item_ids.append(bid)
-                    if "vorne" not in b or "hinten" not in b:
-                        err(f"{where}: karte needs 'vorne' and 'hinten'")
-                elif typ == "bild":
-                    if not (ROOT / b.get("src", "")).exists():
-                        err(f"{where}: image {b.get('src')} missing")
-                    if b.get("src_en") and not (ROOT / b["src_en"]).exists():
-                        err(f"{where}: English image {b['src_en']} missing")
-                    if not b.get("alt"):
-                        err(f"{where}: image needs 'alt'")
-                elif typ == "rechner" and b.get("modell") not in rechner_models:
-                    err(f"{where}: unknown calculator model {b.get('modell')!r}")
-                elif typ == "sim" and not (SIMS / f"{b.get('modell')}.js").exists():
-                    err(f"{where}: unknown simulation {b.get('modell')!r}")
-                elif typ == "spiel" and not (GAMES / f"{b.get('spiel')}.js").exists():
-                    err(f"{where}: unknown game {b.get('spiel')!r}")
-                elif typ == "formel" and b.get("sammlung") and not b.get("titel"):
-                    err(f"{where}: formula in the collection needs a 'titel'")
-                elif typ == "quelle":
-                    for ref in b.get("refs", []):
-                        if ref not in source_ids:
-                            err(f"{where}: unknown source {ref}")
-                if "verifiziert" in b and not isinstance(b["verifiziert"], bool):
-                    err(f"{where}: 'verifiziert' must be true/false")
-                if b.get("quelle") in source_ids:
-                    pass
-                # Rule: quantities need a source or an explicit verifiziert flag.
-                if typ in {"text", "merke", "karte"} and "verifiziert" not in b and "quelle" not in b:
-                    if any(QUANTITY_RE.search(b.get(f, "") if isinstance(b.get(f, ""), str) else " ".join(b.get(f, []))) for f in TEXT_FIELDS):
-                        err(f"{where}: quantity without 'quelle' or 'verifiziert'")
+        item_ids += check_chapter_blocks(ch, k["id"], seen_blocks, ctx)
+        texts.extend(strings(ch))
         texts.extend(strings(ch))
 
     check_english(index, chapters_data, glossar)

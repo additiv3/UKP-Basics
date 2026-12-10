@@ -83,8 +83,12 @@ export async function render({ id }, app) {
     h('h1', {}, chapter.titel),
     h('p', { class: 'lead', html: inline(chapter.einleitung ?? meta.kurz) }),
     meta.bezug ? h('div', { class: 'callout bezug' }, h('strong', { class: 'callout-title' }, t('Wofür du das brauchst')), h('p', { html: inline(meta.bezug) })) : null,
-    h('div', { class: 'chips' }, h('span', { class: 'chip' }, t('{d}/{n} Lektionen', { d: stats.done, n: stats.lessons })), h('span', { class: 'chip' }, t('{d}/{n} gefestigt', { d: stats.mature, n: stats.items }))),
+    h('div', { class: 'chips' }, h('span', { class: 'chip' }, t('{d}/{n} Lektionen', { d: stats.done, n: stats.lessons })), h('span', { class: 'chip' }, t('{d}/{n} gefestigt', { d: stats.mature, n: stats.items })), meta.privat ? h('span', { class: 'chip' }, t('privat')) : null),
     unlock,
+    // practice the chapter's questions and cards out of schedule (shaky ones first), e.g. before a talk or a lab day
+    !locked && stats.done > 0 && stats.items
+      ? h('a', { class: 'btn btn-ghost practice-btn', href: `#/ueben/${id}` }, h('span', { html: icon('review', 18) }), t('Kapitel üben'))
+      : null,
     h('section', {}, h('h2', {}, t('Lernziele')), h('ul', { class: 'goals' }, chapter.ziele.map((z) => h('li', { html: inline(z) })))),
     h('section', {}, h('h2', {}, t('Lektionen')), h('div', { class: 'lesson-list' }, lessons)),
     further,

@@ -7,12 +7,26 @@ import { toDay } from '../core/dates.js';
 export const isKnown = (id) => (store.get().items[id]?.seen ?? 0) > 0;
 
 /**
+ * Extra practice outside the schedule (weak spots, chapter practice): a miss is real evidence and restarts the item,
+ * a hit leaves the SM-2 schedule alone, so practising early never inflates the intervals. One XP per hit.
+ */
+function scorePractice(id, correct, today, grade = GRADE.again) {
+  if (!correct) {
+    store.mutate((s) => scoreItem(s, id, Math.min(grade, GRADE.again), today, 0));
+    return { xp: 0, counted: true };
+  }
+  store.mutate((s) => addXp(s, today, XP.practice, 1));
+  return { xp: XP.practice, counted: false };
+}
+
+/**
  * Score a quiz answer. Lesson mode: only the first attempt of a new item counts for SM-2;
  * a correct retry after a counted miss gives a small XP bonus once. Review mode: always counts.
  * flags: per-block-instance object { known, firstCounted, retryPaid } (mutated).
  */
 export function scoreQuizAnswer(id, correct, ctx, attempt, flags) {
   const today = toDay();
+  if (ctx.mode === 'practice') return scorePractice(id, correct, today);
   if (ctx.mode === 'review') {
     const xp = correct ? XP.review : 0;
     store.mutate((s) => scoreItem(s, id, correct ? GRADE.good : GRADE.again, today, xp));
@@ -35,6 +49,7 @@ export function scoreQuizAnswer(id, correct, ctx, attempt, flags) {
 /** Score a flashcard grade (SM-2 quality 1/3/4/5). Returns { xp, counted }. */
 export function scoreCard(id, grade, ctx, flags) {
   const today = toDay();
+  if (ctx.mode === 'practice') return scorePractice(id, grade >= 3, today, grade);
   if (ctx.mode === 'review') {
     const xp = grade >= 3 ? XP.review : 0;
     store.mutate((s) => scoreItem(s, id, grade, today, xp));
@@ -45,4 +60,11 @@ export function scoreCard(id, grade, ctx, flags) {
     return { xp: XP.card, counted: true };
   }
   return { xp: 0, counted: false };
+}
+
+/** Explain cards: suggested grade from the share of key points you had (all: Gut, at least half: Schwer, else Nochmal). */
+export function suggestGrade(hit, total) {
+  if (!total) return null;
+  const f = hit / total;
+  return f >= 0.999 ? GRADE.good : f >= 0.5 ? GRADE.hard : GRADE.again;
 }

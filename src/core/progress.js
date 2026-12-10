@@ -3,7 +3,7 @@ import { addDays } from './dates.js';
 import { review, isDue, maturity } from './sm2.js';
 import { t } from './i18n.js';
 
-export const XP = { quizFirst: 10, quizRetry: 3, card: 5, lesson: 20, review: 3 };
+export const XP = { quizFirst: 10, quizRetry: 3, card: 5, lesson: 20, review: 3, practice: 1 };
 export const UNLOCK_THRESHOLD = 0.8;
 
 const LEVEL_TITLES = [
@@ -89,6 +89,22 @@ export function dueIds(state, today) {
   return Object.entries(state.items)
     .filter(([, it]) => isDue(it, today))
     .sort((a, b) => a[1].due.localeCompare(b[1].due) || b[1].lapses - a[1].lapses)
+    .map(([id]) => id);
+}
+
+/** How shaky an item is: lapses, a low ease factor and a miss on the last answer push it up. 0 = not weak. */
+export function weakness(it) {
+  if (!it || !it.seen || !(it.lapses > 0) || maturity(it) === 'gefestigt') return 0;
+  const missRate = it.seen ? (it.seen - (it.ok ?? 0)) / it.seen : 0;
+  return it.lapses * 2 + Math.max(0, 2.5 - it.ef) * 4 + (it.rep === 0 ? 3 : 0) + missRate * 2;
+}
+
+/** Weak spots: items answered wrong before and not yet mature, weakest first (independent of due dates). */
+export function weakIds(state) {
+  return Object.entries(state.items)
+    .map(([id, it]) => [id, weakness(it)])
+    .filter(([, w]) => w > 0)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([id]) => id);
 }
 

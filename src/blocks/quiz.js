@@ -416,7 +416,7 @@ export function render(block, ctx) {
       block.erklaerung ? h('div', { class: 'prose small explanation', html: rich(block.erklaerung) }) : null,
     ]);
     const actions = h('div', { class: 'quiz-actions' });
-    if (ctx.mode === 'review') {
+    if (ctx.mode !== 'lesson') {
       actions.append(h('button', { type: 'button', class: 'btn btn-primary', onClick: () => ctx.onNext?.(correct) }, t('Weiter')));
     } else if (!correct) {
       actions.append(h('button', { type: 'button', class: 'btn btn-ghost', onClick: () => mount() }, t('Nochmal versuchen')));

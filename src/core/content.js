@@ -3,6 +3,7 @@
 // translated fields (ids, indices and numbers stay in the German file). Missing overlay entries fall back to German.
 import { setGlossary } from './richtext.js';
 import { t } from './i18n.js';
+import { loadPack } from './pack.js';
 
 // ?nosw (development) bypasses the HTTP cache so edited content shows up immediately
 const DEV = typeof location !== 'undefined' && location.search.includes('nosw');
@@ -138,7 +139,40 @@ function vocabCards(terms, lang) {
   return out;
 }
 
+/**
+ * Merge the private pack (src/core/pack.js) into the public content: its stage goes to the end of the path,
+ * its chapters behave like any other chapter. The pack carries its English texts itself (pack.en).
+ */
+function withPack(raw, pack) {
+  if (!pack) return { raw, enIndex: null, enChapters: new Map() };
+  const stufe = { id: pack.stufe.id, titel: pack.stufe.titel, beschreibung: pack.stufe.beschreibung ?? '' };
+  const metas = pack.kapitel.map((ch) => ({
+    id: ch.id,
+    stufe: stufe.id,
+    titel: ch.titel,
+    kurz: ch.kurz ?? '',
+    bezug: ch.bezug,
+    voraussetzungen: ch.voraussetzungen ?? [],
+    privat: true,
+  }));
+  const index = { ...raw.index, stufen: [...raw.index.stufen.filter((s) => s.id !== stufe.id), stufe], kapitel: [...raw.index.kapitel, ...metas] };
+  const chapters = new Map(raw.chapters);
+  for (const ch of pack.kapitel) chapters.set(ch.id, ch);
+  const en = pack.en ?? {};
+  const enIndex = {
+    stufen: en.stufe ? { [stufe.id]: en.stufe } : {},
+    // only fields that are present, so a missing translation keeps the German text
+    kapitel: Object.fromEntries(Object.entries(en.kapitel ?? {}).map(([id, o]) => [id, Object.fromEntries(['titel', 'kurz', 'bezug'].filter((k) => o[k] != null).map((k) => [k, o[k]]))])),
+  };
+  return { raw: { ...raw, index, chapters }, enIndex, enChapters: new Map(Object.entries(en.kapitel ?? {})) };
+}
+
 const dataCache = new Map();
+
+/** Forget the merged content, e.g. after a pack was installed or removed. */
+export function resetContentCache() {
+  dataCache.clear();
+}
 
 export async function loadAll(lang = 'de') {
   if (dataCache.has(lang)) {
@@ -146,12 +180,15 @@ export async function loadAll(lang = 'de') {
     setGlossary(cached.glossaryNames); // glossary link labels follow the active language
     return cached;
   }
-  const raw = await loadRaw();
-  const en = lang === 'en' ? await loadEn(raw) : null;
+  const publicRaw = await loadRaw();
+  const en = lang === 'en' ? await loadEn(publicRaw) : null;
+  const merged = withPack(publicRaw, loadPack());
+  const raw = merged.raw;
 
-  const index = lang === 'en' ? localizeIndex(raw.index, en.index) : raw.index;
+  const mergeOv = (a, b) => (b ? { stufen: { ...(a?.stufen ?? {}), ...b.stufen }, kapitel: { ...(a?.kapitel ?? {}), ...b.kapitel } } : a);
+  const index = lang === 'en' ? localizeIndex(raw.index, mergeOv(en.index, merged.enIndex)) : raw.index;
   const chapters = new Map();
-  for (const [id, ch] of raw.chapters) chapters.set(id, lang === 'en' ? localizeChapter(ch, en.chapters.get(id)) : ch);
+  for (const [id, ch] of raw.chapters) chapters.set(id, lang === 'en' ? localizeChapter(ch, en.chapters.get(id) ?? merged.enChapters.get(id)) : ch);
 
   // the English glossary is small and always loaded, so both languages are at hand in look-ups and vocab cards
   if (!enCache.glossar) enCache.glossar = await getJson('content/en/glossar.json', true);

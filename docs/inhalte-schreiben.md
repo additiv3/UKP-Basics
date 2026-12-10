@@ -21,7 +21,7 @@ python tools/release.py --bump patch         # neue Cache-Version, sonst sieht d
 }
 ```
 
-Übersetzbare Felder: `inhalt`, `titel`, `erklaerung`, `alt`, `unterschrift`, `aufgabe`, `schritte`, `ergebnis`, `frage`, `optionen`, `paare`, `text`, `luecken`, `items`, `oben`, `unten`, `vorne`, `hinten`, `tipp`, `gegeben`, `sammlung` sowie bei `rechenweg` auch `vorlage`, `richtig`, `ablenker`. Reihenfolge und Anzahl von `optionen`, `items`, `paare`, `luecken` müssen dem deutschen Block entsprechen (der Validator prüft das). Dezimalzahlen schreibst du im Englischen mit Punkt (`0.3`, in LaTeX ohne `{,}`).
+Übersetzbare Felder: `inhalt`, `titel`, `erklaerung`, `alt`, `unterschrift`, `aufgabe`, `schritte`, `ergebnis`, `frage`, `optionen`, `paare`, `text`, `luecken`, `items`, `oben`, `unten`, `vorne`, `hinten`, `tipp`, `gegeben`, `sammlung`, `punkte` sowie bei `rechenweg` auch `vorlage`, `richtig`, `ablenker`. Reihenfolge und Anzahl von `optionen`, `items`, `paare`, `luecken`, `punkte` müssen dem deutschen Block entsprechen (der Validator prüft das). Dezimalzahlen schreibst du im Englischen mit Punkt (`0.3`, in LaTeX ohne `{,}`).
 
 `content/en/index.json` übersetzt Stufen und Kapiteltitel, `content/en/glossar.json` die Begriffe (`kurz`, `definition`), `content/en/referenz.json` Konstanten, Faustformeln und Normen. UI-Texte stehen in `src/i18n/en.js` (Schlüssel ist der deutsche Text).
 
@@ -52,7 +52,7 @@ Jeder Block braucht eine **global eindeutige `id`** und einen `typ`. Frage- und 
 | `sim` | `modell` = Dateiname in `src/sims/` (z. B. `gauss`, `ttm`), optional `titel`; Formel und „Experimentier-Aufgaben“ kommen aus dem Modul |
 | `spiel` | `spiel` = Dateiname in `src/games/` |
 | `quiz` | `art` und Felder siehe unten, immer `frage` und `erklaerung` |
-| `karte` | `vorne`, `hinten` |
+| `karte` | `vorne`, `hinten`; optional `punkte[]` (mindestens zwei Kernpunkte) macht daraus eine **Erklär-Karte**: erst in eigenen Worten erklären (Textfeld, wird nicht gespeichert), dann Musterantwort aufdecken, die getroffenen Kernpunkte abhaken; die App schlägt daraus eine Bewertung vor |
 | `quiz` mit `art: "rechenweg"` | siehe unten |
 | `quelle` | `refs[]` (Quellen-IDs aus `content/quellen.json`) |
 
@@ -83,3 +83,24 @@ Normen, Konstanten und Faustformeln stehen in `content/referenz.json`.
 ## Glossar
 
 `content/glossar.json`, je Begriff `id` (nur `a-z`, `0-9`, `-`), `begriff`, `englisch`, `kurz`, `definition`, `siehe[]`, `verifiziert`, `quelle`. Optional: `mehr` (ausführlichere, anschauliche Erklärung, erscheint als „Genauer erklärt“ im Nachschlagefenster, im Glossar und auf den Vokabelkarten) und `beispiel` (englischer Beispielsatz). `content/en/glossar.json` übersetzt `kurz`, `definition` und `mehr`.
+
+## Privates Inhaltspaket
+
+Eigene, unveröffentlichte Messwerte gehören **nicht** ins Repo (es ist öffentlich). Dafür gibt es das private Inhaltspaket ([ADR 0009](adr/0009-private-inhaltspakete.md)): eine JSON-Datei außerhalb des Repos, die unter Profil → „Privates Inhaltspaket“ importiert wird und nur im Speicher des Geräts liegt.
+
+```json
+{
+  "format": "UKP-Basics-Paket", "titel": "…", "stand": "2026-12-10",
+  "stufe": { "id": "P", "titel": "Dein Labor (privat)", "beschreibung": "…" },
+  "kapitel": [ { "id": "p01", "titel": "…", "kurz": "…", "bezug": "…", "voraussetzungen": [], "einleitung": "…", "ziele": ["…"],
+                 "lektionen": [ { "id": "p01.l01", "titel": "…", "minuten": 10, "blocks": [ { "id": "p01.q01", "typ": "quiz", … } ] } ] } ],
+  "en": { "stufe": { "titel": "…", "beschreibung": "…" },
+          "kapitel": { "p01": { "titel": "…", "kurz": "…", "bezug": "…", "einleitung": "…", "ziele": ["…"], "lektionen": { "p01.l01": "…" }, "blocks": { "p01.q01": { "frage": "…" } } } } }
+}
+```
+
+Regeln: eine Etappe mit einem Buchstaben, den die öffentlichen Inhalte nicht nutzen; Kapitel-IDs `p01`, `p02`, …; Lektionen und Blöcke tragen das Kapitelpräfix. Blöcke, Glossar-Links und Quellen wie in den öffentlichen Kapiteln; als `quelle` eignet sich die Versuchs-ID. Prüfen und neue IDs registrieren (Register `<paket>.ids.json` neben der Datei):
+
+```bash
+python tools/validate_content.py --paket <pfad/zum/paket.json> --update
+```

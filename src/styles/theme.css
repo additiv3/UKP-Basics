@@ -40,6 +40,7 @@
   --st-f: #12a577;
   --st-g: #52607a;
   --st-h: #d6458a;
+  --st-p: #5f8f00; /* private pack (own lab) */
 
   /* figure colors (SVG figures and canvases read these) */
   --fig-line: #34415e;
@@ -85,6 +86,7 @@
     --st-f: #3ee0b0;
     --st-g: #aab7d6;
     --st-h: #ff7ab5;
+    --st-p: #b6e85c;
 
     --fig-line: #c9d3ea;
     --fig-soft: #4a5680;
