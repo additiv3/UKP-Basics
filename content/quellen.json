@@ -72,25 +72,25 @@
       "id": "iso11146",
       "kurz": "ISO 11146-1/-2/-3",
       "autoren": "ISO",
-      "jahr": "laufend",
-      "titel": "Laser und Laseranlagen – Prüfverfahren für Laserstrahlabmessungen, Divergenzwinkel und Beugungsmaßzahlen",
-      "ort": "Normenreihe (Titel sinngemäß, Ausgabestand prüfen)"
+      "jahr": "2021",
+      "titel": "ISO 11146-1:2021 – Lasers and laser-related equipment: Test methods for laser beam widths, divergence angles and beam propagation ratios, Part 1",
+      "ort": "Normenreihe (Teil 2: allgemein astigmatische Strahlen; Ausgabestand vor dem Zitieren prüfen)"
     },
     {
       "id": "iso21254",
       "kurz": "ISO 21254-1 bis -4",
       "autoren": "ISO",
-      "jahr": "laufend",
-      "titel": "Laser und Laseranlagen – Prüfverfahren für die laserinduzierte Zerstörschwelle",
-      "ort": "Normenreihe (Titel sinngemäß, Ausgabestand prüfen)"
+      "jahr": "2011",
+      "titel": "ISO 21254-2:2011 – Lasers and laser-related equipment: Test methods for laser-induced damage threshold, Part 2: Threshold determination",
+      "ort": "Normenreihe (Verfahren 1-on-1 und S-on-1; Ausgabestand vor dem Zitieren prüfen)"
     },
     {
       "id": "iso21920",
       "kurz": "ISO 21920 / ISO 25178",
       "autoren": "ISO",
-      "jahr": "laufend",
-      "titel": "Geometrische Produktspezifikation (GPS) – Oberflächenbeschaffenheit: Profil (21920) und flächenhaft (25178)",
-      "ort": "Normenreihen (Titel sinngemäß, Ausgabestand prüfen)"
+      "jahr": "2021",
+      "titel": "ISO 21920-2:2021 – Geometrical product specifications (GPS): Surface texture, Profile, Part 2 (löst ISO 4287 ab); flächenhaft: ISO 25178",
+      "ort": "Normenreihen (Ausgabestand vor dem Zitieren prüfen)"
     },
     {
       "id": "strickland1985",
@@ -188,15 +188,6 @@
       "titel": "Laser-induced damage on single-crystal metal surfaces",
       "ort": "Journal of the Optical Society of America B 5(3), 648 ff. (ns-Pulse, 1064 nm, Metall-Einkristalle)",
       "doi": "10.1364/JOSAB.5.000648"
-    },
-    {
-      "id": "codata2018",
-      "kurz": "Tiesinga et al. 2021",
-      "autoren": "E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor",
-      "jahr": "2021",
-      "titel": "CODATA recommended values of the fundamental physical constants: 2018",
-      "ort": "Reviews of Modern Physics 93, 025010",
-      "doi": "10.1103/RevModPhys.93.025010"
     },
     {
       "id": "tummala2001",
@@ -663,6 +654,266 @@
       "titel": "Femtosecond laser ablation of polymeric substrates for the fabrication of microfluidic channels",
       "ort": "Applied Surface Science 257(14), 6243–6250",
       "doi": "10.1016/j.apsusc.2011.02.053"
+    },
+    {
+      "id": "garcialechuga2023",
+      "kurz": "García-Lechuga et al. 2023",
+      "autoren": "M. García-Lechuga, O. Utéza, N. Sanner, D. Grojo",
+      "jahr": "2023",
+      "titel": "Wavelength-Independent Performance of Femtosecond Laser Dielectric Ablation Spanning Over Three Octaves",
+      "ort": "Physical Review Applied 19, 044047",
+      "doi": "10.1103/PhysRevApplied.19.044047"
+    },
+    {
+      "id": "garcialechuga2026",
+      "kurz": "García-Lechuga et al. 2026",
+      "autoren": "M. García-Lechuga, Y. Lévy, I. Solana, F. Cabello, M. D. Ynsa, N. M. Bulgakova",
+      "jahr": "2026",
+      "titel": "Hybrid femtosecond laser and ion-implantation processing for controlled, deep, high-efficiency ablation in fused silica",
+      "ort": "Applied Surface Science 730, 166239",
+      "doi": "10.1016/j.apsusc.2026.166239"
+    },
+    {
+      "id": "metzner2026",
+      "kurz": "Metzner et al. 2026",
+      "autoren": "D. Metzner, P. Rebentrost, M. Pfeiffer, P. Lickschat, J. Opitz, S. Weißmantel",
+      "jahr": "2026",
+      "titel": "Modeling ultrafast laser excitation of fused silica with a hybrid Lorentz–Drude dielectric response and density-dependent two-temperature model",
+      "ort": "Scientific Reports 16, 23358",
+      "doi": "10.1038/s41598-026-63133-7"
+    },
+    {
+      "id": "mirza2016",
+      "kurz": "Mirza et al. 2016",
+      "autoren": "I. Mirza, N. M. Bulgakova, J. Tomáštík, V. Michálek, O. Haderka, L. Fekete, T. Mocek",
+      "jahr": "2016",
+      "titel": "Ultrashort pulse laser ablation of dielectrics: Thresholds, mechanisms, role of breakdown",
+      "ort": "Scientific Reports 6, 39133",
+      "doi": "10.1038/srep39133"
+    },
+    {
+      "id": "stoian2002",
+      "kurz": "Stoian et al. 2002",
+      "autoren": "R. Stoian, A. Rosenfeld, D. Ashkenasi, I. V. Hertel, N. M. Bulgakova, E. E. B. Campbell",
+      "jahr": "2002",
+      "titel": "Surface Charging and Impulsive Ion Ejection during Ultrashort Pulsed Laser Ablation",
+      "ort": "Physical Review Letters 88, 097603",
+      "doi": "10.1103/PhysRevLett.88.097603"
+    },
+    {
+      "id": "bulgakova2004",
+      "kurz": "Bulgakova et al. 2004",
+      "autoren": "N. M. Bulgakova, R. Stoian, A. Rosenfeld, I. V. Hertel, E. E. B. Campbell",
+      "jahr": "2004",
+      "titel": "Electronic transport and consequences for material removal in ultrafast pulsed laser ablation of materials",
+      "ort": "Physical Review B 69, 054102",
+      "doi": "10.1103/PhysRevB.69.054102"
+    },
+    {
+      "id": "zhigilei2009",
+      "kurz": "Zhigilei et al. 2009",
+      "autoren": "L. V. Zhigilei, Z. Lin, D. S. Ivanov",
+      "jahr": "2009",
+      "titel": "Atomistic Modeling of Short Pulse Laser Ablation of Metals: Connections between Melting, Spallation, and Phase Explosion",
+      "ort": "The Journal of Physical Chemistry C 113, 11892–11906",
+      "doi": "10.1021/jp902294m"
+    },
+    {
+      "id": "redka2026",
+      "kurz": "Redka et al. 2026",
+      "autoren": "D. S. Redka, J. Vollmann, N. Thomae, M. Spellauge, H. P. Huber",
+      "jahr": "2026",
+      "titel": "Breakdown of spallation in multi-pulse ultrafast laser ablation",
+      "ort": "arXiv:2604.13858 (Preprint)",
+      "doi": "10.48550/arXiv.2604.13858"
+    },
+    {
+      "id": "depalo2022",
+      "kurz": "De Palo et al. 2022",
+      "autoren": "R. De Palo, A. Volpe, C. Gaudiuso, P. Patimisco, V. Spagnolo, A. Ancona",
+      "jahr": "2022",
+      "titel": "Threshold fluence and incubation during multi-pulse ultrafast laser ablation of quartz",
+      "ort": "Optics Express 30(25), 44908",
+      "doi": "10.1364/OE.475592"
+    },
+    {
+      "id": "bauer2015",
+      "kurz": "Bauer et al. 2015",
+      "autoren": "F. Bauer, A. Michalowski, T. Kiedrowski, S. Nolte",
+      "jahr": "2015",
+      "titel": "Heat accumulation in ultra-short pulsed scanning laser ablation of metals",
+      "ort": "Optics Express 23(2), 1035",
+      "doi": "10.1364/OE.23.001035"
+    },
+    {
+      "id": "schwarz2023diss",
+      "kurz": "Schwarz 2023 (Dissertation)",
+      "autoren": "S. Schwarz",
+      "jahr": "2023",
+      "titel": "Laserbasierte Prozesskette zur Fertigung von Quarzglasoptiken",
+      "ort": "Dissertation, Ruhr-Universität Bochum"
+    },
+    {
+      "id": "muecke2026",
+      "kurz": "Mücke et al. 2026",
+      "autoren": "D. Mücke, C. Esen, R. Hellmann",
+      "jahr": "2026",
+      "titel": "Approach for high precision ultrashort pulsed laser deep ablation for the generation of macroscopic freeform 2.5D structures in fused silica",
+      "ort": "The International Journal of Advanced Manufacturing Technology",
+      "doi": "10.1007/s00170-026-19465-9"
+    },
+    {
+      "id": "guilberteau2024",
+      "kurz": "Guilberteau et al. 2024",
+      "autoren": "T. Guilberteau, P. Balage, M. Lafargue, J. Lopez, L. Gemini, I. Manek-Hönninger",
+      "jahr": "2024",
+      "titel": "Bessel Beam Femtosecond Laser Interaction with Fused Silica Before and After Chemical Etching: Comparison of Single Pulse, MHz-Burst, and GHz-Burst",
+      "ort": "Micromachines 15(11), 1313",
+      "doi": "10.3390/mi15111313"
+    },
+    {
+      "id": "balage2025",
+      "kurz": "Balage et al. 2025",
+      "autoren": "P. Balage, T. Guilberteau, M. Lafargue, G. Bonamis, C. Hönninger, J. Lopez, I. Manek-Hönninger",
+      "jahr": "2025",
+      "titel": "Pump-Probe Imaging of Ultrafast Laser Percussion Drilling of Glass in Single Pulse, MHz- and GHz-Burst Regimes",
+      "ort": "Advanced Materials Interfaces",
+      "doi": "10.1002/admi.202400853"
+    },
+    {
+      "id": "zhang2025",
+      "kurz": "Zhang et al. 2025",
+      "autoren": "Y. Zhang, T. Koike, R. Yoshizaki, G. Ren, A. Shibata, S. Kiriake, R. Hasegawa, I. Nagasawa, K. Nagato, N. Sugita, Y. Ito",
+      "jahr": "2025",
+      "titel": "Ultrahigh-speed laser drilling of transparent materials via transient electronic excitation",
+      "ort": "Science Advances 11(24), eadv4436",
+      "doi": "10.1126/sciadv.adv4436"
+    },
+    {
+      "id": "park2026",
+      "kurz": "Park et al. 2026",
+      "autoren": "D. B. Park, J. Jo, S. Kim, D.-Y. Lee, S. Chae et al.",
+      "jahr": "2026",
+      "titel": "Process Integration and Reliability Challenges of Through-Glass Vias for Glass-Based Advanced Packaging: A Focused Review",
+      "ort": "Micromachines 17(6), 720",
+      "doi": "10.3390/mi17060720"
+    },
+    {
+      "id": "das2026",
+      "kurz": "Das et al. 2026",
+      "autoren": "S. Das, T. P. Le, S. L. Yeh, L.-C. Chen",
+      "jahr": "2026",
+      "titel": "Metrology challenges and trends for through-glass vias in advanced semiconductor packaging",
+      "ort": "Measurement Science and Technology 37(46), 462001",
+      "doi": "10.1088/1361-6501/aebdbb"
+    },
+    {
+      "id": "lauer2014",
+      "kurz": "Lauer et al. 2014",
+      "autoren": "B. Lauer, B. Jaeggi, B. Neuenschwander",
+      "jahr": "2014",
+      "titel": "Influence of the Pulse Duration onto the Material Removal Rate and Machining Quality for Different Types of Steel",
+      "ort": "Physics Procedia 56, 963–972",
+      "doi": "10.1016/j.phpro.2014.08.116"
+    },
+    {
+      "id": "marks2022",
+      "kurz": "Marks et al. 2022",
+      "autoren": "M. R. Marks, K. Y. Cheong, Z. Hassan",
+      "jahr": "2022",
+      "titel": "A review of laser ablation and dicing of Si wafers",
+      "ort": "Precision Engineering 73, 377–408 (Übersichtsarbeit)",
+      "doi": "10.1016/j.precisioneng.2021.10.001"
+    },
+    {
+      "id": "hsu2014",
+      "kurz": "Hsu et al. 2014",
+      "autoren": "H.-C. Hsu, L.-M. Chu, B. Liu, C.-C. Fu",
+      "jahr": "2014",
+      "titel": "An investigation on dicing 28-nm node Cu/low-k wafer with a Picosecond Pulse Laser",
+      "ort": "Journal of the Microelectronics and Packaging Society 21(4), 63–68 (Open Access)",
+      "doi": "10.6117/KMEPS.2014.21.4.063"
+    },
+    {
+      "id": "molian2009",
+      "kurz": "Molian et al. 2009",
+      "autoren": "P. Molian, B. Pecholt, S. Gupta",
+      "jahr": "2009",
+      "titel": "Picosecond pulsed laser ablation and micromachining of 4H-SiC wafers",
+      "ort": "Applied Surface Science 255, 4515–4520",
+      "doi": "10.1016/j.apsusc.2008.11.071"
+    },
+    {
+      "id": "nolasco2021",
+      "kurz": "Nolasco et al. 2021",
+      "autoren": "L. K. Nolasco, G. F. B. Almeida, T. Voss, C. R. Mendonça",
+      "jahr": "2021",
+      "titel": "Femtosecond laser micromachining of GaN using different wavelengths from near-infrared to ultraviolet",
+      "ort": "Journal of Alloys and Compounds 877, 160259",
+      "doi": "10.1016/j.jallcom.2021.160259"
+    },
+    {
+      "id": "shi2025",
+      "kurz": "Shi et al. 2025",
+      "autoren": "R. Shi, Z. Zhao, H. Zhou, J. He",
+      "jahr": "2025",
+      "titel": "Femtosecond Laser Polishing of AlN Ceramics and Numerical Simulation of Ablated Morphology",
+      "ort": "Micromachines 16(12), 1303 (Open Access)",
+      "doi": "10.3390/mi16121303"
+    },
+    {
+      "id": "rung2022",
+      "kurz": "Rung et al. 2022",
+      "autoren": "S. Rung, N. Häcker, R. Hellmann",
+      "jahr": "2022",
+      "titel": "Micromachining of Alumina Using a High-Power Ultrashort-Pulsed Laser",
+      "ort": "Materials 15(15), 5328 (Open Access)",
+      "doi": "10.3390/ma15155328"
+    },
+    {
+      "id": "lutz2025",
+      "kurz": "Lutz et al. 2025",
+      "autoren": "C. Lutz, C. Esen, R. Hellmann",
+      "jahr": "2025",
+      "titel": "Layer detection in ultrashort pulsed multilayer laser ablation by analyzing ultrasonic process emission",
+      "ort": "Journal of Laser Applications 37, 022006",
+      "doi": "10.2351/7.0001740"
+    },
+    {
+      "id": "chen2025",
+      "kurz": "Chen et al. 2025",
+      "autoren": "G. Chen, G. Wang, Z. Wang, L. Wang",
+      "jahr": "2025",
+      "titel": "Electronic Chip Package and Co-Packaged Optics (CPO) Technology for Modern AI Era: A Review",
+      "ort": "Micromachines 16(4), 431 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/mi16040431"
+    },
+    {
+      "id": "nolte1999",
+      "kurz": "Nolte et al. 1999",
+      "autoren": "S. Nolte, C. Momma, G. Kamlage, A. Ostendorf, C. Fallnich et al.",
+      "jahr": "1999",
+      "titel": "Polarization effects in ultrashort-pulse laser drilling",
+      "ort": "Applied Physics A 68, 563–567",
+      "doi": "10.1007/s003390050941"
+    },
+    {
+      "id": "lei2022",
+      "kurz": "Lei et al. 2022",
+      "autoren": "Y. Lei, H. Wang, G. Shayeganrad, P. G. Kazansky",
+      "jahr": "2022",
+      "titel": "Ultrafast laser nanostructuring in transparent materials for beam shaping and data storage",
+      "ort": "Optical Materials Express 12(9), 3327 (Open Access)",
+      "doi": "10.1364/OME.463151"
+    },
+    {
+      "id": "keller1996",
+      "kurz": "Keller et al. 1996",
+      "autoren": "U. Keller, K. J. Weingarten, F. X. Kärtner, D. Kopf, B. Braun et al.",
+      "jahr": "1996",
+      "titel": "Semiconductor saturable absorber mirrors (SESAM's) for femtosecond to nanosecond pulse generation in solid-state lasers",
+      "ort": "IEEE Journal of Selected Topics in Quantum Electronics 2(3), 435–453",
+      "doi": "10.1109/2944.571743"
     }
   ]
 }

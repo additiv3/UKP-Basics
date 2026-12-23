@@ -2,15 +2,17 @@
 // German files are the source of truth; English lives in content/en/* as overlays that only carry
 // translated fields (ids, indices and numbers stay in the German file). Missing overlay entries fall back to German.
 import { setGlossary } from './richtext.js';
+import { setSources } from './citations.js';
 import { t } from './i18n.js';
 import { loadPack } from './pack.js';
 
 // ?nosw (development) bypasses the HTTP cache so edited content shows up immediately
 const DEV = typeof location !== 'undefined' && location.search.includes('nosw');
+export const fetchInit = DEV ? { cache: 'no-store' } : undefined;
 
 async function getJson(path, optional = false) {
   try {
-    const res = await fetch(path, DEV ? { cache: 'no-store' } : undefined);
+    const res = await fetch(path, fetchInit);
     if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
     return await res.json();
   } catch (e) {
@@ -178,6 +180,7 @@ export async function loadAll(lang = 'de') {
   if (dataCache.has(lang)) {
     const cached = dataCache.get(lang);
     setGlossary(cached.glossaryNames); // glossary link labels follow the active language
+    setSources(cached.sources);
     return cached;
   }
   const publicRaw = await loadRaw();
@@ -218,6 +221,7 @@ export async function loadAll(lang = 'de') {
   for (const card of vocab) items.set(card.id, { chapter: vocabChapter, lesson: vocabLesson, block: card });
 
   const sources = new Map(raw.quellen.quellen.map((q) => [q.id, lang === 'en' ? { ...q, ...(en.quellen?.[q.id] ?? {}) } : q]));
+  setSources(sources);
   const data = { lang, index, chapters, items, terms, termChapters, sources, labor: raw.labor, vocab, glossaryNames };
   dataCache.set(lang, data);
   return data;

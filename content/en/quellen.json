@@ -103,5 +103,12 @@
   },
   "schwarz2021backside": {
     "kurz": "Schwarz et al. 2021 (backside)"
+  },
+  "schwarz2023diss": {
+    "kurz": "Schwarz 2023 (thesis)",
+    "ort": "Doctoral thesis, Ruhr University Bochum (in German)"
+  },
+  "redka2026": {
+    "ort": "arXiv:2604.13858 (preprint)"
   }
 }

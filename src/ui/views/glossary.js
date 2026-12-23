@@ -3,18 +3,17 @@
 import { h } from '../dom.js';
 import { icon } from '../icons.js';
 import { inline, rich } from '../../core/richtext.js';
+import { matches, searchable } from '../../core/search.js';
 import { t, getLang } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
-
-const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+import { sourceNote } from '../sources.js';
 
 export async function renderList(_params, app) {
-  const terms = [...app.data.terms.values()].sort((a, b) => a.name.localeCompare(b.name, getLang()));
+  const terms = [...app.data.terms.values()].sort((a, b) => a.name.localeCompare(b.name, getLang())).map((x) => ({ ...x, text: searchable(`${x.begriff} ${x.englisch ?? ''} ${x.kurz}`) }));
   const list = h('div', { class: 'gloss-list' });
   const empty = h('p', { class: 'hint', hidden: true }, t('Kein Begriff gefunden.'));
   const draw = (q) => {
-    const nq = norm(q);
-    const hits = terms.filter((x) => !nq || norm(`${x.begriff} ${x.englisch ?? ''} ${x.kurz}`).includes(nq));
+    const hits = terms.filter((x) => matches(x.text, q));
     list.replaceChildren(
       ...hits.map((x) =>
         h('a', { class: 'gloss-row', href: `#/glossar/${x.id}` }, h('span', { class: 'gloss-body' }, h('strong', {}, x.name), x.alt && x.alt !== x.name ? h('small', {}, ` (${x.alt})`) : null, h('span', { class: 'gloss-short', html: inline(x.kurz) })), h('span', { class: 'chev', html: icon('chevron', 18) })),
@@ -29,10 +28,10 @@ export async function renderList(_params, app) {
     { class: 'page' },
     h('div', { class: 'row-between' }, h('h1', {}, t('Glossar')), langSwitch(app)),
     h('p', { class: 'lead' }, t('{n} Begriffe in Deutsch und Englisch, verlinkt aus den Lektionen.', { n: terms.length })),
+    h('div', { class: 'chips' }, h('a', { class: 'chip link', href: '#/vokabeln' }, t('Als Vokabelkarten üben')), h('a', { class: 'chip link', href: '#/quellen' }, t('Literatur ({n} Quellen)', { n: app.data.sources.size }))),
     search,
     list,
     empty,
-    h('a', { class: 'btn btn-ghost btn-wide', href: '#/vokabeln' }, t('Als Vokabelkarten üben')),
   );
 }
 
@@ -54,6 +53,6 @@ export async function renderTerm({ id }, app) {
     x.beispiel ? h('div', { class: 'term-example' }, h('span', { class: 'term-example-label' }, t('Im Satz (Englisch)')), h('p', { html: inline(x.beispiel) })) : null,
     see.length ? h('section', {}, h('h2', {}, t('Siehe auch')), h('div', { class: 'chips' }, see.map((s) => h('a', { class: 'chip link', href: `#/glossar/${s.id}` }, s.name)))) : null,
     chapters.length ? h('section', {}, h('h2', {}, t('Vorkommen in Kapiteln')), h('div', { class: 'chips' }, chapters.map((c) => h('a', { class: 'chip link', href: `#/kapitel/${c.id}` }, `${c.id.toUpperCase()} ${c.titel}`)))) : null,
-    x.quelle ? h('p', { class: 'src-note' }, t('Quelle: {s}', { s: app.data.sources.get(x.quelle)?.kurz ?? t(x.quelle) })) : null,
+    x.quelle ? sourceNote(x.quelle, app.data) : null,
   );
 }

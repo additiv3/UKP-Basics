@@ -9,19 +9,19 @@ import { toDay } from './core/dates.js';
 import { h, toast } from './ui/dom.js';
 import { createShell } from './ui/shell.js';
 import { openTermSheet } from './ui/termsheet.js';
+import { openSourceSheet } from './ui/sources.js';
 import * as home from './ui/views/home.js';
 import * as chapter from './ui/views/chapter.js';
 import * as lesson from './ui/views/lesson.js';
 import * as review from './ui/views/review.js';
 import * as vocab from './ui/views/vocab.js';
 import * as glossary from './ui/views/glossary.js';
+import * as sources from './ui/views/sources.js';
 import * as settings from './ui/views/settings.js';
 import * as labor from './ui/views/labor.js';
 
 const root = document.getElementById('app');
 
-// calculator button on pages where people calculate
-const WITH_CALCULATOR = /^\/(kapitel\/[^/]+\/[^/]+|wiederholen(\/schwach)?|ueben\/[^/]+|vokabeln|labor.*)$/;
 // full-screen pages without the tab bar (lessons are paged and bring their own bottom bar)
 const IMMERSIVE = /^\/kapitel\/[^/]+\/[^/]+$/;
 
@@ -73,6 +73,8 @@ async function boot() {
   route('/labor/:bereich', labor.render, 'labor');
   route('/glossar', glossary.renderList, 'glossar');
   route('/glossar/:id', glossary.renderTerm, 'glossar');
+  route('/quellen', sources.render, 'glossar');
+  route('/quellen/:id', sources.render, 'glossar');
   route('/einstellungen', settings.render, 'profil');
 
   let token = 0;
@@ -85,23 +87,24 @@ async function boot() {
       console.error(e);
       el = h('div', { class: 'page' }, h('h1', {}, t('Da ist etwas schiefgelaufen')), h('p', { class: 'hint' }, String(e?.message ?? e)), h('a', { class: 'btn btn-primary', href: '#/' }, t('Zum Lernpfad')));
     }
-    if (tk === token) shell.setView(el, m?.tab, { calculator: WITH_CALCULATOR.test(currentPath()), immersive: IMMERSIVE.test(currentPath()) && !el.classList.contains('page-plain') });
+    if (tk === token) shell.setView(el, m?.tab, { immersive: IMMERSIVE.test(currentPath()) && !el.classList.contains('page-plain') });
   }
 
   const updateBadge = () => shell.setDueCount(dueIds(store.get(), toDay()).filter((id) => app.data.items.has(id)).length);
   store.subscribe(updateBadge);
   updateBadge();
 
-  // Glossary links open the term in a sheet on top of the current page, so closing it returns to the same spot.
-  // On the glossary pages themselves the links navigate as before.
+  // Links to terms and sources open the entry in a sheet on top of the current page, so closing it returns to the same
+  // spot. On the glossary pages themselves the links to terms navigate as before.
   document.addEventListener('click', (e) => {
-    const a = e.target.closest?.('a.gl');
+    const a = e.target.closest?.('a.gl, a.cite');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (currentPath().startsWith('/glossar') && !a.closest('.term-sheet')) return;
-    const id = /#\/glossar\/([^/?#]+)/.exec(a.getAttribute('href') ?? '')?.[1];
+    if (a.matches('.gl') && currentPath().startsWith('/glossar') && !a.closest('.sheet')) return;
+    const id = decodeURIComponent(/^#\/(?:glossar|quellen)\/([^/?#]+)/.exec(a.getAttribute('href') ?? '')?.[1] ?? '');
     if (!id) return;
     e.preventDefault();
-    openTermSheet(decodeURIComponent(id), app);
+    if (a.matches('.gl')) openTermSheet(id, app);
+    else openSourceSheet(id.split('+'), app, a.closest('.block')?.dataset.source);
   });
 
   start((m) => show(m));

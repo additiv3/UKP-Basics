@@ -3,19 +3,18 @@
 // "Siehe auch" and links inside the definition open further terms in the same sheet with a back step.
 import { h, append, clear } from './dom.js';
 import { icon } from './icons.js';
+import { openSheet } from './sheet.js';
 import { rich, inline } from '../core/richtext.js';
 import { t, getLang } from '../core/i18n.js';
+import { sourceNote } from './sources.js';
 
-let sheet = null;
-let body = null;
+let sheet = null; // open sheet
 let backBtn = null;
 let stack = [];
 let appRef = null;
 
-export const isTermSheetOpen = () => !!sheet;
-
 /** Text block of a term in one language: short form, definition and the optional longer explanation. */
-export function termSections(fields) {
+function termSections(fields) {
   if (!fields) return [];
   return [
     fields.kurz ? h('p', { class: 'term-kurz', html: inline(fields.kurz) }) : null,
@@ -27,6 +26,7 @@ export function termSections(fields) {
 function draw() {
   const id = stack[stack.length - 1];
   const x = appRef.data.terms.get(id);
+  const { body } = sheet;
   backBtn.hidden = stack.length < 2;
   if (!x) {
     body.replaceChildren(h('p', {}, t('Begriff nicht gefunden.')));
@@ -48,6 +48,7 @@ function draw() {
     x.beispiel ? h('div', { class: 'term-example' }, h('span', { class: 'term-example-label' }, t('Im Satz (Englisch)')), h('p', { html: inline(x.beispiel) })) : null,
     other?.definition ? h('details', { class: 'term-other' }, h('summary', {}, en ? 'Auf Deutsch lesen' : 'Read in English'), ...termSections(other)) : null,
     see.length ? h('div', { class: 'term-see' }, h('strong', {}, t('Siehe auch')), h('div', { class: 'chips' }, see.map((s) => h('button', { type: 'button', class: 'chip link', onClick: () => push(s.id) }, s.name)))) : null,
+    x.quelle ? sourceNote(x.quelle, appRef.data) : null,
   ]);
   body.scrollTop = 0;
 }
@@ -57,10 +58,6 @@ function push(id) {
   draw();
 }
 
-function onKey(e) {
-  if (e.key === 'Escape') closeTermSheet();
-}
-
 export function openTermSheet(id, app) {
   appRef = app;
   if (sheet) {
@@ -68,34 +65,27 @@ export function openTermSheet(id, app) {
     return;
   }
   stack = [id];
-  body = h('div', { class: 'term-body' });
   backBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('Zurück'), html: icon('back', 20), onClick: () => { stack.pop(); draw(); } });
-  const full = h('a', { class: 'btn btn-ghost', href: '#', onClick: (e) => { e.preventDefault(); const cur = stack[stack.length - 1]; closeTermSheet(); location.hash = `#/glossar/${cur}`; } }, t('Glossareintrag'));
-  sheet = h(
-    'div',
-    { class: 'sheet-backdrop', onClick: (e) => { if (e.target === sheet) closeTermSheet(); } },
-    h(
-      'div',
-      { class: 'term-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Begriff nachschlagen') },
-      h('div', { class: 'sheet-grip', 'aria-hidden': 'true' }),
-      h('div', { class: 'term-head' }, backBtn, h('span', { class: 'grow' }), h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('Schließen'), html: icon('close', 20), onClick: closeTermSheet })),
-      body,
-      h('div', { class: 'term-actions' }, full, h('button', { type: 'button', class: 'btn btn-primary', onClick: closeTermSheet }, t('Zurück zum Text'))),
-    ),
-  );
-  document.body.append(sheet);
-  document.body.classList.add('modal-open');
-  document.addEventListener('keydown', onKey);
-  window.addEventListener('hashchange', closeTermSheet, { once: true });
+  const toGlossary = () => {
+    const cur = stack[stack.length - 1];
+    closeTermSheet();
+    location.hash = `#/glossar/${cur}`;
+  };
+  sheet = openSheet({
+    label: t('Begriff nachschlagen'),
+    head: [backBtn],
+    actions: [
+      h('button', { type: 'button', class: 'btn btn-ghost', onClick: toGlossary }, t('Glossareintrag')),
+      h('button', { type: 'button', class: 'btn btn-primary', onClick: closeTermSheet }, t('Zurück zum Text')),
+    ],
+    onClose: () => {
+      sheet = null;
+      stack = [];
+    },
+  });
   draw();
 }
 
-export function closeTermSheet() {
-  if (!sheet) return;
-  sheet.remove();
-  sheet = null;
-  stack = [];
-  document.body.classList.remove('modal-open');
-  document.removeEventListener('keydown', onKey);
-  window.removeEventListener('hashchange', closeTermSheet);
+function closeTermSheet() {
+  sheet?.close();
 }
