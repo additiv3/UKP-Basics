@@ -87,13 +87,25 @@ Offen aus Phase 2g: Angaben zur eigenen Anlage und zu den Proben (Glassorte, COC
 - [x] Privates Inhaltspaket: eigene Kapitel aus einer lokalen Datei importieren (Etappe P), mit Validator (`--paket`), siehe ADR 0009
 - [x] Einheitliche Notation: Pulsabstand $\Delta x$, Hatch $h$, Abtragtiefe $z$, effektive Eindringtiefe $\delta$ (K00, K07, K09, K22, K23, Glossar, Abbildung Scanraster, Simulationen); K23 an den Stand nach den ersten Versuchen angepasst
 
-Offen aus Phase 2h: Erklär-Karten auch in älteren Kapiteln ergänzen; Quelle für den Vergleich von Krater-, Linien- und Flächenabtrag (Lauer et al. 2015) in die Quellenliste aufnehmen und in K24 zitieren.
+Offen aus Phase 2h: Erklär-Karten auch in älteren Kapiteln ergänzen.
+
+## Phase 2i · Version 0.10 (erledigt)
+
+- [x] **Mittelfluenz in der ganzen App** ([ADR 0010](adr/0010-mittelfluenz.md)): Texte, Fragen, Formeln, Simulationen, Spiele und Glossar; Hinweis auf die Definition an jeder Stelle, an der eine Fluenz steht; der Validator prüft das
+- [x] Zweiter Faktencheck (Dezember 2026) an Volltexten und Kurzfassungen: 29 neue Quellen (jetzt 104), ungeprüfte Blöcke von 144 auf 55, ungeprüfte Glossarbegriffe von 38 auf 18; sachliche Fehler in K07 und K14 behoben (siehe `docs/offene-punkte.md`)
+- [x] **107 Abbildungen** statt 16 ([ADR 0011](adr/0011-abbildungen-aus-code.md)): jede Theorie-Lektion hat mindestens eine Abbildung, Simulation oder ein Laborspiel; schrittweiser Aufbau, antippbare Bauteile mit Selbsttest, Bewegung, Vollbild mit Zoom
+- [x] **23 Simulationen** statt 11, nach Themen gruppiert, mit „Probier aus“-Aufgaben samt Lösung. Neu: Mittel- und Spitzenfluenz, Modenkopplung, Keldysh, Plasma und kritische Dichte, Wärmeakkumulation, Scanner mit und ohne f-Theta-Linse, Bessel-Strahl, Autokorrelation, Waferkarte, Verzug, Weibull, Ausbeute
+- [x] **Neue Lektion** „TGV: neue Bohrverfahren und das Füllen“ (K18) nach Balage et al. 2025, Zhang et al. 2025 und Park et al. 2026; Abschnitt „Tief abtragen: den Fokus nachführen“ (K23) nach Mücke et al. 2026
+- [x] **Literaturverzeichnis:** Im Text genannte Arbeiten sind antippbar (Titel, Autoren, DOI, Kapitel), jedes Kapitel zeigt alle zitierten Quellen, durchsuchbare Gesamtliste unter Glossar → Literatur
+- [x] Bedienung: Nachlesen zur Frage in der Wiederholung, Abschlussseite mit offenen Fragen und Kernpunkten, Rechner-Knopf in den Leisten statt schwebend, Fenster per Ziehen schließen, Formeln passen sich der Breite an
+- [x] Code: Stile nach Themen geordnet, Quizarten und Simulations-Baukasten in eigene Module geteilt, Naturkonstanten an einer Stelle (CODATA 2022), Tests für Simulationen, Zahlenformat, Textauszeichnung und Quellenverweise
+
+Offen aus Phase 2i: Erklär-Karten in den älteren Kapiteln; die übrigen 55 ungeprüften Blöcke (vor allem Packaging-Grundlagen, siehe `docs/offene-punkte.md`).
 
 ## Phase 3 · Vertiefung
 
-- Weitere Simulationen: Bessel-Strahl und Filamentation, LIPSS-Periode, Wärmeakkumulation über Pulsfolgen
-- Suche über Kapitel, Notizen, Literaturverzeichnis mit Quellenverweisen
-- Belegte Materialkennwerte in K08 (Zahlen sind noch als „ungeprüft“ markiert)
+- Weitere Simulationen: LIPSS-Periode, Microvia-Bohren (Taper aus Gauß- und Top-Hat-Profil)
+- Suche über Kapitel, Notizen
 - Karteikarten-Ansicht pro Kapitel, Statistik-Ansicht
 
 ## Phase 4 · Eigene Literatur und Experimente

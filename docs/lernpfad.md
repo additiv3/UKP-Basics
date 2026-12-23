@@ -1,6 +1,6 @@
 # Lernpfad und Kapitelplan
 
-Stand: Oktober 2026. Dieser Plan ersetzt den ersten Entwurf aus dem ursprünglichen Projektentwurf (dort fehlten Strahloptik und „Licht trifft Materie" als eigene Bausteine, und die Abhängigkeiten waren nicht ausgewiesen). Alle Fachinhalte sind **nicht gegen Primärliteratur geprüft**, siehe Abschnitt „Quellenlage".
+Stand: Dezember 2026 (Version 0.10). Dieser Plan ersetzt den ersten Entwurf aus dem ursprünglichen Projektentwurf (dort fehlten Strahloptik und „Licht trifft Materie" als eigene Bausteine, und die Abhängigkeiten waren nicht ausgewiesen). Wie weit die Fachinhalte gegen die Literatur geprüft sind, steht in [offene Punkte](offene-punkte.md).
 
 ## 1. Didaktische Leitlinien
 
@@ -33,6 +33,14 @@ Der Lernpfad ist auf das Promotionsthema **UKP-Ablation im Halbleiter-Packaging*
 **Version 0.8: K23 *Einstieg: erste Studien an Quarzglas und COC*.** Die ersten eigenen Studien laufen voraussichtlich an Quarzglas und am Kunststoff COC. K23 folgt deshalb auf K22 und baut auf den Arbeiten der AG alp zu genau diesen Werkstoffen auf (Schwarz et al. 2018 und 2021, Yang et al. 2023 und 2024, Bischoff et al. 2022, Franz et al. 2025). Sechs Lektionen: Steckbrief der Werkstoffe, Versuch A (Schwelle und Inkubation an Quarzglas), Versuch B (Flächenabtrag in Quarzglas), Versuch C (COC und Wärmeakkumulation), Fehlerbilder und Messen an transparenten Proben, Plan für die ersten sechs Wochen mit Fragenliste und Leseliste. Die COC-Arbeit wurde im Volltext gelesen, die übrigen Arbeiten in der Kurzfassung.
 
 **Version 0.9: K24 *Vom Krater zur Fläche: Versuche auswerten*.** Nach den ersten Versuchen kommt die Auswertung: Fluenz eindeutig angeben, Schwelle und Strahlradius mit Gültigkeitsprüfung (D², Tiefenmethode, Inkubation), Tiefe pro Überfahrt aus Kraterkennwerten, Effizienz und flaches Optimum, Rauheit, Textur und Defokus, Versuche mit Kontrollfeld und Wiederholungen. Voraussetzungen sind K07 und K09, damit das Kapitel auch vor K22 und K23 offen ist. Alle Zahlen sind frei gewählt; eigene Messwerte stehen im privaten Inhaltspaket (Etappe P, nicht im Repo).
+
+**Version 0.10: verstehen statt nachlesen.** Die Reihenfolge bleibt, die Lektionen werden anschaulicher.
+
+- **Mittelfluenz überall** ([ADR 0010](adr/0010-mittelfluenz.md)). Eingeführt wird sie in K01 mit der Simulation „Mittel- und Spitzenfluenz“, danach steht die Definition an jeder Stelle, an der eine Fluenz vorkommt.
+- **Jede Theorie-Lektion hat mindestens eine Abbildung, Simulation oder ein Laborspiel.** Mechanismen bauen sich Schritt für Schritt auf, Aufbauten lassen sich antippen und abfragen ([ADR 0011](adr/0011-abbildungen-aus-code.md)).
+- **Zwölf neue Simulationen** dort, wo der Text allein schwer greifbar ist: Mittel- und Spitzenfluenz (K01), Modenkopplung (K04), Keldysh und Plasma (K06), Wärmeakkumulation (K07), Scanner und f-Theta (K09), Bessel-Strahl (K10), Autokorrelation (K11), Waferkarte (K15, K16), Verzug und Weibull (K17), Ausbeute (K20).
+- **Neue Lektion in K18:** „TGV: neue Bohrverfahren und das Füllen“ (GHz-Burst, Zwei-Puls-Bohren, vom Loch zum leitenden Durchgang). K23 zeigt außerdem, wie man beim tiefen Abtrag den Fokus nachführt.
+- **Vom Text zur Quelle:** Genannte Arbeiten sind antippbar, und jedes Kapitel listet alle zitierten Quellen.
 
 Die folgenden Abschnitte beschreiben den ursprünglichen fachlichen Aufbau der Kapitel; die Etappenbuchstaben dort beziehen sich auf die Versionen bis 0.5.
 
@@ -120,15 +128,13 @@ graph LR
 | K15 | Halbleiter-Packaging: vom Chip zum System | – | Was ein Package leistet · Ein Chip von oben und im Schnitt · Die Prozesskette im Back-End · Rechentraining: Chips pro Wafer und Sägestraße |
 | K16 | Packaging-Architekturen: von Drahtbond bis Chiplet | K15 | Drahtbonden und Flip-Chip · Leadframe, Substrat, BGA · Wafer-Level-Packaging und Fan-Out · 2.5D, 3D und Chiplets |
 | K17 | Werkstoffe und Thermomechanik im Package | K15, K08 | Werkstoffzoo · Wärmeausdehnung, Spannung, Verzug · Bruchfestigkeit und Weibull · Laser trifft Schichtverbund |
-| K18 | IC-Substrat, Microvias und Glaskern | K16, K17, K07 | IC-Substrat und Microvias · CO₂, UV-ns, UKP · UKP-Microvias: Burst, Top-Hat, Wärme · Glaskern und TGV · Rechentraining |
+| K18 | IC-Substrat, Microvias und Glaskern | K16, K17, K07 | IC-Substrat und Microvias · CO₂, UV-ns, UKP · UKP-Microvias: Burst, Top-Hat, Wärme · Glaskern und TGV · TGV: neue Bohrverfahren und das Füllen · Rechentraining |
 | K19 | Trennen und Lösen: Dicing und Debonding | K16, K07 | Sägen und Grenzen · Laser-Grooving · Stealth Dicing und Vollschnitt · Plasma-Dicing und Vergleich · Debonding, Glas, Moldmasse |
 | K20 | Qualität, Zuverlässigkeit und Forschungslandschaft | K18, K19 | Qualitätsmerkmale und Messmethoden · Zuverlässigkeit · Durchsatz, Kosten, Ausbeute · Forschungslandkarte mit Leseliste und offenen Fragen |
 
-Didaktik wie in den anderen Stufen, mit einer Besonderheit: Thermomechanik, Bruchmechanik und Weibull (K17) sind Vorwissen aus dem Maschinenbau und werden als Brücke genutzt, nicht neu erklärt. Zahlen aus Papers stammen aus deren Kurzfassungen und tragen das Badge „ungeprüft“, bis sie am Volltext geprüft sind.
+Didaktik wie in den anderen Stufen, mit einer Besonderheit: Thermomechanik, Bruchmechanik und Weibull (K17) sind Vorwissen aus dem Maschinenbau und werden als Brücke genutzt, nicht neu erklärt. Zahlen aus Papers tragen das Badge „ungeprüft“, bis sie an der Quelle bestätigt sind.
 
 Quellen der Recherche zu Stufe F (Websuche, November 2026, Volltexte nicht gelesen): Franz et al. 2022 (Materials 15, 3932) und 2023 (Mater. Res. Express 10, 096301), LAMP-2025-Beitrag P-12 zu TGVs für Glaskern-Packaging, Ostholt et al. 2014 (ESTC), Kumagai et al. 2007 (IEEE TSM 20, 259), Evertsen et al. 2023 (IMAPS), Schönfelder et al. 2007 (Microelectron. Reliab. 47, 168), Maex et al. 2003 (J. Appl. Phys. 93, 8793), Lau 2022 (IEEE T-CPMT 12, 228), Intel-Pressemitteilung 2023, Nimbalkar et al. 2025 (Chips 4, 37), Herstellerberichte (DISCO TR23-01) und Fachpresse (PCB007, 3D InCites, Semiconductor Engineering, Semiconductor Digest). Vollständige Angaben in `content/quellen.json`.
-
-Stand Version 0.2: **K01 bis K07, K09 und K11 sind ausgearbeitet**; K08, K10 und K12 stehen als Gliederung in `content/index.json` („bald verfügbar"). K08 wartet auf belegte Materialkennwerte aus der Literatur.
 
 ## 3. Spielmechanik
 
