@@ -17,7 +17,7 @@
   "blocks": {
     "k05.l01.b01": {
       "inhalt": [
-        "From PBF-LB/M you know: heat spreads as soon as it has been deposited. The question for UKP is **how far** it gets within the pulse duration. An estimate is given by the thermal diffusion length."
+        "From PBF-LB/M you know: heat spreads as soon as it has been deposited. The question for USP is **how far** it gets within the pulse duration. An estimate is given by the thermal diffusion length."
       ]
     },
     "k05.l01.b02": {
@@ -57,19 +57,18 @@
       ]
     },
     "k05.l02.b02": {
-      "alt": "Time axis from femtoseconds to nanoseconds with bars for absorption, electron thermalization, electron–lattice coupling, heat conduction and material removal",
-      "unterschrift": "Qualitative sequence of the processes after the pulse (logarithmic time axis, orders of magnitude). The time windows depend strongly on material and fluence."
+      "unterschrift": "Sequence after the pulse on a logarithmic time axis (orders of magnitude). The time windows depend strongly on material and fluence."
     },
     "k05.l02.b03": {
       "inhalt": [
         "- **Absorption:** during the pulse (fs).",
-        "- **Electron thermalization:** the excited electrons share their energy among themselves and form a hot Fermi distribution (time scale of ten to a few hundred fs).",
-        "- **Electron–lattice coupling:** the lattice heats up (roughly 1 to 10 ps).",
+        "- **Electron thermalization:** the excited electrons collide with each other, share their energy and form a hot Fermi distribution (collision times of roughly 1 to 100 fs).",
+        "- **Electron–lattice coupling:** the electrons pass their energy to the lattice, which heats up (typically a few ps, up to about 10 ps).",
         "- **Heat conduction and ablation:** heat flows, material is ejected (ps to ns)."
       ]
     },
     "k05.l02.b04": {
-      "inhalt": "If the pulse is shorter than the coupling time, the energy is “buffered” in the electrons before the lattice reacts. This is exactly what makes UKP ablation so different from ns ablation, where electrons and lattice stay in equilibrium."
+      "inhalt": "If the pulse is shorter than the coupling time, the energy is “buffered” in the electrons before the lattice reacts. This is exactly what makes USP ablation so different from ns ablation, where electrons and lattice stay in equilibrium."
     },
     "k05.q03": {
       "frage": "Sort the processes by their typical time scale (fast to slow).",
@@ -84,7 +83,7 @@
       "erklaerung": "The processes follow one another with growing time scale, from the photon to the lattice and finally to heat conduction."
     },
     "k05.q04": {
-      "frage": "Why do the electrons become much hotter than the lattice in a UKP pulse?",
+      "frage": "Why do the electrons become much hotter than the lattice in a USP pulse?",
       "optionen": [
         "Because the electrons are heavier",
         "Because their heat capacity is small and the coupling to the lattice is slow compared with the pulse",
@@ -99,7 +98,7 @@
     },
     "k05.l03.b01": {
       "inhalt": [
-        "The **two-temperature model** ([[ttm]], Anisimov 1974) describes this situation with two coupled energy balances: electrons are heated by the laser and release energy to the lattice via the coupling constant $G$."
+        "The **two-temperature model** ([[ttm]], Anisimov et al. 1974) describes this situation with two coupled energy balances: electrons are heated by the laser and release energy to the lattice via the coupling constant $G$."
       ]
     },
     "k05.l03.b02": {
@@ -147,16 +146,16 @@
     },
     "k05.l04.b01": {
       "inhalt": [
-        "UKP ablation is often called “cold”. More precisely: **colder than with ns pulses**, not temperature-free. Even with femtosecond pulses the energy ends up as heat in the lattice, only with much less time for heat to flow away. The heat-affected zone is therefore small, but not zero.",
+        "USP ablation is often called “cold”. More precisely: **colder than with ns pulses**, not temperature-free. Even with femtosecond pulses the energy ends up as heat in the lattice, only with much less time for heat to flow away. The heat-affected zone is therefore small, but not zero.",
         "When heat becomes important again:"
       ]
     },
     "k05.l04.b02": {
       "inhalt": [
-        "- **High fluence:** Too much energy above the threshold remains as residual heat in the material.",
-        "- **High repetition rate:** If the pulse spacing is shorter than the cooling time, the heat **accumulates** (heat accumulation, chapter 7).",
-        "- **Longer pulses (ps):** More time to flow away, other mechanisms become possible.",
-        "- **Material:** Good and poor heat conductors behave very differently."
+        "- **High fluence:** even with ultrashort pulses part of the pulse energy stays in the material as residual heat. The more energy, the more remains.",
+        "- **High repetition rate:** if the time between two pulses is shorter than the cooling time, heat builds up (**[[waermeakkumulation|heat accumulation]]**, chapter 7).",
+        "- **Longer pulses (ps):** if the pulse lasts as long as the transfer to the lattice, heat already flows away during the pulse.",
+        "- **Material:** how fast the heat disappears is set by the thermal conductivity. Glass and polymers cool slowly, metals quickly."
       ]
     },
     "k05.l04.b03": {
@@ -191,8 +190,8 @@
       "erklaerung": "Heat accumulation and residual heat increase the thermal load; shorter pulses reduce the diffusion."
     },
     "k05.c04": {
-      "vorne": "When does heat accumulate in UKP processes?",
-      "hinten": "When the pulse spacing is shorter than the time the heat needs to flow away (high repetition rate, high overlap)."
+      "vorne": "When does heat accumulate in USP processes?",
+      "hinten": "When the time between two pulses is shorter than the time the heat needs to flow away: high repetition rate, high overlap, poor heat conductors."
     },
     "k05.l05.b01": {
       "inhalt": "In all tasks the thermal diffusivity $D$ is **chosen freely**, not a material value. Convert $D$ to $\\mathrm{m^2/s}$: $1\\,\\mathrm{cm^2/s}=10^{-4}\\,\\mathrm{m^2/s}$."
@@ -257,6 +256,17 @@
     "k05.c05": {
       "vorne": "How do you reliably calculate the heat diffusion length?",
       "hinten": "$D$ in m²/s (1 cm²/s $=10^{-4}$ m²/s), $\\tau$ in s, then $L_\\mathrm{th}=\\sqrt{D\\tau}$; give the result in nm ($\\times10^{9}$)."
+    },
+    "k05.l03.fig1": {
+      "unterschrift": "The model as a picture with water: level = temperature, width = heat capacity, amount of water = energy.",
+      "schritte": [
+        "**During the pulse:** the energy ends up with the electrons. Their tank is narrow (small heat capacity $C_\\mathrm{e}$), so the level shoots up.",
+        "**Coupling:** through the valve $G$ energy flows into the lattice, and the larger the temperature difference, the faster it flows.",
+        "**Balance:** both have the same temperature. Because the lattice can take up much more energy, it lies far below the electron peak."
+      ]
+    },
+    "k05.l04.fig1": {
+      "unterschrift": "Where the pulse energy goes. Only the lowest stream stays in the workpiece as residual heat, and every further pulse adds more."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "titel": "Packaging architectures: from wire bond to chiplet",
-  "einleitung": "From the classical leadframe to the chip stack: here you get to know the most important package types, why the interconnect pitches keep getting finer and where glass, polymers and laser processes come in. Pitch values come from trade press and overview literature and are marked as unchecked; the calculations use freely chosen numbers.",
+  "einleitung": "From the classical leadframe to the chip stack: here you get to know the most important package types, why the interconnect pitches keep getting finer and where glass, polymers and laser processes come in. Pitch values come from trade press and overview literature; the calculations use freely chosen numbers.",
   "ziele": [
     "Compare wire bonding and flip chip and explain the role of the underfill",
     "Distinguish leadframe, substrate and wafer-level packages",
@@ -79,8 +79,39 @@
       ]
     },
     "k16.l02.b02": {
-      "alt": "Cross-section of a flip-chip BGA: chip with bumps and underfill on a substrate made of core and build-up layers with microvias, below it solder balls on the circuit board.",
-      "unterschrift": "Schematic, not to scale. The pitches get coarser from top to bottom: bumps, microvias, solder balls."
+      "unterschrift": "Schematic, not to scale.",
+      "teile": [
+        {
+          "id": "chip",
+          "titel": "Chip",
+          "text": "Flip chip: the active side with the lines faces down."
+        },
+        {
+          "id": "bumps",
+          "titel": "Bumps and underfill",
+          "text": "Solder bumps connect chip and substrate. Filled epoxy in between spreads the stress over the whole area."
+        },
+        {
+          "id": "aufbau",
+          "titel": "Build-up layers",
+          "text": "Dielectric with fine copper lines. Microvias connect the layers, drilled with the laser."
+        },
+        {
+          "id": "kern",
+          "titel": "Core",
+          "text": "Glass-fibre-reinforced epoxy, in new concepts also glass. It makes the substrate stiff."
+        },
+        {
+          "id": "kugeln",
+          "titel": "Solder balls",
+          "text": "The ball grid array: contacts to the circuit board at the coarsest pitch."
+        },
+        {
+          "id": "board",
+          "titel": "Circuit board",
+          "text": "Connects the component to the rest of the electronics."
+        }
+      ]
     },
     "k16.q05": {
       "frage": "What characterizes a ball grid array (BGA)?",
@@ -272,6 +303,18 @@
     "k16.c05": {
       "vorne": "Halve the pitch: what happens to the interconnect density?",
       "hinten": "It quadruples, $n=1/p^2$."
+    },
+    "k16.l01.fig1": {
+      "unterschrift": "With wire bonding the perimeter of the chip counts, with flip chip its entire area."
+    },
+    "k16.l03.fig1": {
+      "unterschrift": "Fan-in: everything below the chip area. Fan-out: mould compound enlarges the area, and the redistribution layer (RDL) leads more contacts outwards."
+    },
+    "k16.l04.fig1": {
+      "unterschrift": "From one large chip to several small ones: side by side on an interposer (2.5D) or stacked (3D)."
+    },
+    "k16.l04.b03": {
+      "titel": "Why many small dies instead of one large one?"
     }
   }
 }

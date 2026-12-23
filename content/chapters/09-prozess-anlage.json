@@ -32,7 +32,7 @@
           "latex": "\\begin{gathered}\\Delta x=\\frac{v}{f},\\\\ O=1-\\frac{\\Delta x}{2w_0},\\\\ N_\\mathrm{Spur}\\approx\\frac{2w_0}{\\Delta x}\\end{gathered}",
           "titel": "Pulsabstand, Überlapp, Pulszahl",
           "sammlung": "Prozess",
-          "erklaerung": "Pulsabstand $\\Delta x$, linearer Überlapp $O$ (zwischen 0 und 1) und mittlere Pulszahl pro Stelle bei der Spurbreite $2w_0$. Beziehe dich auf den Spotdurchmesser bei $1/e^2$; der abgetragene Durchmesser ist kleiner.",
+          "erklaerung": "Pulsabstand $\\Delta x$, linearer Überlapp $O$ (zwischen 0 und 1) und mittlere Pulszahl pro Stelle bei der Spurbreite $2w_0$. Beziehe dich auf den Spotdurchmesser bei $1/e^2$. Der Krater kann schmaler oder breiter sein (K07).",
           "verifiziert": true,
           "quelle": "Herleitung (Geometrie)"
         },
@@ -122,11 +122,8 @@
         {
           "id": "k09.l02.fig1",
           "typ": "bild",
-          "src": "assets/figures/scanraster.svg",
-          "src_en": "assets/figures/scanraster.en.svg",
-          "alt": "Zwei Scanspuren aus überlappenden Kreisen: Abstand der Pulse entlang der Spur d gleich v durch f, Abstand der Spuren h, Spotdurchmesser 2 w0",
-          "unterschrift": "Pulsabstand $\\Delta x=v/f$ entlang der Spur und Hatch $h$ zwischen den Spuren, jeweils verglichen mit dem Spotdurchmesser $2w_0$.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "scanraster",
+          "unterschrift": "Pulsabstand $\\Delta x=v/f$ entlang der Spur und Hatch $h$ zwischen den Spuren, jeweils verglichen mit dem Spotdurchmesser $2w_0$."
         },
         {
           "id": "k09.l02.b02",
@@ -135,7 +132,7 @@
           "titel": "Flächenabtrag: Pulszahl, Dosis, Flächenrate",
           "sammlung": "Prozess",
           "einheit": "J/cm^2",
-          "erklaerung": "Mittlere Pulszahl pro Flächenpunkt, **kumulierte Fluenz** (Dosis) $\\Phi$ und Flächenrate $\\dot A$. $\\Phi=P_\\mathrm{avg}/(v\\,h)$ ist dasselbe, aus der mittleren Leistung berechnet.",
+          "erklaerung": "Mittlere Pulszahl pro Flächenpunkt, **kumulierte Fluenz** (Dosis) $\\Phi$ und Flächenrate $\\dot A$. $\\Phi=P_\\mathrm{avg}/(v\\,h)$ ist dasselbe, aus der mittleren Leistung berechnet. Mit der Mittelfluenz gilt einfach $\\Phi=N_\\mathrm{Fl}\\cdot F$.",
           "verifiziert": true,
           "quelle": "Herleitung (Energie pro Fläche)"
         },
@@ -155,7 +152,7 @@
         {
           "id": "k09.l02.b04",
           "typ": "merke",
-          "inhalt": "Die kumulierte Fluenz $\\Phi$ ist **keine** Prozessfluenz im Sinne der Schwelle. Abgetragen wird pro Puls mit der Spitzenfluenz $F_0$. $\\Phi$ sagt nur, wie viel Energie insgesamt pro Fläche eingeht, und ist ein guter Vergleichswert für Wärmeeintrag.",
+          "inhalt": "Die kumulierte Fluenz $\\Phi$ ist **keine** Prozessfluenz im Sinne der Schwelle. Ob und wie tief ein Puls abträgt, entscheidet seine eigene Mittelfluenz $F$. $\\Phi$ sagt nur, wie viel Energie insgesamt pro Fläche eingeht, und ist ein guter Vergleichswert für den Wärmeeintrag.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -197,17 +194,23 @@
     {
       "id": "k09.l03",
       "titel": "Scanner, f-Theta und Fokuslage",
-      "minuten": 9,
+      "minuten": 11,
       "blocks": [
         {
           "id": "k09.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Schnelles Bewegen des Fokus übernimmt meist ein **Galvanometer-Scanner**: zwei Spiegel lenken den Strahl, eine **f-Theta-Linse** fokussiert ihn so, dass der Fokus auf einer Ebene wandert und die Position proportional zum Ablenkwinkel ist: $x=f\\cdot\\theta$. Das erlaubt Geschwindigkeiten im m/s-Bereich.",
-            "Die Brennweite bestimmt zugleich Fokusgröße ($w_0\\propto f$) und Arbeitsfeld. Eine längere Brennweite ergibt ein größeres Feld, aber größeren Fokus. Der Kompromiss ist ein zentrales Auslegungsthema."
+            "Schnelles Bewegen des Fokus übernimmt meist ein **Galvanometer-Scanner**: Zwei drehbare Spiegel lenken den Strahl in x und y ab. Die [[f-theta|F-Theta-Linse]] dahinter sorgt für zwei Dinge: Der Fokus bleibt auf einer **Ebene**, und seine Position wächst **proportional** zum Ablenkwinkel, $x=f\\cdot\\theta$. Das erlaubt Geschwindigkeiten im m/s-Bereich.",
+            "Die Brennweite bestimmt zugleich Fokusgröße ($w_0\\propto f$) und Arbeitsfeld: Eine längere Brennweite ergibt ein größeres Feld, aber auch einen größeren Fokus."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "rung2022"
+        },
+        {
+          "id": "k09.l03.fig1",
+          "typ": "bild",
+          "figur": "scanner",
+          "unterschrift": "Aus dem Ablenkwinkel wird ein Abstand auf der Probe: $x=f\\cdot\\theta$. Der Spiegel selbst dreht sich nur um $\\theta/2$, die Reflexion verdoppelt den Winkel."
         },
         {
           "id": "k09.l03.b02",
@@ -220,10 +223,15 @@
           "quelle": "Herleitung (Strahlpropagation, K02)"
         },
         {
+          "id": "k09.l03.b05",
+          "typ": "sim",
+          "modell": "scanner"
+        },
+        {
           "id": "k09.l03.b03",
           "typ": "text",
           "inhalt": [
-            "**Fokuslage:** Wegen der kleinen Rayleighlänge (Kapitel 2) ändert sich Spitzenfluenz und Abtrag schon bei kleinen Abstandsfehlern merklich. Beim Abtragen tiefer Strukturen wandert die Oberfläche aus dem Fokus. Deshalb wird die Fokuslage nachgeführt (z-Achse) oder schichtweise abgetragen und der Fokus nach jeder Schicht nachgestellt."
+            "**Fokuslage:** Wegen der kleinen Rayleighlänge (Kapitel 2) ändern sich Fluenz und Abtrag schon bei kleinen Abstandsfehlern merklich. Beim Abtragen tiefer Strukturen wandert die Oberfläche aus dem Fokus. Deshalb wird die Fokuslage nachgeführt (z-Achse) oder schichtweise abgetragen und der Fokus nach jeder Schicht nachgestellt."
           ],
           "verifiziert": true,
           "quelle": "Folgerung aus der Rayleighlänge (K02)"
@@ -287,7 +295,7 @@
             "Zwischen Laser und Werkstück liegt ein **Strahlengang** mit mehreren Aufgaben. Typische Bausteine:"
           ],
           "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k09.l04.b02",
@@ -296,27 +304,70 @@
             "- **Abschwächer** (z. B. Lambda-Halbe-Platte mit Polarisator): stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern.",
             "- **Strahlaufweiter** (Teleskop): vergrößert den Strahlradius vor der Fokussierung und legt damit $w_\\mathrm{in}$ und den Fokus fest.",
             "- **Pulspicker oder akustooptischer Modulator:** wählt einzelne Pulse oder Bursts aus (Repetitionsrate, Pulse on Demand).",
-            "- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (Kapitel 4). Beschichtungen müssen für die Spitzenintensität ausgelegt sein.",
+            "- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (Kapitel 4). Ihre Beschichtungen müssen die Spitzenintensität aushalten.",
             "- **Strahlformung:** diffraktive optische Elemente, Axicon (Bessel-Strahl, Kapitel 10), räumliche Lichtmodulatoren (SLM) für Top-Hat- oder Mehrfachstrahlen."
           ],
           "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k09.l04.fig1",
+          "typ": "bild",
+          "figur": "strahlengang",
+          "unterschrift": "Typische Reihenfolge, vereinfacht. Umlenkspiegel, Shutter und Pulspicker sind weggelassen.",
+          "teile": [
+            {
+              "id": "laser",
+              "titel": "Laser",
+              "text": "Gibt Wellenlänge, Pulsdauer, Repetitionsrate und die größte Pulsenergie vor."
+            },
+            {
+              "id": "abschwaecher",
+              "titel": "Abschwächer",
+              "text": "λ/2-Platte und Polarisator. Stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern. Der Rest geht in eine Strahlfalle."
+            },
+            {
+              "id": "aufweiter",
+              "titel": "Aufweiter",
+              "text": "Teleskop aus zwei Linsen. Ein größerer Strahl auf der Fokussierlinse ergibt einen kleineren Fokus."
+            },
+            {
+              "id": "formung",
+              "titel": "Strahlformer",
+              "text": "Macht aus dem Gauß-Profil zum Beispiel ein Top-Hat oder teilt den Strahl in mehrere."
+            },
+            {
+              "id": "scanner",
+              "titel": "Scanner",
+              "text": "Zwei drehbare Spiegel führen den Strahl über die Probe. Geschwindigkeit durch Rate ergibt den Pulsabstand."
+            },
+            {
+              "id": "linse",
+              "titel": "F-Theta-Linse",
+              "text": "Fokussiert den Strahl und hält den Fokus über das ganze Feld in einer Ebene."
+            },
+            {
+              "id": "probe",
+              "titel": "Probe",
+              "text": "Hier zählt es: Pulsenergie, Strahlradius und Fokuslage immer an dieser Stelle messen."
+            }
+          ]
         },
         {
           "id": "k09.l04.b03",
           "typ": "text",
           "inhalt": [
-            "**Pulsformung** ändert das *zeitliche* Profil: Doppel- und Mehrfachpulse oder Bursts (Kapitel 7), Chirp einstellen. Ziel ist, Energiekopplung und Abtragsmechanismus gezielt zu steuern, zum Beispiel weniger Schmelze oder höhere Abtragrate."
+            "**Zeitliche Pulsformung** ändert, wie die Energie über die Zeit ankommt: Doppelpulse, [[burst-mode|Bursts]] (Kapitel 7) oder ein eingestellter Chirp. So steuerst du, wie die Energie einkoppelt. Beispiel: Beim Bohren von Microvias in ABF verringerten Bursts aus zwei Pulsen den Taper und die Bohrzeit (Franz et al. 2023)."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "franz2023"
         },
         {
           "id": "k09.l04.b04",
           "typ": "merke",
           "inhalt": "Jede Komponente im Strahlengang kann Fluenz, Pulsdauer und Fokus verändern. Wenn ein Ergebnis nicht reproduzierbar ist, prüfe zuerst **Pulsenergie am Werkstück** (nicht am Laser!), Strahlprofil und Fokuslage.",
           "verifiziert": true,
-          "quelle": "Praxisregel aus den Größen F₀ ∝ E/w²"
+          "quelle": "Praxisregel aus F ∝ E/w²"
         },
         {
           "id": "k09.q08",
@@ -362,8 +413,8 @@
           "typ": "karte",
           "vorne": "Wie stellt man die Pulsenergie stufenlos ein?",
           "hinten": "Mit einem Abschwächer aus drehbarer Lambda-Halbe-Platte und Polarisator.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "rung2022"
         }
       ]
     },
@@ -383,38 +434,52 @@
           "id": "k09.l05.b02",
           "typ": "text",
           "inhalt": [
-            "**Faktoren (Einstellgrößen):** Pulsenergie $E_\\mathrm{p}$ oder Spitzenfluenz $F_0$ (besser: $F_0/F_\\mathrm{th}$), Pulsüberlapp $O$ bzw. $\\Delta x$, Hatch $h$, Rate $f$, Fokuslage $z$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter.",
+            "**Faktoren (Einstellgrößen):** Pulsenergie $E_\\mathrm{p}$ oder Mittelfluenz $F$ (besser: $F/F_\\mathrm{th}$), Pulsüberlapp $O$ bzw. $\\Delta x$, Hatch $h$, Rate $f$, Fokuslage $z$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter.",
             "**Antworten:** Abtragtiefe, Abtragrate (mm³/min), Rauheit $Sa$ (ISO 25178), Wärmeeinflusszone, Rissdichte (bei Keramik und Glas), Kantenqualität, Prozesszeit."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         },
         {
           "id": "k09.l05.b03",
           "typ": "formel",
-          "latex": "\\dot V=f\\cdot V_\\mathrm{p}\\approx f\\cdot\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\,\\ln^2\\frac{F_0}{F_\\mathrm{th}}",
+          "latex": "\\dot V=f\\cdot V_\\mathrm{p}\\approx f\\cdot\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\,\\ln^2\\frac{F}{F_\\mathrm{th}}",
           "titel": "Abtragrate (Modell)",
           "sammlung": "Prozess",
           "erklaerung": "Modell der Abtragrate aus dem logarithmischen Abtraggesetz (Kapitel 7), ideal und ohne Überlapp-Effekte. $V_\\mathrm{p}$ ist das Volumen pro Puls.",
           "verifiziert": true,
-          "quelle": "Herleitung aus dem log. Abtraggesetz (K07)"
+          "quelle": "Herleitung aus dem log. Abtraggesetz (K07)",
+          "fluenz": "mittel"
         },
         {
           "id": "k09.l05.b04",
           "typ": "text",
           "inhalt": [
-            "Plan-Skizze für den Einstieg: Ein **Faktorstufenplan** ($2^k$) mit den Faktoren $F_0/F_\\mathrm{th}$, $O$ und $h/(2w_0)$ erkennt Haupteffekte und Wechselwirkungen mit wenigen Versuchen. Ein zusammengesetzter Plan (CCD) oder Box-Behnken ergänzt später quadratische Terme, wie sie wegen des Logarithmus und der Optimumsstelle bei $F_\\mathrm{opt}$ zu erwarten sind.",
+            "Plan-Skizze für den Einstieg: Ein **Faktorstufenplan** ($2^k$) mit den Faktoren $F/F_\\mathrm{th}$, $O$ und $h/(2w_0)$ erkennt Haupteffekte und Wechselwirkungen mit wenigen Versuchen. Ein zusammengesetzter Plan (CCD) oder Box-Behnken ergänzt später quadratische Terme, wie sie wegen des Logarithmus und der Optimumsstelle bei $F_\\mathrm{opt}$ zu erwarten sind.",
             "Wie bei deinen Gitterstrukturen zahlt sich Wiederholung aus: **Mehrfachmessung** je Parametersatz (Streuung), Randomisierung der Reihenfolge (Drift des Lasers) und ein Mittelpunktsversuch zur Kontrolle von Krümmung und Reproduzierbarkeit."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage",
+          "fluenz": "mittel"
+        },
+        {
+          "id": "k09.l05.fig1",
+          "typ": "bild",
+          "figur": "versuchsplan",
+          "unterschrift": "Ein Würfel, drei Faktoren: Jede Achse ist eine Einstellgröße, jeder Punkt ein Versuch.",
+          "schritte": [
+            "**Ecken ($2^3=8$ Versuche):** Jeder Faktor hat zwei Stufen. Das zeigt Haupteffekte und Wechselwirkungen.",
+            "**Mittelpunkt:** Mehrmals wiederholt zeigt er die Streuung und ob der Verlauf zwischen den Stufen gekrümmt ist.",
+            "**Sternpunkte:** Sechs weitere Einstellungen machen daraus einen zusammengesetzten Plan (CCD). Jetzt lassen sich quadratische Terme und ein Optimum berechnen."
+          ]
         },
         {
           "id": "k09.l05.b05",
           "typ": "merke",
-          "inhalt": "Wähle Faktoren so, dass sie **entkoppelt** sind: Fluenzverhältnis $F_0/F_\\mathrm{th}$, Überlapp $O$, Hatchüberlapp. Wenn du stattdessen $v$, $f$ und $E_\\mathrm{p}$ variierst, verändern sich mehrere physikalische Größen gleichzeitig, und die Effekte lassen sich nicht trennen.",
+          "inhalt": "Wähle Faktoren so, dass sie **entkoppelt** sind: Fluenzverhältnis $F/F_\\mathrm{th}$, Überlapp $O$, Hatchüberlapp. Wenn du stattdessen $v$, $f$ und $E_\\mathrm{p}$ variierst, verändern sich mehrere physikalische Größen gleichzeitig, und die Effekte lassen sich nicht trennen.",
           "verifiziert": true,
-          "quelle": "Folgerung aus Δx = v/f und F₀ ∝ E_p"
+          "quelle": "Folgerung aus Δx = v/f und F ∝ E_p",
+          "fluenz": "mittel"
         },
         {
           "id": "k09.q10",
@@ -428,7 +493,8 @@
             "Weil sie keinen Einfluss haben"
           ],
           "richtig": 1,
-          "erklaerung": "Besser sind entkoppelte Größen: $F_0/F_\\mathrm{th}$ (Energie), $O$ (Überlapp), Hatch."
+          "erklaerung": "Besser sind entkoppelte Größen: $F/F_\\mathrm{th}$ (Energie), $O$ (Überlapp), Hatch.",
+          "fluenz": "mittel"
         },
         {
           "id": "k09.q11",
@@ -459,9 +525,10 @@
           "id": "k09.c05",
           "typ": "karte",
           "vorne": "Welche DoE-Faktoren sind bei UKP physikalisch sinnvoll?",
-          "hinten": "Dimensionslose Kenngrößen: $F_0/F_\\mathrm{th}$, Überlapp $O$, Hatch relativ zu $2w_0$, Fokuslage relativ zu $z_\\mathrm{R}$.",
+          "hinten": "Dimensionslose Kenngrößen: $F/F_\\mathrm{th}$, Überlapp $O$, Hatch relativ zu $2w_0$, Fokuslage relativ zu $z_\\mathrm{R}$.",
           "verifiziert": true,
-          "quelle": "Folgerung aus den Kapiteln K02, K07, K09"
+          "quelle": "Folgerung aus den Kapiteln K02, K07, K09",
+          "fluenz": "mittel"
         }
       ]
     },

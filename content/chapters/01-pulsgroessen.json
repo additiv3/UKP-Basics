@@ -5,7 +5,7 @@
   "ziele": [
     "Pulsdauern von ns bis fs einordnen und in Längen umrechnen",
     "Pulsenergie, mittlere Leistung und Spitzenleistung sicher berechnen",
-    "Fluenz und Intensität eines Gauß-Strahls bestimmen ($F_0=2E_\\mathrm{p}/\\pi w_0^2$)",
+    "Mittelfluenz und Intensität eines Gauß-Strahls bestimmen ($F=E_\\mathrm{p}/(\\pi w_0^2)$) und Literaturwerte richtig umrechnen",
     "Photonenenergie aus der Wellenlänge bestimmen und verstehen, warum sie später wichtig wird"
   ],
   "weiterlesen": [
@@ -33,11 +33,8 @@
         {
           "id": "k01.l01.b02",
           "typ": "bild",
-          "src": "assets/figures/zeitleiter.svg",
-          "src_en": "assets/figures/zeitleiter.en.svg",
-          "alt": "Zeitleiter von Femtosekunden bis Millisekunden mit der Strecke, die Licht in dieser Zeit zurücklegt",
-          "unterschrift": "Zeitleiter: Jede Stufe ist ein Faktor $10^3$. Rechts steht jeweils der Lichtweg im Vakuum.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "zeitleiter",
+          "unterschrift": "Zeitleiter: Jede Stufe ist ein Faktor $10^3$. Rechts steht jeweils der Lichtweg im Vakuum."
         },
         {
           "id": "k01.l01.b03",
@@ -106,9 +103,9 @@
           "id": "k01.c02",
           "typ": "karte",
           "vorne": "Welche Pulsdauern nennt man ultrakurz?",
-          "hinten": "Pikosekunden bis Femtosekunden (ps, fs).",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "hinten": "Femtosekunden bis zu einigen Pikosekunden (fs bis ps).",
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         }
       ]
     },
@@ -146,11 +143,8 @@
         {
           "id": "k01.l02.b04",
           "typ": "bild",
-          "src": "assets/figures/pulszug.svg",
-          "src_en": "assets/figures/pulszug.en.svg",
-          "alt": "Pulszug: schmale hohe Pulse im Abstand 1/f, darunter die niedrige mittlere Leistung als gestrichelte Linie",
-          "unterschrift": "Pulszug (nicht maßstäblich). Die gleiche Energie pro Sekunde ist in schmale, sehr hohe Spitzen gepackt.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "pulszug",
+          "unterschrift": "Die Energie einer ganzen Periode steckt in einer schmalen, sehr hohen Spitze. Beide farbigen Flächen sind gleich groß."
         },
         {
           "id": "k01.l02.b05",
@@ -264,7 +258,7 @@
     {
       "id": "k01.l03",
       "titel": "Fluenz und Intensität",
-      "minuten": 14,
+      "minuten": 18,
       "blocks": [
         {
           "id": "k01.l03.b01",
@@ -272,7 +266,8 @@
           "inhalt": [
             "Leistung und Energie allein sagen wenig, solange die Fläche fehlt, auf die sie trifft. Zwei Größen beziehen sie auf die Fläche:",
             "- Die [[fluenz]] $F=E_\\mathrm{p}/A$ in J/cm² ist die pro Fläche eingebrachte Energie. Sie entscheidet, ob [[ablationsschwelle|Abtrag]] einsetzt.\n- Die [[intensitaet]] $I$ in W/cm² ist die Leistung pro Fläche; für einen Puls gilt $I\\approx F/\\tau$. Sie entscheidet, ob nichtlineare Absorption möglich wird (Kapitel K06)."
-          ]
+          ],
+          "fluenz": "keine"
         },
         {
           "id": "k01.l03.b02",
@@ -283,39 +278,65 @@
           ]
         },
         {
-          "id": "k01.l03.b03",
-          "typ": "bild",
-          "src": "assets/figures/gauss-profil.svg",
-          "src_en": "assets/figures/gauss-profil.en.svg",
-          "alt": "Gaußsches Fluenzprofil über dem Radius mit Spitzenfluenz F0, Strahlradius w0 beim Wert 1/e² und einer eingezeichneten Beispielschwelle",
-          "unterschrift": "Fluenzprofil eines Gauß-Strahls. Wo das Profil über einer (hier beispielhaft gewählten) Schwelle liegt, würde abgetragen.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
-        },
-        {
-          "id": "k01.l03.b04",
-          "typ": "formel",
-          "latex": "F_0 = \\frac{2E_\\mathrm{p}}{\\pi w_0^{2}}",
-          "einheit": "J/cm^2",
-          "erklaerung": "Spitzenfluenz in der Strahlmitte. Herleitung: Integriert man das Profil $F(r)=F_0\\,e^{-2r^2/w_0^2}$ über die Fläche, ergibt sich $E_\\mathrm{p}=F_0\\,\\pi w_0^2/2$.",
+          "id": "k01.l03.b09",
+          "typ": "text",
+          "titel": "Eine Fluenz, zwei Definitionen",
+          "inhalt": [
+            "Ein Gauß-Strahl hat keinen Rand. Welche Fläche $A$ gehört dann in $F=E_\\mathrm{p}/A$? Üblich ist der Kreis mit dem Radius $w_0$. Das Ergebnis ist die **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Du verteilst die ganze Pulsenergie gedanklich gleichmäßig auf diesen Kreis.",
+            "In Wirklichkeit ballt sich die Energie in der Mitte. Dort ist die Fluenz genau **doppelt so hoch**. Dieser Wert heißt **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$."
+          ],
           "verifiziert": true,
           "quelle": "Herleitung durch Integration des Gauß-Profils"
         },
         {
+          "id": "k01.l03.b03",
+          "typ": "bild",
+          "figur": "gauss-profil",
+          "unterschrift": "Der blaue Kasten ist die Mittelfluenz $F$. Er enthält dieselbe Energie wie der ganze Strahl, nur gleichmäßig auf den Kreis mit Radius $w_0$ verteilt. In der Mitte erreicht der Strahl das Doppelte. Abgetragen wird, wo das Profil über der lokalen Schwelle liegt."
+        },
+        {
+          "id": "k01.l03.b04",
+          "typ": "formel",
+          "latex": "F = \\frac{E_\\mathrm{p}}{\\pi w_0^{2}} = \\frac{4E_\\mathrm{p}}{\\pi d^{2}}",
+          "einheit": "J/cm^2",
+          "erklaerung": "Mittelfluenz mit dem $1/e^2$-Radius $w_0$ oder dem $1/e^2$-Durchmesser $d=2w_0$. Merkhilfe: $E_\\mathrm{p}$ in µJ durch $w_0^2$ in µm², mal 31,8, ergibt J/cm².",
+          "verifiziert": true,
+          "quelle": "Herleitung durch Integration des Gauß-Profils",
+          "titel": "Mittelfluenz"
+        },
+        {
+          "id": "k01.l03.b10",
+          "typ": "formel",
+          "latex": "\\begin{gathered}F(r)=2F\\,e^{-2r^2/w_0^2},\\qquad F_0=2F,\\\\ I_0\\approx\\frac{2F}{\\tau}\\end{gathered}",
+          "titel": "Werte in der Strahlmitte",
+          "erklaerung": "Lokale Fluenz im Abstand $r$ von der Achse, Spitzenfluenz $F_0$ und Spitzenintensität $I_0$. Die 2 folgt aus der Integration: $E_\\mathrm{p}=\\int 2F\\,e^{-2r^2/w_0^2}\\,2\\pi r\\,\\mathrm{d}r=F\\,\\pi w_0^2$. Für einen Gauß-Puls ist $I_0$ genau $0{,}94\\cdot2F/\\tau$.",
+          "verifiziert": true,
+          "quelle": "Herleitung durch Integration des Gauß-Profils"
+        },
+        {
+          "id": "k01.l03.b11",
+          "typ": "sim",
+          "modell": "fluenz"
+        },
+        {
           "id": "k01.l03.b05",
           "typ": "merke",
-          "inhalt": "Die Spitzenfluenz ist doppelt so hoch wie die mittlere Fluenz $E_\\mathrm{p}/(\\pi w_0^2)$ über die Kreisfläche mit Radius $w_0$. Wer mit der mittleren Fluenz rechnet, unterschätzt den Spitzenwert um den Faktor 2."
+          "inhalt": "**$F$ ist in dieser App immer die Mittelfluenz**, auch in jeder Schwelle $F_\\mathrm{th}$. So rechnen auch die Veröffentlichungen der AG alp (z. B. Franz et al. 2022). Viele andere Arbeiten geben die Spitzenfluenz $F_0=2F$ an. Ein Zahlenwert in J/cm² ohne Definition ist deshalb um den Faktor 2 unsicher.",
+          "verifiziert": true,
+          "quelle": "franz2022"
         },
         {
           "id": "k01.l03.b06",
           "typ": "beispiel",
           "titel": "Rechenbeispiel",
-          "aufgabe": "Ein Puls mit $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $\\tau=300\\,\\mathrm{fs}$ wird auf einen Fleck mit $w_0=15\\,\\mu\\mathrm{m}$ fokussiert. Bestimme Spitzenfluenz und Spitzenintensität.",
+          "aufgabe": "Ein Puls mit $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $\\tau=300\\,\\mathrm{fs}$ wird auf einen Fleck mit $w_0=15\\,\\mu\\mathrm{m}$ fokussiert. Bestimme Mittelfluenz und Spitzenintensität.",
           "schritte": [
             "Fläche: $\\pi w_0^2=\\pi\\,(15\\cdot10^{-4}\\,\\mathrm{cm})^2\\approx 7{,}07\\cdot10^{-6}\\,\\mathrm{cm^2}$",
-            "Spitzenfluenz: $F_0=2\\cdot 10\\cdot10^{-6}\\,\\mathrm{J}/7{,}07\\cdot10^{-6}\\,\\mathrm{cm^2}\\approx 2{,}83\\,\\mathrm{J/cm^2}$",
-            "Spitzenintensität: $I_0\\approx F_0/\\tau=2{,}83\\,\\mathrm{J/cm^2}/(3\\cdot10^{-13}\\,\\mathrm{s})\\approx 9{,}4\\cdot10^{12}\\,\\mathrm{W/cm^2}$"
+            "Mittelfluenz: $F=10\\cdot10^{-6}\\,\\mathrm{J}/7{,}07\\cdot10^{-6}\\,\\mathrm{cm^2}\\approx 1{,}41\\,\\mathrm{J/cm^2}$",
+            "In der Strahlmitte liegt das Doppelte an: $2F\\approx2{,}83\\,\\mathrm{J/cm^2}$",
+            "Spitzenintensität: $I_0\\approx 2F/\\tau=2{,}83\\,\\mathrm{J/cm^2}/(3\\cdot10^{-13}\\,\\mathrm{s})\\approx 9{,}4\\cdot10^{12}\\,\\mathrm{W/cm^2}$"
           ],
-          "ergebnis": "$F_0\\approx 2{,}8\\,\\mathrm{J/cm^2}$ und $I_0\\approx 9\\cdot10^{12}\\,\\mathrm{W/cm^2}$.",
+          "ergebnis": "$F\\approx 1{,}4\\,\\mathrm{J/cm^2}$ (Mittelfluenz) und $I_0\\approx 9\\cdot10^{12}\\,\\mathrm{W/cm^2}$.",
           "verifiziert": true,
           "quelle": "Rechnung aus den Definitionen"
         },
@@ -326,27 +347,51 @@
           "titel": "Probiere es selbst: Fluenz und Intensität"
         },
         {
+          "id": "k01.l03.b12",
+          "typ": "text",
+          "titel": "Literaturwerte umrechnen",
+          "inhalt": [
+            "Bevor du einen Literaturwert mit deinem vergleichst, suche im Methodenteil die Definition:",
+            "- **Mit der 2 im Zähler,** $2E_\\mathrm{p}/(\\pi w_0^2)$ (*peak fluence*): Spitzenfluenz. Durch 2 teilen.\n- **Ohne die 2,** $E_\\mathrm{p}/(\\pi w_0^2)$ (*average* oder *mean fluence*): Mittelfluenz. Direkt übernehmen.\n- **Mit Durchmesser,** $4E_\\mathrm{p}/(\\pi d^2)$ mit $d=2w_0$: ebenfalls die Mittelfluenz.\n- **Keine Angabe:** aus Pulsenergie und Strahlradius selbst nachrechnen. Geht das nicht, ist der Wert nur bis auf den Faktor 2 brauchbar.",
+            "Das Verhältnis $F/F_\\mathrm{th}$ ist in beiden Definitionen gleich, solange oben und unten dieselbe steht."
+          ],
+          "verifiziert": true,
+          "quelle": "Herleitung"
+        },
+        {
           "id": "k01.l03.b08",
           "typ": "text",
-          "inhalt": "Orientierung zur Größenordnung: Für Quarzglas werden mit Pulsen unter einer Pikosekunde Schwellfluenzen von einigen J/cm² berichtet. Mit $I\\approx F/\\tau$ sind das bei einigen hundert Femtosekunden rund $10^{13}\\,\\mathrm{W/cm^2}$. Erst mit extrem kurzen Pulsen unter 10 fs werden knapp unter der Zerstörschwelle mehr als $10^{14}\\,\\mathrm{W/cm^2}$ erreicht (Lenzner et al. 1998). Die mehr als $10^{15}\\,\\mathrm{W/cm^2}$ aus den Projektnotizen sind für die Materialbearbeitung also zu hoch gegriffen. Wie weit die Rechnung oben davon entfernt ist, zeigt dir der Rechner.",
-          "verifiziert": false,
-          "quelle": "lenzner1998"
+          "inhalt": "Für Quarzglas nennen neuere Arbeiten mit Pulsen von 160 bis 260 fs (515 und 1030 nm) Einzelpulsschwellen von 2,4 bis 4,5 J/cm² **als Spitzenfluenz** (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026). Als **Mittelfluenz** sind das 1,2 bis 2,3 J/cm². Die Spitzenintensität liegt dabei bei rund 1 bis $2\\cdot10^{13}\\,\\mathrm{W/cm^2}$. Mehr als $10^{14}\\,\\mathrm{W/cm^2}$ knapp unter der Zerstörschwelle erreichen erst Pulse unter 10 fs (Lenzner et al. 1998).",
+          "verifiziert": true,
+          "quelle": "garcialechuga2026",
+          "titel": "Zum Einordnen"
         },
         {
           "id": "k01.q08",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Ein Puls mit $E_\\mathrm{p}=5\\,\\mu\\mathrm{J}$ trifft einen Gauß-Fleck mit $w_0=10\\,\\mu\\mathrm{m}$. Wie hoch ist die Spitzenfluenz in J/cm²?",
-          "antwort": 3.18,
+          "frage": "Ein Puls mit $E_\\mathrm{p}=5\\,\\mu\\mathrm{J}$ trifft einen Gauß-Fleck mit $w_0=10\\,\\mu\\mathrm{m}$. Wie hoch ist die Mittelfluenz in J/cm²?",
+          "antwort": 1.59,
           "einheit": "J/cm²",
           "toleranz": 0.03,
-          "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2\\cdot5\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2)\\approx 3{,}18\\,\\mathrm{J/cm^2}$."
+          "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)=5\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2)\\approx 1{,}59\\,\\mathrm{J/cm^2}$. Wer 3,18 herausbekommt, hat die Spitzenfluenz berechnet."
+        },
+        {
+          "id": "k01.q22",
+          "typ": "quiz",
+          "art": "zahl",
+          "antwort": 1.55,
+          "einheit": "J/cm²",
+          "toleranz": 0.02,
+          "frage": "Ein Paper nennt für Quarzglas bei 1030 nm eine Schwelle von $3{,}1\\,\\mathrm{J/cm^2}$ und definiert $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$. Welche Mittelfluenz ist das? Antwort in J/cm².",
+          "erklaerung": "Die 2 im Zähler verrät die Spitzenfluenz. $F=F_0/2=1{,}55\\,\\mathrm{J/cm^2}$. Das Beispiel stammt aus García-Lechuga et al. (2026).",
+          "tipp": "Steht die 2 im Zähler, ist es der Wert in der Strahlmitte."
         },
         {
           "id": "k01.q09",
           "typ": "quiz",
           "art": "multiple-choice",
-          "frage": "Du verdoppelst bei gleicher Pulsenergie den Strahlradius. Wie ändert sich die Spitzenfluenz?",
+          "frage": "Du verdoppelst bei gleicher Pulsenergie den Strahlradius. Wie ändert sich die Fluenz?",
           "optionen": [
             "Sie sinkt auf ein Viertel.",
             "Sie sinkt auf die Hälfte.",
@@ -354,7 +399,7 @@
             "Sie verdoppelt sich."
           ],
           "richtig": 0,
-          "erklaerung": "$F_0\\propto 1/w_0^2$. Doppelter Radius heißt vierfache Fläche, also ein Viertel der Fluenz."
+          "erklaerung": "$F\\propto 1/w_0^2$. Doppelter Radius heißt vierfache Fläche, also ein Viertel der Fluenz. Das gilt für die Mittelfluenz genauso wie für den Wert in der Strahlmitte."
         },
         {
           "id": "k01.q10",
@@ -363,7 +408,7 @@
           "frage": "Welche Aussagen zum Gauß-Strahl stimmen?",
           "optionen": [
             "$w_0$ ist der Radius, bei dem die Intensität auf $1/e^2$ des Maximums gefallen ist.",
-            "Die Spitzenfluenz ist doppelt so groß wie $E_\\mathrm{p}/(\\pi w_0^2)$.",
+            "In der Strahlmitte ist die Fluenz doppelt so hoch wie die Mittelfluenz $E_\\mathrm{p}/(\\pi w_0^2)$.",
             "Die Fluenz ist über den gesamten Fleck konstant.",
             "Am Radius $w_0$ beträgt die Intensität noch 50 % des Maximums."
           ],
@@ -372,6 +417,20 @@
             1
           ],
           "erklaerung": "Der Gauß-Strahl hat kein konstantes Profil. Bei $r=w_0$ ist die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ gefallen, nicht auf 50 %."
+        },
+        {
+          "id": "k01.q23",
+          "typ": "quiz",
+          "art": "multiple-choice",
+          "frage": "Zwei Arbeiten nennen für dasselbe Glas bei ähnlicher Pulsdauer Schwellen von 2,0 und 4,0 J/cm². Was prüfst du zuerst?",
+          "optionen": [
+            "Welche Fluenzdefinition beide benutzen",
+            "Welche Arbeit neuer ist",
+            "Ob sich eine Gruppe vermessen hat",
+            "Welche Repetitionsrate beide hatten"
+          ],
+          "richtig": 0,
+          "erklaerung": "Ein Abstand von genau Faktor 2 ist das typische Zeichen für Mittelfluenz gegen Spitzenfluenz. Erst wenn die Definitionen gleich sind, lohnt der Blick auf Kantenkriterium, Pulszahl und Oberfläche."
         },
         {
           "id": "k01.q11",
@@ -400,25 +459,41 @@
               "Hz (1/s)"
             ]
           ],
-          "erklaerung": "Energie pro Fläche → J/cm²; Leistung pro Fläche → W/cm²."
+          "erklaerung": "Energie pro Fläche → J/cm²; Leistung pro Fläche → W/cm².",
+          "fluenz": "keine"
         },
         {
           "id": "k01.c05",
           "typ": "karte",
-          "vorne": "Spitzenfluenz eines Gauß-Strahls aus $E_\\mathrm{p}$ und $w_0$?",
-          "hinten": "$F_0=\\dfrac{2E_\\mathrm{p}}{\\pi w_0^2}$ (doppelt so hoch wie die mittlere Fluenz über $\\pi w_0^2$)."
+          "vorne": "Mittelfluenz eines Gauß-Strahls aus $E_\\mathrm{p}$ und $w_0$?",
+          "hinten": "$F=\\dfrac{E_\\mathrm{p}}{\\pi w_0^2}$. In der Strahlmitte liegt das Doppelte an, die Spitzenfluenz $F_0=2F$."
         },
         {
           "id": "k01.c06",
           "typ": "karte",
-          "vorne": "Welche Einheiten haben Fluenz und Intensität hier im Projekt?",
-          "hinten": "Fluenz in J/cm², Intensität in W/cm²."
+          "vorne": "Welche Einheiten haben Fluenz und Intensität in der Lasertechnik üblicherweise?",
+          "hinten": "Fluenz in J/cm², Intensität in W/cm².",
+          "fluenz": "keine"
         },
         {
           "id": "k01.c07",
           "typ": "karte",
           "vorne": "Wie hängen Intensität und Fluenz bei einem Puls zusammen?",
-          "hinten": "$I\\approx F/\\tau$ (Fluenz durch Pulsdauer)."
+          "hinten": "$I\\approx F/\\tau$ (Fluenz durch Pulsdauer). Spitzenintensität in der Strahlmitte: $I_0\\approx 2F/\\tau$, weil dort die doppelte Mittelfluenz ankommt."
+        },
+        {
+          "id": "k01.c10",
+          "typ": "karte",
+          "vorne": "Erkläre Mittelfluenz und Spitzenfluenz und warum du bei Literaturwerten nach der Definition suchst.",
+          "hinten": "Die Mittelfluenz $F=E_\\mathrm{p}/(\\pi w_0^2)$ verteilt die Pulsenergie gedanklich gleichmäßig auf den Kreis mit Radius $w_0$. In der Mitte des Gauß-Strahls liegt das Doppelte an, die Spitzenfluenz $F_0=2F$. Papers benutzen beide. Ohne Umrechnung vergleichst du Werte, die um den Faktor 2 auseinanderliegen.",
+          "punkte": [
+            "Mittelfluenz: Pulsenergie gleichmäßig auf dem Kreis mit Radius $w_0$",
+            "Spitzenfluenz: Wert in der Strahlmitte, $F_0=2F$",
+            "Papers geben oft die Spitzenfluenz an, also halbieren",
+            "$F/F_\\mathrm{th}$ bleibt gleich, solange man die Definitionen nicht mischt"
+          ],
+          "verifiziert": true,
+          "quelle": "Herleitung"
         }
       ]
     },
@@ -443,6 +518,12 @@
           "quelle": "Naturkonstanten (CODATA), Herleitung"
         },
         {
+          "id": "k01.l04.fig1",
+          "typ": "bild",
+          "figur": "photonenergie",
+          "unterschrift": "Kurze Wellen tragen energiereiche Photonen. 515 und 343 nm entstehen aus 1030 nm durch Verdopplung und Verdreifachung der Frequenz."
+        },
+        {
           "id": "k01.l04.b03",
           "typ": "beispiel",
           "titel": "Rechenbeispiel",
@@ -465,9 +546,9 @@
         {
           "id": "k01.l04.b05",
           "typ": "text",
-          "inhalt": "Ein Ausblick auf Kapitel K06: Für Quarzglas werden in der Literatur Bandlücken um etwa 9 eV genannt. Bei 1030 nm (≈ 1,2 eV je Photon) wären dann mindestens 8 Photonen gleichzeitig nötig. Das ist der Grund, warum UKP-Pulse mit ihrer hohen Intensität transparente Werkstoffe überhaupt bearbeiten können. Beide Zahlen sind noch zu verifizieren.",
-          "verifiziert": false,
-          "quelle": "gängiger Literaturwert, nicht an der Primärquelle geprüft"
+          "inhalt": "Ein Ausblick auf Kapitel K06: Quarzglas hat eine Bandlücke von etwa 9 eV. Ein Photon bei 1030 nm bringt nur rund 1,2 eV mit. Es müssten also mindestens 8 Photonen gleichzeitig absorbiert werden. Dass das überhaupt vorkommt, liegt an der hohen Intensität der UKP-Pulse. Deshalb lassen sich mit ihnen auch transparente Werkstoffe bearbeiten.",
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         },
         {
           "id": "k01.q12",
@@ -525,7 +606,8 @@
             "Bei den **Rechenweg-Aufgaben** baust du zuerst die Formel aus Kacheln zusammen: antippen oder in das Feld ziehen. Danach setzt du die Zahlen ein und rechnest. Tipp: Rechne vor dem Eintippen alle Größen in SI-Einheiten (oder J/cm² bzw. cm) um, sonst rutschen Zehnerpotenzen."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "keine"
         },
         {
           "id": "k01.q15",
@@ -576,25 +658,19 @@
           "id": "k01.q17",
           "typ": "quiz",
           "art": "rechenweg",
-          "frage": "Baue die Formel für die Spitzenfluenz des Gauß-Strahls und berechne sie für $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ und $w_0=20\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
-          "vorlage": "$F_0=$ {{ [] $\\cdot$ [] // $\\pi$ $\\cdot$ [] }}",
+          "frage": "Baue die Formel für die Mittelfluenz des Gauß-Strahls und berechne sie für $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ und $w_0=20\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
+          "vorlage": "$F=$ {{ [] // $\\pi$ $\\cdot$ [] }}",
           "richtig": [
-            "$2$",
             "$E_\\mathrm{p}$",
             "$w_0^2$"
           ],
-          "erklaerung": "$F_0=\\dfrac{2E_\\mathrm{p}}{\\pi w_0^2}=\\dfrac{2\\cdot8\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(2\\cdot10^{-3}\\,\\mathrm{cm})^2}\\approx1{,}27\\,\\mathrm{J/cm^2}$. $w_0=20\\,\\mu\\mathrm{m}=2\\cdot10^{-3}$ cm.",
+          "erklaerung": "$F=\\dfrac{E_\\mathrm{p}}{\\pi w_0^2}=\\dfrac{8\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(2\\cdot10^{-3}\\,\\mathrm{cm})^2}\\approx0{,}64\\,\\mathrm{J/cm^2}$ mit $w_0=20\\,\\mu\\mathrm{m}=2\\cdot10^{-3}$ cm. Mit $2E_\\mathrm{p}$ im Zähler käme die Spitzenfluenz heraus.",
           "ablenker": [
+            "$2E_\\mathrm{p}$",
             "$w_0$",
             "$\\tau$"
           ],
-          "tausch": [
-            [
-              0,
-              1
-            ]
-          ],
-          "antwort": 1.27,
+          "antwort": 0.637,
           "einheit": "J/cm²",
           "toleranz": 0.03,
           "tipp": "Der Radius muss in cm in die Formel: 1 µm $=10^{-4}$ cm. Vergiss das Quadrat nicht: $(2\\cdot10^{-3})^2$."
@@ -603,11 +679,11 @@
           "id": "k01.q18",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Ein Puls hat die Spitzenfluenz $F_0=2\\,\\mathrm{J/cm^2}$ und dauert $\\tau=500\\,\\mathrm{fs}$. Wie hoch ist die Spitzenintensität (Näherung $F_0/\\tau$)? Antwort in $10^{12}\\,\\mathrm{W/cm^2}$.",
+          "frage": "Ein Puls hat die Mittelfluenz $F=1\\,\\mathrm{J/cm^2}$ und dauert $\\tau=500\\,\\mathrm{fs}$. Wie hoch ist die Spitzenintensität in der Strahlmitte (Näherung $2F/\\tau$)? Antwort in $10^{12}\\,\\mathrm{W/cm^2}$.",
           "antwort": 4,
           "einheit": "·10¹² W/cm²",
           "toleranz": 0.05,
-          "erklaerung": "$I_0\\approx F_0/\\tau=2\\,\\mathrm{J/cm^2}/(5\\cdot10^{-13}\\,\\mathrm{s})=4\\cdot10^{12}\\,\\mathrm{W/cm^2}$."
+          "erklaerung": "$I_0\\approx 2F/\\tau=2\\,\\mathrm{J/cm^2}/(5\\cdot10^{-13}\\,\\mathrm{s})=4\\cdot10^{12}\\,\\mathrm{W/cm^2}$. Die 2 steht für die Strahlmitte."
         },
         {
           "id": "k01.q19",
@@ -643,12 +719,12 @@
               "$E_\\mathrm{p}/\\tau$"
             ],
             [
-              "Spitzenfluenz",
-              "$2E_\\mathrm{p}/(\\pi w_0^2)$"
+              "Mittelfluenz",
+              "$E_\\mathrm{p}/(\\pi w_0^2)$"
             ],
             [
               "Spitzenintensität",
-              "$F_0/\\tau$"
+              "$2F/\\tau$"
             ],
             [
               "Photonenenergie",

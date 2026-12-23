@@ -30,7 +30,18 @@
             "**3. Die Frage nach dem Werkzeug.** Was ändert sich, wenn die Pulse nur Piko- oder Femtosekunden dauern? Genau das ist dein Thema: die Physik des [[ukp|UKP]]-Abtrags angewandt auf die Werkstoffe und Anforderungen des Packagings."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging und Lasertechnik, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k21.l01.fig1",
+          "typ": "bild",
+          "figur": "thema-drei-schritte",
+          "unterschrift": "Vereinfachter Schnitt durch ein Gehäuse mit Glaskern, nicht maßstäblich.",
+          "schritte": [
+            "**Anwendungsfeld:** Mehrere Chips sitzen auf einem gemeinsamen Träger. Kupfer verbindet sie durch Harz und Glas mit der Unterseite.",
+            "**Bedarf:** Vor dem Kupfer müssen die Löcher da sein: durch das Harz bis auf das Kupfer und durch das ganze Glas. Am Ende werden die Gehäuse getrennt.",
+            "**Werkzeug:** Der [[ukp|UKP]]-Laser trägt das Harz ab und erwärmt die Umgebung kaum. Liegt die Fluenz unter der Schwelle von Kupfer, bleibt das Kupfer stehen."
+          ]
         },
         {
           "id": "k21.l01.b02",
@@ -41,7 +52,7 @@
             "Und wo es hakt: **Durchsatz** (Industrie zählt Löcher pro Sekunde), **Wärmeakkumulation** bei hoher Repetitionsrate, **Risse** in Glas, **Delamination** im Schichtverbund und **Kosten** der Laserquellen. Genau an diesen Stellen entstehen Forschungsfragen."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging und Lasertechnik, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k21.l01.b03",
@@ -114,7 +125,7 @@
           "vorne": "Warum UKP-Laser im Packaging? Vier Gründe, vier Grenzen.",
           "hinten": "**Gründe:** wenig Wärmeeinfluss, Glas über nichtlineare Absorption, Strukturen kleiner als der Fokus, Selektivität über Schwellenunterschiede. **Grenzen:** Durchsatz, Wärmeakkumulation, Risse in Glas, Delamination.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging und Lasertechnik, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         }
       ]
     },
@@ -128,11 +139,16 @@
           "typ": "text",
           "inhalt": [
             "Die App führt dich in sieben Etappen von der Anwendung zur eigenen Forschung:",
-            "1. **Orientierung:** dieses Kapitel und die Grundlagen des Packagings (K15, K16). Erst das *Wofür*.\n2. **Laser-Fundament:** Zahlen, Strahl, Licht-Materie (K00 bis K03). Das Handwerkszeug.\n3. **UKP-Physik:** Pulserzeugung, Zeitskalen, nichtlineare Absorption (K04 bis K06). Warum kurz anders ist.\n4. **Abtrag und Werkstoffe:** Schwelle, Mechanismen, Werkstoffe und der Schichtverbund im Package (K07, K08, K17).\n5. **Laser im Packaging:** Microvias, Glaskern und TGV, Trennen und Lösen, Sonderverfahren (K18, K19, K10).\n6. **Ins Labor:** Prozessparameter, Laborhandgriffe, Messtechnik und deine ersten Versuche (K09, K14, K11, K22).\n7. **Forschung:** Qualität, Forschungslandkarte, wissenschaftliches Arbeiten (K20, K12).",
+            "1. **Orientierung:** dieses Kapitel und die Grundlagen des Packagings (K15, K16). Erst das *Wofür*.\n2. **Laser-Fundament:** Zahlen, Strahl, Licht-Materie (K00 bis K03). Das Handwerkszeug.\n3. **UKP-Physik:** Pulserzeugung, Zeitskalen, nichtlineare Absorption (K04 bis K06). Warum kurz anders ist.\n4. **Abtrag und Werkstoffe:** Schwelle, Mechanismen, Werkstoffe und der Schichtverbund im Package (K07, K08, K17).\n5. **Laser im Packaging:** Microvias, Glaskern und TGV, Trennen und Lösen, Sonderverfahren (K18, K19, K10).\n6. **Ins Labor:** Prozessparameter, Laborhandgriffe, Messtechnik, deine ersten Versuche und ihre Auswertung (K09, K14, K11, K22 bis K24).\n7. **Forschung:** Qualität, Forschungslandkarte, wissenschaftliches Arbeiten (K20, K12).",
             "**Englisch** (K13) läuft nebenher. Jedes Kapitel zeigt oben unter *Wofür du das brauchst*, wie es zu deinem Thema beiträgt."
           ],
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+        },
+        {
+          "id": "k21.l02.fig1",
+          "typ": "bild",
+          "figur": "lernpfad"
         },
         {
           "id": "k21.l02.b02",
@@ -229,6 +245,12 @@
           ],
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+        },
+        {
+          "id": "k21.l03.fig1",
+          "typ": "bild",
+          "figur": "thema-kette",
+          "unterschrift": "Dieselbe Kette als Trichter: Jede Stufe wird schmaler, bis nur noch die Lücke übrig ist."
         },
         {
           "id": "k21.l03.b02",
@@ -341,6 +363,12 @@
           ],
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+        },
+        {
+          "id": "k21.l04.fig1",
+          "typ": "bild",
+          "figur": "literaturmatrix",
+          "unterschrift": "Eine Literaturmatrix im Kleinen. Die Lücken und Widersprüche siehst du erst, wenn alles in einer Tabelle steht."
         },
         {
           "id": "k21.l04.b03",

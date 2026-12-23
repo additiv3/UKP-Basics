@@ -92,7 +92,7 @@
       "optionen": [
         "One mirror only sets the angle; position and angle are two degrees of freedom per direction",
         "Because one iris clips the beam too much",
-        "Because otherwise the beam gets polarised",
+        "Because otherwise the beam gets polarized",
         "It is enough, you only need more patience"
       ],
       "erklaerung": "With one mirror you hit one iris, but at the wrong angle. Only two mirrors give you position and angle independently."
@@ -122,7 +122,7 @@
       ]
     },
     "k14.l03.b02": {
-      "erklaerung": "Crater diameter over the z position (Gaussian beam): for $F_0\\gg eF_\\mathrm{th}$ the minimum lies at the focus $z_0$."
+      "erklaerung": "Crater diameter over the z position (Gaussian beam), $F_\\mathrm{th}$ as mean fluence: if the fluence in the focus lies above $e\\,F_\\mathrm{th}$, the crater is smallest at the focus $z_0$. Below that it is largest there."
     },
     "k14.q07": {
       "frage": "Focus series with plenty of energy: where is the focus $z_0$? Answer in mm.",
@@ -145,30 +145,30 @@
     },
     "k14.c03": {
       "vorne": "Why is the crater in the focus not always the largest?",
-      "hinten": "$D^2=2w^2\\ln(F_0/F_\\mathrm{th})$: outside the focus $w$ grows. As long as $F_0>eF_\\mathrm{th}$, $D$ first grows, only then it shrinks to zero."
+      "hinten": "$D^2=2w^2\\ln(F/F_\\mathrm{th})$: outside the focus $w$ grows and $F$ falls. If the fluence in the focus lies above $e\\,F_\\mathrm{th}$, $D$ first grows, only then it shrinks to zero."
     },
     "k14.l04.b01": {
       "inhalt": [
-        "The power is usually not set via the pump current, because pulse properties can change as well. A common choice is an **attenuator** made of a **λ/2 plate** and a **polariser**: the plate rotates the polarisation, the polariser only lets a fraction through.",
-        "Rotating the λ/2 plate by $\\theta$ rotates the polarisation by $2\\theta$. That is why maximum and minimum are only 45° of plate rotation apart, and the curve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ repeats every 90°. You measure with a **thermal head** (slow, but for high average power) or a **photodiode** (fast, low power). Thermal heads need a few seconds until the value settles."
+        "The power is usually not set via the pump current, because pulse properties can change as well. A common choice is an **attenuator** made of a **λ/2 plate** and a **polarizer**: the plate rotates the polarization, the polarizer only lets a fraction through.",
+        "Rotating the λ/2 plate by $\\theta$ rotates the polarization by $2\\theta$. That is why maximum and minimum are only 45° of plate rotation apart, and the curve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ repeats every 90°. You measure with a **thermal head** (slow, but for high average power) or a **photodiode** (fast, low power). Thermal heads need a few seconds until the value settles."
       ]
     },
     "k14.l04.b02": {
-      "erklaerung": "Transmitted power behind the polariser ($\\theta_0$: position of maximum transmission).",
-      "titel": "Attenuator (λ/2 + polariser)",
+      "erklaerung": "Transmitted power behind the polarizer ($\\theta_0$: position of maximum transmission).",
+      "titel": "Attenuator (λ/2 + polarizer)",
       "sammlung": "Everyday lab work"
     },
     "k14.q10": {
       "frage": "Read off: at which plate angle is the power at maximum? Answer in degrees.",
-      "erklaerung": "The maximum is at $\\theta_0=12°$, the next minimum 22.5° later at 34.5°."
+      "erklaerung": "The maximum is at $\\theta_0=12°$. The plate rotates the polarization by twice the angle, so the minimum follows only 45° later at 57°. At 34.5° the power is halved."
     },
     "k14.q11": {
       "frage": "With the same curve: which power do you measure at $\\theta=30°$? Answer in W.",
       "erklaerung": "$P=10\\,\\mathrm{W}\\cdot\\cos^2(2\\cdot18°)=10\\cdot\\cos^2 36°=6.55\\,\\mathrm{W}$."
     },
     "k14.q12": {
-      "frage": "Build the formula for the power at the measuring point so that $F_0=2\\,\\mathrm{J/cm^2}$ reaches the workpiece ($w_0=15\\,\\mu\\mathrm{m}$, $f=200\\,\\mathrm{kHz}$, transmission to the workpiece $T=0.9$). Answer in W.",
-      "erklaerung": "$P=\\dfrac{F_0\\pi w_0^2f}{2T}=\\dfrac{2\\cdot\\pi\\cdot(1.5\\cdot10^{-3}\\,\\mathrm{cm})^2\\cdot2\\cdot10^5\\,\\mathrm{Hz}}{2\\cdot0.9}\\,\\mathrm{J/cm^2}\\approx1.57\\,\\mathrm{W}$.",
+      "frage": "Build the formula for the power at the measuring point so that the mean fluence $F=1\\,\\mathrm{J/cm^2}$ reaches the workpiece ($w_0=15\\,\\mu\\mathrm{m}$, $f=200\\,\\mathrm{kHz}$, transmission to the workpiece $T=0.9$). Answer in W.",
+      "erklaerung": "$P=\\dfrac{F\\,\\pi w_0^2f}{T}=\\dfrac{1\\cdot\\pi\\cdot(1.5\\cdot10^{-3}\\,\\mathrm{cm})^2\\cdot2\\cdot10^5\\,\\mathrm{Hz}}{0.9}\\,\\mathrm{J/cm^2}\\approx1.57\\,\\mathrm{W}$.",
       "tipp": "$w_0$ in cm: $15\\,\\mu\\mathrm{m}=1.5\\cdot10^{-3}\\,\\mathrm{cm}$."
     },
     "k14.q13": {
@@ -177,12 +177,12 @@
         "The head had not settled yet",
         "The laser raised its power within 10 s",
         "The plate kept turning by itself",
-        "The polariser warmed up and lets more through"
+        "The polarizer warmed up and lets more through"
       ],
       "erklaerung": "Thermal heads measure via a temperature difference and need a few seconds. Read only when the value has settled."
     },
     "k14.c04": {
-      "vorne": "Why do you set the power with a λ/2 plate and polariser instead of at the laser?",
+      "vorne": "Why do you set the power with a λ/2 plate and polarizer instead of at the laser?",
       "hinten": "The laser keeps running at its known operating point, pulse duration and beam quality stay the same. The attenuator only changes the transmitted fraction: $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$."
     },
     "k14.l05.b01": {
@@ -203,7 +203,7 @@
     },
     "k14.q15": {
       "frage": "A 200 fs pulse (Gaussian, transform-limited) passes through glass with $\\mathrm{GDD}=10\\,000\\,\\mathrm{fs^2}$. How long is it afterwards? $\\tau=\\tau_0\\sqrt{1+(4\\ln2\\cdot\\mathrm{GDD}/\\tau_0^2)^2}$, answer in fs.",
-      "erklaerung": "$4\\ln2\\cdot10^4/200^2=0.693$, squared $0.480$; $\tau=200\\,\\mathrm{fs}\\cdot\\sqrt{1.480}=200\\cdot1.217\u0007pprox243\\,\\mathrm{fs}$."
+      "erklaerung": "$4\\ln2\\cdot10^4/200^2=0.693$, squared $0.480$; $\\tau=200\\,\\mathrm{fs}\\cdot\\sqrt{1.480}=200\\cdot1.217\\approx243\\,\\mathrm{fs}$."
     },
     "k14.q16": {
       "frage": "You adjust the compressor and the SHG signal halves. What happened to the pulse (same energy)?",
@@ -235,8 +235,8 @@
       "tipp": "Slope $=\\Delta(D^2)/\\Delta(\\ln E)$, and $\\ln10\\approx2.303$."
     },
     "k14.q19": {
-      "frage": "From $E_\\mathrm{th}=0.4\\,\\mu\\mathrm{J}$ and $w_0=12\\,\\mu\\mathrm{m}$: what is $F_\\mathrm{th}=2E_\\mathrm{th}/(\\pi w_0^2)$ in J/cm²?",
-      "erklaerung": "$F_\\mathrm{th}=2\\cdot0.4\\cdot10^{-6}/(\\pi\\cdot(1.2\\cdot10^{-3})^2)=0.177\\,\\mathrm{J/cm^2}$."
+      "frage": "From $E_\\mathrm{th}=0.4\\,\\mu\\mathrm{J}$ and $w_0=12\\,\\mu\\mathrm{m}$: what is the threshold as mean fluence $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$ in J/cm²?",
+      "erklaerung": "$F_\\mathrm{th}=0.4\\cdot10^{-6}/(\\pi\\cdot(1.2\\cdot10^{-3})^2)=0.088\\,\\mathrm{J/cm^2}$."
     },
     "k14.q20": {
       "frage": "Your points in the Liu plot bend downwards at high energies. What is a plausible cause?",
@@ -250,7 +250,19 @@
     },
     "k14.c06": {
       "vorne": "What do you read from slope and intercept in the Liu plot?",
-      "hinten": "Slope of $D^2$ over $\\ln E_\\mathrm{p}$ = $2w_0^2$, intercept at $D^2=0$ = $E_\\mathrm{th}$; from that $F_\\mathrm{th}=2E_\\mathrm{th}/(\\pi w_0^2)$."
+      "hinten": "Slope of $D^2$ over $\\ln E_\\mathrm{p}$ = $2w_0^2$, intercept at $D^2=0$ = $E_\\mathrm{th}$; from that the mean fluence $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$."
+    },
+    "k14.l01.fig1": {
+      "unterschrift": "The order has a reason: if you look for the focus before the laser runs stably, you will look for it twice."
+    },
+    "k14.l02.fig1": {
+      "unterschrift": "Mirror 1 puts the beam on the near iris, mirror 2 on the far one. They affect each other, so you alternate several times."
+    },
+    "k14.l03.fig1": {
+      "unterschrift": "Each dot is a crater at a different height $z$, at high energy. It is smallest at the focus, first wider next to it, and far outside no crater forms."
+    },
+    "k14.l04.fig1": {
+      "unterschrift": "The plate rotates the polarization by twice the angle, the polarizer only lets one direction through. That is how you set the energy without touching the laser."
     }
   }
 }

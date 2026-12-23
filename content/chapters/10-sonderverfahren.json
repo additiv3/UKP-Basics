@@ -1,7 +1,7 @@
 {
   "id": "k10",
   "titel": "Sonderverfahren",
-  "einleitung": "Vier Verfahren, die über das einfache Abtragen hinausgehen: selbstorganisierte LIPSS, selektives Ätzen (SLE), Bessel-Strahl und Filamentation für lange Fokuslinien sowie Wellenleiter und Volumenmodifikation. Qualitative Aussagen sind Literaturstand und als ungeprüft markiert, gerechnet wird mit freien Zahlenbeispielen.",
+  "einleitung": "Vier Verfahren, die über das einfache Abtragen hinausgehen: selbstorganisierte LIPSS, selektives Ätzen (SLE), Bessel-Strahl und Filamentation für lange Fokuslinien sowie Wellenleiter und Volumenmodifikation. Gerechnet wird mit freien Zahlenbeispielen.",
   "ziele": [
     "LIPSS-Typen und Entstehung einordnen",
     "Das SLE-Prinzip und die Selektivität erklären und rechnen",
@@ -11,7 +11,8 @@
   "weiterlesen": [
     "gattass2008",
     "sugioka2014",
-    "schaffer2001"
+    "schaffer2001",
+    "hermans2014"
   ],
   "lektionen": [
     {
@@ -27,18 +28,26 @@
             "- **LSFL** (low spatial frequency LIPSS): Periode in der Größenordnung der Wellenlänge, bei Metallen und Halbleitern meist **senkrecht** zur Polarisationsrichtung. Auf Quarzglas liegen die LSFL dagegen **parallel** zur Polarisation (Höhm et al. 2012).\n- **HSFL** (high spatial frequency LIPSS): Periode deutlich unter der halben Wellenlänge.",
             "Als Ursache wird vor allem die **Interferenz** des einfallenden Lichts mit Streuwellen bzw. Oberflächenplasmonen diskutiert (Sipe-Modell, für angeregte Dielektrika um ein Drude-Modell erweitert). Die Rückkopplung über viele Pulse (Inkubation) verstärkt die Struktur. Die AG alp hat Periode und Ausrichtung der LSFL auf Quarzglas für 1030-nm-fs-Pulse so berechnet und im Versuch bestätigt (Schwarz et al. 2016)."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "hoehm2012"
+        },
+        {
+          "id": "k10.l01.fig1",
+          "typ": "bild",
+          "figur": "lipss-ausrichtung",
+          "unterschrift": "Grobe Riffel (LSFL) von oben. Ihre Richtung verrät dir, wie die Polarisation $E$ lag.",
+          "quelle": "hoehm2012",
+          "verifiziert": true
         },
         {
           "id": "k10.l01.b02",
           "typ": "text",
           "inhalt": [
-            "Anwendungen, die in der Literatur genannt werden: veränderte Benetzbarkeit, Reibung und Verschleiß, Strukturfarben, Haftung von Beschichtungen und Zellen. Sie sind dann interessant, wenn man **große Flächen** mit Nanostruktur versehen will, denn LIPSS entstehen beim Scannen mit passendem Überlapp.",
-            "Der Gegenspieler: Bei der Ablation ist LIPSS oft **unerwünscht**, weil sie die Rauheit erhöht. Fluenz, Pulszahl und Polarisation entscheiden, ob sie wachsen."
+            "Wofür man LIPSS gezielt nutzt: strukturierte Farben und optische Effekte, Benetzung (Fluidik), Medizintechnik sowie Reibung und Verschleiß (Bonse et al. 2017). Praktisch ist, dass sie beim Scannen mit passendem Überlapp von selbst entstehen, auch auf **großen Flächen**.",
+            "Beim Abtragen sind LIPSS dagegen oft **unerwünscht**, weil sie die Rauheit erhöhen. Fluenz, Pulszahl und Polarisation entscheiden, ob sie wachsen."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Literaturaussagen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "bonse2017"
         },
         {
           "id": "k10.q01",
@@ -52,7 +61,7 @@
             "Zufällig"
           ],
           "richtig": 0,
-          "erklaerung": "Typisch senkrecht zur Polarisation (Literaturaussage, ungeprüft); bei Dielektrika sind auch andere Orientierungen berichtet."
+          "erklaerung": "Bei Metallen und Halbleitern meist senkrecht. Auf Quarzglas liegen die LSFL dagegen parallel zur Polarisation (Höhm et al. 2012)."
         },
         {
           "id": "k10.q02",
@@ -86,8 +95,8 @@
           "typ": "karte",
           "vorne": "Was sind LIPSS?",
           "hinten": "Selbstorganisierte periodische Nanostrukturen, entstehen bei Fluenzen nahe der Schwelle durch Interferenz und Rückkopplung über viele Pulse.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Literaturaussagen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "bonse2017"
         }
       ]
     },
@@ -100,20 +109,23 @@
           "id": "k10.l02.b01",
           "typ": "text",
           "inhalt": [
-            "[[sle]] ist ein **Zweischrittverfahren** für Quarzglas: (1) Ein fs-Laser schreibt im Volumen entlang einer 3D-Bahn eine Modifikation. (2) In einem Ätzbad (z. B. KOH oder HF) wird das modifizierte Material viel schneller abgetragen als das unveränderte. Zurück bleiben Hohlräume und Kanäle, die du gezielt in 3D entworfen hast. Eine frühe Arbeit dazu ist Marcinkevičius et al. (2001).",
-            "Die Güte des Verfahrens beschreibt die **Selektivität** $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$ (Ätzrate modifiziert zu unmodifiziert). Für Quarzglas in KOH werden Werte bis etwa 1400 berichtet (Hermans et al. 2014, Zahl aus einer Sekundärangabe, am Volltext prüfen). Zwei Befunde, die man nicht erwartet: Nicht die kürzeste Pulsdauer ist am besten geeignet, und schnelleres Schreiben erhöht die Selektivität (Gottmann et al. 2017). Vorteile: keine thermische Schädigung, glatte Wände nach dem Ätzen, echte 3D-Geometrien. Grenzen: Das Ätzmittel muss den Kanal erreichen, und lange Kanäle ätzen langsamer."
+            "[[sle]] ist ein **Zweischrittverfahren** für Quarzglas: (1) Ein fs-Laser schreibt im Volumen entlang einer 3D-Bahn eine Modifikation. (2) In einem Ätzbad (z. B. KOH oder HF) löst sich das modifizierte Material viel schneller als das unveränderte. Zurück bleiben Hohlräume und Kanäle, die du in 3D entworfen hast. Eine frühe Arbeit dazu ist Marcinkevičius et al. (2001).",
+            "Wie gut das geht, beschreibt die **Selektivität** $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$ (Ätzrate modifiziert zu unmodifiziert). Mit einem fs-Bessel-Strahl und KOH maßen Guilberteau et al. (2024) eine Ätzrate von 606 µm/h und $S\\approx2100$.",
+            "Zwei Befunde, die man nicht erwartet: Nicht die kürzeste Pulsdauer ist am besten geeignet, und schnelleres Schreiben erhöht die Selektivität (Gottmann et al. 2017).",
+            "Grenzen: Das Ätzmittel muss den Kanal erreichen, und lange Kanäle ätzen langsamer."
           ],
-          "verifiziert": false,
-          "quelle": "hermans2014"
+          "verifiziert": true,
+          "quelle": "guilberteau2024"
         },
         {
           "id": "k10.l02.fig1",
           "typ": "bild",
-          "src": "assets/figures/sle-ablauf.svg",
-          "src_en": "assets/figures/sle-ablauf.en.svg",
-          "alt": "Zwei Schritte des SLE: Links schreibt ein Femtosekundenfokus eine Spur ins Glas, die bis zur Oberfläche reicht, rechts hat das Ätzbad daraus einen offenen Kanal gemacht",
-          "unterschrift": "SLE schematisch: Die modifizierte Spur muss mit der Oberfläche verbunden sein, damit das Ätzmittel sie erreicht.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "sle-ablauf",
+          "schritte": [
+            "**Schreiben:** Der fs-Fokus verändert das Glas entlang einer 3D-Bahn. Sie muss bis zur Oberfläche reichen, sonst kommt später kein Ätzmittel hin.",
+            "**Ätzen:** Im Bad löst sich die veränderte Spur viel schneller als das übrige Glas. Das Ätzmittel arbeitet sich an ihr entlang.",
+            "**Ergebnis:** Ein Kanal im Inneren. Am Eingang ist er etwas weiter, weil dort am längsten geätzt wurde."
+          ]
         },
         {
           "id": "k10.l02.b02",
@@ -177,15 +189,15 @@
           "typ": "karte",
           "vorne": "Was ist SLE?",
           "hinten": "Zweischrittverfahren: fs-Modifikation im Volumen, danach nasschemisches Ätzen. Selektivität $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Literaturaussagen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "guilberteau2024"
         }
       ]
     },
     {
       "id": "k10.l03",
       "titel": "Bessel-Strahl und Filamentation",
-      "minuten": 14,
+      "minuten": 16,
       "blocks": [
         {
           "id": "k10.l03.b01",
@@ -194,8 +206,14 @@
             "Ein Gauß-Fokus hat wegen $z_\\mathrm{R}\\propto w_0^2$ nur eine kurze Schärfentiefe. Für Glas, das du über die **volle Dicke** (z. B. 0,5 bis 2 mm) in einem Durchgang trennen willst, ist das zu wenig. Zwei Wege zu einer **langen Fokuslinie**:",
             "- **Bessel-Strahl** ([[bessel-strahl]]): Ein [[axicon]] (kegelförmige Linse) überlagert Strahlanteile unter einem Winkel $\\theta$. Die Interferenz erzeugt eine lange, schmale Linie mit konstantem Kern.\n- **Filamentation:** Selbstfokussierung (Kerr-Effekt) und Plasmadefokussierung halten sich im Gleichgewicht; der Puls bildet einen langen Kanal."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Literaturaussagen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
+        },
+        {
+          "id": "k10.l03.fig1",
+          "typ": "bild",
+          "figur": "bessel-axicon",
+          "unterschrift": "Hinter dem Axicon kreuzen sich die Strahlanteile auf der Länge $L$ und bilden eine Nadel aus Licht. Rechts der Querschnitt: heller Kern, darum Ringe."
         },
         {
           "id": "k10.l03.b02",
@@ -206,6 +224,11 @@
           "sammlung": "Sonderverfahren",
           "verifiziert": true,
           "quelle": "Herleitung"
+        },
+        {
+          "id": "k10.l03.b05",
+          "typ": "sim",
+          "modell": "bessel"
         },
         {
           "id": "k10.l03.b03",
@@ -226,7 +249,7 @@
           "typ": "merke",
           "inhalt": "Ein Bessel-Strahl ist kein Freibrief: Ein großer Teil der Energie liegt in den **Ringen** um den Kern, nicht im Kern selbst. Deshalb braucht man mehr Pulsenergie als bei einem gleich schmalen Gauß-Fokus.",
           "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k10.q08",
@@ -302,17 +325,25 @@
           "id": "k10.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Im Volumen von Glas verändert der fs-Fokus je nach Pulsenergie und Pulszahl die Struktur. In der Literatur werden grob drei Typen unterschieden:",
-            "- **Typ I:** glatte, lokale Brechungsindexänderung (meist leichte Erhöhung): geeignet für **Wellenleiter**.\n- **Typ II:** doppelbrechende Nanogitter, deren Orientierung von der Polarisation abhängt (Shimotsuma et al. 2003); erhöhen die Ätzrate (Grundlage von [[sle]]).\n- **Typ III:** Hohlräume (Voids) durch Mikroexplosionen, z. B. für optische Speicherung.",
-            "Wellenleiter schreibt man, indem der Fokus mit geringer Geschwindigkeit durch das Glas bewegt wird. Entlang der Bahn bleibt eine Spur mit leicht **erhöhtem Brechungsindex** zurück (Erstbeschreibung: Davis et al. 1996). Bei hohen Repetitionsraten kommt Wärmeakkumulation hinzu und vergrößert die modifizierte Zone; in Borosilikatgläsern wurde das oberhalb von etwa 200 kHz beobachtet (Eaton et al. 2005)."
+            "Im Volumen von Glas verändert der fs-Fokus je nach Pulsenergie, Pulsdauer und Pulszahl die Struktur. Man unterscheidet drei Typen (Übersicht bei Lei et al. 2022):",
+            "- **Typ I:** glatte, lokale Änderung des Brechungsindex bei niedriger Energie. Daraus entstehen **Wellenleiter**.\n- **Typ II:** doppelbrechende Nanogitter bei höherer Energie oder längeren Pulsen. Ihre Orientierung folgt der Polarisation (Shimotsuma et al. 2003). Sie erhöhen die Ätzrate und sind die Grundlage von [[sle]].\n- **Typ III:** Hohlräume (Voids) bei sehr hoher Intensität, ab etwa $10^{14}\\,\\mathrm{W/cm^2}$.",
+            "Einen Wellenleiter schreibst du, indem du den Fokus langsam durch das Glas bewegst (Erstbeschreibung: Davis et al. 1996). Bei hohen Repetitionsraten staut sich Wärme und vergrößert die veränderte Zone; in Borosilikatgläsern wurde das oberhalb von etwa 200 kHz beobachtet (Eaton et al. 2005)."
           ],
-          "verifiziert": false,
-          "quelle": "davis1996"
+          "verifiziert": true,
+          "quelle": "lei2022"
+        },
+        {
+          "id": "k10.l04.fig1",
+          "typ": "bild",
+          "figur": "glas-typen",
+          "unterschrift": "Drei Veränderungen im Inneren von Glas und wofür man sie nutzt.",
+          "quelle": "lei2022",
+          "verifiziert": true
         },
         {
           "id": "k10.l04.b02",
           "typ": "formel",
-          "latex": "\\mathrm{NA}=\\sqrt{n_\\mathrm{c}^2-n_\\mathrm{cl}^2}\\approx\\sqrt{2\\,n\\,\\Delta n},\\qquad a_\\mathrm{max}=\\frac{2{,}405\\,\\lambda}{2\\pi\\,\\mathrm{NA}}",
+          "latex": "\\begin{gathered}\\mathrm{NA}=\\sqrt{n_\\mathrm{c}^2-n_\\mathrm{cl}^2}\\approx\\sqrt{2\\,n\\,\\Delta n},\\\\ a_\\mathrm{max}=\\frac{2{,}405\\,\\lambda}{2\\pi\\,\\mathrm{NA}}\\end{gathered}",
           "erklaerung": "Numerische Apertur $\\mathrm{NA}$ eines Wellenleiters mit Kern-Mantel-Indexdifferenz $\\Delta n$ und maximaler Kernradius $a_\\mathrm{max}$ für Einmodenbetrieb ($V=2\\pi a\\,\\mathrm{NA}/\\lambda<2{,}405$, Stufenindex-Näherung).",
           "titel": "Wellenleiter: NA und Einmodenbedingung",
           "sammlung": "Sonderverfahren",
@@ -392,8 +423,8 @@
           "typ": "karte",
           "vorne": "Welche drei Modifikationstypen unterscheidet man im Glasvolumen?",
           "hinten": "Typ I: glatte Indexänderung (Wellenleiter), Typ II: Nanogitter (doppelbrechend), Typ III: Hohlräume (Voids).",
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Literaturaussagen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "lei2022"
         }
       ]
     }

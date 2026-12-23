@@ -1,7 +1,7 @@
 {
   "id": "k16",
   "titel": "Packaging-Architekturen: von Drahtbond bis Chiplet",
-  "einleitung": "Vom klassischen Leadframe bis zum Chipstapel: Hier lernst du die wichtigsten Package-Bauformen kennen, warum die Verbindungsraster immer feiner werden und an welchen Stellen Glas, Polymere und Laserprozesse ins Spiel kommen. Rasterangaben stammen aus Fachpresse und Übersichtsliteratur und sind als ungeprüft markiert; die Rechnungen nutzen frei gewählte Zahlen.",
+  "einleitung": "Vom klassischen Leadframe bis zum Chipstapel: Hier lernst du die wichtigsten Package-Bauformen kennen, warum die Verbindungsraster immer feiner werden und an welchen Stellen Glas, Polymere und Laserprozesse ins Spiel kommen. Rasterangaben stammen aus Fachpresse und Übersichtsliteratur; die Rechnungen nutzen frei gewählte Zahlen.",
   "ziele": [
     "Drahtbonden und Flip-Chip vergleichen und die Rolle des Underfills erklären",
     "Leadframe-, Substrat- und Wafer-Level-Packages unterscheiden",
@@ -29,7 +29,13 @@
             "Der Spalt zwischen Chip und Substrat wird mit **[[underfill|Unterfüllung]]** (*underfill*) ausgegossen, einem gefüllten Epoxid. Es verteilt die thermomechanischen Spannungen, die durch unterschiedliche Wärmeausdehnung von Chip und Substrat entstehen, auf die ganze Fläche statt nur auf die Lötstellen (mehr in K17)."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k16.l01.fig1",
+          "typ": "bild",
+          "figur": "drahtbond-flipchip",
+          "unterschrift": "Beim Drahtbond zählt der Umfang des Chips, beim Flip-Chip seine ganze Fläche."
         },
         {
           "id": "k16.l01.b02",
@@ -124,16 +130,46 @@
             "Das Substrat übersetzt das feine Raster des Chips auf das grobe Raster der Leiterplatte. Es besteht aus einem steifen **Kern** und darauf aufgebauten **Aufbaulagen** (*build-up layers*) aus Dielektrikum und Kupfer, die durch lasergebohrte [[microvia|Microvias]] verbunden sind. Genau dort liegt ein Hauptanwendungsfeld des UKP-Lasers (K18).",
             "In der **Leistungselektronik** (Wechselrichter, E-Mobilität) sitzen die Chips dagegen oft auf **Keramiksubstraten** (z. B. Aluminiumoxid, Aluminiumnitrid oder Siliziumnitrid mit aufgebrachtem Kupfer). Dort geht es um Wärmeabfuhr und Isolation bei hohen Strömen."
           ],
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "chen2025"
         },
         {
           "id": "k16.l02.b02",
           "typ": "bild",
-          "src": "assets/figures/package-querschnitt.svg",
-          "src_en": "assets/figures/package-querschnitt.en.svg",
-          "alt": "Schnitt durch ein Flip-Chip-BGA: Chip mit Bumps und Underfill auf einem Substrat aus Kern und Aufbaulagen mit Microvias, darunter Lotkugeln auf der Leiterplatte.",
-          "unterschrift": "Schematisch, nicht maßstäblich. Die Raster werden von oben nach unten gröber: Bumps, Microvias, Lotkugeln."
+          "figur": "package-querschnitt",
+          "unterschrift": "Schematisch, nicht maßstäblich.",
+          "teile": [
+            {
+              "id": "chip",
+              "titel": "Chip",
+              "text": "Flip-Chip: Die aktive Seite mit den Leitungen zeigt nach unten."
+            },
+            {
+              "id": "bumps",
+              "titel": "Bumps und Underfill",
+              "text": "Lothöcker verbinden Chip und Substrat. Gefülltes Epoxid dazwischen verteilt die Spannung auf die ganze Fläche."
+            },
+            {
+              "id": "aufbau",
+              "titel": "Aufbaulagen",
+              "text": "Dielektrikum mit feinen Kupferbahnen. Microvias verbinden die Lagen, gebohrt mit dem Laser."
+            },
+            {
+              "id": "kern",
+              "titel": "Kern",
+              "text": "Glasfaserverstärktes Epoxid, in neuen Konzepten auch Glas. Er macht das Substrat steif."
+            },
+            {
+              "id": "kugeln",
+              "titel": "Lotkugeln",
+              "text": "Das Ball Grid Array: Anschlüsse zur Leiterplatte im gröbsten Raster."
+            },
+            {
+              "id": "board",
+              "titel": "Leiterplatte",
+              "text": "Verbindet das Bauteil mit dem Rest der Elektronik."
+            }
+          ]
         },
         {
           "id": "k16.q05",
@@ -209,8 +245,8 @@
           "typ": "karte",
           "vorne": "Aufbau eines IC-Substrats?",
           "hinten": "Steifer Kern plus Aufbaulagen aus Dielektrikum und Kupfer, verbunden durch Microvias; oben Bumps des Chips, unten Lotkugeln (BGA).",
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "chen2025"
         }
       ]
     },
@@ -230,6 +266,12 @@
           ],
           "verifiziert": false,
           "quelle": "lau2018"
+        },
+        {
+          "id": "k16.l03.fig1",
+          "typ": "bild",
+          "figur": "fan-in-out",
+          "unterschrift": "Fan-in: alles unter der Chipfläche. Fan-out: Moldmasse vergrößert die Fläche, und die Umverdrahtung (RDL) führt mehr Anschlüsse nach außen."
         },
         {
           "id": "k16.q08",
@@ -297,7 +339,7 @@
     {
       "id": "k16.l04",
       "titel": "2.5D, 3D und Chiplets",
-      "minuten": 15,
+      "minuten": 17,
       "blocks": [
         {
           "id": "k16.l04.b01",
@@ -308,7 +350,19 @@
             "Der Trend geht zu immer engeren Rastern. Microbumps liegen in der Fachpresse bei etwa $40\\,\\mu\\mathrm{m}$, Hybrid Bonding zielt auf $10\\,\\mu\\mathrm{m}$ und darunter. Je enger das Raster, desto empfindlicher ist der Verbund gegen Partikel und Kantenausbrüche, und desto strenger werden die Anforderungen an das Vereinzeln."
           ],
           "verifiziert": false,
-          "quelle": "semieng-bumps"
+          "quelle": "chen2025"
+        },
+        {
+          "id": "k16.l04.fig1",
+          "typ": "bild",
+          "figur": "integration-25d-3d",
+          "unterschrift": "Vom einen großen Chip zu mehreren kleinen: nebeneinander auf einem Interposer (2.5D) oder gestapelt (3D)."
+        },
+        {
+          "id": "k16.l04.b03",
+          "typ": "sim",
+          "modell": "waferkarte",
+          "titel": "Warum viele kleine Chips statt eines großen?"
         },
         {
           "id": "k16.l04.b02",

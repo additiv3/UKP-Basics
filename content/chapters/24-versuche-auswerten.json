@@ -30,59 +30,66 @@
           "quelle": "Herleitung",
           "inhalt": [
             "Eine Fluenzangabe ohne Zusatz ist mehrdeutig. In Papers, Datenblättern und Anlagensoftware begegnen dir mindestens drei Varianten, die sich um den Faktor 2 bis 4 unterscheiden:",
-            "- **[[fluenz|Spitzenfluenz]]** $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$: der Wert im Strahlzentrum eines Gauß-Strahls. Mit ihr rechnen Schwellen- und Abtragsmodelle (K07).\n- **Mittlere Fluenz** $\\bar F=E_\\mathrm{p}/(\\pi w_0^2)$: Pulsenergie geteilt durch die Fläche innerhalb von $w_0$, halb so groß wie $F_0$. Manche Programme und Papers geben diese an.\n- **Mit dem Durchmesser gerechnet:** Wer den 1/e²-Durchmesser $d=2w_0$ statt $w_0$ einsetzt, liegt um den Faktor 4 daneben.",
+            "- **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Pulsenergie geteilt durch die Kreisfläche mit dem 1/e²-Radius $w_0$. Das ist deine Arbeitsgröße, so rechnen auch die Arbeiten der AG alp.\n- **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$: der Wert in der Strahlmitte. Viele Papers geben ihn an. Vor dem Vergleich halbieren.\n- **Radius und Durchmesser verwechselt:** Wer den 1/e²-Durchmesser $d=2w_0$ als Radius einsetzt, liegt um den Faktor 4 daneben.",
+            "Ablationsmodelle brauchen nur das Verhältnis $F/F_\\mathrm{th}$ (K07). Es ist in beiden Definitionen gleich, solange oben und unten dieselbe steht.",
             "Dazu kommt die [[pulsenergie|Pulsenergie]] selbst. Sie ist nicht der Sollwert der Software, sondern $E_\\mathrm{p}=P/f$ aus der **am Werkstück gemessenen** mittleren Leistung $P$ und der Rate $f$, mit der die Pulse tatsächlich ankommen. Mit [[pulspicker|Pulspicker]] ist das die herabgesetzte Rate, nicht die des Oszillators."
           ]
+        },
+        {
+          "id": "k24.l01.fig1",
+          "typ": "bild",
+          "figur": "fluenz-drei-wege",
+          "unterschrift": "Derselbe Puls, drei Angaben. Ohne Definition weiß niemand, welche gemeint ist."
         },
         {
           "id": "k24.l01.b02",
           "typ": "formel",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "latex": "F_0=\\frac{2E_\\mathrm{p}}{\\pi w_0^2}=\\frac{8E_\\mathrm{p}}{\\pi d^2},\\qquad \\bar F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}=\\frac{F_0}{2},\\qquad E_\\mathrm{p}=\\frac{P}{f}",
+          "latex": "\\begin{gathered}F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}=\\frac{4E_\\mathrm{p}}{\\pi d^2},\\\\ F_0=2F,\\qquad E_\\mathrm{p}=\\frac{P}{f}\\end{gathered}",
           "titel": "Fluenz eindeutig",
-          "erklaerung": "$w_0$ ist der 1/e²-Radius, $d=2w_0$ der 1/e²-Durchmesser. Gib immer an, welche Fluenz du meinst und wie $w_0$ bestimmt wurde."
+          "erklaerung": "$F$ ist die Mittelfluenz, $F_0$ die Spitzenfluenz. $w_0$ ist der 1/e²-Radius, $d=2w_0$ der 1/e²-Durchmesser. Gib immer an, welche Fluenz du meinst und wie $w_0$ bestimmt wurde."
         },
         {
           "id": "k24.q01",
           "typ": "quiz",
           "art": "zahl",
-          "antwort": 7.64,
+          "antwort": 3.82,
           "einheit": "J/cm²",
           "toleranz": 0.03,
-          "frage": "Am Werkstück misst du $P=1{,}8\\,\\mathrm{W}$ bei $f=150\\,\\mathrm{kHz}$, der Strahlradius ist $w_0=10\\,\\mathrm{µm}$ (1/e²). Wie groß ist die Spitzenfluenz in J/cm²?",
-          "erklaerung": "$E_\\mathrm{p}=1{,}8/150\\,000=12\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3{,}14\\cdot10^{-6}\\,\\mathrm{cm^2}$, also $F_0=2\\cdot12\\cdot10^{-6}/3{,}14\\cdot10^{-6}=7{,}64\\,\\mathrm{J/cm^2}$. Die mittlere Fluenz wäre $3{,}82\\,\\mathrm{J/cm^2}$.",
+          "frage": "Am Werkstück misst du $P=1{,}8\\,\\mathrm{W}$ bei $f=150\\,\\mathrm{kHz}$, der Strahlradius ist $w_0=10\\,\\mathrm{µm}$ (1/e²). Wie groß ist die Mittelfluenz in J/cm²?",
+          "erklaerung": "$E_\\mathrm{p}=1{,}8/150\\,000=12\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3{,}14\\cdot10^{-6}\\,\\mathrm{cm^2}$, also $F=12\\cdot10^{-6}/3{,}14\\cdot10^{-6}=3{,}82\\,\\mathrm{J/cm^2}$. Die Spitzenfluenz wäre $7{,}64\\,\\mathrm{J/cm^2}$.",
           "tipp": "Erst die Pulsenergie, dann $w_0$ in cm umrechnen."
         },
         {
           "id": "k24.q02",
           "typ": "quiz",
           "art": "multiple-choice",
-          "richtig": 2,
+          "richtig": 1,
           "fest": true,
-          "frage": "Ein Paper nennt eine Schwelle von $2{,}0\\,\\mathrm{J/cm^2}$, gerechnet als $E_\\mathrm{p}/(\\pi w_0^2)$. Welche Spitzenfluenz entspricht dem?",
+          "frage": "Ein Paper nennt eine Schwelle von $4{,}0\\,\\mathrm{J/cm^2}$, gerechnet als $2E_\\mathrm{p}/(\\pi w_0^2)$. Welche Mittelfluenz trägst du in deine Vergleichstabelle ein?",
           "optionen": [
             "1,0 J/cm²",
             "2,0 J/cm²",
             "4,0 J/cm²",
             "8,0 J/cm²"
           ],
-          "erklaerung": "$F_0=2\\bar F$. Bevor du Schwellen aus verschiedenen Quellen vergleichst, rechnest du alle auf dieselbe Definition um."
+          "erklaerung": "Die 2 im Zähler heißt Spitzenfluenz, also $F=F_0/2=2{,}0\\,\\mathrm{J/cm^2}$. Bevor du Schwellen aus verschiedenen Quellen vergleichst, rechnest du alle auf die Mittelfluenz um."
         },
         {
           "id": "k24.q03",
           "typ": "quiz",
           "art": "multiple-choice",
-          "richtig": 2,
+          "richtig": 1,
           "fest": true,
-          "frage": "Jemand rechnet $F=E_\\mathrm{p}/(\\pi r^2)$ mit $r=20\\,\\mathrm{µm}$, dem 1/e²-Durchmesser statt des Radius. Um welchen Faktor liegt das Ergebnis unter der Spitzenfluenz?",
+          "frage": "Jemand rechnet $F=E_\\mathrm{p}/(\\pi r^2)$ mit $r=20\\,\\mathrm{µm}$, dem 1/e²-Durchmesser statt des Radius. Um welchen Faktor liegt das Ergebnis unter der richtigen Mittelfluenz?",
           "optionen": [
             "2",
             "4",
             "8",
             "16"
           ],
-          "erklaerung": "Der Durchmesser statt des Radius verkleinert um den Faktor 4, die mittlere statt der Spitzenfluenz noch einmal um 2: zusammen Faktor 8. Solche Fehler fallen nur auf, wenn die Rechnung im Protokoll steht."
+          "erklaerung": "Doppelter Radius heißt vierfache Fläche: Faktor 4 zu klein. Gegenüber der Spitzenfluenz wären es sogar 8. Solche Fehler fallen nur auf, wenn die Rechnung im Protokoll steht."
         },
         {
           "id": "k24.q04",
@@ -116,9 +123,9 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "vorne": "Erkläre: Welche Angaben gehören zu einer Fluenz, damit andere sie nachrechnen können?",
-          "hinten": "Ob Spitzen- oder mittlere Fluenz gemeint ist; $w_0$ als 1/e²-Radius und wie er bestimmt wurde (D², Knife-Edge, Kamera); die am Werkstück gemessene Leistung und die tatsächliche Repetitionsrate; dazu Wellenlänge, Pulsdauer und Pulszahl pro Stelle.",
+          "hinten": "Ob Mittel- oder Spitzenfluenz gemeint ist; $w_0$ als 1/e²-Radius und wie er bestimmt wurde (D², Knife-Edge, Kamera); die am Werkstück gemessene Leistung und die tatsächliche Repetitionsrate; dazu Wellenlänge, Pulsdauer und Pulszahl pro Stelle.",
           "punkte": [
-            "Spitzen- oder mittlere Fluenz (Faktor 2)",
+            "Mittel- oder Spitzenfluenz (Faktor 2)",
             "w₀ als 1/e²-Radius und wie er bestimmt wurde",
             "Leistung am Werkstück gemessen, nicht der Sollwert",
             "tatsächliche Repetitionsrate (Pulspicker)",
@@ -130,8 +137,8 @@
           "typ": "karte",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "vorne": "Spitzenfluenz $F_0$ aus $E_\\mathrm{p}$ und dem 1/e²-Durchmesser $d$?",
-          "hinten": "$F_0=8E_\\mathrm{p}/(\\pi d^2)$, gleichwertig mit $2E_\\mathrm{p}/(\\pi w_0^2)$ und $w_0=d/2$. Die mittlere Fluenz ist halb so groß."
+          "vorne": "Mittelfluenz $F$ aus $E_\\mathrm{p}$ und dem 1/e²-Durchmesser $d$?",
+          "hinten": "$F=4E_\\mathrm{p}/(\\pi d^2)$, gleichwertig mit $E_\\mathrm{p}/(\\pi w_0^2)$ und $w_0=d/2$. Die Spitzenfluenz ist doppelt so hoch."
         }
       ]
     },
@@ -152,13 +159,43 @@
           ]
         },
         {
+          "id": "k24.l02.fig1",
+          "typ": "bild",
+          "figur": "d2-pruefen",
+          "unterschrift": "Vier Muster, die dir in einer Auswertung begegnen können (Beispieldaten).",
+          "teile": [
+            {
+              "id": "gerade",
+              "titel": "Alles passt",
+              "text": "Die Punkte streuen zufällig um die Gerade. Steigung und Nulldurchgang darfst du verwenden."
+            },
+            {
+              "id": "oben",
+              "titel": "Gauß-Bereich verlassen",
+              "text": "Bei hoher Energie ist der Krater größer, als ein Gauß-Strahl erklärt. Beschränke den Fit auf den geraden Teil und notiere, welche Punkte du weglässt."
+            },
+            {
+              "id": "steiler",
+              "titel": "w₀ wächst mit der Pulszahl",
+              "text": "Der Strahl selbst ist bei 100 Pulsen nicht größer als bei einem. Halte $w_0$ aus der Einzelpulsreihe fest und bestimme nur die Schwelle neu."
+            },
+            {
+              "id": "raender",
+              "titel": "Zwei verschiedene Ränder",
+              "text": "Außen endet die Veränderung, innen der Abtrag. Gleiche Steigung heißt gleicher Strahl, die Schwellen sind verschieden."
+            }
+          ],
+          "quelle": "liu1982",
+          "verifiziert": true
+        },
+        {
           "id": "k24.l02.b02",
           "typ": "formel",
           "verifiziert": true,
           "quelle": "liu1982",
-          "latex": "D^2=2w_0^2\\,\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}},\\qquad F_\\mathrm{th}=\\frac{2E_\\mathrm{th}}{\\pi w_0^2}",
+          "latex": "D^2=2w_0^2\\,\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}},\\qquad F_\\mathrm{th}=\\frac{E_\\mathrm{th}}{\\pi w_0^2}",
           "titel": "D²-Methode",
-          "erklaerung": "$D$ ist der Kraterdurchmesser. In der Auftragung über $\\ln E_\\mathrm{p}$ ist die Steigung $2w_0^2$, der Nulldurchgang liegt bei $E_\\mathrm{th}$."
+          "erklaerung": "$D$ ist der Kraterdurchmesser. In der Auftragung über $\\ln E_\\mathrm{p}$ ist die Steigung $2w_0^2$, der Nulldurchgang liegt bei $E_\\mathrm{th}$. $F_\\mathrm{th}$ ist die Schwelle als Mittelfluenz."
         },
         {
           "id": "k24.q05",
@@ -221,11 +258,11 @@
           "id": "k24.q06",
           "typ": "quiz",
           "art": "zahl",
-          "antwort": 3.93,
+          "antwort": 1.97,
           "einheit": "J/cm²",
           "toleranz": 0.03,
-          "frage": "Dieselbe Reihe: Die Fitgerade schneidet die Achse bei $\\ln(E_\\mathrm{th}/\\mathrm{µJ})=1{,}61$. Wie groß ist die Schwellfluenz $F_\\mathrm{th}$ (Spitzenfluenz) in J/cm² mit $w_0=9\\,\\mathrm{µm}$?",
-          "erklaerung": "$E_\\mathrm{th}=e^{1{,}61}\\,\\mathrm{µJ}=5{,}0\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(9\\cdot10^{-4}\\,\\mathrm{cm})^2=2{,}54\\cdot10^{-6}\\,\\mathrm{cm^2}$, also $F_\\mathrm{th}=2\\cdot5{,}0\\cdot10^{-6}/2{,}54\\cdot10^{-6}=3{,}93\\,\\mathrm{J/cm^2}$."
+          "frage": "Dieselbe Reihe: Die Fitgerade schneidet die Achse bei $\\ln(E_\\mathrm{th}/\\mathrm{µJ})=1{,}61$. Wie groß ist die Schwelle $F_\\mathrm{th}$ (Mittelfluenz) in J/cm² mit $w_0=9\\,\\mathrm{µm}$?",
+          "erklaerung": "$E_\\mathrm{th}=e^{1{,}61}\\,\\mathrm{µJ}=5{,}0\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(9\\cdot10^{-4}\\,\\mathrm{cm})^2=2{,}54\\cdot10^{-6}\\,\\mathrm{cm^2}$, also $F_\\mathrm{th}=5{,}0\\cdot10^{-6}/2{,}54\\cdot10^{-6}=1{,}97\\,\\mathrm{J/cm^2}$."
         },
         {
           "id": "k24.q07",
@@ -304,16 +341,18 @@
           "inhalt": [
             "Mit der Pulszahl $N$ pro Stelle sinkt die Schwelle ([[inkubation|Inkubation]], K07). Die übliche Beschreibung ist das Potenzgesetz von Jee et al. (1988). In der doppellogarithmischen Auftragung $\\log F_\\mathrm{th}(N)$ über $\\log N$ wird es eine Gerade mit der Steigung $S-1$.",
             "Zwei Dinge machen die Auswertung robust. Erstens: Bestimme $w_0$ einmal sauber (aus der Reihe mit einem Puls oder aus einer Strahlmessung) und halte ihn für alle Pulszahlen fest, sonst wandert ein Fehler im Radius in die Schwelle. Zweitens: Gib den Bereich von $N$ an, in dem du gefittet hast. Bei Dielektrika läuft die Schwelle nach einigen Pulsen gegen einen nahezu konstanten Wert (Rosenfeld et al. 1999, Ashkenasi et al. 1999); dann beschreibt ein einzelnes $S$ nur einen Teil der Kurve."
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l02.b05",
           "typ": "formel",
           "verifiziert": true,
           "quelle": "jee1988",
-          "latex": "F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}\\quad\\Rightarrow\\quad \\log F_\\mathrm{th}(N)=\\log F_\\mathrm{th}(1)+(S-1)\\log N",
+          "latex": "\\begin{gathered}F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}\\\\ \\Rightarrow\\ \\log F_\\mathrm{th}(N)=\\log F_\\mathrm{th}(1)+(S-1)\\log N\\end{gathered}",
           "titel": "Inkubationsgesetz",
-          "erklaerung": "$S=1$: keine Inkubation. Je kleiner $S$, desto stärker sinkt die Schwelle mit der Pulszahl."
+          "erklaerung": "$S=1$: keine Inkubation. Je kleiner $S$, desto stärker sinkt die Schwelle mit der Pulszahl.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.q08",
@@ -375,7 +414,8 @@
           },
           "frage": "Eine Schwellenreihe (frei gewählt) ergibt $F_\\mathrm{th}(1)=4{,}0\\,\\mathrm{J/cm^2}$ und $F_\\mathrm{th}(10)=2{,}0\\,\\mathrm{J/cm^2}$. Wie groß ist der Inkubationskoeffizient $S$?",
           "erklaerung": "$10^{S-1}=0{,}5$, also $S-1=\\log_{10}0{,}5=-0{,}30$ und $S=0{,}70$.",
-          "tipp": "Zehnerlogarithmus: $\\log_{10}10=1$."
+          "tipp": "Zehnerlogarithmus: $\\log_{10}10=1$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.q09",
@@ -409,9 +449,10 @@
           "quelle": "benyakar2004",
           "titel": "Die Tiefenmethode als zweiter Weg",
           "inhalt": [
-            "Wenn der Rand unsicher ist, hilft die Tiefe. Im Zentrum eines Kraters gilt für einen Puls $z_0=\\delta\\ln(F_0/F_\\mathrm{th})$ (K07). Trägst du die Tiefe über $\\ln F_0$ auf, liefert die Steigung die effektive [[eindringtiefe|Eindringtiefe]] $\\delta$ und der Nulldurchgang die Schwelle, ganz ohne Durchmesser (Ben-Yakar und Byer 2004, dort heißt $\\delta$ $\\alpha_\\mathrm{eff}^{-1}$). Bei $N$ Pulsen pro Stelle teilst du die Tiefe durch $N$, solange der Abtrag pro Puls konstant bleibt; das prüfst du mit zwei Pulszahlen.",
+            "Wenn der Rand unsicher ist, hilft die Tiefe. Im Zentrum eines Kraters gilt für einen Puls $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Trägst du die Tiefe über $\\ln F$ auf, liefert die Steigung die effektive [[eindringtiefe|Eindringtiefe]] $\\delta$ und der Nulldurchgang die Schwelle, ganz ohne Durchmesser (Ben-Yakar und Byer 2004, dort heißt $\\delta$ $\\alpha_\\mathrm{eff}^{-1}$). Bei $N$ Pulsen pro Stelle teilst du die Tiefe durch $N$, solange der Abtrag pro Puls konstant bleibt; das prüfst du mit zwei Pulszahlen.",
             "Beide Wege zusammen sind stärker als jeder allein: Stimmen die Schwelle aus D² und die aus der Tiefe überein, ist der gemessene Rand ein Abtragsrand."
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l02.b07",
@@ -444,15 +485,17 @@
           "verifiziert": true,
           "quelle": "jee1988",
           "vorne": "Wie bestimmst du den Inkubationskoeffizienten $S$ aus einer Schwellenreihe?",
-          "hinten": "$\\log F_\\mathrm{th}(N)$ über $\\log N$ auftragen, die Steigung ist $S-1$. Dabei $w_0$ festhalten und den Fitbereich von $N$ angeben, weil Dielektrika gegen eine konstante Schwelle laufen."
+          "hinten": "$\\log F_\\mathrm{th}(N)$ über $\\log N$ auftragen, die Steigung ist $S-1$. Dabei $w_0$ festhalten und den Fitbereich von $N$ angeben, weil Dielektrika gegen eine konstante Schwelle laufen.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.c05",
           "typ": "karte",
           "verifiziert": true,
           "quelle": "benyakar2004",
-          "vorne": "Tiefenmethode: Was liefert die Auftragung der Kratertiefe $z_0$ über $\\ln F_0$?",
-          "hinten": "Steigung = effektive Eindringtiefe $\\delta$, Nulldurchgang = Schwelle $F_\\mathrm{th}$. Kein Durchmesser nötig, aber ein Höhenprofil durch das Kraterzentrum."
+          "vorne": "Tiefenmethode: Was liefert die Auftragung der Kratertiefe $z_0$ über $\\ln F$?",
+          "hinten": "Steigung = effektive Eindringtiefe $\\delta$, Nulldurchgang = Schwelle $F_\\mathrm{th}$. Kein Durchmesser nötig, aber ein Höhenprofil durch das Kraterzentrum.",
+          "fluenz": "mittel"
         }
       ]
     },
@@ -469,16 +512,18 @@
           "inhalt": [
             "Beim Flächenabtrag trifft jede Stelle nicht ein Puls, sondern viele, gegeneinander versetzt. Die Brücke vom Einzelkrater zur Fläche ist eine Bilanz: Jeder Puls trägt das Volumen eines Gauß-Kraters ab, und pro Puls rückt der Strahl um die Fläche $\\Delta x\\cdot h$ weiter ([[pulsabstand|Pulsabstand]] mal [[hatch|Hatch]]). Die Tiefe pro Überfahrt ist also Kratervolumen durch Fläche pro Puls.",
             "Das Kratervolumen folgt aus dem Tiefenprofil $z(r)=\\delta\\ln(F(r)/F_\\mathrm{th})$, integriert bis zum Schwellenradius. Mit der Zahl der Pulse, die auf die Fläche $\\pi w_0^2$ fallen, $N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$, wird daraus eine kompakte Formel. Dasselbe Modell nutzen Neuenschwander et al. (2014) für Flächenabtrag mit UKP-Lasern."
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l03.b02",
           "typ": "formel",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "latex": "V_\\mathrm{p}=\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\ln^2\\frac{F_0}{F_\\mathrm{th}},\\qquad \\Delta z=\\frac{V_\\mathrm{p}}{\\Delta x\\,h}=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\,\\ln^2\\frac{F_0}{F_\\mathrm{th}}",
+          "latex": "\\begin{gathered}V_\\mathrm{p}=\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\ln^2\\frac{F}{F_\\mathrm{th}},\\\\ \\Delta z=\\frac{V_\\mathrm{p}}{\\Delta x\\,h}=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\,\\ln^2\\frac{F}{F_\\mathrm{th}}\\end{gathered}",
           "titel": "Vom Krater zur Fläche",
-          "erklaerung": "$V_\\mathrm{p}$: Volumen pro Puls, $\\Delta z$: Tiefe pro Überfahrt. Gilt, solange $\\Delta x$ und $h$ klein gegen $w_0$ sind und sich $\\delta$ und $F_\\mathrm{th}$ von Überfahrt zu Überfahrt nicht ändern."
+          "erklaerung": "$V_\\mathrm{p}$: Volumen pro Puls, $\\Delta z$: Tiefe pro Überfahrt. Gilt, solange $\\Delta x$ und $h$ klein gegen $w_0$ sind und sich $\\delta$ und $F_\\mathrm{th}$ von Überfahrt zu Überfahrt nicht ändern.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.q10",
@@ -524,9 +569,10 @@
           "antwort": 5.03,
           "einheit": "µm",
           "toleranz": 0.03,
-          "frage": "Frei gewählte Werte: $w_0=10\\,\\mathrm{µm}$, $\\Delta x=h=5\\,\\mathrm{µm}$, $\\delta=0{,}4\\,\\mathrm{µm}$ und $F_0=e^2F_\\mathrm{th}$. Wie tief ist eine Überfahrt in µm?",
-          "erklaerung": "$N_\\mathrm{2D}=\\pi\\cdot100/25=12{,}6$, $\\ln(F_0/F_\\mathrm{th})=2$, also $\\Delta z=12{,}6\\cdot0{,}4/4\\cdot2^2=5{,}0\\,\\mathrm{µm}$.",
-          "tipp": "$\\ln(e^2)=2$."
+          "frage": "Frei gewählte Werte: $w_0=10\\,\\mathrm{µm}$, $\\Delta x=h=5\\,\\mathrm{µm}$, $\\delta=0{,}4\\,\\mathrm{µm}$ und $F=e^2F_\\mathrm{th}$. Wie tief ist eine Überfahrt in µm?",
+          "erklaerung": "$N_\\mathrm{2D}=\\pi\\cdot100/25=12{,}6$, $\\ln(F/F_\\mathrm{th})=2$, also $\\Delta z=12{,}6\\cdot0{,}4/4\\cdot2^2=5{,}0\\,\\mathrm{µm}$.",
+          "tipp": "$\\ln(e^2)=2$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l03.b03",
@@ -541,16 +587,17 @@
           "titel": "Wo die Vorhersage bricht",
           "inhalt": [
             "Die Formel rechnet mit Schwelle und Eindringtiefe aus Einzelkratern. In der Fläche weicht die gemessene Tiefe trotzdem oft ab, und die Abweichung ist selbst ein Messergebnis:",
-            "- **Inkubation:** Jede Stelle sieht ungefähr $N_\\mathrm{2D}$ Pulse. Die passende Schwelle ist deshalb eine Mehrpulsschwelle, und sie hängt vom Pulsabstand ab.\n- **Gekoppelte Fitgrößen:** Fittest du $\\Delta z$ über $F_0$ mit $\\delta$ und $F_\\mathrm{th}$ als freien Größen, gleichen sich beide teilweise aus: Eine kleinere Schwelle lässt sich mit einer kleineren Eindringtiefe fast gleich gut anpassen. Gib deshalb Konfidenzintervalle an und vergleiche Strategien bei gleichem $N_\\mathrm{2D}$.\n- **Oberfläche und Wärme:** Die Fläche wird mit jeder Überfahrt rauer, Debris und Wärmeakkumulation ändern die Bedingungen. Wächst die Tiefe nicht mehr linear mit der Zahl der Überfahrten, gilt das Modell nicht mehr.",
+            "- **Inkubation:** Jede Stelle sieht ungefähr $N_\\mathrm{2D}$ Pulse. Die passende Schwelle ist deshalb eine Mehrpulsschwelle, und sie hängt vom Pulsabstand ab.\n- **Gekoppelte Fitgrößen:** Fittest du $\\Delta z$ über $F$ mit $\\delta$ und $F_\\mathrm{th}$ als freien Größen, gleichen sich beide teilweise aus: Eine kleinere Schwelle lässt sich mit einer kleineren Eindringtiefe fast gleich gut anpassen. Gib deshalb Konfidenzintervalle an und vergleiche Strategien bei gleichem $N_\\mathrm{2D}$.\n- **Oberfläche und Wärme:** Die Fläche wird mit jeder Überfahrt rauer, Debris und Wärmeakkumulation ändern die Bedingungen. Wächst die Tiefe nicht mehr linear mit der Zahl der Überfahrten, gilt das Modell nicht mehr.",
             "Deshalb nennt man die aus Flächen gefitteten Werte **effektive** Schwelle und **effektive** Eindringtiefe und gibt die Strategie ($\\Delta x$, $h$, $N_\\mathrm{2D}$) immer mit an."
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.q12",
           "typ": "quiz",
           "art": "multiple-choice",
           "richtig": 1,
-          "frage": "Du fittest $\\Delta z(F_0)$ für zwei Pulsabstände. Beim kleineren Abstand (höheres $N_\\mathrm{2D}$) ist die effektive Schwelle deutlich niedriger. Was ist die naheliegende Erklärung?",
+          "frage": "Du fittest $\\Delta z(F)$ für zwei Pulsabstände. Beim kleineren Abstand (höheres $N_\\mathrm{2D}$) ist die effektive Schwelle deutlich niedriger. Was ist die naheliegende Erklärung?",
           "optionen": [
             "Ein Messfehler, denn die Schwelle ist eine Materialkonstante",
             "Inkubation: Mehr Pulse pro Stelle senken die Schwelle",
@@ -588,14 +635,15 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "vorne": "Erkläre, wie aus Einzelkratern eine Vorhersage für die Tiefe pro Überfahrt wird und wo sie bricht.",
-          "hinten": "Kratervolumen $V_\\mathrm{p}=\\frac{\\pi}{4}\\delta w_0^2\\ln^2(F_0/F_\\mathrm{th})$ geteilt durch die Fläche pro Puls $\\Delta x\\,h$. Sie bricht durch Inkubation (Mehrpulsschwelle statt Einzelpulsschwelle), weil $\\delta$ und $F_\\mathrm{th}$ im Fit gekoppelt sind, und durch Rauheit, Debris und Wärme, sobald die Tiefe nicht mehr linear mit den Überfahrten wächst.",
+          "hinten": "Kratervolumen $V_\\mathrm{p}=\\frac{\\pi}{4}\\delta w_0^2\\ln^2(F/F_\\mathrm{th})$ geteilt durch die Fläche pro Puls $\\Delta x\\,h$. Sie bricht durch Inkubation (Mehrpulsschwelle statt Einzelpulsschwelle), weil $\\delta$ und $F_\\mathrm{th}$ im Fit gekoppelt sind, und durch Rauheit, Debris und Wärme, sobald die Tiefe nicht mehr linear mit den Überfahrten wächst.",
           "punkte": [
             "Volumen pro Puls eines Gauß-Kraters",
             "geteilt durch die Fläche pro Puls Δx·h",
             "Mehrpulsschwelle statt Einzelpulsschwelle (Inkubation)",
             "δ und F_th im Fit gekoppelt",
             "Linearität über die Überfahrten als Gültigkeitstest"
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.c07",
@@ -603,7 +651,8 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "vorne": "$N_\\mathrm{2D}$ und Tiefe pro Überfahrt im Gauß-Modell?",
-          "hinten": "$N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$ und $\\Delta z=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\ln^2(F_0/F_\\mathrm{th})$."
+          "hinten": "$N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$ und $\\Delta z=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\ln^2(F/F_\\mathrm{th})$.",
+          "fluenz": "mittel"
         }
       ]
     },
@@ -618,18 +667,19 @@
           "verifiziert": true,
           "quelle": "neuenschwander2014",
           "inhalt": [
-            "Die [[abtragseffizienz|Abtragseffizienz]] ist abgetragenes Volumen pro eingesetzter Energie. Aus dem Kratervolumen und der Pulsenergie $E_\\mathrm{p}=\\pi w_0^2F_0/2$ folgt sie direkt. Sie hat bei $F_0=e^2F_\\mathrm{th}$ ein Maximum (Neuenschwander et al. 2014, Herleitung in K07): Darunter liegt zu viel vom Strahlprofil unter der Schwelle, darüber wächst die Tiefe nur noch logarithmisch.",
+            "Die [[abtragseffizienz|Abtragseffizienz]] ist abgetragenes Volumen pro eingesetzter Energie. Aus dem Kratervolumen und der Pulsenergie $E_\\mathrm{p}=\\pi w_0^2F$ folgt sie direkt. Sie hat bei $F=e^2F_\\mathrm{th}$ ein Maximum (Neuenschwander et al. 2014, Herleitung in K07): Darunter liegt zu viel vom Strahlprofil unter der Schwelle, darüber wächst die Tiefe nur noch logarithmisch.",
             "Für die Praxis wichtiger als die Lage ist die **Form** des Maximums: Es ist flach. Eine Fluenz doppelt so hoch wie das Optimum kostet im Modell nur rund 9 %, halb so hoch rund 15 %. Wer die [[abtragrate|Abtragrate]] steigern will, erhöht deshalb nicht die Fluenz, sondern setzt zusätzliche Leistung in mehr Pulse pro Zeit um (Račiukaitis et al. 2009)."
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l04.b02",
           "typ": "formel",
           "verifiziert": true,
           "quelle": "neuenschwander2014",
-          "latex": "\\frac{V}{E}=\\frac{\\delta}{2F_0}\\ln^2\\frac{F_0}{F_\\mathrm{th}},\\qquad \\Big(\\frac{V}{E}\\Big)_\\mathrm{max}=\\frac{2\\delta}{e^2F_\\mathrm{th}}\\quad(F_0=e^2F_\\mathrm{th})",
+          "latex": "\\begin{gathered}\\frac{V}{E}=\\frac{\\delta}{4F}\\ln^2\\frac{F}{F_\\mathrm{th}},\\\\ \\Big(\\frac{V}{E}\\Big)_\\mathrm{max}=\\frac{\\delta}{e^2F_\\mathrm{th}}\\quad(F=e^2F_\\mathrm{th})\\end{gathered}",
           "titel": "Abtragseffizienz",
-          "erklaerung": "Umrechnung: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0{,}06\\,\\mathrm{mm^3/(W\\cdot min)}$. Die Abtragrate ist $\\dot V=(V/E)\\cdot P$."
+          "erklaerung": "Mit der Mittelfluenz. In Papern mit Spitzenfluenz steht dasselbe als $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Umrechnung: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0{,}06\\,\\mathrm{mm^3/(W\\cdot min)}$. Die Abtragrate ist $\\dot V=(V/E)\\cdot P$."
         },
         {
           "id": "k24.q14",
@@ -638,8 +688,8 @@
           "antwort": 4.51,
           "einheit": "µm³/µJ",
           "toleranz": 0.03,
-          "frage": "Frei gewählt: $\\delta=0{,}25\\,\\mathrm{µm}$, $F_\\mathrm{th}=1{,}5\\,\\mathrm{J/cm^2}$. Wie groß ist die maximale Abtragseffizienz in µm³/µJ?",
-          "erklaerung": "$2\\cdot0{,}25/(e^2\\cdot1{,}5)=0{,}0451\\,\\mathrm{µm\\cdot cm^2/J}$. Mit $1\\,\\mathrm{cm^2}=10^8\\,\\mathrm{µm^2}$ und $1\\,\\mathrm{J}=10^6\\,\\mathrm{µJ}$ sind das $4{,}51\\,\\mathrm{µm^3/µJ}$, erreicht bei $F_0=e^2\\cdot1{,}5=11{,}1\\,\\mathrm{J/cm^2}$.",
+          "frage": "Frei gewählt: $\\delta=0{,}25\\,\\mathrm{µm}$, $F_\\mathrm{th}=0{,}75\\,\\mathrm{J/cm^2}$ (Mittelfluenz). Wie groß ist die maximale Abtragseffizienz in µm³/µJ?",
+          "erklaerung": "$\\delta/(e^2F_\\mathrm{th})=0{,}25/(e^2\\cdot0{,}75)=0{,}0451\\,\\mathrm{µm\\cdot cm^2/J}$. Mit $1\\,\\mathrm{cm^2}=10^8\\,\\mathrm{µm^2}$ und $1\\,\\mathrm{J}=10^6\\,\\mathrm{µJ}$ sind das $4{,}51\\,\\mathrm{µm^3/µJ}$, erreicht bei $F=e^2\\cdot0{,}75=5{,}5\\,\\mathrm{J/cm^2}$.",
           "tipp": "$1\\,\\mathrm{µm\\cdot cm^2/J}=100\\,\\mathrm{µm^3/µJ}$."
         },
         {
@@ -660,11 +710,11 @@
           "fest": true,
           "plot": {
             "x": {
-              "label": "F₀ / (J/cm²)",
-              "min": 1.5,
-              "max": 80,
+              "label": "F / (J/cm²)",
+              "min": 0.75,
+              "max": 40,
               "log": true,
-              "sym": "F_0"
+              "sym": "F"
             },
             "y": {
               "label": "V/E / (µm³/µJ)",
@@ -673,7 +723,7 @@
             },
             "kurven": [
               {
-                "f": "100*0.25*(ln(x/1.5))^2/(2*x)",
+                "f": "100*0.25*(ln(x/0.75))^2/(4*x)",
                 "label": "V/E",
                 "sym": "V/E"
               }
@@ -685,16 +735,17 @@
               }
             ],
             "cursor": true,
-            "cursor_start": 22
+            "cursor_start": 11
           },
-          "frage": "Effizienzkurve im Modell (frei gewählte Werte, Maximum bei $11\\,\\mathrm{J/cm^2}$). Du arbeitest bei $F_0=22\\,\\mathrm{J/cm^2}$, also beim Doppelten des Optimums. Wie viel Effizienz verschenkst du ungefähr?",
+          "frage": "Effizienzkurve im Modell (frei gewählte Werte, Maximum bei $5{,}5\\,\\mathrm{J/cm^2}$). Du arbeitest bei $F=11\\,\\mathrm{J/cm^2}$, also beim Doppelten des Optimums. Wie viel Effizienz verschenkst du ungefähr?",
           "optionen": [
             "rund 10 %",
             "rund 30 %",
             "rund 50 %",
             "rund 75 %"
           ],
-          "erklaerung": "Bei $22\\,\\mathrm{J/cm^2}$ liest du etwa $4{,}1\\,\\mathrm{µm^3/µJ}$ ab, rund 9 % unter dem Maximum von $4{,}5$. Das flache Maximum ist der Grund, warum die Lage des Optimums aus Messungen nur grob bestimmbar ist: Kleine Fehler in $F_\\mathrm{th}$ verschieben das Optimum deutlich, die Effizienz aber kaum."
+          "erklaerung": "Bei $11\\,\\mathrm{J/cm^2}$ liest du etwa $4{,}1\\,\\mathrm{µm^3/µJ}$ ab, rund 9 % unter dem Maximum von $4{,}5$. Das flache Maximum ist der Grund, warum die Lage des Optimums aus Messungen nur grob bestimmbar ist: Kleine Fehler in $F_\\mathrm{th}$ verschieben das Optimum deutlich, die Effizienz aber kaum.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.l04.b03",
@@ -709,7 +760,7 @@
           "titel": "Vergleichen, aber richtig",
           "inhalt": [
             "Effizienzen aus Einzelkratern, Linien und Flächen sind nicht direkt vergleichbar. Krater, Linie und Fläche unterscheiden sich in der Pulszahl pro Stelle und damit über die Inkubation in der Schwelle, dazu in der Wärmeakkumulation und darin, wie viel Debris im Strahlweg liegt. Vergleiche deshalb Effizienzen nur innerhalb einer Geometrie und gib die Geometrie mit an.",
-            "Auch zwischen Papers gilt: Erst die Definitionen abgleichen (Spitzen- oder mittlere Fluenz, Leistung am Werkstück oder am Laser, Volumen aus der Höhenkarte oder aus dem Gewichtsverlust), dann die Zahlen vergleichen."
+            "Auch zwischen Papers gilt: Erst die Definitionen abgleichen (Mittel- oder Spitzenfluenz, Leistung am Werkstück oder am Laser, Volumen aus der Höhenkarte oder aus dem Gewichtsverlust), dann die Zahlen vergleichen."
           ]
         },
         {
@@ -731,7 +782,7 @@
               "µm"
             ],
             [
-              "Spitzenfluenz",
+              "Mittelfluenz",
               "J/cm²"
             ]
           ],
@@ -750,15 +801,16 @@
           "typ": "karte",
           "verifiziert": true,
           "quelle": "neuenschwander2014",
-          "vorne": "Erkläre, warum das Effizienzmaximum bei $F_0=e^2F_\\mathrm{th}$ liegt und was das flache Maximum für die Praxis bedeutet.",
-          "hinten": "Unterhalb liegt ein großer Teil des Gauß-Profils unter der Schwelle und trägt nichts bei. Oberhalb wächst die Tiefe nur mit $\\ln^2$, die Energie aber linear. $\\ln^2(F_0/F_\\mathrm{th})/F_0$ ist bei $\\ln(F_0/F_\\mathrm{th})=2$ maximal. Das Maximum ist flach: Faktor 2 in der Fluenz kostet nur etwa 10 bis 15 %. Mehr Leistung steckt man deshalb in mehr Pulse pro Zeit, nicht in mehr Fluenz.",
+          "vorne": "Erkläre, warum das Effizienzmaximum bei $F=e^2F_\\mathrm{th}$ liegt und was das flache Maximum für die Praxis bedeutet.",
+          "hinten": "Unterhalb liegt ein großer Teil des Gauß-Profils unter der Schwelle und trägt nichts bei. Oberhalb wächst die Tiefe nur mit $\\ln^2$, die Energie aber linear. $\\ln^2(F/F_\\mathrm{th})/F$ ist bei $\\ln(F/F_\\mathrm{th})=2$ maximal. Das Maximum ist flach: Faktor 2 in der Fluenz kostet nur etwa 10 bis 15 %. Mehr Leistung steckt man deshalb in mehr Pulse pro Zeit, nicht in mehr Fluenz.",
           "punkte": [
             "Unter dem Optimum: Profilrand unter der Schwelle",
             "Darüber: Tiefe nur logarithmisch, Energie linear",
-            "Maximum bei ln(F₀/F_th) = 2",
+            "Maximum bei ln(F/F_th) = 2",
             "Flaches Maximum: Faktor 2 kostet etwa 10 bis 15 %",
             "Leistung in Pulse pro Zeit statt in Fluenz"
-          ]
+          ],
+          "fluenz": "mittel"
         },
         {
           "id": "k24.c09",
@@ -807,6 +859,12 @@
           ]
         },
         {
+          "id": "k24.l05.fig1",
+          "typ": "bild",
+          "figur": "rauheit-ursachen",
+          "unterschrift": "Drei Ursachen, drei Muster. Der Abstand der Riffel verrät, woher die Rauheit kommt."
+        },
+        {
           "id": "k24.l05.b04",
           "typ": "text",
           "verifiziert": false,
@@ -823,7 +881,7 @@
           "quelle": "Herleitung",
           "titel": "Defokus in tiefen Taschen",
           "inhalt": [
-            "Mit jeder Überfahrt wandert der Boden aus dem Fokus. Der Strahlradius wächst nach $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ mit der [[rayleighlaenge|Rayleigh-Länge]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, die Spitzenfluenz fällt mit $1/(1+(z/z_\\mathrm{R})^2)$. Bei tiefen Taschen führst du den Fokus nach oder prüfst, dass die Tiefe klein gegen $z_\\mathrm{R}$ bleibt. Notiere die [[fokuslage|Fokuslage]] bei jedem Versuch."
+            "Mit jeder Überfahrt wandert der Boden aus dem Fokus. Der Strahlradius wächst nach $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ mit der [[rayleighlaenge|Rayleigh-Länge]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, die Fluenz fällt mit $1/(1+(z/z_\\mathrm{R})^2)$. Bei tiefen Taschen führst du den Fokus nach oder prüfst, dass die Tiefe klein gegen $z_\\mathrm{R}$ bleibt. Notiere die [[fokuslage|Fokuslage]] bei jedem Versuch."
           ]
         },
         {
@@ -833,9 +891,10 @@
           "antwort": 9.7,
           "einheit": "%",
           "toleranz": 0.05,
-          "frage": "Frei gewählt: $w_0=10\\,\\mathrm{µm}$, $\\lambda=1030\\,\\mathrm{nm}$, $M^2=1$. Um wie viel Prozent ist die Spitzenfluenz gefallen, wenn der Boden $100\\,\\mathrm{µm}$ unter dem Fokus liegt?",
-          "erklaerung": "$z_\\mathrm{R}=\\pi\\cdot(10\\,\\mathrm{µm})^2/1{,}03\\,\\mathrm{µm}=305\\,\\mathrm{µm}$, $(100/305)^2=0{,}107$. $F_0$ fällt auf $1/1{,}107=0{,}903$, also um knapp 10 %. Bei $515\\,\\mathrm{nm}$ und gleichem $w_0$ wäre $z_\\mathrm{R}$ doppelt so lang.",
-          "tipp": "Erst $z_\\mathrm{R}$, dann $1/(1+(z/z_\\mathrm{R})^2)$."
+          "frage": "Frei gewählt: $w_0=10\\,\\mathrm{µm}$, $\\lambda=1030\\,\\mathrm{nm}$, $M^2=1$. Um wie viel Prozent ist die Fluenz gefallen, wenn der Boden $100\\,\\mathrm{µm}$ unter dem Fokus liegt?",
+          "erklaerung": "$z_\\mathrm{R}=\\pi\\cdot(10\\,\\mathrm{µm})^2/1{,}03\\,\\mathrm{µm}=305\\,\\mathrm{µm}$, $(100/305)^2=0{,}107$. $F$ fällt auf $1/1{,}107=0{,}903$, also um knapp 10 %. Bei $515\\,\\mathrm{nm}$ und gleichem $w_0$ wäre $z_\\mathrm{R}$ doppelt so lang.",
+          "tipp": "Erst $z_\\mathrm{R}$, dann $1/(1+(z/z_\\mathrm{R})^2)$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k24.q19",
@@ -904,8 +963,8 @@
           "typ": "karte",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "vorne": "Rayleigh-Länge mit $M^2$, und was passiert dort mit der Spitzenfluenz?",
-          "hinten": "$z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$. Im Abstand $z_\\mathrm{R}$ vom Fokus ist $w^2=2w_0^2$, die Spitzenfluenz also auf die Hälfte gefallen."
+          "vorne": "Rayleigh-Länge mit $M^2$, und was passiert dort mit der Fluenz?",
+          "hinten": "$z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$. Im Abstand $z_\\mathrm{R}$ vom Fokus ist $w^2=2w_0^2$, die Fluenz also auf die Hälfte gefallen."
         }
       ]
     },
@@ -923,6 +982,12 @@
             "Ein Ergebnis ist erst belastbar, wenn der Versuch zeigt, dass die Anlage während der Messung stabil war und dass die Auswertung misst, was sie soll. Das kostet wenig, wenn du es von Anfang an einplanst:",
             "- **Kontrollfeld:** ein fester Referenzparameter auf jeder Probe, am Anfang und am Ende des Jobs. Weichen beide voneinander ab, hat sich etwas verändert (Leistung, Fokus, Probenlage).\n- **Wiederholungen:** jede Einstellung mehrfach, an verschiedenen Stellen der Probe. Die Streuung ist dein Maßstab dafür, welcher Unterschied echt ist.\n- **Reihenfolge mischen:** Parameter nicht stur aufsteigend abarbeiten, sonst ist Drift nicht von Wirkung zu unterscheiden ([[versuchsplanung|Versuchsplanung]]).\n- **Linearitätstest:** mehrere Überfahrtenzahlen pro Einstellung. Die Tiefe muss linear wachsen. Ein Sprung um genau eine Überfahrt deutet auf einen Fehler im Job hin, etwa ein doppelt angelegtes Element.\n- **Messen statt annehmen:** Leistung am Werkstück vor und nach der Reihe, Fokuslage und Probenreinigung notieren."
           ]
+        },
+        {
+          "id": "k24.l06.fig1",
+          "typ": "bild",
+          "figur": "kontrollfelder",
+          "unterschrift": "Ein Layout, das sich selbst prüft: Weichen die beiden Referenzfelder voneinander ab, hat sich während des Jobs etwas verändert."
         },
         {
           "id": "k24.q21",

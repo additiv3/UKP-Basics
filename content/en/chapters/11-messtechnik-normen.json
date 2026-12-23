@@ -76,11 +76,11 @@
     "k11.l02.b04": {
       "titel": "Fluence uncertainty",
       "sammlung": "Metrology",
-      "erklaerung": "Propagation of the relative measurement uncertainties to the peak fluence $F_0\\propto E_\\mathrm{p}/w_0^2$ (uncorrelated errors). The beam radius enters **twice**."
+      "erklaerung": "Propagation of the relative measurement uncertainties to the mean fluence $F=E_\\mathrm{p}/(\\pi w_0^2)$ (uncorrelated errors). The beam radius enters **twice**."
     },
     "k11.l02.b05": {
       "titel": "Worked example",
-      "aufgabe": "The pulse energy is known with 3 % uncertainty, the beam radius with 5 %. How accurate is the peak fluence?",
+      "aufgabe": "The pulse energy is known with 3 % uncertainty, the beam radius with 5 %. How accurate is the mean fluence?",
       "schritte": [
         "$2\\cdot5\\,\\%=10\\,\\%$ from the radius",
         "$\\sqrt{(3\\,\\%)^2+(10\\,\\%)^2}=\\sqrt{9+100}\\,\\%\\approx10.4\\,\\%$"
@@ -88,14 +88,14 @@
       "ergebnis": "Around 10 %. The fluence uncertainty is almost entirely determined by the beam radius."
     },
     "k11.l02.b06": {
-      "inhalt": "A threshold fluence is only as accurate as your beam radius. If you measure $w_0$ with 5 % uncertainty, you cannot state $F_\\mathrm{th}$ better than about 10 % (D² method: radius from the slope, no extra measurement error)."
+      "inhalt": "A threshold fluence is only as accurate as your beam radius. If you measure $w_0$ with 5 % uncertainty, you cannot state $F_\\mathrm{th}$ better than about 10 %. The D² method saves you the second measurement, not the uncertainty: the radius sits in the slope $a=2w_0^2$, and 10 % uncertainty of the slope is 10 % uncertainty of the fluence."
     },
     "k11.q03": {
       "frage": "Knife edge: the 10–90 % distance is $\\Delta x=19.2\\,\\mu\\mathrm{m}$. What is the beam radius $w$ in µm?",
       "erklaerung": "$w=19.2/1.28=15\\,\\mu\\mathrm{m}$."
     },
     "k11.q04": {
-      "frage": "Pulse energy 2 % and beam radius 3 % uncertainty: what is the relative uncertainty of the peak fluence in percent?",
+      "frage": "Pulse energy 2 % and beam radius 3 % uncertainty: what is the relative uncertainty of the mean fluence in percent?",
       "erklaerung": "$\\sqrt{2^2+(2\\cdot3)^2}=\\sqrt{4+36}=\\sqrt{40}=6.3\\,\\%$."
     },
     "k11.q05": {
@@ -106,7 +106,7 @@
         "Because the pulse duration enters quadratically",
         "It does not enter quadratically"
       ],
-      "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)$: energy is distributed over an area $\\propto w_0^2$."
+      "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)$: energy is distributed over an area $\\propto w_0^2$."
     },
     "k11.c02": {
       "vorne": "How does an error in the beam radius affect the fluence?",
@@ -210,7 +210,8 @@
     },
     "k11.l04.b03": {
       "inhalt": [
-        "**In-situ monitoring:** During the process the following can be measured: plasma emission (spectroscopy, LIBS), acoustic signals, high-speed camera, reflection and scattered light, and optical coherence tomography (OCT) for depth measurement. They serve to detect focus position, ablation depth or process disturbances."
+        "**In-situ monitoring:** during the process you can already measure what happens at the sample, for example with plasma emission (spectroscopy, LIBS), a high-speed camera, reflected light or sound.",
+        "Example from the AG alp: an optical microphone listens to the ablation in the ultrasonic range. The signal shows when the laser reaches the next **layer** in a stack (Lutz et al. 2025)."
       ]
     },
     "k11.l04.b04": {
@@ -260,7 +261,7 @@
       "erklaerung": "$w=\\Delta x_{10\\text{–}90}/1.28=25.6/1.28=20\\,\\mu\\mathrm{m}$."
     },
     "k11.q14": {
-      "frage": "Pulse energy 4 % and beam radius 2 % uncertainty: what is the relative uncertainty of the peak fluence in percent?",
+      "frage": "Pulse energy 4 % and beam radius 2 % uncertainty: what is the relative uncertainty of the mean fluence in percent?",
       "erklaerung": "$\\sqrt{4^2+(2\\cdot2)^2}=\\sqrt{16+16}=\\sqrt{32}=5.66\\,\\%$."
     },
     "k11.q15": {
@@ -301,11 +302,56 @@
         "The wavelength",
         "None, they are equally important"
       ],
-      "erklaerung": "$F_0\\propto E_\\mathrm{p}/w_0^2$: a radius error acts twice."
+      "erklaerung": "$F\\propto E_\\mathrm{p}/w_0^2$: a radius error acts twice."
     },
     "k11.c06": {
       "vorne": "How do you propagate uncorrelated relative uncertainties?",
-      "hinten": "Add squares, take the root; powers enter as factors: $F_0\\propto E_\\mathrm{p}/w_0^2$ gives $\\sqrt{(\\delta E/E)^2+(2\\,\\delta w/w)^2}$."
+      "hinten": "Add squares, take the root; powers enter as factors: $F\\propto E_\\mathrm{p}/w_0^2$ gives $\\sqrt{(\\delta E/E)^2+(2\\,\\delta w/w)^2}$."
+    },
+    "k11.l01.fig1": {
+      "unterschrift": "Autocorrelator, simplified. The signal is plotted against the delay.",
+      "teile": [
+        {
+          "id": "teiler",
+          "titel": "Beam splitter",
+          "text": "Turns one pulse into two identical copies."
+        },
+        {
+          "id": "fest",
+          "titel": "Fixed mirror",
+          "text": "The first copy always travels the same distance."
+        },
+        {
+          "id": "schlitten",
+          "titel": "Mirror on a stage",
+          "text": "If it moves by $\\Delta s$, the path gets longer by $2\\Delta s$. 1 µm of travel is a delay of about 6.7 fs."
+        },
+        {
+          "id": "kristall",
+          "titel": "Crystal",
+          "text": "Doubles the frequency. The signal is large when both copies arrive at the same time."
+        },
+        {
+          "id": "detektor",
+          "titel": "Detector",
+          "text": "It does not have to be fast: it only measures how much frequency-doubled light arrives on average."
+        }
+      ]
+    },
+    "k11.l02.fig1": {
+      "unterschrift": "The blade moves through the beam, the power meter behind it measures what is left. The distance between 90 and 10 % gives the radius $w$."
+    },
+    "k11.l02.fig2": {
+      "unterschrift": "Repeated measurements scatter. For a normal distribution about 68 % of the values lie within $\\pm u$ and about 95 % within $\\pm 2u$."
+    },
+    "k11.l02.fig3": {
+      "unterschrift": "The beam radius counts twice because it enters the area squared. Shown with the numbers from the worked example."
+    },
+    "k11.l03.fig1": {
+      "unterschrift": "Blue is the deviation from the mean line. $Ra$ averages over all distances, so a single deep scratch hardly shows. In $Rz$ you see it at once."
+    },
+    "k11.l04.fig1": {
+      "unterschrift": "Two test patterns with increasing pulse energy. In S-on-1 the damage starts earlier because every site sees many pulses (incubation)."
     }
   }
 }

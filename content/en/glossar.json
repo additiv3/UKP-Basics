@@ -6,8 +6,8 @@
   },
   "ablationsschwelle": {
     "kurz": "Fluence above which material removal sets in (material specific).",
-    "definition": "The ablation threshold is the [[fluenz]] above which material removal sets in. It is material specific. Derivation and determination follow in chapter K07.",
-    "mehr": "Think of the threshold as a waterline: only the part of the beam profile above it removes material. That is why the crater of a Gaussian beam is smaller than the spot, and why small fluence changes near the threshold change the crater a lot. The threshold is not a fixed material constant: it depends on pulse duration, wavelength and number of pulses, among others ([[inkubation|incubation]])."
+    "definition": "The ablation threshold is the [[fluenz|fluence]] above which material removal sets in. In this app it is given as [[mittelfluenz|mean fluence]]. It depends on the material and on the pulse. Derivation and determination follow in chapter K07.",
+    "mehr": "Think of the threshold as a waterline: only the part of the beam profile above it removes material. Just above the threshold that is only the centre, and small fluence changes already change the crater a lot. The threshold is not a fixed material constant: it depends on pulse duration, wavelength and number of pulses, among others ([[inkubation|incubation]]). Every value therefore needs three details: fluence definition, pulse number and the edge at which it was measured."
   },
   "abschwaecher": {
     "kurz": "Component for continuous adjustment of the pulse energy.",
@@ -89,17 +89,17 @@
   },
   "coulomb-explosion": {
     "kurz": "Ions are repelled from a positively charged surface and ejected.",
-    "definition": "When many electrons leave the surface it stays positively charged; the electrostatic repulsion can eject ions and small clusters. Discussed for dielectrics and semiconductors near the threshold.",
-    "mehr": "Sequence: the laser removes many electrons from the surface within a short time. In dielectrics and semiconductors, electrons do not flow back fast enough (unlike in a metal), so the surface layer stays positively charged. Like-charged ions repel each other and the layer “explodes” electrostatically. This would be a particularly gentle removal of very thin layers near the threshold; how important it is in practice is debated in the literature."
+    "definition": "When many electrons leave the surface it stays positively charged; the electrostatic repulsion can eject ions and small clusters. This was measured on dielectrics. In metals and semiconductors the charge is balanced too quickly.",
+    "mehr": "Sequence: the laser removes many electrons from the surface within a short time. In dielectrics, electrons do not flow back fast enough, so the surface layer stays positively charged. Like-charged ions repel each other and the layer “explodes” electrostatically. Metals and semiconductors have enough mobile electrons to balance the charge at once (Stoian et al. 2002, Bulgakova et al. 2004). Only very thin layers near the threshold are removed this way."
   },
   "cpa": {
-    "kurz": "Amplification of stretched pulses, the basis of all high-power UKP systems.",
-    "definition": "In chirped pulse amplification (CPA) the pulse is stretched in time, amplified and compressed again. According to the project notes it is the basis of all high-power UKP systems. Details follow in chapter K04.",
+    "kurz": "Amplification of stretched pulses, the basis of all high-power USP systems.",
+    "definition": "In chirped pulse amplification (CPA) the pulse is stretched in time, amplified and compressed again. This keeps the peak power inside the amplifier low, and the output is still a short, energetic pulse (chapter K04).",
     "mehr": "The basic problem: a high-energy fs pulse would reach such a high peak intensity in the amplifier that the crystal or fibre would be damaged by self-focusing and other nonlinear effects. The trick: stretch the pulse in time by orders of magnitude, which lowers the peak power by the same ratio, amplify it safely, and compress it again at the end. Picture: you carry a bulky piece of furniture through a narrow door in parts and reassemble it on the other side."
   },
   "d2-methode": {
     "kurz": "Determining threshold and beam radius from the square of the crater diameter versus $\\ln E_\\mathrm{p}$.",
-    "definition": "According to Liu (1982), $D^2=2w_0^2\\ln(E_\\mathrm{p}/E_\\mathrm{th})$. A straight line in the $D^2$–$\\ln E_\\mathrm{p}$ diagram gives $w_0$ from the slope and the threshold energy from the zero crossing.",
+    "definition": "According to Liu (1982), $D^2=2w_0^2\\ln(E_\\mathrm{p}/E_\\mathrm{th})$. A straight line in the $D^2$–$\\ln E_\\mathrm{p}$ diagram gives $w_0$ from the slope and the threshold energy from the zero crossing. From that follows the threshold as [[mittelfluenz|mean fluence]]: $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$.",
     "mehr": "Why $D^2$ versus $\\ln E_\\mathrm{p}$? The Gaussian beam decays exponentially towards the edge, and the crater rim lies where the local fluence just reaches the threshold. Taking the logarithm turns the exponential into a straight line. In practice: make craters at several pulse energies, measure the diameters, plot $D^2$ against $\\ln E_\\mathrm{p}$ and fit a line. The slope gives the beam radius, the intercept with $D^2=0$ the threshold energy. A nearly Gaussian profile is required."
   },
   "debris": {
@@ -157,13 +157,13 @@
     "definition": "Fibre lasers are compact, robust and easy to cool; the high intensity in the small fibre core limits the pulse energy through nonlinearities."
   },
   "fluenz": {
-    "kurz": "Pulse energy per area in J/cm², central process quantity.",
-    "definition": "The fluence $F=E_\\mathrm{p}/A$ is the pulse energy delivered per area, here in J/cm². It is the central process quantity; ablation sets in above the [[ablationsschwelle]]. For a [[gauss-strahl]] one distinguishes the peak fluence $F_0$ from the mean fluence.",
-    "mehr": "The difference from your previous world: in PBF-LB/M you think in energy per length or volume over many micro- to milliseconds. With ultrashort pulses, what counts is the energy per area in a single pulse: “How much energy hits one square centimetre in one shot?” Be careful with values in papers: the peak fluence $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$ is twice the average fluence $E_\\mathrm{p}/(\\pi w_0^2)$; always check which one is meant."
+    "kurz": "Pulse energy per area in J/cm², central process quantity. In this app always given as mean fluence.",
+    "definition": "The fluence $F=E_\\mathrm{p}/A$ is the pulse energy delivered per area, here in J/cm². It is the central process quantity; ablation sets in above the [[ablationsschwelle|ablation threshold]]. For a [[gauss-strahl|Gaussian beam]] you have to say which fluence is meant: in this app $F$ always stands for the [[mittelfluenz|mean fluence]] $E_\\mathrm{p}/(\\pi w_0^2)$. The [[spitzenfluenz|peak fluence]] at the beam centre is twice as high.",
+    "mehr": "The difference from your previous world: in PBF-LB/M you think in energy per length or volume over many micro- to milliseconds. With ultrashort pulses, what counts is the energy per area in a single pulse: “How much energy hits one square centimetre in one shot?” Be careful with values in papers: many state the peak fluence $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$. Look for the definition before every comparison and convert to mean fluence."
   },
   "fokuslage": {
     "kurz": "Position of the focus relative to the workpiece surface.",
-    "definition": "The focus position $z$ is a process parameter of its own: even small deviations change the peak fluence. In depth ablation it is tracked."
+    "definition": "The focus position $z$ is a process parameter of its own: even small deviations change the fluence. In depth ablation it is tracked."
   },
   "fourier-limit": {
     "kurz": "Shortest pulse duration for a given spectrum, without chirp.",
@@ -191,7 +191,7 @@
   "gauss-strahl": {
     "kurz": "Beam with a Gaussian intensity profile, described by the beam radius $w_0$.",
     "definition": "A Gaussian beam has the radial intensity profile $I(r)=I_0\\,e^{-2r^2/w_0^2}$. The [[strahlradius]] $w_0$ is the radius at which the intensity has dropped to $1/e^2$ of the maximum.",
-    "mehr": "Almost all ultrashort-pulse lasers deliver an approximately Gaussian beam. The profile matters because the fluence in the centre is twice the average fluence and falls off quickly towards the edge. The beam therefore removes material deeply in the centre and not at all at the edge, and the crater is smaller than the spot. A Gaussian beam stays Gaussian when focused; only its size changes."
+    "mehr": "Almost all ultrashort-pulse lasers deliver an approximately Gaussian beam. The profile matters because the fluence in the centre is twice the [[mittelfluenz|mean fluence]] and falls off quickly towards the edge. The beam therefore removes material deeply in the centre and not at all far outside. A Gaussian beam stays Gaussian when focused; only its size changes."
   },
   "gdd": {
     "kurz": "Second-order dispersion, $\\varphi_2$ in fs².",
@@ -217,8 +217,8 @@
     "mehr": "As in PBF-LB/M, tracks lie side by side at a distance $h$. With ultrashort pulses the hatch is chosen smaller than the spot diameter so that the tracks overlap and the floor becomes flat. Too large a hatch leaves grooves; too small a hatch costs time and adds heat."
   },
   "haz": {
-    "kurz": "Edge region altered by heat; minimal with UKP.",
-    "definition": "The heat-affected zone (HAZ) is the region next to the processed spot whose microstructure or properties were changed by heat. With UKP it is considered minimal.",
+    "kurz": "Edge region altered by heat; minimal with USP.",
+    "definition": "The heat-affected zone (HAZ) is the region next to the processed spot whose microstructure or properties were changed by heat. With USP it is considered minimal.",
     "mehr": "In metals, the HAZ shows up as microstructural change, temper colours or a melt rim; in glass and ceramics rather as microcracks, stresses or a changed refractive index. “Minimal” does not mean zero: at high repetition rates or with many pulses, a measurable HAZ can form even with ultrashort pulses."
   },
   "inkubation": {
@@ -227,8 +227,8 @@
     "mehr": "Every pulse below the threshold leaves small traces: defects, colour centres, stresses or surface changes. They make absorption easier for the next pulse. Consequence: when many pulses hit the same spot, the threshold drops and approaches a limiting value. Important in practice: when scanning, every spot is hit by many pulses, so the multi-pulse threshold is what matters, not the single-pulse threshold."
   },
   "intensitaet": {
-    "kurz": "Power per area in W/cm²; for pulses approximately $F/\\tau$.",
-    "definition": "The intensity $I$ is the power per area (here W/cm²). For a pulse $I\\approx F/\\tau$ holds approximately. Nonlinear effects such as [[multiphotonenabsorption]] depend on the intensity, not on the fluence.",
+    "kurz": "Power per area in W/cm²; for pulses approximately $F/\\tau$, at the beam centre $2F/\\tau$.",
+    "definition": "The intensity $I$ is the power per area (here W/cm²). For a pulse $I\\approx F/\\tau$ holds approximately, with the [[mittelfluenz|mean fluence]] $F$. The middle of a Gaussian beam receives the peak intensity $I_0\\approx2F/\\tau$. Nonlinear effects such as [[multiphotonenabsorption|multiphoton absorption]] depend on the intensity, not on the fluence.",
     "mehr": "Fluence tells you how much energy arrives, intensity how fast it arrives. At the same fluence, a pulse that is a hundred times shorter has a hundred times the intensity. For transparent materials this is decisive, because nonlinear absorption grows with a high power of the intensity, not with the fluence."
   },
   "interferenz": {
@@ -268,7 +268,7 @@
   },
   "krater": {
     "kurz": "Depression that one or several pulses leave in the material.",
-    "definition": "The crater diameter $D$ is used in the [[d2-methode|D² method]] to determine threshold and beam radius."
+    "definition": "The crater diameter $D$ is used in the [[d2-methode|D² method]] to determine threshold and beam radius. Just above the threshold the crater of a Gaussian beam is narrower than the beam, at $F=e^2F_\\mathrm{th}$ exactly $2w_0$ wide and above that wider."
   },
   "kritische-dichte": {
     "kurz": "Electron density at which the plasma frequency equals the laser frequency: $n_\\mathrm{c}=\\varepsilon_0m_\\mathrm{e}\\omega^2/e^2$.",
@@ -296,7 +296,7 @@
   "m2": {
     "kurz": "Measure of beam quality: $M^2=1$ is ideally Gaussian, larger values focus worse.",
     "definition": "The beam propagation factor $M^2\\ge1$ is the ratio of the beam parameter product (BPP) of a real beam to that of the ideal Gaussian beam. It is determined according to ISO 11146 from the second moments of the intensity distribution. A high $M^2$ enlarges the focus or shrinks the Rayleigh length for the same optics.",
-    "mehr": "$M^2$ tells you how much worse a real beam can be focused than an ideal Gaussian beam. With the same optics, the focal radius grows by a factor of $M^2$; if you keep the focal radius the same instead, the Rayleigh length shrinks by $M^2$. For ablation this means: a high $M^2$ costs peak fluence or depth of focus."
+    "mehr": "$M^2$ tells you how much worse a real beam can be focused than an ideal Gaussian beam. With the same optics, the focal radius grows by a factor of $M^2$; if you keep the focal radius the same instead, the Rayleigh length shrinks by $M^2$. For ablation this means: a high $M^2$ costs fluence or depth of focus."
   },
   "messunsicherheit": {
     "kurz": "Range in which the true value of a measured quantity is expected.",
@@ -313,13 +313,13 @@
     "mehr": "A laser cavity can support many frequencies (modes) at the same time. If they oscillate with random phases, the result is a noisy continuous signal. If the phases are locked, the modes add up constructively only once per round trip: a short pulse forms that travels back and forth in the cavity and releases a part at the output coupler on every round trip. Picture: many runners who all cross the finish line at exactly the same moment."
   },
   "multiphotonenabsorption": {
-    "kurz": "Simultaneous absorption of several photons in transparent media.",
-    "definition": "In multiphoton absorption several photons take up energy at the same time, although each single [[photonenenergie|photon]] has too little energy for the band gap. It is a nonlinear process and only relevant at high [[intensitaet]] (Keldysh theory).",
+    "kurz": "An electron in a transparent medium absorbs several photons at once.",
+    "definition": "In multiphoton absorption an electron absorbs several photons at the same time, although each single [[photonenenergie|photon]] has too little energy for the band gap. It is a nonlinear process and only relevant at high [[intensitaet|intensity]] (Keldysh theory).",
     "mehr": "Why “simultaneous”? There is no intermediate state in the band gap where the electron could wait. The photons have to arrive within an extremely short time, and the probability of that grows with $I^{\\,n}$. Two important consequences: absorption only happens where the intensity is highest (in the focus), and glass can be processed inside without touching the surface."
   },
   "nichtthermischer-abtrag": {
     "kurz": "Ablation where the energy reaches the lattice before heat can flow away.",
-    "definition": "“Non-thermal” is a limiting case: even with UKP the energy ends up as heat, but the heat-affected zone stays small because there is no time for diffusion.",
+    "definition": "“Non-thermal” is a limiting case: even with USP the energy ends up as heat, but the heat-affected zone stays small because there is no time for diffusion.",
     "mehr": "The term is misleading: it does not mean “cold” but “faster than heat conduction”. The energy is deposited and the material removed so quickly that hardly any heat flows into the surrounding material. With many pulses at a high rate, heat can still build up ([[waermeakkumulation|heat accumulation]])."
   },
   "oszillator": {
@@ -378,7 +378,7 @@
   },
   "pulsenergie": {
     "kurz": "Energy of a single laser pulse, symbol $E_\\mathrm{p}$, in joules.",
-    "definition": "The pulse energy $E_\\mathrm{p}$ is the energy of a single pulse, measured in joules (usually microjoules in UKP systems). Together with [[pulsdauer]] and [[repetitionsrate]] it fixes [[spitzenleistung]] and [[mittlere-leistung]]."
+    "definition": "The pulse energy $E_\\mathrm{p}$ is the energy of a single pulse, measured in joules (usually microjoules in USP systems). Together with [[pulsdauer]] and [[repetitionsrate]] it fixes [[spitzenleistung]] and [[mittlere-leistung]]."
   },
   "pulspicker": {
     "kurz": "Switch that selects individual pulses from the pulse train.",
@@ -399,7 +399,7 @@
   },
   "rayleighlaenge": {
     "kurz": "Distance from the focus after which the beam cross-section doubles: $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$.",
-    "definition": "The Rayleigh length $z_\\mathrm{R}$ is the distance from the beam waist at which the beam radius has grown to $\\sqrt2\\,w_0$ (cross-section area doubled, peak fluence halved). It determines the depth of focus: $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$.",
+    "definition": "The Rayleigh length $z_\\mathrm{R}$ is the distance from the beam waist at which the beam radius has grown to $\\sqrt2\\,w_0$ (cross-section area doubled, fluence halved). It determines the depth of focus: $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$.",
     "mehr": "The Rayleigh length measures the tolerance along the beam axis: within $\\pm z_\\mathrm{R}$ the beam stays almost the same size. A small focus means a short Rayleigh length, quadratically: if you halve $w_0$, $z_\\mathrm{R}$ drops to a quarter. With small spots the focus position therefore has to be set very precisely and tracked during deep ablation."
   },
   "reflexion": {
@@ -448,7 +448,7 @@
   },
   "silizium": {
     "kurz": "Elemental semiconductor with an indirect band gap, standard material of microelectronics.",
-    "definition": "Silicon absorbs at photon energies above the band gap and is largely transparent below it. Wafers are thinned and structured with UKP lasers."
+    "definition": "Silicon absorbs at photon energies above the band gap and is largely transparent below it. Wafers are thinned and structured with USP lasers."
   },
   "sle": {
     "kurz": "fs modification in the volume plus wet-chemical etching.",
@@ -460,9 +460,9 @@
     "definition": "With an SLM, beam profiles and multiple foci can be programmed dynamically."
   },
   "spallation": {
-    "kurz": "Layer-by-layer flaking by tensile stress after fast energy deposition.",
-    "definition": "In spallation the ultrafast energy deposition creates a pressure wave that is reflected as a tensile wave and detaches material layer by layer. It is mainly discussed near the ablation threshold.",
-    "mehr": "Intuitively: an ultrashort pulse heats a thin layer so quickly that it cannot expand in time, which creates a high pressure. The pressure wave travels into the material, a tensile wave forms at the surface, and if the tensile stress exceeds the strength, a layer spalls off. Similar to a hard blow on a plate that makes material flake off on the back side."
+    "kurz": "Layer-by-layer flaking by a tensile wave after fast energy deposition.",
+    "definition": "In spallation the pulse heats a thin layer faster than it can expand. The pressure that builds up relaxes at the free surface; a tensile wave forms and tears off a thin layer. This happens preferably near the [[ablationsschwelle|ablation threshold]].",
+    "mehr": "Intuitively: if you suddenly compress a spring and let go, it shoots past its rest position. In the same way pressure turns into tension at the surface. If the tension exceeds the strength of the hot material, a layer detaches. When material flakes off the back of a plate after a blow, a tensile wave is at work too; there, however, it comes from reflection at the back side."
   },
   "spider": {
     "kurz": "Interferometric method for measuring pulse shape and phase.",
@@ -479,7 +479,7 @@
   },
   "spotdurchmesser": {
     "kurz": "Diameter of the beam in the focus, usually $2w_0$ (at $1/e^2$).",
-    "definition": "The spot size is not equal to the ablated diameter: because of the threshold the crater is smaller than $2w_0$."
+    "definition": "The spot size is not equal to the ablated diameter. Just above the threshold the [[krater|crater]] is smaller than $2w_0$; it only becomes larger above $e^2F_\\mathrm{th}$ (about 7.4 times the threshold)."
   },
   "strahlaufweiter": {
     "kurz": "Telescope that enlarges the beam radius.",
@@ -495,8 +495,8 @@
   },
   "strahltaille": {
     "kurz": "Narrowest point of the beam (focus) with radius $w_0$.",
-    "definition": "At the beam waist the wavefront is flat and the peak fluence is maximal. From there the beam widens with the [[rayleighlaenge|Rayleigh length]] as the length scale.",
-    "mehr": "At the waist the wavefronts are flat; before and after it they are curved. For processing, it is the reference point of the focus position: “focus on the surface” means the waist lies in the workpiece plane. Because the radius is smallest there, the peak fluence is highest there."
+    "definition": "At the beam waist the wavefront is flat and the fluence is maximal. From there the beam widens with the [[rayleighlaenge|Rayleigh length]] as the length scale.",
+    "mehr": "At the waist the wavefronts are flat; before and after it they are curved. For processing, it is the reference point of the focus position: “focus on the surface” means the waist lies in the workpiece plane. Because the radius is smallest there, the fluence is highest there."
   },
   "strecker": {
     "kurz": "Dispersive arrangement that lengthens the pulse in time.",
@@ -505,7 +505,7 @@
   },
   "tastverhaeltnis": {
     "kurz": "Fraction of time in which power flows, $\\tau\\cdot f$.",
-    "definition": "For UKP lasers the duty cycle is tiny (e.g. $3\\cdot10^{-8}$ at 300 fs and 100 kHz). It is the ratio of average to peak power."
+    "definition": "For USP lasers the duty cycle is tiny (e.g. $3\\cdot10^{-8}$ at 300 fs and 100 kHz). It is the ratio of average to peak power."
   },
   "temperaturleitfaehigkeit": {
     "kurz": "Measure of how fast temperature equalizes, $D=\\lambda_\\mathrm{th}/(\\rho c_p)$.",
@@ -572,12 +572,12 @@
   },
   "waermeakkumulation": {
     "kurz": "Rise of the temperature from pulse to pulse at a high rate.",
-    "definition": "Heat accumulation occurs when the pulse spacing is shorter than the cooling time. It enlarges the heat-affected zone and can promote melt and cracks.",
+    "definition": "Heat accumulation occurs when the next pulse arrives before the heat of the previous one has flowed out of the beam region. Rule of thumb: $f\\gtrsim D/w_0^2$ with the thermal diffusivity $D$ (K07). It enlarges the heat-affected zone and can promote melt and cracks.",
     "mehr": "Picture: water drips into a bucket with a hole. If the drops (pulses) arrive more slowly than the bucket drains (heat flows away), it stays empty. If they arrive faster, the level (temperature) rises from pulse to pulse. At high repetition rates and large overlap, many “cold” single pulses thus add up to a thermal process."
   },
   "wellenlaenge": {
     "kurz": "Spatial distance between two equal wave phases, $\\lambda=c/\\nu$.",
-    "definition": "The wavelength $\\lambda$ is the distance between two consecutive wave crests. It is linked to the frequency by $\\lambda=c/\\nu$. Typical UKP wavelengths: 1030 nm (fundamental), 515 nm (SHG), 343 nm (THG)."
+    "definition": "The wavelength $\\lambda$ is the distance between two consecutive wave crests. It is linked to the frequency by $\\lambda=c/\\nu$. Typical USP wavelengths: 1030 nm (fundamental), 515 nm (SHG), 343 nm (THG)."
   },
   "wellenleiter": {
     "kurz": "Structure with raised refractive index that guides light.",
@@ -731,7 +731,7 @@
   },
   "stealth-dicing": {
     "kurz": "Laser modifies the interior of a wafer, separation by stretching the tape.",
-    "definition": "At a wavelength at which silicon is largely transparent, a modified layer forms only in the focus. Dry, no debris, hardly any kerf."
+    "definition": "An IR laser that largely passes through silicon is focused inside the wafer. In the focus the absorption rises with temperature, and a modified layer with cracks forms. Dry, no debris, hardly any kerf."
   },
   "plasma-dicing": {
     "kurz": "Dry etching of all dicing streets at the same time.",
@@ -815,7 +815,25 @@
   },
   "abtragseffizienz": {
     "kurz": "Removed volume per time and average power, in mm³/(min·W).",
-    "definition": "The ablation efficiency is the [[abtragrate|removal rate]] divided by the average power on the workpiece. It tells how well the laser energy is converted into removal and has a maximum at an optimum fluence (in the Gaussian model at $F_0=e^2F_\\mathrm{th}$).",
+    "definition": "The ablation efficiency is the [[abtragrate|removal rate]] divided by the average power on the workpiece. It tells how well the laser energy is converted into removal and has a maximum at an optimum fluence (in the Gaussian model at $F=e^2F_\\mathrm{th}$).",
     "mehr": "Below the optimum fluence a large part of the beam profile lies under the threshold and only heats; above it the depth grows only logarithmically and the excess turns into heat. If you have more power you should therefore not put it into more fluence but into more area per time: higher repetition rate with a faster scanner, a larger spot, several beamlets or bursts."
+  },
+  "mittelfluenz": {
+    "kurz": "Pulse energy divided by the area of the circle with the $1/e^2$ radius: $F=E_\\mathrm{p}/(\\pi w_0^2)$.",
+    "definition": "The mean fluence $F=E_\\mathrm{p}/(\\pi w_0^2)=4E_\\mathrm{p}/(\\pi d^2)$ spreads the whole pulse energy evenly, on paper, over the circle with the $1/e^2$ radius $w_0$ (diameter $d=2w_0$). It is the standard measure in this app and in the papers of the AG alp. The [[spitzenfluenz|peak fluence]] at the beam centre is twice as high.",
+    "mehr": "Memory aid: $E_\\mathrm{p}$ in µJ divided by $w_0^2$ in µm², times 31.8, gives J/cm². The mean fluence is a calculated quantity that makes settings easy to compare. In reality about 86.5 % of the pulse energy lies within $w_0$, denser in the middle than at the edge. The ratio $F/F_\\mathrm{th}$ is the same in both definitions as long as you do not mix them."
+  },
+  "spitzenfluenz": {
+    "kurz": "Fluence exactly at the centre of a Gaussian beam, twice as high as the mean fluence.",
+    "definition": "The peak fluence $F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2F$ is the highest local value of a [[gauss-strahl|Gaussian beam]], exactly on the beam axis. Many publications state fluences and thresholds this way. To compare it with the [[mittelfluenz|mean fluence]] you halve the value.",
+    "mehr": "Where the 2 comes from: if you add up the profile $F_0\\,e^{-2r^2/w_0^2}$ over the whole area, you get $E_\\mathrm{p}=F_0\\,\\pi w_0^2/2$. Solved for $F_0$, the 2 ends up in the numerator. What happens at the beam centre (crater depth, peak intensity) depends on this local value. Process figures in this app are nevertheless always mean fluences, so that all numbers stay comparable."
+  },
+  "keimschicht": {
+    "kurz": "Thin conductive starting layer for filling with copper by electroplating.",
+    "definition": "Glass does not conduct current, but electroplating needs it. So a thin metal layer is deposited on the wall of the hole first, usually copper on an adhesion layer such as titanium. If it has a gap, no copper grows there, and a void remains in the [[tgv|TGV]]."
+  },
+  "cmp": {
+    "kurz": "Removes excess copper and makes the surface flat.",
+    "definition": "A polishing pad and a chemically active slurry remove material together. After filling [[tgv|TGV]] or [[tsv|TSV]], CMP removes the excess copper so that the next layer lies flat. Because copper and glass differ in hardness, the copper can sink in like a dish (*dishing*)."
   }
 }

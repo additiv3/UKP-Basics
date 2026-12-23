@@ -216,6 +216,44 @@
     "k20.c04": {
       "vorne": "Where is USP in packaging published?",
       "hinten": "Packaging: ECTC, ESTC, EPTC, IMAPS; IEEE T-CPMT, Microelectronics Reliability. Laser: LPM, LAMP, Photonics West, ICALEO, LiM; JLA, JLMN, Optics & Laser Technology. Roadmap: HIR."
+    },
+    "k20.l01.fig1": {
+      "teile": [
+        {
+          "id": "taper",
+          "titel": "Inclined wall",
+          "text": "The taper: the hole gets narrower towards the bottom, less area remains for the contact."
+        },
+        {
+          "id": "rest",
+          "titel": "Resin residue",
+          "text": "Remains of the dielectric at the bottom. It weakens the contact and the adhesion of the copper."
+        },
+        {
+          "id": "hohlraum",
+          "titel": "Void",
+          "text": "Accumulated heat decomposes the polymer, a bubble remains in the wall."
+        },
+        {
+          "id": "abloesung",
+          "titel": "Delamination",
+          "text": "The film lifts off the copper, often because of heat."
+        },
+        {
+          "id": "pad",
+          "titel": "Pad damage",
+          "text": "Too high a fluence or too many pulses also remove copper."
+        }
+      ]
+    },
+    "k20.l02.fig1": {
+      "unterschrift": "All three can pass the first electrical test and only fail later."
+    },
+    "k20.l03.fig1": {
+      "unterschrift": "One way to more throughput: a diffractive element splits one strong beam into many equal ones. Each partial beam still needs enough fluence."
+    },
+    "k20.l04.fig1": {
+      "unterschrift": "Four groups, one topic. The arrows go both ways: demand comes from production, new processes come from research."
     }
   }
 }

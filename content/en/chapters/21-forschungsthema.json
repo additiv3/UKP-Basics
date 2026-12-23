@@ -5,7 +5,7 @@
     "Explain the topic 'ultrafast laser ablation in semiconductor packaging' in your own words",
     "Justify what makes ultrafast lasers interesting for packaging materials and where their limits are",
     "Name the stages of the learning path and their purpose",
-    "Apply the chain from topic to research question and recognise weak questions",
+    "Apply the chain from topic to research question and recognize weak questions",
     "Describe the roadmap of basics, pilot experiments, literature research and direction"
   ],
   "lektionen": {
@@ -82,7 +82,7 @@
     "k21.l02.b01": {
       "inhalt": [
         "The app takes you in seven stages from the application to your own research:",
-        "1. **Orientation:** this chapter and the basics of packaging (K15, K16). The *what for* comes first.\n2. **Laser foundation:** numbers, beam, light–matter interaction (K00 to K03). The toolkit.\n3. **Ultrafast physics:** pulse generation, time scales, nonlinear absorption (K04 to K06). Why short is different.\n4. **Ablation and materials:** threshold, mechanisms, materials and the layer stack in a package (K07, K08, K17).\n5. **Lasers in packaging:** microvias, glass core and TGVs, singulation and debonding, special processes (K18, K19, K10).\n6. **Into the lab:** process parameters, lab routines, metrology and your first experiments (K09, K14, K11, K22).\n7. **Research:** quality, research landscape, scientific practice (K20, K12).",
+        "1. **Orientation:** this chapter and the basics of packaging (K15, K16). The *what for* comes first.\n2. **Laser foundation:** numbers, beam, light–matter interaction (K00 to K03). The toolkit.\n3. **Ultrafast physics:** pulse generation, time scales, nonlinear absorption (K04 to K06). Why short is different.\n4. **Ablation and materials:** threshold, mechanisms, materials and the layer stack in a package (K07, K08, K17).\n5. **Lasers in packaging:** microvias, glass core and TGVs, singulation and debonding, special processes (K18, K19, K10).\n6. **Into the lab:** process parameters, lab routines, metrology, your first experiments and their evaluation (K09, K14, K11, K22 to K24).\n7. **Research:** quality, research landscape, scientific practice (K20, K12).",
         "**English** (K13) runs alongside. At the top of each chapter, *Why you need this* shows how it contributes to your topic."
       ]
     },
@@ -283,6 +283,21 @@
     "k21.c04": {
       "vorne": "Four phases up to the research question?",
       "hinten": "Basics → pilot experiments on the machine → deep research with a literature matrix → set the direction (candidates, agreement, proposal)."
+    },
+    "k21.l02.fig1": {},
+    "k21.l03.fig1": {
+      "unterschrift": "The same chain as a funnel: every stage gets narrower until only the gap is left."
+    },
+    "k21.l04.fig1": {
+      "unterschrift": "A small literature matrix. You only see gaps and contradictions once everything is in one table."
+    },
+    "k21.l01.fig1": {
+      "unterschrift": "Simplified section through a package with a glass core, not to scale.",
+      "schritte": [
+        "**Field of application:** several chips sit on a common carrier. Copper connects them through resin and glass to the underside.",
+        "**Need:** the holes must be there before the copper: through the resin down to the copper and through the whole glass. At the end the packages are cut apart.",
+        "**Tool:** the [[ukp|USP]] laser removes the resin and hardly heats the surroundings. If the fluence is below the threshold of copper, the copper stays."
+      ]
     }
   }
 }

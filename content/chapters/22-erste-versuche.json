@@ -30,7 +30,13 @@
             "Die Begriffe werden nicht überall gleich verwendet; manche Arbeiten sagen *Trepanieren* auch zum Wendelbohren. Prüfe in jedem Paper, was gemeint ist."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k22.l01.fig1",
+          "typ": "bild",
+          "figur": "bohrstrategien",
+          "unterschrift": "Oben von oben gesehen, unten im Schnitt. Mehr Bewegung kostet Zeit und macht die Wand steiler."
         },
         {
           "id": "k22.l01.b02",
@@ -107,7 +113,7 @@
           "vorne": "Vier Bohrstrategien und ihr Kompromiss?",
           "hinten": "Einzelpuls (dünne Folien), Perkussion (schnell, konisch), Trepanieren (Kontur, große Löcher), Wendeln (präzise, Konizität steuerbar, langsam). Präzision gegen Zeit.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         }
       ]
     },
@@ -130,11 +136,17 @@
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
         },
         {
+          "id": "k22.l02.fig1",
+          "typ": "bild",
+          "figur": "versuchsfeld",
+          "unterschrift": "So sieht das Feld nach dem Versuch aus: nach unten steigt die Energie, nach rechts die Pulszahl. Beides macht die Krater größer."
+        },
+        {
           "id": "k22.l02.b02",
           "typ": "formel",
-          "latex": "D^2=2w_0^2\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}},\\qquad F_\\mathrm{th}=\\frac{2E_\\mathrm{th}}{\\pi w_0^2},\\qquad F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}",
+          "latex": "\\begin{gathered}D^2=2w_0^2\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}},\\\\ F_\\mathrm{th}=\\frac{E_\\mathrm{th}}{\\pi w_0^2},\\qquad F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}\\end{gathered}",
           "titel": "Auswertung von Versuch 1",
-          "erklaerung": "Liu-Methode: Steigung von $D^2$ über $\\ln E_\\mathrm{p}$ gibt $2w_0^2$, der Schnitt mit $D^2=0$ gibt $E_\\mathrm{th}$ (K07, K14). Daraus die Schwellfluenz. Über die Pulszahlserie bestimmst du den Inkubationskoeffizienten $S$.",
+          "erklaerung": "Liu-Methode: Steigung von $D^2$ über $\\ln E_\\mathrm{p}$ gibt $2w_0^2$, der Schnitt mit $D^2=0$ gibt $E_\\mathrm{th}$ (K07, K14). Daraus die Schwelle als Mittelfluenz. Über die Pulszahlserie bestimmst du den Inkubationskoeffizienten $S$.",
           "sammlung": "Versuche",
           "verifiziert": true,
           "quelle": "liu1982"
@@ -181,11 +193,11 @@
           "id": "k22.q07",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Derselbe Plot schneidet die Achse $D^2=0$ bei $E_\\mathrm{th}=1{,}0\\,\\mu\\mathrm{J}$. Wie groß ist die Schwellfluenz in J/cm²?",
-          "antwort": 0.159,
+          "frage": "Derselbe Plot schneidet die Achse $D^2=0$ bei $E_\\mathrm{th}=1{,}0\\,\\mu\\mathrm{J}$. Wie groß ist die Schwelle als Mittelfluenz in J/cm²?",
+          "antwort": 0.0796,
           "einheit": "J/cm²",
           "toleranz": 0.03,
-          "erklaerung": "$F_\\mathrm{th}=2\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(20\\cdot10^{-4}\\,\\mathrm{cm})^2)=2\\cdot10^{-6}/1{,}26\\cdot10^{-5}=0{,}16\\,\\mathrm{J/cm^2}$.",
+          "erklaerung": "$F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)=10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(20\\cdot10^{-4}\\,\\mathrm{cm})^2)=10^{-6}/1{,}26\\cdot10^{-5}=0{,}08\\,\\mathrm{J/cm^2}$.",
           "tipp": "µm in cm umrechnen: $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$."
         },
         {
@@ -196,7 +208,8 @@
           "antwort": 0.119,
           "einheit": "J/cm²",
           "toleranz": 0.03,
-          "erklaerung": "$0{,}30\\cdot100^{-0{,}2}=0{,}30\\cdot0{,}398=0{,}12\\,\\mathrm{J/cm^2}$. Bei vielen Pulsen sinkt die Schwelle deutlich, das musst du bei jeder Bohrung mitdenken."
+          "erklaerung": "$0{,}30\\cdot100^{-0{,}2}=0{,}30\\cdot0{,}398=0{,}12\\,\\mathrm{J/cm^2}$. Bei vielen Pulsen sinkt die Schwelle deutlich, das musst du bei jeder Bohrung mitdenken.",
+          "fluenz": "mittel"
         },
         {
           "id": "k22.q09",
@@ -217,7 +230,8 @@
           "vorne": "Was liefert Versuch 1 (Schwelle am Si-Wafer)?",
           "hinten": "Strahlradius $w_0$ aus der Steigung, $E_\\mathrm{th}$ und $F_\\mathrm{th}$ aus dem Achsenschnitt, Inkubationskoeffizient $S$ aus der Pulszahlserie. Damit sind alle späteren Fluenzen kalibriert.",
           "verifiziert": true,
-          "quelle": "liu1982"
+          "quelle": "liu1982",
+          "fluenz": "mittel"
         }
       ]
     },
@@ -235,13 +249,19 @@
             "Tiefe, enge Löcher kann das Mikroskop von oben oft nicht mehr auflösen. Dann hilft ein **Querschliff** (K11)."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k22.l03.fig1",
+          "typ": "bild",
+          "figur": "bohrfortschritt",
+          "unterschrift": "Die Kurve ist eine Erwartung, keine Messung. Genau das prüfst du in Versuch 2."
         },
         {
           "id": "k22.l03.b02",
           "typ": "text",
           "inhalt": [
-            "**Versuch 3: Abtragsfelder (Taschen).** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $h$ über eine quadratische Fläche, mehrere Lagen übereinander (K09). Gemessen werden Tiefe pro Lage, Rauheit am Boden ($S_a$, K11), Abtragrate und Effizienz.",
+            "**Versuch 3: Abtragsfelder (Taschen).** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $h$ über eine quadratische Fläche, mehrere Lagen übereinander (K09). Gemessen werden Tiefe pro Lage, Rauheit am Boden ($Sa$, K11), Abtragrate und Effizienz.",
             "Ein kleiner Versuchsplan (K09, DoE): drei Fluenzstufen und drei Pulsabstände, Hatch gleich Pulsabstand. Das sind neun Felder, jedes mindestens doppelt. So siehst du, ob die Effizienz ein Maximum hat und wie die Rauheit mitläuft."
           ],
           "verifiziert": true,
@@ -250,9 +270,9 @@
         {
           "id": "k22.l03.b03",
           "typ": "formel",
-          "latex": "\\dot V=\\frac{A\\,h}{t},\\qquad \\eta=\\frac{\\dot V}{P}",
+          "latex": "\\dot V=\\frac{A\\,z}{t},\\qquad \\eta=\\frac{\\dot V}{P}",
           "titel": "Abtragrate und Effizienz",
-          "erklaerung": "Abgetragenes Volumen (Fläche $A$ mal Tiefe $h$) pro Bearbeitungszeit $t$ und Effizienz pro mittlerer Leistung $P$, meist in $\\mathrm{mm^3/(min\\,W)}$ (K07).",
+          "erklaerung": "Abgetragenes Volumen (Fläche $A$ mal Tiefe $z$) pro Bearbeitungszeit $t$ und Effizienz pro mittlerer Leistung $P$, meist in $\\mathrm{mm^3/(min\\,W)}$ (K07).",
           "sammlung": "Versuche",
           "verifiziert": true,
           "quelle": "Herleitung"
@@ -300,7 +320,7 @@
           "id": "k22.c03",
           "typ": "karte",
           "vorne": "Versuch 2 und 3: was misst du jeweils?",
-          "hinten": "**Bohrungen:** Ein- und Austrittsdurchmesser, Tiefe über der Pulszahl, Konizität, Sättigung. **Abtragsfelder:** Tiefe pro Lage, Rauheit $S_a$, Abtragrate, Effizienz über Fluenz und Pulsabstand.",
+          "hinten": "**Bohrungen:** Ein- und Austrittsdurchmesser, Tiefe über der Pulszahl, Konizität, Sättigung. **Abtragsfelder:** Tiefe pro Lage, Rauheit $Sa$, Abtragrate, Effizienz über Fluenz und Pulsabstand.",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
         }
@@ -319,7 +339,7 @@
             "- **Silizium** ([[halbleiter|Halbleiter]]): Bei $1030\\,\\mathrm{nm}$ liegt die Photonenenergie nur knapp über der [[bandluecke|Bandlücke]], linear absorbiert es dort schwach; bei $515\\,\\mathrm{nm}$ deutlich stärker. Achte auf Schmelzränder, [[lipss|LIPSS]] und Risse bei hoher Energie.\n- **Glas** ([[dielektrikum|Dielektrikum]]): transparent, Abtrag nur über nichtlineare Absorption (K06). Achte auf Ausbrüche ([[chipping|Chipping]]), Risse und Effekte an der Rückseite.\n- **Kupfer** (Metall): freie Elektronen, hohe Reflexion im Infraroten und hohe Wärmeleitfähigkeit. Achte auf Schmelze und Grat, besonders bei hoher Repetitionsrate.\n- **Polymer** (z. B. [[abf|ABF]] oder [[moldmasse|Moldmasse]]): niedrige Schwelle, wärmeempfindlich, oft mit Glasfüllstoff. Achte auf Verkohlung, Blasen und ungleichmäßigen Abtrag um Füllstoffpartikel."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k22.l04.b02",
@@ -334,9 +354,9 @@
         {
           "id": "k22.l04.b03",
           "typ": "formel",
-          "latex": "F_\\mathrm{th,P}(N)<F_0<F_\\mathrm{th,Cu}(N),\\qquad F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}",
+          "latex": "\\begin{gathered}F_\\mathrm{th,P}(N)<F<F_\\mathrm{th,Cu}(N),\\\\ F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}\\end{gathered}",
           "titel": "Selektives Fenster im Schichtverbund",
-          "erklaerung": "Polymer (P) abtragen, Kupfer (Cu) schonen: Die Spitzenfluenz muss nach $N$ Pulsen zwischen beiden Schwellen liegen. Inkubation nach K07.",
+          "erklaerung": "Polymer (P) abtragen, Kupfer (Cu) schonen: Die Mittelfluenz muss nach $N$ Pulsen zwischen beiden Schwellen liegen. Inkubation nach K07.",
           "sammlung": "Versuche",
           "verifiziert": true,
           "quelle": "Herleitung"
@@ -350,7 +370,7 @@
           "id": "k22.q13",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Zahlenbeispiel: Kupfer hat $F_\\mathrm{th,Cu}(1)=1{,}0\\,\\mathrm{J/cm^2}$ und $S=0{,}85$. Welche Spitzenfluenz darf ein Prozess mit $N=100$ Pulsen höchstens haben, damit das Kupferpad nicht abgetragen wird? Antwort in J/cm².",
+          "frage": "Zahlenbeispiel: Kupfer hat $F_\\mathrm{th,Cu}(1)=1{,}0\\,\\mathrm{J/cm^2}$ und $S=0{,}85$. Welche Mittelfluenz darf ein Prozess mit $N=100$ Pulsen höchstens haben, damit das Kupferpad nicht abgetragen wird? Antwort in J/cm².",
           "antwort": 0.501,
           "einheit": "J/cm²",
           "toleranz": 0.03,
@@ -438,7 +458,13 @@
             "- **[[lsm|Laser-Scanning-Mikroskop]]:** 3D-Topografie, also Durchmesser, Tiefe, Profil und Rauheit von Kratern und Feldern. Grenzen: steile Wände und tiefe, enge Löcher liefern kein Signal; bei transparentem Glas können Reflexe der Rückseite stören.\n- **[[rem|Rasterelektronenmikroskop]]:** Morphologie im Detail: Risse, Debris, Schmelze, LIPSS. Nichtleitende Proben wie Glas und Polymer laden sich auf; sie werden dünn leitfähig beschichtet oder im Niedervakuum untersucht.\n- **[[querschliff|Querschliff]]:** Lochprofil, Wandwinkel und Schäden unter der Oberfläche. Hier hilft deine Erfahrung aus der Metallographie direkt.\n- **Leistungsmesskopf:** Pulsenergie am Werkstück, vor und nach jeder Serie."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+        },
+        {
+          "id": "k22.l05.fig1",
+          "typ": "bild",
+          "figur": "messverfahren",
+          "unterschrift": "Dasselbe Loch, drei Blicke. Wähle das Verfahren nach der Zielgröße, nicht nach der Gewohnheit."
         },
         {
           "id": "k22.l05.b03",
@@ -539,7 +565,7 @@
           "vorne": "LSM, REM, Querschliff: wer misst was?",
           "hinten": "**LSM:** Durchmesser, Tiefe, Profil, Rauheit. **REM:** Risse, Debris, Schmelze, LIPSS (Glas und Polymer leitfähig machen). **Querschliff:** Lochprofil und Schäden unter der Oberfläche.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Lasermaterialbearbeitung, nicht an der Primärquelle geprüft"
+          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
         },
         {
           "id": "k22.l05.b04",

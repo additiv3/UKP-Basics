@@ -30,7 +30,39 @@
             "- **Lichtmikroskop und automatische optische Inspektion (AOI):** Durchmesser, Ausbrüche, Ablagerungen.\n- **Konfokal- oder Weißlichtmikroskop:** 3D-Form, Tiefe, Rauheit (K11).\n- **Rasterelektronenmikroskop (REM):** Wände, Füllstoffe, Mikrorisse.\n- **[[querschliff|Querschliff]]** und **FIB-Schnitt:** Via-Profil, Grenzflächen, Taper im Schnitt.\n- **Ultraschallmikroskopie** ([[csam|CSAM]]): Delamination und Hohlräume zerstörungsfrei.\n- **Röntgen und CT:** Vias, Füllung, Hohlräume im Volumen.\n- **Spannungsoptik:** Eigenspannungen in Glas über die Doppelbrechung im polarisierten Licht.\n- **Biegeversuch:** Chip- und Kantenfestigkeit (K17).\n- **Elektrische Tests:** Widerstand von Via-Ketten (*daisy chain*)."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "das2026"
+        },
+        {
+          "id": "k20.l01.fig1",
+          "typ": "bild",
+          "figur": "defekte-via",
+          "teile": [
+            {
+              "id": "taper",
+              "titel": "Schräge Wand",
+              "text": "Der Taper: Das Loch wird nach unten enger, für den Kontakt bleibt weniger Fläche."
+            },
+            {
+              "id": "rest",
+              "titel": "Harzrest",
+              "text": "Rest des Dielektrikums am Boden. Er schwächt den Kontakt und die Haftung des Kupfers."
+            },
+            {
+              "id": "hohlraum",
+              "titel": "Hohlraum",
+              "text": "Wärmestau zersetzt das Polymer, es bleibt eine Blase in der Wand."
+            },
+            {
+              "id": "abloesung",
+              "titel": "Ablösung",
+              "text": "Die Folie hebt vom Kupfer ab (Delamination), oft durch Wärme."
+            },
+            {
+              "id": "pad",
+              "titel": "Pad-Schaden",
+              "text": "Zu hohe Fluenz oder zu viele Pulse tragen auch das Kupfer ab."
+            }
+          ]
         },
         {
           "id": "k20.q01",
@@ -89,7 +121,7 @@
           "vorne": "Messmethoden für Laserprozesse im Packaging?",
           "hinten": "Mikroskop/AOI, Konfokal/Weißlicht, REM, Querschliff/FIB, Ultraschall (CSAM), Röntgen/CT, Spannungsoptik, Biegeversuch, elektrische Via-Ketten.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "das2026"
         }
       ]
     },
@@ -108,7 +140,13 @@
             "Lötstellen ermüden nach dem aus der Betriebsfestigkeit bekannten **Coffin-Manson-Ansatz**: Die Lebensdauer fällt mit einer Potenz der plastischen Dehnungsschwingbreite. Jede Senkung der Scherung (K17) zahlt sich überproportional aus."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k20.l02.fig1",
+          "typ": "bild",
+          "figur": "spaetfolgen",
+          "unterschrift": "Alle drei können den ersten elektrischen Test bestehen und fallen erst später aus."
         },
         {
           "id": "k20.l02.b02",
@@ -170,14 +208,14 @@
           "vorne": "Drei Spätfolgen von Laserschäden?",
           "hinten": "Mikrorisse wachsen im Temperaturwechsel, Harzreste lösen die Via-Haftung, Delamination plus Feuchte führt beim Löten zum Popcorn-Effekt.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         }
       ]
     },
     {
       "id": "k20.l03",
       "titel": "Durchsatz, Kosten und Ausbeute",
-      "minuten": 13,
+      "minuten": 15,
       "blocks": [
         {
           "id": "k20.l03.b01",
@@ -188,7 +226,13 @@
             "Hebel für UKP-Anlagen: mehr mittlere Leistung über **Mehrstrahl-Optiken** (z. B. [[doe-element|diffraktive Strahlteiler]]), schnellere Scanner, Burst und Strahlformung. Grenze ist häufig nicht die Laserleistung, sondern die **Wärmeakkumulation** (K07) und die Mechanik der Strahlführung."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k20.l03.fig1",
+          "typ": "bild",
+          "figur": "mehrstrahl",
+          "unterschrift": "Ein Weg zu mehr Durchsatz: Ein beugendes Element teilt einen starken Strahl in viele gleiche. Jeder Teilstrahl braucht trotzdem genug Fluenz."
         },
         {
           "id": "k20.l03.b02",
@@ -199,6 +243,11 @@
           "sammlung": "Packaging",
           "verifiziert": true,
           "quelle": "Herleitung (Definition)"
+        },
+        {
+          "id": "k20.l03.b03",
+          "typ": "sim",
+          "modell": "ausbeute"
         },
         {
           "id": "k20.q07",
@@ -269,7 +318,13 @@
             "**Roadmap:** Die *Heterogeneous Integration Roadmap* (HIR) der IEEE Electronics Packaging Society ist frei verfügbar und beschreibt Anforderungen und Herausforderungen über viele Jahre im Voraus."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k20.l04.fig1",
+          "typ": "bild",
+          "figur": "forschungslandkarte",
+          "unterschrift": "Vier Gruppen, ein Thema. Die Pfeile gehen in beide Richtungen: Bedarf kommt aus der Fertigung, neue Prozesse kommen aus der Forschung."
         },
         {
           "id": "k20.l04.b02",
@@ -364,7 +419,7 @@
           "vorne": "Wo publiziert man zu UKP im Packaging?",
           "hinten": "Packaging: ECTC, ESTC, EPTC, IMAPS; IEEE T-CPMT, Microelectronics Reliability. Laser: LPM, LAMP, Photonics West, ICALEO, LiM; JLA, JLMN, Optics & Laser Technology. Roadmap: HIR.",
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         }
       ]
     }

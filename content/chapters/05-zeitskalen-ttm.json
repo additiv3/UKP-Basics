@@ -114,24 +114,22 @@
         {
           "id": "k05.l02.b02",
           "typ": "bild",
-          "src": "assets/figures/zeitskalen-prozesse.svg",
-          "src_en": "assets/figures/zeitskalen-prozesse.en.svg",
-          "alt": "Zeitachse von Femtosekunden bis Nanosekunden mit Balken für Absorption, Elektronenthermalisierung, Elektron-Gitter-Kopplung, Wärmeleitung und Materialabtrag",
-          "unterschrift": "Qualitative Abfolge der Prozesse nach dem Puls (logarithmische Zeitachse, Größenordnungen). Die Zeitfenster hängen stark von Material und Fluenz ab.",
-          "verifiziert": false,
-          "quelle": "rethfeld2004"
+          "figur": "zeitskalen-prozesse",
+          "unterschrift": "Abfolge nach dem Puls auf einer logarithmischen Zeitachse (Größenordnungen). Die Zeitfenster hängen stark von Material und Fluenz ab.",
+          "quelle": "marks2022",
+          "verifiziert": true
         },
         {
           "id": "k05.l02.b03",
           "typ": "text",
           "inhalt": [
             "- **Absorption:** während des Pulses (fs).",
-            "- **Elektronenthermalisierung:** die angeregten Elektronen verteilen ihre Energie untereinander und bilden eine heiße Fermi-Verteilung (Zeitskala von zehn bis einigen hundert fs).",
-            "- **Elektron-Gitter-Kopplung:** das Gitter erwärmt sich (etwa 1 bis 10 ps).",
+            "- **Elektronenthermalisierung:** Die angeregten Elektronen stoßen miteinander, verteilen ihre Energie und bilden eine heiße Fermi-Verteilung (Stoßzeiten von rund 1 bis 100 fs).",
+            "- **Elektron-Gitter-Kopplung:** Die Elektronen geben ihre Energie an das Gitter ab, es erwärmt sich (typisch einige ps, bis etwa 10 ps).",
             "- **Wärmeleitung und Abtrag:** Wärme fließt, Material wird ausgeworfen (ps bis ns)."
           ],
-          "verifiziert": false,
-          "quelle": "rethfeld2004"
+          "verifiziert": true,
+          "quelle": "marks2022"
         },
         {
           "id": "k05.l02.b04",
@@ -188,7 +186,18 @@
           "id": "k05.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Das **Zwei-Temperatur-Modell** ([[ttm]], Anisimov 1974) beschreibt diese Situation mit zwei gekoppelten Energiebilanzen: Elektronen werden vom Laser aufgeheizt und geben Energie über die Kopplungskonstante $G$ an das Gitter ab."
+            "Das **Zwei-Temperatur-Modell** ([[ttm]], Anisimov et al. 1974) beschreibt diese Situation mit zwei gekoppelten Energiebilanzen: Elektronen werden vom Laser aufgeheizt und geben Energie über die Kopplungskonstante $G$ an das Gitter ab."
+          ]
+        },
+        {
+          "id": "k05.l03.fig1",
+          "typ": "bild",
+          "figur": "ttm-speicher",
+          "unterschrift": "Das Modell als Wasserbild: Pegel = Temperatur, Breite = Wärmekapazität, Wassermenge = Energie.",
+          "schritte": [
+            "**Während des Pulses:** Die Energie landet bei den Elektronen. Ihr Behälter ist schmal (kleine Wärmekapazität $C_\\mathrm{e}$), deshalb schießt der Pegel hoch.",
+            "**Kopplung:** Über das Ventil $G$ fließt Energie ins Gitter, und zwar umso schneller, je größer der Temperaturunterschied ist.",
+            "**Ausgleich:** Beide haben dieselbe Temperatur. Weil das Gitter viel mehr Energie aufnehmen kann, liegt sie weit unter der Spitze der Elektronen."
           ]
         },
         {
@@ -284,16 +293,22 @@
           ]
         },
         {
+          "id": "k05.l04.fig1",
+          "typ": "bild",
+          "figur": "waerme-bilanz",
+          "unterschrift": "Wohin die Pulsenergie geht. Nur der unterste Strom bleibt als Restwärme im Werkstück, und mit jedem weiteren Puls kommt neue dazu."
+        },
+        {
           "id": "k05.l04.b02",
           "typ": "text",
           "inhalt": [
-            "- **Hohe Fluenz:** Zu viel Energie über der Schwelle bleibt als Restwärme im Material.",
-            "- **Hohe Repetitionsrate:** Wenn der Pulsabstand kürzer als die Abkühlzeit ist, **akkumuliert** sich die Wärme (Wärmeakkumulation, Kapitel 7).",
-            "- **Längere Pulse (ps):** Mehr Zeit zum Abfließen, andere Mechanismen werden möglich.",
-            "- **Material:** Gute Wärmeleiter und schlechte Wärmeleiter verhalten sich sehr verschieden."
+            "- **Hohe Fluenz:** Auch bei Ultrakurzpulsen bleibt ein Teil der Pulsenergie als Restwärme im Material. Je mehr Energie, desto mehr bleibt.",
+            "- **Hohe Repetitionsrate:** Ist die Zeit zwischen zwei Pulsen kürzer als die Abkühlzeit, staut sich die Wärme (**[[waermeakkumulation|Wärmeakkumulation]]**, Kapitel 7).",
+            "- **Längere Pulse (ps):** Dauert der Puls so lange wie die Übergabe an das Gitter, fließt schon während des Pulses Wärme ab.",
+            "- **Material:** Wie schnell die Wärme verschwindet, bestimmt die Wärmeleitfähigkeit. Glas und Polymere kühlen langsam, Metalle schnell."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "franz2023"
         },
         {
           "id": "k05.l04.b03",
@@ -339,9 +354,9 @@
           "id": "k05.c04",
           "typ": "karte",
           "vorne": "Wann akkumuliert sich Wärme bei UKP-Prozessen?",
-          "hinten": "Wenn der Pulsabstand kürzer ist als die Zeit, die die Wärme zum Abfließen braucht (hohe Repetitionsrate, hoher Überlapp).",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "hinten": "Wenn die Zeit zwischen zwei Pulsen kürzer ist als die Zeit, die die Wärme zum Abfließen braucht: hohe Repetitionsrate, hoher Überlapp, schlechte Wärmeleiter.",
+          "verifiziert": true,
+          "quelle": "franz2023"
         }
       ]
     },

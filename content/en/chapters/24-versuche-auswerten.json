@@ -20,38 +20,39 @@
     "k24.l01.b01": {
       "inhalt": [
         "A fluence value without further information is ambiguous. In papers, data sheets and machine software you meet at least three variants that differ by a factor of 2 to 4:",
-        "- **[[fluenz|Peak fluence]]** $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$: the value in the centre of a Gaussian beam. Threshold and ablation models work with it (K07).\n- **Mean fluence** $\\bar F=E_\\mathrm{p}/(\\pi w_0^2)$: pulse energy divided by the area within $w_0$, half of $F_0$. Some programs and papers state this one.\n- **Calculated with the diameter:** if you insert the 1/e² diameter $d=2w_0$ instead of $w_0$, you are off by a factor of 4.",
+        "- **[[mittelfluenz|Mean fluence]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: pulse energy divided by the area of the circle with the 1/e² radius $w_0$. This is your working quantity; the papers of the AG alp calculate this way too.\n- **[[spitzenfluenz|Peak fluence]]** $F_0=2F$: the value at the beam centre. Many papers state this one. Halve it before you compare.\n- **Radius and diameter mixed up:** if you insert the 1/e² diameter $d=2w_0$ as the radius, you are off by a factor of 4.",
+        "Ablation models only need the ratio $F/F_\\mathrm{th}$ (K07). It is the same in both definitions as long as numerator and denominator use the same one.",
         "Then there is the [[pulsenergie|pulse energy]] itself. It is not the set value of the software but $E_\\mathrm{p}=P/f$ from the average power $P$ **measured at the workpiece** and the rate $f$ at which the pulses actually arrive. With a [[pulspicker|pulse picker]] this is the reduced rate, not that of the oscillator."
       ]
     },
     "k24.l01.b02": {
       "titel": "Fluence without ambiguity",
-      "erklaerung": "$w_0$ is the 1/e² radius, $d=2w_0$ the 1/e² diameter. Always state which fluence you mean and how $w_0$ was determined."
+      "erklaerung": "$F$ is the mean fluence, $F_0$ the peak fluence. $w_0$ is the 1/e² radius, $d=2w_0$ the 1/e² diameter. Always state which fluence you mean and how $w_0$ was determined."
     },
     "k24.q01": {
-      "frage": "At the workpiece you measure $P=1.8\\,\\mathrm{W}$ at $f=150\\,\\mathrm{kHz}$; the beam radius is $w_0=10\\,\\mathrm{µm}$ (1/e²). What is the peak fluence in J/cm²?",
-      "erklaerung": "$E_\\mathrm{p}=1.8/150\\,000=12\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3.14\\cdot10^{-6}\\,\\mathrm{cm^2}$, so $F_0=2\\cdot12\\cdot10^{-6}/3.14\\cdot10^{-6}=7.64\\,\\mathrm{J/cm^2}$. The mean fluence would be $3.82\\,\\mathrm{J/cm^2}$.",
+      "frage": "At the workpiece you measure $P=1.8\\,\\mathrm{W}$ at $f=150\\,\\mathrm{kHz}$; the beam radius is $w_0=10\\,\\mathrm{µm}$ (1/e²). What is the mean fluence in J/cm²?",
+      "erklaerung": "$E_\\mathrm{p}=1.8/150\\,000=12\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3.14\\cdot10^{-6}\\,\\mathrm{cm^2}$, so $F=12\\cdot10^{-6}/3.14\\cdot10^{-6}=3.82\\,\\mathrm{J/cm^2}$. The peak fluence would be $7.64\\,\\mathrm{J/cm^2}$.",
       "tipp": "First the pulse energy, then convert $w_0$ to cm."
     },
     "k24.q02": {
-      "frage": "A paper states a threshold of $2.0\\,\\mathrm{J/cm^2}$, calculated as $E_\\mathrm{p}/(\\pi w_0^2)$. Which peak fluence does that correspond to?",
+      "frage": "A paper states a threshold of $4.0\\,\\mathrm{J/cm^2}$, calculated as $2E_\\mathrm{p}/(\\pi w_0^2)$. Which mean fluence do you enter in your comparison table?",
       "optionen": [
         "1.0 J/cm²",
         "2.0 J/cm²",
         "4.0 J/cm²",
         "8.0 J/cm²"
       ],
-      "erklaerung": "$F_0=2\\bar F$. Before you compare thresholds from different sources, convert all of them to the same definition."
+      "erklaerung": "The 2 in the numerator means peak fluence, so $F=F_0/2=2.0\\,\\mathrm{J/cm^2}$. Before you compare thresholds from different sources, convert all of them to the mean fluence."
     },
     "k24.q03": {
-      "frage": "Someone calculates $F=E_\\mathrm{p}/(\\pi r^2)$ with $r=20\\,\\mathrm{µm}$, the 1/e² diameter instead of the radius. By what factor is the result below the peak fluence?",
+      "frage": "Someone calculates $F=E_\\mathrm{p}/(\\pi r^2)$ with $r=20\\,\\mathrm{µm}$, the 1/e² diameter instead of the radius. By what factor is the result below the correct mean fluence?",
       "optionen": [
         "2",
         "4",
         "8",
         "16"
       ],
-      "erklaerung": "The diameter instead of the radius reduces by a factor of 4, the mean instead of the peak fluence by another 2: a factor of 8 in total. Such errors only show up if the calculation is written in the record."
+      "erklaerung": "Twice the radius means four times the area: too small by a factor of 4. Compared with the peak fluence it would even be 8. Such errors only show up if the calculation is written in the record."
     },
     "k24.q04": {
       "frage": "How do you get the pulse energy?",
@@ -78,9 +79,9 @@
     },
     "k24.c01": {
       "vorne": "Explain: which details belong to a fluence value so that others can recalculate it?",
-      "hinten": "Whether peak or mean fluence is meant; $w_0$ as 1/e² radius and how it was determined (D², knife edge, camera); the power measured at the workpiece and the actual repetition rate; plus wavelength, pulse duration and number of pulses per spot.",
+      "hinten": "Whether mean or peak fluence is meant; $w_0$ as 1/e² radius and how it was determined (D², knife edge, camera); the power measured at the workpiece and the actual repetition rate; plus wavelength, pulse duration and number of pulses per spot.",
       "punkte": [
-        "Peak or mean fluence (factor 2)",
+        "Mean or peak fluence (factor 2)",
         "w₀ as 1/e² radius and how it was determined",
         "Power measured at the workpiece, not the set value",
         "Actual repetition rate (pulse picker)",
@@ -88,8 +89,8 @@
       ]
     },
     "k24.c02": {
-      "vorne": "Peak fluence $F_0$ from $E_\\mathrm{p}$ and the 1/e² diameter $d$?",
-      "hinten": "$F_0=8E_\\mathrm{p}/(\\pi d^2)$, equivalent to $2E_\\mathrm{p}/(\\pi w_0^2)$ with $w_0=d/2$. The mean fluence is half as large."
+      "vorne": "Mean fluence $F$ from $E_\\mathrm{p}$ and the 1/e² diameter $d$?",
+      "hinten": "$F=4E_\\mathrm{p}/(\\pi d^2)$, equivalent to $E_\\mathrm{p}/(\\pi w_0^2)$ with $w_0=d/2$. The peak fluence is twice as high."
     },
     "k24.l02.b01": {
       "inhalt": [
@@ -100,7 +101,7 @@
     },
     "k24.l02.b02": {
       "titel": "D² method",
-      "erklaerung": "$D$ is the crater diameter. Plotted against $\\ln E_\\mathrm{p}$, the slope is $2w_0^2$ and the zero crossing lies at $E_\\mathrm{th}$."
+      "erklaerung": "$D$ is the crater diameter. Plotted against $\\ln E_\\mathrm{p}$, the slope is $2w_0^2$ and the zero crossing lies at $E_\\mathrm{th}$. $F_\\mathrm{th}$ is the threshold as mean fluence."
     },
     "k24.q05": {
       "frage": "D² plot of a crater series with one pulse per crater (freely chosen numbers). Determine the beam radius $w_0$ in µm from the slope of the fitted line.",
@@ -108,8 +109,8 @@
       "tipp": "Slope $=2w_0^2$."
     },
     "k24.q06": {
-      "frage": "Same series: the fitted line crosses the axis at $\\ln(E_\\mathrm{th}/\\mathrm{µJ})=1.61$. What is the threshold fluence $F_\\mathrm{th}$ (peak fluence) in J/cm² with $w_0=9\\,\\mathrm{µm}$?",
-      "erklaerung": "$E_\\mathrm{th}=e^{1.61}\\,\\mathrm{µJ}=5.0\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(9\\cdot10^{-4}\\,\\mathrm{cm})^2=2.54\\cdot10^{-6}\\,\\mathrm{cm^2}$, so $F_\\mathrm{th}=2\\cdot5.0\\cdot10^{-6}/2.54\\cdot10^{-6}=3.93\\,\\mathrm{J/cm^2}$."
+      "frage": "Same series: the fitted line crosses the axis at $\\ln(E_\\mathrm{th}/\\mathrm{µJ})=1.61$. What is the threshold $F_\\mathrm{th}$ (mean fluence) in J/cm² with $w_0=9\\,\\mathrm{µm}$?",
+      "erklaerung": "$E_\\mathrm{th}=e^{1.61}\\,\\mathrm{µJ}=5.0\\,\\mathrm{µJ}$, $\\pi w_0^2=\\pi\\cdot(9\\cdot10^{-4}\\,\\mathrm{cm})^2=2.54\\cdot10^{-6}\\,\\mathrm{cm^2}$, so $F_\\mathrm{th}=5.0\\cdot10^{-6}/2.54\\cdot10^{-6}=1.97\\,\\mathrm{J/cm^2}$."
     },
     "k24.q07": {
       "frage": "A series with many pulses per spot: the two highest points lie clearly above the line through the others. What is the most sensible next step?",
@@ -162,7 +163,7 @@
     "k24.l02.b06": {
       "titel": "The depth method as a second route",
       "inhalt": [
-        "When the rim is uncertain, the depth helps. In the centre of a crater, one pulse gives $z_0=\\delta\\ln(F_0/F_\\mathrm{th})$ (K07). Plotting the depth against $\\ln F_0$, the slope gives the effective [[eindringtiefe|penetration depth]] $\\delta$ and the zero crossing the threshold, without any diameter (Ben-Yakar and Byer 2004, where $\\delta$ is called $\\alpha_\\mathrm{eff}^{-1}$). With $N$ pulses per spot you divide the depth by $N$ as long as the removal per pulse stays constant; you check that with two pulse numbers.",
+        "When the rim is uncertain, the depth helps. In the centre of a crater, one pulse gives $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Plotting the depth against $\\ln F$, the slope gives the effective [[eindringtiefe|penetration depth]] $\\delta$ and the zero crossing the threshold, without any diameter (Ben-Yakar and Byer 2004, where $\\delta$ is called $\\alpha_\\mathrm{eff}^{-1}$). With $N$ pulses per spot you divide the depth by $N$ as long as the removal per pulse stays constant; you check that with two pulse numbers.",
         "Both routes together are stronger than either alone: if the threshold from D² and the one from the depth agree, the measured rim is an ablation rim."
       ]
     },
@@ -181,7 +182,7 @@
       "hinten": "Plot $\\log F_\\mathrm{th}(N)$ against $\\log N$; the slope is $S-1$. Keep $w_0$ fixed and state the fitted range of $N$, because dielectrics approach a constant threshold."
     },
     "k24.c05": {
-      "vorne": "Depth method: what does the plot of crater depth $z_0$ against $\\ln F_0$ give?",
+      "vorne": "Depth method: what does the plot of crater depth $z_0$ against $\\ln F$ give?",
       "hinten": "Slope = effective penetration depth $\\delta$, zero crossing = threshold $F_\\mathrm{th}$. No diameter needed, but a height profile through the crater centre."
     },
     "k24.l03.b01": {
@@ -199,20 +200,20 @@
       "erklaerung": "$N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)=\\pi\\cdot144/24=18.8$. That many pulses fall on average on an area $\\pi w_0^2$."
     },
     "k24.q11": {
-      "frage": "Freely chosen values: $w_0=10\\,\\mathrm{µm}$, $\\Delta x=h=5\\,\\mathrm{µm}$, $\\delta=0.4\\,\\mathrm{µm}$ and $F_0=e^2F_\\mathrm{th}$. How deep is one pass in µm?",
-      "erklaerung": "$N_\\mathrm{2D}=\\pi\\cdot100/25=12.6$, $\\ln(F_0/F_\\mathrm{th})=2$, so $\\Delta z=12.6\\cdot0.4/4\\cdot2^2=5.0\\,\\mathrm{µm}$.",
+      "frage": "Freely chosen values: $w_0=10\\,\\mathrm{µm}$, $\\Delta x=h=5\\,\\mathrm{µm}$, $\\delta=0.4\\,\\mathrm{µm}$ and $F=e^2F_\\mathrm{th}$. How deep is one pass in µm?",
+      "erklaerung": "$N_\\mathrm{2D}=\\pi\\cdot100/25=12.6$, $\\ln(F/F_\\mathrm{th})=2$, so $\\Delta z=12.6\\cdot0.4/4\\cdot2^2=5.0\\,\\mathrm{µm}$.",
       "tipp": "$\\ln(e^2)=2$."
     },
     "k24.l03.b04": {
       "titel": "Where the prediction breaks down",
       "inhalt": [
         "The formula uses threshold and penetration depth from single craters. On the area the measured depth nevertheless often deviates, and the deviation is a result in itself:",
-        "- **Incubation:** every spot sees roughly $N_\\mathrm{2D}$ pulses. The appropriate threshold is therefore a multi-pulse threshold, and it depends on the pulse spacing.\n- **Coupled fit parameters:** if you fit $\\Delta z$ against $F_0$ with $\\delta$ and $F_\\mathrm{th}$ as free parameters, they partly compensate each other: a lower threshold can be fitted almost equally well with a smaller penetration depth. So state confidence intervals and compare strategies at equal $N_\\mathrm{2D}$.\n- **Surface and heat:** the area becomes rougher with every pass; debris and heat accumulation change the conditions. If the depth no longer grows linearly with the number of passes, the model no longer applies.",
+        "- **Incubation:** every spot sees roughly $N_\\mathrm{2D}$ pulses. The appropriate threshold is therefore a multi-pulse threshold, and it depends on the pulse spacing.\n- **Coupled fit parameters:** if you fit $\\Delta z$ against $F$ with $\\delta$ and $F_\\mathrm{th}$ as free parameters, they partly compensate each other: a lower threshold can be fitted almost equally well with a smaller penetration depth. So state confidence intervals and compare strategies at equal $N_\\mathrm{2D}$.\n- **Surface and heat:** the area becomes rougher with every pass; debris and heat accumulation change the conditions. If the depth no longer grows linearly with the number of passes, the model no longer applies.",
         "That is why values fitted from areas are called **effective** threshold and **effective** penetration depth, always given together with the strategy ($\\Delta x$, $h$, $N_\\mathrm{2D}$)."
       ]
     },
     "k24.q12": {
-      "frage": "You fit $\\Delta z(F_0)$ for two pulse spacings. At the smaller spacing (higher $N_\\mathrm{2D}$) the effective threshold is clearly lower. What is the obvious explanation?",
+      "frage": "You fit $\\Delta z(F)$ for two pulse spacings. At the smaller spacing (higher $N_\\mathrm{2D}$) the effective threshold is clearly lower. What is the obvious explanation?",
       "optionen": [
         "A measurement error, because the threshold is a material constant",
         "Incubation: more pulses per spot lower the threshold",
@@ -239,7 +240,7 @@
     },
     "k24.c06": {
       "vorne": "Explain how single craters lead to a prediction of the depth per pass and where it breaks down.",
-      "hinten": "Crater volume $V_\\mathrm{p}=\\frac{\\pi}{4}\\delta w_0^2\\ln^2(F_0/F_\\mathrm{th})$ divided by the area per pulse $\\Delta x\\,h$. It breaks down through incubation (multi-pulse instead of single-pulse threshold), because $\\delta$ and $F_\\mathrm{th}$ are coupled in the fit, and through roughness, debris and heat as soon as the depth no longer grows linearly with the passes.",
+      "hinten": "Crater volume $V_\\mathrm{p}=\\frac{\\pi}{4}\\delta w_0^2\\ln^2(F/F_\\mathrm{th})$ divided by the area per pulse $\\Delta x\\,h$. It breaks down through incubation (multi-pulse instead of single-pulse threshold), because $\\delta$ and $F_\\mathrm{th}$ are coupled in the fit, and through roughness, debris and heat as soon as the depth no longer grows linearly with the passes.",
       "punkte": [
         "Volume per pulse of a Gaussian crater",
         "divided by the area per pulse Δx·h",
@@ -250,21 +251,21 @@
     },
     "k24.c07": {
       "vorne": "$N_\\mathrm{2D}$ and depth per pass in the Gaussian model?",
-      "hinten": "$N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$ and $\\Delta z=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\ln^2(F_0/F_\\mathrm{th})$."
+      "hinten": "$N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$ and $\\Delta z=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\ln^2(F/F_\\mathrm{th})$."
     },
     "k24.l04.b01": {
       "inhalt": [
-        "The [[abtragseffizienz|ablation efficiency]] is the removed volume per energy used. It follows directly from the crater volume and the pulse energy $E_\\mathrm{p}=\\pi w_0^2F_0/2$. It has a maximum at $F_0=e^2F_\\mathrm{th}$ (Neuenschwander et al. 2014, derivation in K07): below it, too much of the beam profile lies under the threshold; above it, the depth grows only logarithmically.",
+        "The [[abtragseffizienz|ablation efficiency]] is the removed volume per energy used. It follows directly from the crater volume and the pulse energy $E_\\mathrm{p}=\\pi w_0^2F$. It has a maximum at $F=e^2F_\\mathrm{th}$ (Neuenschwander et al. 2014, derivation in K07): below it, too much of the beam profile lies under the threshold; above it, the depth grows only logarithmically.",
         "For practice the **shape** of the maximum matters more than its position: it is flat. In the model a fluence twice the optimum costs only about 9 %, half the optimum about 15 %. If you want to raise the [[abtragrate|removal rate]], you therefore do not increase the fluence but turn additional power into more pulses per time (Račiukaitis et al. 2009)."
       ]
     },
     "k24.l04.b02": {
       "titel": "Ablation efficiency",
-      "erklaerung": "Conversion: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0.06\\,\\mathrm{mm^3/(W\\cdot min)}$. The removal rate is $\\dot V=(V/E)\\cdot P$."
+      "erklaerung": "With the mean fluence. Papers using the peak fluence write the same as $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Conversion: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0.06\\,\\mathrm{mm^3/(W\\cdot min)}$. The removal rate is $\\dot V=(V/E)\\cdot P$."
     },
     "k24.q14": {
-      "frage": "Freely chosen: $\\delta=0.25\\,\\mathrm{µm}$, $F_\\mathrm{th}=1.5\\,\\mathrm{J/cm^2}$. What is the maximum ablation efficiency in µm³/µJ?",
-      "erklaerung": "$2\\cdot0.25/(e^2\\cdot1.5)=0.0451\\,\\mathrm{µm\\cdot cm^2/J}$. With $1\\,\\mathrm{cm^2}=10^8\\,\\mathrm{µm^2}$ and $1\\,\\mathrm{J}=10^6\\,\\mathrm{µJ}$ this is $4.51\\,\\mathrm{µm^3/µJ}$, reached at $F_0=e^2\\cdot1.5=11.1\\,\\mathrm{J/cm^2}$.",
+      "frage": "Freely chosen: $\\delta=0.25\\,\\mathrm{µm}$, $F_\\mathrm{th}=0.75\\,\\mathrm{J/cm^2}$ (mean fluence). What is the maximum ablation efficiency in µm³/µJ?",
+      "erklaerung": "$\\delta/(e^2F_\\mathrm{th})=0.25/(e^2\\cdot0.75)=0.0451\\,\\mathrm{µm\\cdot cm^2/J}$. With $1\\,\\mathrm{cm^2}=10^8\\,\\mathrm{µm^2}$ and $1\\,\\mathrm{J}=10^6\\,\\mathrm{µJ}$ this is $4.51\\,\\mathrm{µm^3/µJ}$, reached at $F=e^2\\cdot0.75=5.5\\,\\mathrm{J/cm^2}$.",
       "tipp": "$1\\,\\mathrm{µm\\cdot cm^2/J}=100\\,\\mathrm{µm^3/µJ}$."
     },
     "k24.q15": {
@@ -272,20 +273,20 @@
       "erklaerung": "$1\\,\\mathrm{µm^3}=10^{-9}\\,\\mathrm{mm^3}$ and $1\\,\\mathrm{µJ}=10^{-6}\\,\\mathrm{J}$, so $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}$. One watt over one minute is $60\\,\\mathrm{J}$: $10^{-3}\\cdot60=0.06$. Hence $4.5\\cdot0.06=0.27\\,\\mathrm{mm^3/(W\\cdot min)}$."
     },
     "k24.q16": {
-      "frage": "Efficiency curve in the model (freely chosen values, maximum at $11\\,\\mathrm{J/cm^2}$). You work at $F_0=22\\,\\mathrm{J/cm^2}$, twice the optimum. Roughly how much efficiency do you give away?",
+      "frage": "Efficiency curve in the model (freely chosen values, maximum at $5.5\\,\\mathrm{J/cm^2}$). You work at $F=11\\,\\mathrm{J/cm^2}$, twice the optimum. Roughly how much efficiency do you give away?",
       "optionen": [
         "about 10 %",
         "about 30 %",
         "about 50 %",
         "about 75 %"
       ],
-      "erklaerung": "At $22\\,\\mathrm{J/cm^2}$ you read about $4.1\\,\\mathrm{µm^3/µJ}$, about 9 % below the maximum of $4.5$. The flat maximum is why the position of the optimum can only be roughly determined from measurements: small errors in $F_\\mathrm{th}$ shift the optimum markedly but hardly change the efficiency."
+      "erklaerung": "At $11\\,\\mathrm{J/cm^2}$ you read about $4.1\\,\\mathrm{µm^3/µJ}$, about 9 % below the maximum of $4.5$. The flat maximum is why the position of the optimum can only be roughly determined from measurements: small errors in $F_\\mathrm{th}$ shift the optimum markedly but hardly change the efficiency."
     },
     "k24.l04.b04": {
       "titel": "Comparing, but correctly",
       "inhalt": [
         "Efficiencies from single craters, lines and areas are not directly comparable. Crater, line and area differ in the number of pulses per spot and hence, through incubation, in the threshold, as well as in heat accumulation and in how much debris lies in the beam path. So compare efficiencies only within one geometry and state the geometry.",
-        "Between papers too: first align the definitions (peak or mean fluence, power at the workpiece or at the laser, volume from the height map or from weight loss), then compare the numbers."
+        "Between papers too: first align the definitions (mean or peak fluence, power at the workpiece or at the laser, volume from the height map or from weight loss), then compare the numbers."
       ]
     },
     "k24.q17": {
@@ -304,19 +305,19 @@
           "µm"
         ],
         [
-          "Peak fluence",
+          "Mean fluence",
           "J/cm²"
         ]
       ],
       "erklaerung": "Efficiency is volume per energy, rate is volume per time. The rate is efficiency times average power."
     },
     "k24.c08": {
-      "vorne": "Explain why the efficiency maximum lies at $F_0=e^2F_\\mathrm{th}$ and what the flat maximum means in practice.",
-      "hinten": "Below it a large part of the Gaussian profile lies under the threshold and contributes nothing. Above it the depth grows only with $\\ln^2$, while the energy grows linearly. $\\ln^2(F_0/F_\\mathrm{th})/F_0$ is maximal at $\\ln(F_0/F_\\mathrm{th})=2$. The maximum is flat: a factor of 2 in fluence costs only about 10 to 15 %. More power therefore goes into more pulses per time, not into more fluence.",
+      "vorne": "Explain why the efficiency maximum lies at $F=e^2F_\\mathrm{th}$ and what the flat maximum means in practice.",
+      "hinten": "Below it a large part of the Gaussian profile lies under the threshold and contributes nothing. Above it the depth grows only with $\\ln^2$, while the energy grows linearly. $\\ln^2(F/F_\\mathrm{th})/F$ is maximal at $\\ln(F/F_\\mathrm{th})=2$. The maximum is flat: a factor of 2 in fluence costs only about 10 to 15 %. More power therefore goes into more pulses per time, not into more fluence.",
       "punkte": [
         "Below the optimum: profile edge under the threshold",
         "Above: depth only logarithmic, energy linear",
-        "Maximum at ln(F₀/F_th) = 2",
+        "Maximum at ln(F/F_th) = 2",
         "Flat maximum: a factor of 2 costs about 10 to 15 %",
         "Put power into pulses per time, not into fluence"
       ]
@@ -353,12 +354,12 @@
     "k24.l05.b05": {
       "titel": "Defocus in deep pockets",
       "inhalt": [
-        "With every pass the floor moves out of focus. The beam radius grows as $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ with the [[rayleighlaenge|Rayleigh length]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, and the peak fluence falls as $1/(1+(z/z_\\mathrm{R})^2)$. For deep pockets you track the focus or check that the depth stays small compared with $z_\\mathrm{R}$. Note the [[fokuslage|focus position]] for every experiment."
+        "With every pass the floor moves out of focus. The beam radius grows as $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ with the [[rayleighlaenge|Rayleigh length]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, and the fluence falls as $1/(1+(z/z_\\mathrm{R})^2)$. For deep pockets you track the focus or check that the depth stays small compared with $z_\\mathrm{R}$. Note the [[fokuslage|focus position]] for every experiment."
       ]
     },
     "k24.q18": {
-      "frage": "Freely chosen: $w_0=10\\,\\mathrm{µm}$, $\\lambda=1030\\,\\mathrm{nm}$, $M^2=1$. By what percentage has the peak fluence dropped when the floor lies $100\\,\\mathrm{µm}$ below the focus?",
-      "erklaerung": "$z_\\mathrm{R}=\\pi\\cdot(10\\,\\mathrm{µm})^2/1.03\\,\\mathrm{µm}=305\\,\\mathrm{µm}$, $(100/305)^2=0.107$. $F_0$ drops to $1/1.107=0.903$, i.e. by almost 10 %. At $515\\,\\mathrm{nm}$ with the same $w_0$, $z_\\mathrm{R}$ would be twice as long.",
+      "frage": "Freely chosen: $w_0=10\\,\\mathrm{µm}$, $\\lambda=1030\\,\\mathrm{nm}$, $M^2=1$. By what percentage has the fluence dropped when the floor lies $100\\,\\mathrm{µm}$ below the focus?",
+      "erklaerung": "$z_\\mathrm{R}=\\pi\\cdot(10\\,\\mathrm{µm})^2/1.03\\,\\mathrm{µm}=305\\,\\mathrm{µm}$, $(100/305)^2=0.107$. $F$ drops to $1/1.107=0.903$, i.e. by almost 10 %. At $515\\,\\mathrm{nm}$ with the same $w_0$, $z_\\mathrm{R}$ would be twice as long.",
       "tipp": "First $z_\\mathrm{R}$, then $1/(1+(z/z_\\mathrm{R})^2)$."
     },
     "k24.q19": {
@@ -389,7 +390,7 @@
         "Filters, measuring area and objective",
         "The colour of the sample",
         "The room temperature at the microscope",
-        "Nothing, Sa is standardised and therefore unambiguous"
+        "Nothing, Sa is standardized and therefore unambiguous"
       ],
       "erklaerung": "The standard defines how $Sa$ is calculated, not which filters and which area you choose. Without these details two $Sa$ values are not comparable."
     },
@@ -409,8 +410,8 @@
       "hinten": "Ablated areas have a preferred direction (tracks). A single profile hits a track or the gap, depending on its position; the areal parameter averages over both."
     },
     "k24.c12": {
-      "vorne": "Rayleigh length with $M^2$, and what happens to the peak fluence there?",
-      "hinten": "$z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$. At a distance $z_\\mathrm{R}$ from the focus $w^2=2w_0^2$, so the peak fluence has dropped to half."
+      "vorne": "Rayleigh length with $M^2$, and what happens to the fluence there?",
+      "hinten": "$z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$. At a distance $z_\\mathrm{R}$ from the focus $w^2=2w_0^2$, so the fluence has dropped to half."
     },
     "k24.l06.b01": {
       "inhalt": [
@@ -488,6 +489,40 @@
     "k24.c14": {
       "vorne": "Why several numbers of passes per setting?",
       "hinten": "The depth must grow linearly with the number of passes. The slope is more robust than a single depth, and deviations reveal errors in the job, defocus or changing conditions."
+    },
+    "k24.l01.fig1": {
+      "unterschrift": "The same pulse, three numbers. Without a definition nobody knows which one is meant."
+    },
+    "k24.l05.fig1": {
+      "unterschrift": "Three causes, three patterns. The spacing of the ripples reveals where the roughness comes from."
+    },
+    "k24.l06.fig1": {
+      "unterschrift": "A layout that checks itself: if the two reference fields differ, something changed during the job."
+    },
+    "k24.l02.fig1": {
+      "unterschrift": "Four patterns you may come across in an evaluation (example data).",
+      "teile": [
+        {
+          "id": "gerade",
+          "titel": "Everything fits",
+          "text": "The points scatter randomly around the line. You may use slope and intercept."
+        },
+        {
+          "id": "oben",
+          "titel": "Gaussian range left",
+          "text": "At high energy the crater is larger than a Gaussian beam explains. Restrict the fit to the straight part and note which points you leave out."
+        },
+        {
+          "id": "steiler",
+          "titel": "w₀ grows with the number of pulses",
+          "text": "The beam itself is no larger at 100 pulses than at one. Keep $w_0$ from the single-pulse series and determine only the threshold again."
+        },
+        {
+          "id": "raender",
+          "titel": "Two different edges",
+          "text": "The modification ends on the outside, the ablation on the inside. Equal slope means the same beam; the thresholds differ."
+        }
+      ]
     }
   }
 }

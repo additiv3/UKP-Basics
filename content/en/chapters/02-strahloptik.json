@@ -2,14 +2,14 @@
   "titel": "Beam optics: from the laser to the focus",
   "einleitung": "The fluence at the workpiece decides the ablation, and it depends on the focus. Here you learn how a Gaussian beam behaves in space, how large the focus gets, how sharp it is and what $M^2$ tells you about your beam source.",
   "ziele": [
-    "Calculate beam radius, peak fluence and power fraction of a Gaussian beam",
+    "Calculate beam radius, mean fluence and power fraction of a Gaussian beam",
     "Determine the waist $w_0$, Rayleigh length $z_\\mathrm{R}$ and divergence $\\theta$ and explain their dependence on $\\lambda$, $w_0$ and $M^2$",
     "Estimate the focus radius behind a lens ($w_0 \\approx M^2\\lambda f/\\pi w_\\mathrm{in}$)",
     "Classify the beam parameter product and $M^2$ as quality measures",
     "Understand wavelength and polarization as process parameters"
   ],
   "lektionen": {
-    "k02.l01": "Gaussian beam and peak fluence",
+    "k02.l01": "Gaussian beam and mean fluence",
     "k02.l02": "Focusing, Rayleigh length, spot size",
     "k02.l03": "Beam quality M²",
     "k02.l04": "Polarization and wavelength",
@@ -19,7 +19,7 @@
   "blocks": {
     "k02.l01.b01": {
       "inhalt": [
-        "Almost every laser emits a **Gaussian** intensity profile in its fundamental mode ([[gauss-strahl]]): brightest in the middle, falling off bell-shaped towards the edge. The beam radius $w$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$ of the maximum.",
+        "A laser in its fundamental mode emits a **Gaussian** intensity profile ([[gauss-strahl]]), and most USP lasers come close to this ideal: brightest in the middle, falling off bell-shaped towards the edge. The beam radius $w$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$ of the maximum.",
         "With the Gaussian profile a lot can be calculated exactly. All you need is the integral over the area of the bell."
       ]
     },
@@ -29,8 +29,7 @@
       "erklaerung": "Intensity profile with beam radius $w$ (the distance at which $I=I_0/e^2$)."
     },
     "k02.l01.b03": {
-      "alt": "Gaussian fluence profile with peak fluence, beam radius and example threshold",
-      "unterschrift": "The Gaussian profile: peak value $F_0$, radius $w_0$ at $F_0/e^2$ and an example threshold."
+      "unterschrift": "How large the beam “is” depends on the definition: the full width at half maximum holds half of the energy, the $1/e^2$ circle 86.5 %. An aperture with a radius of $1.5\\,w_0$ lets almost everything through."
     },
     "k02.l01.b04": {
       "titel": "Power inside the beam radius",
@@ -38,12 +37,12 @@
       "erklaerung": "Fraction of the total power inside the $1/e^2$ radius: 86.5 %."
     },
     "k02.l01.b05": {
-      "titel": "Peak fluence",
+      "titel": "Mean fluence and values at the beam centre",
       "sammlung": "Beam optics",
-      "erklaerung": "Peak fluence $F_0$ at the beam centre. The mean fluence over the circle $\\pi w_0^2$ is only $\\bar F=E_\\mathrm{p}/\\pi w_0^2$, i.e. half."
+      "erklaerung": "$F$ is the mean fluence over the circle with radius $w_0$. The beam centre receives twice that, the peak fluence $F_0$. From it follows the peak intensity $I_0$."
     },
     "k02.l01.b06": {
-      "inhalt": "The peak fluence of a Gaussian beam is **twice** the quotient of pulse energy and circle area $\\pi w_0^2$. Anyone who forgets this misjudges every fluence by a factor of 2, and with it the threshold."
+      "inhalt": "Calculate with the **mean fluence** $F=E_\\mathrm{p}/(\\pi w_0^2)$ and write the word next to it. At the beam centre the fluence is **twice** as high. Anyone who mixes mean and peak fluence misses the threshold by a factor of 2."
     },
     "k02.l01.b07": {
       "inhalt": [
@@ -52,13 +51,13 @@
     },
     "k02.l01.b08": {
       "titel": "Worked example",
-      "aufgabe": "What pulse energy do you need to reach a peak fluence of $F_0=2\\,\\mathrm{J/cm^2}$ at $w_0=12\\,\\mu\\mathrm{m}$?",
+      "aufgabe": "What pulse energy do you need to reach a mean fluence of $F=2\\,\\mathrm{J/cm^2}$ at $w_0=12\\,\\mu\\mathrm{m}$?",
       "schritte": [
-        "Rearrange: $E_\\mathrm{p}=F_0\\,\\pi w_0^2/2$",
+        "Rearrange: $E_\\mathrm{p}=F\\,\\pi w_0^2$",
         "Radius in cm: $w_0=12\\cdot10^{-4}\\,\\mathrm{cm}$, so $w_0^2=1.44\\cdot10^{-6}\\,\\mathrm{cm^2}$",
-        "$E_\\mathrm{p}=2\\,\\mathrm{J/cm^2}\\cdot\\pi\\cdot1.44\\cdot10^{-6}\\,\\mathrm{cm^2}/2=4.52\\cdot10^{-6}\\,\\mathrm{J}$"
+        "$E_\\mathrm{p}=2\\,\\mathrm{J/cm^2}\\cdot\\pi\\cdot1.44\\cdot10^{-6}\\,\\mathrm{cm^2}=9.05\\cdot10^{-6}\\,\\mathrm{J}$"
       ],
-      "ergebnis": "About 4.5 µJ. The pulse energy is so small because the focus is tiny."
+      "ergebnis": "About 9 µJ. The pulse energy is so small because the focus is tiny."
     },
     "k02.q01": {
       "frage": "What fraction of the beam power lies inside the $1/e^2$ radius $w$?",
@@ -71,22 +70,22 @@
       "erklaerung": "$1-e^{-2}\\approx 0.865$. (The 63 % belong to the radius $w/\\sqrt2$, where $1-e^{-1}$ is reached.)"
     },
     "k02.q02": {
-      "frage": "A pulse with $E_\\mathrm{p}=40\\,\\mu\\mathrm{J}$ hits with $w_0=25\\,\\mu\\mathrm{m}$. What is the peak fluence in $\\mathrm{J/cm^2}$?",
-      "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2\\cdot40\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot6.25\\cdot10^{-6}\\,\\mathrm{cm^2})\\approx4.07\\,\\mathrm{J/cm^2}$."
+      "frage": "A pulse with $E_\\mathrm{p}=40\\,\\mu\\mathrm{J}$ hits with $w_0=25\\,\\mu\\mathrm{m}$. What is the mean fluence in $\\mathrm{J/cm^2}$?",
+      "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)=40\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot6.25\\cdot10^{-6}\\,\\mathrm{cm^2})\\approx2.04\\,\\mathrm{J/cm^2}$."
     },
     "k02.q03": {
-      "frage": "How does the peak fluence $F_0$ of a Gaussian beam relate to the mean fluence $E_\\mathrm{p}/(\\pi w_0^2)$?",
+      "frage": "How does the peak fluence $F_0$ of a Gaussian beam relate to the mean fluence $F=E_\\mathrm{p}/(\\pi w_0^2)$?",
       "optionen": [
         "They are equal",
         "$F_0$ is twice as large",
         "$F_0$ is half as large",
         "$F_0$ is $e^2$ times as large"
       ],
-      "erklaerung": "The bell shape concentrates energy in the middle: $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$."
+      "erklaerung": "The bell shape concentrates energy in the middle: $F_0=2F$."
     },
     "k02.c01": {
-      "vorne": "What is the peak fluence of a Gaussian beam?",
-      "hinten": "$F_0=\\dfrac{2E_\\mathrm{p}}{\\pi w_0^2}$, twice the mean fluence over the area $\\pi w_0^2$."
+      "vorne": "How do you calculate the mean fluence of a Gaussian beam, and what arrives at the beam centre?",
+      "hinten": "$F=\\dfrac{E_\\mathrm{p}}{\\pi w_0^2}$ with the $1/e^2$ radius $w_0$. The beam centre receives twice that: $F_0=2F$ (peak fluence)."
     },
     "k02.c02": {
       "vorne": "How are the FWHM diameter and the $1/e^2$ radius related?",
@@ -100,7 +99,7 @@
     "k02.l02.b02": {
       "titel": "Beam expansion and Rayleigh length",
       "sammlung": "Beam optics",
-      "erklaerung": "Widening of the beam along the axis. At $z=\\pm z_\\mathrm{R}$ the radius is $\\sqrt2\\,w_0$ and the peak fluence has dropped to half."
+      "erklaerung": "Widening of the beam along the axis. At $z=\\pm z_\\mathrm{R}$ the radius is $\\sqrt2\\,w_0$ and the fluence has dropped to half."
     },
     "k02.l02.b03": {
       "titel": "Divergence",
@@ -127,7 +126,7 @@
       "ergebnis": "Focus radius about 13 µm, Rayleigh length about 0.44 mm. So the sample has to be placed in the focus to within a few tenths of a millimetre."
     },
     "k02.l02.b08": {
-      "inhalt": "The Rayleigh length grows with the **square** of the focus radius. A smaller focus is not only smaller, it is also far less tolerant of distance errors. That is why the focus position is a parameter of its own in UKP processes."
+      "inhalt": "The Rayleigh length grows with the **square** of the focus radius. A smaller focus is not only smaller, it is also far less tolerant of distance errors. That is why the focus position is a parameter of its own in USP processes."
     },
     "k02.q04": {
       "frage": "A beam with $\\lambda=515\\,\\mathrm{nm}$, $M^2=1$ and $w_0=10\\,\\mu\\mathrm{m}$: what is the Rayleigh length in $\\mu\\mathrm{m}$?",
@@ -175,7 +174,7 @@
     "k02.l03.b01": {
       "inhalt": [
         "The focus of a real laser is never quite as small as that of a perfect Gaussian beam. The beam propagation factor $M^2$ ([[m2]]) tells you how much worse it is. An ideal Gaussian beam has $M^2=1$; the larger $M^2$, the more mode content and the worse the focusability.",
-        "More intuitive is the **beam parameter product** (BPP, [[bpp]]): waist radius times divergence half-angle. It is conserved along the beam as long as nothing creates aberrations, and optics cannot reduce it."
+        "More intuitive is the **beam parameter product** (BPP, [[bpp]]): waist radius times divergence half-angle. Lenses and mirrors cannot reduce it: focusing more tightly gives a larger divergence. Imperfect optics (aberrations) even make it larger."
       ]
     },
     "k02.l03.b02": {
@@ -229,7 +228,7 @@
     "k02.l04.b03": {
       "inhalt": [
         "Polarization describes the direction in which the electric field oscillates. With **linear** polarization it oscillates in a fixed direction, with **circular** polarization it rotates.",
-        "Where polarization shows up: at oblique incidence metals absorb perpendicular and parallel polarized light differently (Fresnel equations). When cutting with linearly polarized light the cut quality can depend on the feed direction relative to the polarization, which is why circular polarization is often used. And the orientation of LIPSS ([[lipss]]) follows the polarization direction."
+        "Where you notice it: if the light hits a surface at an angle, for example the wall of a deep hole, the reflection depends on the polarization direction (Fresnel equations). When drilling with ultrashort pulses, polarization therefore clearly shapes the hole (Nolte et al. 1999). Circularly polarized light has no preferred direction; the AG alp group uses it for through holes in glass, for example (Franz et al. 2025). LIPSS ([[lipss]]) also align with the polarization."
       ]
     },
     "k02.q09": {
@@ -253,8 +252,8 @@
       "erklaerung": "$w_0\\approx M^2\\lambda f/(\\pi w_\\mathrm{in})\\propto\\lambda$."
     },
     "k02.c06": {
-      "vorne": "Why is cutting often done with circular polarization?",
-      "hinten": "With linear polarization the cut quality depends on the feed direction; circular polarization is direction-independent."
+      "vorne": "Why is circularly polarized light often used for drilling and cutting?",
+      "hinten": "At slanted walls the reflection depends on the polarization direction. Linear polarization therefore distorts the hole shape; circular polarization has no preferred direction."
     },
     "k02.c07": {
       "vorne": "How can shorter wavelengths be generated from 1030 nm?",
@@ -278,8 +277,8 @@
       "erklaerung": "$\\theta=\\dfrac{1.2\\cdot1.03\\,\\mu\\mathrm{m}}{\\pi\\cdot10\\,\\mu\\mathrm{m}}=0.0393\\,\\mathrm{rad}=39.3\\,\\mathrm{mrad}$. Wavelength and radius in the same unit (µm) cancel."
     },
     "k02.q14": {
-      "frage": "How high is the peak fluence at the distance $z=z_\\mathrm{R}$ from the focus, in percent of the peak fluence in the focus?",
-      "erklaerung": "At $z=z_\\mathrm{R}$, $w=\\sqrt2\\,w_0$ and the area doubles, so $F_0(z)=F_0/2=50\\,\\%$."
+      "frage": "How high is the fluence at the distance $z=z_\\mathrm{R}$ from the focus, in percent of the fluence in the focus?",
+      "erklaerung": "At $z=z_\\mathrm{R}$, $w=\\sqrt2\\,w_0$. The area doubles, so the fluence halves: $50\\,\\%$."
     },
     "k02.q15": {
       "frage": "You insert a beam expander that doubles the beam radius on the lens. What happens to the focus radius $w_0$?",
@@ -367,8 +366,13 @@
       "hinten": "Minimum = $w_0$ and focal position; $w=\\sqrt2w_0$ at $z_\\mathrm{R}$; slope far out = divergence $\\theta$."
     },
     "k02.l02.fig1": {
-      "alt": "Caustic of a Gaussian beam: narrowest point with radius w0, at plus/minus zR the radius is root 2 times w0, dashed asymptotes show the divergence",
-      "unterschrift": "Beam caustic: around the waist the beam stays almost the same size over about $2z_\\mathrm{R}$; further away it grows linearly with the divergence angle $\\theta$."
+      "unterschrift": "Beam caustic: around the waist the beam keeps almost the same size over about $2z_\\mathrm{R}$; further away it grows linearly with the divergence angle $\\theta$."
+    },
+    "k02.l03.fig1": {
+      "unterschrift": "Same lens, same beam on the lens: with $M^2=2$ the focus is twice as large."
+    },
+    "k02.l04.fig1": {
+      "unterschrift": "View along the beam. The arrow shows the electric field: it oscillates along a line, runs in a circle or on an ellipse."
     }
   }
 }

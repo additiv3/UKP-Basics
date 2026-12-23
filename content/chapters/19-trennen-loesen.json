@@ -13,7 +13,8 @@
     "ohmura2008",
     "disco2023",
     "evertsen2023",
-    "schoenfelder2007"
+    "schoenfelder2007",
+    "3dincites2023"
   ],
   "lektionen": [
     {
@@ -29,8 +30,14 @@
             "Für dich ist das Zerspanung spröder Werkstoffe: Jedes Korn erzeugt Mikrorisse, an der Ober- und Unterkante brechen Muscheln aus ([[chipping]]). Mit den neuen Chipgenerationen stößt die Säge an Grenzen:",
             "- **Low-k-Stapel** in der Straße platzen ab oder delaminieren unter den Schnittkräften (K15).\n- **Metall-Teststrukturen** in der Straße setzen das Blatt zu und erhöhen die Kräfte.\n- **Dünne Wafer** brechen leichter, Rückseitenausbrüche reichen relativ tiefer in den Chip.\n- **Harte Werkstoffe** wie SiC verschleißen das Blatt und erzwingen langsame Vorschübe.\n- **Hybrid Bonding** verlangt partikelfreie, glatte Kanten (K16)."
           ],
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "marks2022"
+        },
+        {
+          "id": "k19.l01.fig1",
+          "typ": "bild",
+          "figur": "wafersaege",
+          "unterschrift": "Jedes Korn hinterlässt Mikrorisse, an den Kanten brechen Muscheln aus, und die weiche Low-k-Schicht löst sich ab."
         },
         {
           "id": "k19.q01",
@@ -75,8 +82,8 @@
           "typ": "karte",
           "vorne": "Fünf Grenzen der Wafersäge?",
           "hinten": "Low-k-Delamination, Metall in der Straße, dünne Wafer, harte Werkstoffe (SiC), Sauberkeit für Hybrid Bonding.",
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "marks2022"
         }
       ]
     },
@@ -95,6 +102,15 @@
           ],
           "verifiziert": false,
           "quelle": "disco2023"
+        },
+        {
+          "id": "k19.l02.fig1",
+          "typ": "bild",
+          "figur": "grooving",
+          "schritte": [
+            "**Öffnen:** Der Laser entfernt Low-k und Metall in zwei äußeren Rillen und dazwischen. Die Rillen liegen weiter auseinander, als das Blatt breit ist.",
+            "**Trennen:** Das Blatt taucht in die geöffnete Straße und schneidet nur noch Silizium."
+          ]
         },
         {
           "id": "k19.l02.b02",
@@ -179,19 +195,30 @@
           "id": "k19.l03.b01",
           "typ": "text",
           "inhalt": [
-            "**[[stealth-dicing|Stealth Dicing]]** (Kumagai et al. 2007) dreht das Prinzip um: Der Laser arbeitet mit einer Wellenlänge, bei der Silizium weitgehend **transparent** ist, und wird **ins Innere** des Wafers fokussiert. Nur nahe dem Fokus wird Energie absorbiert, dort entsteht eine modifizierte Schicht mit Rissen. Eine Oberfläche wird dabei nicht abgetragen. Danach wird die Sägefolie gedehnt, und die Risse laufen bis an die Oberflächen: Die Chips trennen sich.",
-            "Vorteile laut der Originalarbeit: trockener Prozess, keine Ablagerungen, keine unerwünschte Wärmeschädigung der Oberfläche; angewendet auf sehr dünne Wafer. Eine Folgearbeit (Ohmura et al. 2008) analysierte den Mechanismus an 50 µm dünnen Wafern und fand, dass bei geeigneter Fokustiefe die thermische Stoßwelle im Inneren bleibt. Bei dickeren Wafern werden mehrere Schichten in verschiedenen Tiefen geschrieben.",
-            "Grenzen: Metall in der Straße blockiert den Strahl (dann von der Rückseite einstrahlen), und Low-k an der Oberfläche braucht unter Umständen trotzdem ein Grooving. Varianten: *Stealth Dicing before Grinding* (SDBG), bei dem das anschließende Dünnen die Trennung vollendet.",
+            "**[[stealth-dicing|Stealth Dicing]]** (Kumagai et al. 2007) dreht das Prinzip um: Ein gepulster IR-Laser, für den Silizium weitgehend **durchlässig** ist, wird **ins Innere** des Wafers fokussiert.",
+            "So kommt die Energie trotzdem ins Material: Im Fokus erwärmt sich das Silizium, und mit der Temperatur steigt seine **Absorption**. Die Zone heizt sich dadurch selbst auf, und es entsteht eine veränderte Schicht mit Rissen. Danach wird die Sägefolie gedehnt, die Risse laufen bis an die Oberflächen, und die Chips trennen sich.",
+            "**Vorteile:** trocken, keine Ablagerungen, keine Ausbrüche, kaum Schnittfuge. Gezeigt wurde das auch an 50 µm dünnen Wafern.",
+            "**Grenzen:** Metall in der Straße blockiert den Strahl, dann muss man von der Rückseite einstrahlen. Hoch dotierte Wafer absorbieren zu früh, und in Mehrlagenstapeln können die Risse abweichen (Marks et al. 2022). Bei *Stealth Dicing before Grinding* (SDBG) vollendet das anschließende Dünnen die Trennung.",
             "Beim **Laser-Vollschnitt** (*ablation dicing*) trägt der Laser dagegen das Material über die ganze Dicke ab, meist in vielen Überfahrten. Das erzeugt eine Schnittfuge, Ablagerungen und eine Randzone, ist aber flexibel, etwa für dünne Wafer oder Verbunde."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "kumagai2007"
+        },
+        {
+          "id": "k19.l03.fig1",
+          "typ": "bild",
+          "figur": "stealth-ablauf",
+          "schritte": [
+            "**Fokus im Inneren:** Silizium lässt das IR-Licht weitgehend durch. Erst im heißen Fokus wird es absorbiert, dort entsteht eine Schicht mit feinen Rissen.",
+            "**Mehrere Ebenen:** In jeder Straße liegen mehrere Schichten übereinander, damit der Riss später durch die ganze Dicke läuft.",
+            "**Dehnen:** Die Folie wird gespannt, die Risse verbinden sich, die Chips rücken auseinander. Kein Abtrag, kein Kühlwasser, kaum Schnittfuge."
+          ]
         },
         {
           "id": "k19.l03.b02",
           "typ": "merke",
-          "inhalt": "Stealth Dicing nutzt dieselbe Physik wie die Volumenmodifikation in Glas (K06, K10): Absorption nur dort, wo die Intensität im Fokus groß genug ist. Kein Abtrag an der Oberfläche, kaum Schnittfuge.",
-          "verifiziert": false,
+          "inhalt": "Beide Verfahren schreiben **im Volumen**, aber der Auslöser ist verschieden. **Glas (K06, K10):** nichtlineare Absorption durch die hohe Intensität von UKP-Pulsen. **Stealth Dicing in Silizium:** ns-Pulse, deren Absorption mit der Temperatur ansteigt. Gemeinsam ist: kein Abtrag an der Oberfläche und kaum Schnittfuge.",
+          "verifiziert": true,
           "quelle": "kumagai2007"
         },
         {
@@ -262,7 +289,7 @@
           ],
           "richtig": 0,
           "erklaerung": "Deshalb wird oft von der Rückseite eingestrahlt, wo keine Metallisierung liegt.",
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "kumagai2007"
         },
         {
@@ -280,7 +307,7 @@
           "typ": "karte",
           "vorne": "Wie funktioniert Stealth Dicing?",
           "hinten": "Wellenlänge, bei der Si transparent ist, Fokus im Inneren, modifizierte Schicht mit Rissen, dann Folie dehnen. Trocken, ohne Debris, kaum Schnittfuge; Metall in der Straße stört.",
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "kumagai2007"
         }
       ]
@@ -294,12 +321,18 @@
           "id": "k19.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Beim **[[plasma-dicing|Plasma-Dicing]]** wird der Wafer maskiert, nur die Straßen bleiben frei. Ein Tiefenätzprozess (reaktives Ionenätzen mit abwechselnden Ätz- und Passivierschritten) trägt dann **alle Straßen gleichzeitig** ab. Keine Kräfte, keine Wärmeeinflusszone, glatte Flanken, beliebige Chipformen und sehr schmale Straßen sind möglich. Untersuchungen (u. a. von imec, berichtet in der Fachpresse) fanden nach Plasma-Dicing eine höhere Chipfestigkeit als nach anderen Verfahren.",
+            "Beim **[[plasma-dicing|Plasma-Dicing]]** wird der Wafer maskiert, nur die Straßen bleiben frei. Ein Tiefenätzprozess (reaktives Ionenätzen mit abwechselnden Ätz- und Passivierschritten) trägt dann **alle Straßen gleichzeitig** ab. Keine Kräfte, keine Wärmeeinflusszone, glatte Flanken, beliebige Chipformen und sehr schmale Straßen sind möglich. Die Chipfestigkeit ist hoch: In der Übersicht von Marks et al. (2022) liegt sie bei 1306 MPa, gesägte Chips erreichen 260 bis 1240 MPa.",
             "Der Haken: Plasma ätzt Silizium, aber keine Metall-Teststrukturen. Die Straße muss vorher frei sein, und die Maske braucht eine saubere Öffnung. Hier kommt der Laser zurück (K19, Lektion 2).",
             "Ein zweiter, wirtschaftlicher Unterschied: Säge und Laser arbeiten **sequenziell**, ihre Zeit wächst mit der Straßenlänge. Plasma arbeitet **parallel**, die Ätzzeit hängt von der Tiefe, nicht von der Zahl der Chips ab. Je kleiner die Chips, desto mehr lohnt sich Plasma."
           ],
-          "verifiziert": false,
-          "quelle": "3dincites2023"
+          "verifiziert": true,
+          "quelle": "marks2022"
+        },
+        {
+          "id": "k19.l04.fig1",
+          "typ": "bild",
+          "figur": "plasma-parallel",
+          "unterschrift": "Säge und Laser arbeiten eine Straße nach der anderen ab, das Plasma ätzt alle gleichzeitig. Je mehr Straßen auf dem Wafer liegen, desto größer ist der Vorteil."
         },
         {
           "id": "k19.l04.b02",
@@ -383,6 +416,15 @@
           ],
           "verifiziert": false,
           "quelle": "semidigest-debond"
+        },
+        {
+          "id": "k19.l05.fig1",
+          "typ": "bild",
+          "figur": "laser-debonding",
+          "schritte": [
+            "**Belichten:** Der UV-Laser strahlt durch das Glas. Erst die dünne Trennschicht absorbiert, ihre Bindungen brechen auf.",
+            "**Abheben:** Der Glasträger löst sich mit wenig Kraft. Der dünne Wafer bleibt auf der Folie."
+          ]
         },
         {
           "id": "k19.q16",

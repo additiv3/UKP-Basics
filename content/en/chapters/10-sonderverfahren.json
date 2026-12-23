@@ -1,6 +1,6 @@
 {
   "titel": "Special processes",
-  "einleitung": "Four processes that go beyond simple ablation: self-organized LIPSS, selective laser etching (SLE), Bessel beams and filamentation for long focal lines, and waveguides and volume modification. Qualitative statements reflect the state of the literature and are marked as unchecked; calculations use freely chosen numerical examples.",
+  "einleitung": "Four processes that go beyond simple ablation: self-organized LIPSS, selective laser etching (SLE), Bessel beams and filamentation for long focal lines, and waveguides and volume modification. The calculations use freely chosen numerical examples.",
   "ziele": [
     "Classify LIPSS types and their formation",
     "Explain the SLE principle and calculate the selectivity",
@@ -23,8 +23,8 @@
     },
     "k10.l01.b02": {
       "inhalt": [
-        "Applications named in the literature: modified wettability, friction and wear, structural colours, adhesion of coatings and cells. They are interesting when you want to provide **large areas** with nanostructure, because LIPSS form while scanning with suitable overlap.",
-        "The counterpart: in ablation LIPSS is often **unwanted** because it raises the roughness. Fluence, pulse number and polarization decide whether it grows."
+        "What LIPSS are used for on purpose: structural colours and optical effects, wetting (fluidics), medical technology, and friction and wear (Bonse et al. 2017). A practical point is that they form by themselves when scanning with a suitable overlap, even on **large areas**.",
+        "When removing material, LIPSS are often **unwanted**, because they increase the roughness. Fluence, pulse number and polarization decide whether they grow."
       ]
     },
     "k10.q01": {
@@ -35,7 +35,7 @@
         "At 45°",
         "Random"
       ],
-      "erklaerung": "Typically perpendicular to the polarization (literature statement, unchecked); other orientations are also reported for dielectrics."
+      "erklaerung": "Usually perpendicular on metals and semiconductors. On fused silica, however, the LSFL run parallel to the polarization (Höhm et al. 2012)."
     },
     "k10.q02": {
       "frage": "LSFL with the period $\\Lambda\\approx\\lambda=1030\\,\\mathrm{nm}$: how many lines lie across a width of $100\\,\\mu\\mathrm{m}$?",
@@ -61,8 +61,10 @@
     },
     "k10.l02.b01": {
       "inhalt": [
-        "[[sle]] is a **two-step process** for fused silica: (1) A fs laser writes a modification in the volume along a 3D path. (2) In an etching bath (e.g. KOH or HF) the modified material is removed much faster than the unmodified one. What remains are cavities and channels that you designed in 3D. An early paper on this is Marcinkevičius et al. (2001).",
-        "The quality of the process is described by the **selectivity** $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$ (etch rate modified to unmodified). For fused silica in KOH values up to about 1400 are reported (Hermans et al. 2014, number from a secondary source, check the full text). Two findings one would not expect: the shortest pulse duration is not the most suitable, and faster writing increases the selectivity (Gottmann et al. 2017). Advantages: no thermal damage, smooth walls after etching, true 3D geometries. Limits: the etchant has to reach the channel, and long channels etch more slowly."
+        "[[sle]] is a **two-step process** for fused silica: (1) a fs laser writes a modification inside the volume along a 3D path. (2) In an etching bath (e.g. KOH or HF) the modified material dissolves much faster than the unmodified one. What remains are cavities and channels that you designed in 3D. An early paper on this is Marcinkevičius et al. (2001).",
+        "How well this works is described by the **selectivity** $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$ (etch rate modified to unmodified). With a fs Bessel beam and KOH, Guilberteau et al. (2024) measured an etch rate of 606 µm/h and $S\\approx2100$.",
+        "Two findings you would not expect: the shortest pulse duration is not the best one, and faster writing increases the selectivity (Gottmann et al. 2017).",
+        "Limits: the etchant has to reach the channel, and long channels etch more slowly."
       ]
     },
     "k10.l02.b02": {
@@ -168,9 +170,9 @@
     },
     "k10.l04.b01": {
       "inhalt": [
-        "In the volume of glass the fs focus changes the structure depending on pulse energy and pulse number. The literature roughly distinguishes three types:",
-        "- **Type I:** smooth, local change of the refractive index (mostly a slight increase): suited for **waveguides**.\n- **Type II:** birefringent nanogratings whose orientation depends on the polarization (Shimotsuma et al. 2003); they raise the etch rate (basis of [[sle]]).\n- **Type III:** cavities (voids) from micro-explosions, e.g. for optical storage.",
-        "Waveguides are written by moving the focus through the glass at low speed. Along the path a track with slightly **raised refractive index** remains (first description: Davis et al. 1996). At high repetition rates heat accumulation adds to this and enlarges the modified zone; in borosilicate glasses this was observed above about 200 kHz (Eaton et al. 2005)."
+        "Inside glass, the fs focus changes the structure depending on pulse energy, pulse duration and pulse number. Three types are distinguished (overview in Lei et al. 2022):",
+        "- **Type I:** smooth, local change of the refractive index at low energy. This is how **waveguides** are made.\n- **Type II:** birefringent nanogratings at higher energy or longer pulses. Their orientation follows the polarization (Shimotsuma et al. 2003). They increase the etch rate and are the basis of [[sle]].\n- **Type III:** voids at very high intensity, from about $10^{14}\\,\\mathrm{W/cm^2}$.",
+        "You write a waveguide by moving the focus slowly through the glass (first described by Davis et al. 1996). At high repetition rates heat builds up and enlarges the modified zone; in borosilicate glasses this was observed above about 200 kHz (Eaton et al. 2005)."
       ]
     },
     "k10.l04.b02": {
@@ -228,8 +230,20 @@
       "hinten": "Type I: smooth index change (waveguides), type II: nanogratings (birefringent), type III: cavities (voids)."
     },
     "k10.l02.fig1": {
-      "alt": "Two steps of SLE: on the left a femtosecond focus writes a track into the glass that reaches the surface, on the right the etchant has turned it into an open channel",
-      "unterschrift": "SLE, schematic: the modified track must be connected to the surface so that the etchant can reach it."
+      "schritte": [
+        "**Writing:** the fs focus modifies the glass along a 3D path. It has to reach the surface, otherwise no etchant gets in later.",
+        "**Etching:** in the bath the modified track dissolves much faster than the rest of the glass. The etchant works its way along it.",
+        "**Result:** a channel inside the volume. It is slightly wider at the entrance because etching lasted longest there."
+      ]
+    },
+    "k10.l01.fig1": {
+      "unterschrift": "Coarse ripples (LSFL) from above. Their direction tells you how the polarization $E$ was oriented."
+    },
+    "k10.l03.fig1": {
+      "unterschrift": "Behind the axicon the parts of the beam cross over the length $L$ and form a needle of light. On the right the cross-section: a bright core with rings around it."
+    },
+    "k10.l04.fig1": {
+      "unterschrift": "Three modifications inside glass and what they are used for."
     }
   }
 }

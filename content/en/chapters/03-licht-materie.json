@@ -11,7 +11,7 @@
     "k03.l01": "Bands: metal, semiconductor, dielectric",
     "k03.l02": "Absorption, reflection, penetration depth",
     "k03.l03": "Linear vs. nonlinear absorption",
-    "k03.l04": "Bridge: PBF-LB/M vs. UKP ablation",
+    "k03.l04": "Bridge: PBF-LB/M vs. USP ablation",
     "k03.l05": "Calculation training: absorption and photons"
   },
   "blocks": {
@@ -22,8 +22,7 @@
       ]
     },
     "k03.l01.b02": {
-      "alt": "Band scheme for metal, semiconductor and dielectric with different band gaps",
-      "unterschrift": "Band scheme (not to scale): metal without a gap, semiconductor with a small and dielectric with a large band gap."
+      "unterschrift": "Band diagram (not to scale), the same photon everywhere: a metal always has free states. In the semiconductor the energy is enough to cross the small gap, in the dielectric it is not."
     },
     "k03.l01.b03": {
       "inhalt": [
@@ -171,15 +170,15 @@
     },
     "k03.l04.b02": {
       "inhalt": [
-        "- **Time scale:** In PBF-LB/M the laser acts for microseconds to milliseconds. With UKP the pulse lasts picoseconds to femtoseconds. That is a factor of $10^{6}$ to $10^{12}$ shorter.",
-        "- **Goal:** PBF-LB/M wants a **melt pool** that solidifies. UKP wants to **remove material** without leaving melt behind.",
-        "- **Heat:** In PBF-LB/M heat conduction is the controlling quantity. With UKP the energy is gone before the heat can flow away (chapter 5).",
+        "- **Time scale:** In PBF-LB/M the laser acts for microseconds to milliseconds. With USP the pulse lasts picoseconds to femtoseconds. That is a factor of $10^{6}$ to $10^{12}$ shorter.",
+        "- **Goal:** PBF-LB/M wants a **melt pool** that solidifies. USP wants to **remove material** without leaving melt behind.",
+        "- **Heat:** In PBF-LB/M heat conduction is the controlling quantity. With USP the energy is gone before the heat can flow away (chapter 5).",
         "- **Absorption:** In the metal linear via free electrons; in the dielectric only nonlinear, when the intensity is high enough.",
         "- **Measure:** Instead of laser power and scan speed (energy density per length/volume), the **fluence** per pulse relative to the threshold counts."
       ]
     },
     "k03.l04.b03": {
-      "inhalt": "In PBF-LB/M you ask: “How much energy per length?” With UKP you ask: “Is the fluence above the threshold, and how many pulses hit the same spot?”"
+      "inhalt": "In PBF-LB/M you ask: “How much energy per length?” With USP you ask: “Is the fluence above the threshold, and how many pulses hit the same spot?”"
     },
     "k03.q10": {
       "frage": "Match the property to the process.",
@@ -189,7 +188,7 @@
           "Microseconds to milliseconds"
         ],
         [
-          "Interaction time with UKP",
+          "Interaction time with USP",
           "Picoseconds to femtoseconds"
         ],
         [
@@ -197,18 +196,18 @@
           "Solidified melt pool"
         ],
         [
-          "Goal with UKP",
+          "Goal with USP",
           "Removed material without melt"
         ]
       ],
-      "erklaerung": "UKP processes are described by fluence, pulse overlap and threshold; PBF-LB/M by line energy or energy density."
+      "erklaerung": "USP processes are described by fluence, pulse overlap and threshold; PBF-LB/M by line energy or energy density."
     },
     "k03.q11": {
       "frage": "By what factor is a 1 ps pulse shorter than a 1 µs laser pulse?",
       "erklaerung": "1 µs $=10^{-6}$ s, 1 ps $=10^{-12}$ s, ratio $10^{6}$."
     },
     "k03.c05": {
-      "vorne": "What do you ask with UKP instead of “line energy”?",
+      "vorne": "What do you ask with USP instead of “line energy”?",
       "hinten": "Fluence per pulse relative to the ablation threshold, and the number of pulses per spot."
     },
     "k03.l05.b01": {
@@ -224,7 +223,7 @@
       "tipp": "The depth has to match the unit of $\\alpha$: 1 µm $=10^{-4}$ cm. Then $\\alpha z$ is dimensionless."
     },
     "k03.q14": {
-      "frage": "A metal has $\\alpha=5\\cdot10^{4}\\,\\mathrm{cm^{-1}}$. What is the penetration depth $\\delta$ in nm?",
+      "frage": "A material has $\\alpha=5\\cdot10^{4}\\,\\mathrm{cm^{-1}}$. What is the penetration depth $\\delta$ in nm?",
       "erklaerung": "$\\delta=1/\\alpha=2\\cdot10^{-5}\\,\\mathrm{cm}=2\\cdot10^{-7}\\,\\mathrm{m}=200\\,\\mathrm{nm}$."
     },
     "k03.q15": {
@@ -274,12 +273,15 @@
       "hinten": "$n_\\mathrm{min}=\\lceil E_\\mathrm{g}/h\\nu\\rceil$ with $h\\nu\\approx1239.84\\,\\mathrm{eV\\,nm}/\\lambda$; always round up."
     },
     "k03.l02.fig1": {
-      "alt": "Intensity versus depth: R times I0 is reflected at the surface, inside the material the intensity decays exponentially, at depth delta to 1/e",
-      "unterschrift": "First reflection, then attenuation: most of the transmitted energy is absorbed in the layer down to $\\delta=1/\\alpha$."
+      "unterschrift": "First reflection, then attenuation: at the depth $\\delta=1/\\alpha$, 37 % of the intensity that entered is left."
     },
     "k03.l04.fig1": {
-      "alt": "Schematic comparison of two crater cross-sections: long pulse with melt ejection, large heat-affected zone and cracks; ultrashort pulse with a sharp edge and small heat-affected zone",
-      "unterschrift": "Schematic tendency, not to scale: how pronounced melt, heat-affected zone and cracks are depends strongly on material, fluence and number of pulses."
+      "unterschrift": "Typical tendency, not to scale. How pronounced melt and cracks are depends on material, fluence and number of pulses.",
+      "schritte": [
+        "**During the pulse:** with the long pulse, heat already starts to spread. The ultrashort pulse is over before that happens. Its energy sits in a very thin layer.",
+        "**Ablation:** on the left a melt pool forms, material evaporates and splashes. On the right the layer leaves before much heat flows away.",
+        "**What remains:** on the left a melt rim, a wide heat-affected zone and often cracks. On the right a sharp edge with a small heat-affected zone."
+      ]
     }
   }
 }

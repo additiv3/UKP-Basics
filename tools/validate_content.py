@@ -1,4 +1,4 @@
-"""Validate content/*.json: structure, references, stable IDs and the 'quantity needs a source' rule.
+"""Validate content/*.json: structure, references, stable IDs, figures and the 'quantity needs a source' rule.
 
   python tools/validate_content.py            # check (exit 1 on errors)
   python tools/validate_content.py --update   # also append new quiz/karte IDs to content/id-registry.json
@@ -12,15 +12,23 @@ import re
 import sys
 from pathlib import Path
 
+import gen_figures
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
+FIGURES = ROOT / "assets" / "figures"
 BLOCKS = ROOT / "src" / "blocks"
 SIMS = ROOT / "src" / "sims"
 GAMES = ROOT / "src" / "games"
 
+# groups of the simulation list (src/ui/views/labor.js)
+SIM_GROUPS = {"strahl", "material", "abtrag", "anlage", "packaging"}
 QUIZ_ARTEN = {"multiple-choice", "zuordnung", "luecke", "sortieren", "zahl", "rechenweg"}
 # fields of a block that an English overlay may translate (everything else stays in the German file)
-TRANSLATABLE = {"inhalt", "titel", "erklaerung", "alt", "unterschrift", "aufgabe", "schritte", "ergebnis", "frage", "optionen", "paare", "text", "luecken", "items", "oben", "unten", "vorne", "hinten", "tipp", "gegeben", "sammlung", "vorlage", "richtig", "ablenker", "punkte"}
+TRANSLATABLE = {"inhalt", "titel", "erklaerung", "alt", "unterschrift", "aufgabe", "schritte", "ergebnis", "frage", "optionen", "paare", "text", "luecken", "items", "oben", "unten", "vorne", "hinten", "tipp", "gegeben", "sammlung", "vorlage", "richtig", "ablenker", "punkte", "teile"}
+# block types whose texts must exist in English (pictures only if they carry texts)
+MUST_TRANSLATE = {"text", "merke", "beispiel", "quiz", "karte"}
+FIGURE_TEXTS = ("unterschrift", "schritte", "teile")
 # Unit-bearing numbers that must carry a source or verifiziert flag (heuristic).
 QUANTITY_RE = re.compile(r"\d[\d.,]*\s*(?:fs|ps|ns|µs|ms|µm|nm|mm|eV|J/cm|W/cm|MW|GW|kW|TW|GHz|MHz|kHz|%)(?![A-Za-z])")
 TEXT_FIELDS = ("inhalt", "vorne", "hinten", "erklaerung", "aufgabe", "ergebnis", "frage", "punkte")
@@ -98,6 +106,46 @@ def check_quiz(b, where):
             err(f"{where}: 'antwort' must be a number")
 
 
+# A laser fluence in symbols or numbers, and the words that say which one is meant.
+FLUENCE = re.compile(r"J\s*/\s*\(?\s*(?:\\mathrm\{)?\s*cm|J/\(cm|F_\{?\\?(?:mathrm\{)?(?:th|opt|0)|F/F|\bF\s*=|\$F\$")
+FLUENCE_DEF = re.compile(r"[Mm]ittelfluenz|[Mm]ittlere[nr]? Fluenz|[Ss]pitzenfluenz|[Ll]okale[nr]?\s+Fluenz|[Kk]umulierte|\bDosis")
+
+
+def check_fluence(b, where):
+    """The app always works with the mean fluence E/(pi w0^2); every block that uses a fluence has to say so."""
+    flag = b.get("fluenz")
+    if flag not in (None, "mittel", "keine"):
+        err(f"{where}: fluenz must be 'mittel' or 'keine'")
+    text = " ".join(s for k, v in b.items() if k not in ("id", "typ", "quelle", "fluenz") for s in strings(v))
+    if FLUENCE.search(text) and not FLUENCE_DEF.search(text) and flag is None:
+        err(f"{where}: fluence without definition; write Mittelfluenz or Spitzenfluenz, or set \"fluenz\": \"mittel\" (\"keine\" if no laser fluence is meant)")
+
+
+def check_figure(b, where):
+    """Picture block: files exist in both languages, step texts and parts match the drawing (data-s, data-p)."""
+    name = b.get("figur")
+    if name:
+        files = [FIGURES / f"{name}.svg"] + ([] if name.endswith(".en") else [FIGURES / f"{name}.en.svg"])
+    else:
+        files = [ROOT / b[k] for k in ("src", "src_en") if b.get(k)]
+        if not files or not b.get("alt"):
+            err(f"{where}: picture needs 'figur' (own drawing) or 'src' with 'alt'")
+    ids = [t.get("id") for t in b.get("teile", [])]
+    if len(ids) != len(set(ids)) or not all(t.get("titel") and t.get("text") for t in b.get("teile", [])):
+        err(f"{where}: every entry in 'teile' needs a unique id, 'titel' and 'text'")
+    for f in files:
+        if not f.is_file():
+            err(f"{where}: image {f.relative_to(ROOT).as_posix()} missing")
+            continue
+        svg = f.read_text(encoding="utf-8") if f.suffix == ".svg" else ""
+        steps = max([int(x) for pair in re.findall(r'data-s="(\d+)(?:-(\d+))?"', svg) for x in pair if x] or [1])
+        if len(b.get("schritte", [None])) != steps:
+            err(f"{where}: {f.name} has {steps} step(s), 'schritte' has {len(b.get('schritte', []))}")
+        parts = set(re.findall(r'data-p="([^"]+)"', svg))
+        if parts != set(ids):
+            err(f"{where}: {f.name} has the parts {sorted(parts)}, 'teile' has {sorted(ids)}")
+
+
 def check_chapter_blocks(ch, cid, seen_blocks, ctx):
     """Check the lessons and blocks of one chapter. Returns its quiz/karte ids. ctx: source_ids, block_modules, rechner_models."""
     source_ids, block_modules, rechner_models = ctx["source_ids"], ctx["block_modules"], ctx["rechner_models"]
@@ -129,12 +177,7 @@ def check_chapter_blocks(ch, cid, seen_blocks, ctx):
                 if "punkte" in b and not (isinstance(b["punkte"], list) and len(b["punkte"]) >= 2 and all(isinstance(x, str) and x.strip() for x in b["punkte"])):
                     err(f"{where}: 'punkte' (explain card) must be a list of >= 2 non-empty strings")
             elif typ == "bild":
-                if not (ROOT / b.get("src", "")).exists():
-                    err(f"{where}: image {b.get('src')} missing")
-                if b.get("src_en") and not (ROOT / b["src_en"]).exists():
-                    err(f"{where}: English image {b['src_en']} missing")
-                if not b.get("alt"):
-                    err(f"{where}: image needs 'alt'")
+                check_figure(b, where)
             elif typ == "rechner" and b.get("modell") not in rechner_models:
                 err(f"{where}: unknown calculator model {b.get('modell')!r}")
             elif typ == "sim" and not (SIMS / f"{b.get('modell')}.js").exists():
@@ -147,6 +190,7 @@ def check_chapter_blocks(ch, cid, seen_blocks, ctx):
                 for ref in b.get("refs", []):
                     if ref not in source_ids:
                         err(f"{where}: unknown source {ref}")
+            check_fluence(b, where)
             if "verifiziert" in b and not isinstance(b["verifiziert"], bool):
                 err(f"{where}: 'verifiziert' must be true/false")
             if b.get("quelle") in source_ids:
@@ -160,7 +204,6 @@ def check_chapter_blocks(ch, cid, seen_blocks, ctx):
 
 def check_chapter_overlay(ch, ov, label):
     """English overlay of one chapter: ids must exist, structure must match. Returns (translatable blocks, missing)."""
-    translatable_types = {"text", "merke", "formel", "bild", "beispiel", "rechner", "sim", "quiz", "karte"}
     total = missing = 0
     blocks = {b["id"]: b for l in ch["lektionen"] for b in l["blocks"]}
     for bid, fields in ov.get("blocks", {}).items():
@@ -172,7 +215,9 @@ def check_chapter_overlay(ch, ov, label):
             if f not in TRANSLATABLE:
                 err(f"en/{bid}: field {f!r} must not be translated (stays in the German file)")
                 continue
-            if f in ("optionen", "items", "punkte") and isinstance(v, list) and len(v) != len(de.get(f, [])):
+            if f == "teile" and [t.get("id") for t in v] != [t.get("id") for t in de.get("teile", [])]:
+                err(f"en/{bid}: teile must have the same ids in the same order as the German file")
+            if f in ("optionen", "items", "punkte", "schritte") and isinstance(v, list) and len(v) != len(de.get(f, [])):
                 err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
             if f == "paare" and len(v) != len(de.get("paare", [])):
                 err(f"en/{bid}: paare count differs")
@@ -191,7 +236,7 @@ def check_chapter_overlay(ch, ov, label):
         if l["id"] not in ov.get("lektionen", {}):
             warnings.append(f"en/{label}: lesson title {l['id']} not translated")
         for b in l["blocks"]:
-            if b["typ"] in translatable_types and b["typ"] not in ("rechner", "sim", "bild", "formel"):
+            if b["typ"] in MUST_TRANSLATE or (b["typ"] == "bild" and any(b.get(k) for k in FIGURE_TEXTS)) or (b["typ"] == "sim" and b.get("titel")):
                 total += 1
                 if b["id"] not in ov.get("blocks", {}):
                     missing += 1
@@ -385,9 +430,16 @@ def main():
                 err(f"{k['id']}: unknown source in weiterlesen: {ref}")
         item_ids += check_chapter_blocks(ch, k["id"], seen_blocks, ctx)
         texts.extend(strings(ch))
-        texts.extend(strings(ch))
 
     check_english(index, chapters_data, glossar)
+
+    # figures: files are up to date with the drawings, and every drawing is used
+    if gen_figures.main(["--check"]):
+        err("figures: problems above, run python tools/gen_figures.py")
+    used = {b.get("figur", "").removesuffix(".en") for _, ch in chapters_data.values() for l in ch["lektionen"] for b in l["blocks"]}
+    for f in sorted(FIGURES.glob("*.svg")):
+        if not f.name.endswith(".en.svg") and f.stem not in used:
+            warnings.append(f"figure {f.stem} is not used in any lesson")
 
     # lab configuration: every listed simulation / game must exist, every sim needs a chapter
     labor = load(CONTENT / "labor.json") or {"sims": [], "spiele": []}
@@ -396,6 +448,10 @@ def main():
             err(f"labor.json: simulation {sim['id']} missing in src/sims")
         if sim["kapitel"] not in ids:
             err(f"labor.json: unknown chapter {sim['kapitel']}")
+        if sim.get("gruppe") not in SIM_GROUPS:
+            err(f"labor.json: simulation {sim['id']} needs a gruppe from {sorted(SIM_GROUPS)}")
+        if sim["id"] not in {b.get("modell") for _, ch in chapters_data.values() for l in ch["lektionen"] for b in l["blocks"]}:
+            warnings.append(f"simulation {sim['id']} is not used in any lesson")
     for g in labor["spiele"]:
         if not (GAMES / f"{g['id']}.js").exists():
             err(f"labor.json: game {g['id']} missing in src/games")

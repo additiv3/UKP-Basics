@@ -105,14 +105,15 @@
     },
     "k19.l03.b01": {
       "inhalt": [
-        "**[[stealth-dicing|Stealth dicing]]** (Kumagai et al. 2007) turns the principle around: the laser works at a wavelength at which silicon is largely **transparent** and is focused **inside** the wafer. Energy is absorbed only near the focus, where a modified layer with cracks forms. No surface is ablated. Afterwards the dicing tape is stretched, the cracks run to the surfaces and the chips separate.",
-        "Advantages according to the original paper: dry process, no debris, no unwanted heat damage to the surface; applied to very thin wafers. A follow-up (Ohmura et al. 2008) analysed the mechanism on 50 µm thin wafers and found that with a suitable focal depth the thermal shock wave stays inside. For thicker wafers several layers are written at different depths.",
-        "Limits: metal in the street blocks the beam (then irradiate from the back side), and low-k at the surface may still need grooving. Variants: *stealth dicing before grinding* (SDBG), where the subsequent thinning completes the separation.",
-        "In **laser full cut** (*ablation dicing*), in contrast, the laser removes material through the whole thickness, usually in many passes. This creates a kerf, debris and an edge zone, but it is flexible, e.g. for thin wafers or composites."
+        "**[[stealth-dicing|Stealth dicing]]** (Kumagai et al. 2007) turns the principle around: a pulsed IR laser that largely **passes through** silicon is focused **inside** the wafer.",
+        "This is how the energy still gets into the material: in the focus the silicon heats up, and its **absorption** rises with temperature. The zone therefore heats itself up further, and a modified layer with cracks forms. Then the dicing tape is expanded, the cracks run to the surfaces, and the dies separate.",
+        "**Advantages:** dry, no deposits, no chipping, hardly any kerf. This has also been shown on wafers only 50 µm thick.",
+        "**Limits:** metal in the street blocks the beam, so you have to irradiate from the back side. Highly doped wafers absorb too early, and in multilayer stacks the cracks can deviate (Marks et al. 2022). In *stealth dicing before grinding* (SDBG), the subsequent thinning completes the separation.",
+        "In a **full laser cut** (*ablation dicing*), by contrast, the laser removes the material over the full thickness, usually in many passes. This creates a kerf, deposits and a damaged rim, but it is flexible, for example for thin wafers or composites."
       ]
     },
     "k19.l03.b02": {
-      "inhalt": "Stealth dicing uses the same physics as volume modification in glass (K06, K10): absorption only where the intensity in the focus is high enough. No ablation at the surface, hardly any kerf."
+      "inhalt": "Both methods write **inside the volume**, but the trigger differs. **Glass (K06, K10):** nonlinear absorption caused by the high intensity of ultrashort pulses. **Stealth dicing in silicon:** ns pulses whose absorption rises with temperature. What they share: no removal at the surface and hardly any kerf."
     },
     "k19.q07": {
       "frage": "Silicon has a band gap of about $1.12\\,\\mathrm{eV}$. From what wavelength on is the photon energy smaller than the band gap? Answer in nm.",
@@ -177,7 +178,7 @@
     },
     "k19.l04.b01": {
       "inhalt": [
-        "In **[[plasma-dicing]]** the wafer is masked so that only the streets stay open. A deep etching process (reactive ion etching with alternating etch and passivation steps) then removes **all streets at the same time**. No forces, no heat-affected zone, smooth flanks, arbitrary chip shapes and very narrow streets are possible. Studies (among others by imec, reported in trade press) found higher die strength after plasma dicing than after other processes.",
+        "In **[[plasma-dicing]]** the wafer is masked so that only the streets stay open. A deep etching process (reactive ion etching with alternating etch and passivation steps) then removes **all streets at the same time**. No forces, no heat-affected zone, smooth flanks, arbitrary chip shapes and very narrow streets are possible. The die strength is high: in the review by Marks et al. (2022) it is 1306 MPa, while sawn dies reach 260 to 1240 MPa.",
         "The catch: plasma etches silicon but not metal test structures. The street must be cleared beforehand, and the mask needs a clean opening. This is where the laser comes back (K19, lesson 2).",
         "A second, economic difference: saw and laser work **sequentially**, their time grows with the street length. Plasma works **in parallel**, the etching time depends on the depth, not on the number of chips. The smaller the chips, the more plasma pays off."
       ]
@@ -287,6 +288,31 @@
     "k19.c05": {
       "vorne": "Laser debonding in one sentence?",
       "hinten": "A UV laser through the glass carrier decomposes a thin release layer above a threshold, and the carrier releases from the thin component with low force."
+    },
+    "k19.l01.fig1": {
+      "unterschrift": "Every grain leaves microcracks, shell-shaped chips break out at the edges, and the soft low-k layer lifts off."
+    },
+    "k19.l02.fig1": {
+      "schritte": [
+        "**Opening:** the laser removes low-k and metal in two outer grooves and in between. The grooves are further apart than the blade is wide.",
+        "**Cutting:** the blade enters the opened street and only cuts silicon."
+      ]
+    },
+    "k19.l03.fig1": {
+      "schritte": [
+        "**Focus inside:** silicon lets most of the IR light through. It is only absorbed in the hot focus, where a layer with fine cracks forms.",
+        "**Several levels:** in every street several layers lie above each other, so that the crack later runs through the full thickness.",
+        "**Expanding:** the tape is stretched, the cracks join, the chips move apart. No removal, no cooling water, hardly any kerf."
+      ]
+    },
+    "k19.l04.fig1": {
+      "unterschrift": "Saw and laser work through one street after the other, the plasma etches all at once. The more streets there are on the wafer, the greater the advantage."
+    },
+    "k19.l05.fig1": {
+      "schritte": [
+        "**Exposure:** the UV laser shines through the glass. Only the thin release layer absorbs, its bonds break.",
+        "**Lifting:** the glass carrier comes off with little force. The thin wafer stays on the tape."
+      ]
     }
   }
 }

@@ -12,7 +12,8 @@
     "schaffer2001",
     "stuart1996",
     "keldysh1965",
-    "gattass2008"
+    "gattass2008",
+    "mirza2016"
   ],
   "lektionen": [
     {
@@ -30,11 +31,8 @@
         {
           "id": "k06.l01.fig1",
           "typ": "bild",
-          "src": "assets/figures/mpa-schema.svg",
-          "src_en": "assets/figures/mpa-schema.en.svg",
-          "alt": "Bänderschema: Ein einzelnes Photon reicht nicht über die Bandlücke, n gleichzeitig absorbierte Photonen heben das Elektron ins Leitungsband",
-          "unterschrift": "Ein Photon allein scheitert an der Bandlücke $E_\\mathrm{g}$. Erst $n$ gleichzeitig absorbierte Photonen mit $n\\,h\\nu\\ge E_\\mathrm{g}$ heben das Elektron ins Leitungsband.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "mpa-schema",
+          "unterschrift": "Ein Photon allein scheitert an der Bandlücke $E_\\mathrm{g}$. Erst $n$ gleichzeitig absorbierte Photonen mit $n\\,h\\nu\\ge E_\\mathrm{g}$ heben das Elektron ins Leitungsband."
         },
         {
           "id": "k06.l01.b02",
@@ -118,7 +116,7 @@
     {
       "id": "k06.l02",
       "titel": "Tunnelionisation und Keldysh-Parameter",
-      "minuten": 10,
+      "minuten": 12,
       "blocks": [
         {
           "id": "k06.l02.b01",
@@ -126,8 +124,14 @@
           "inhalt": [
             "Bei sehr starken Feldern verformt das elektrische Feld des Lasers die Potenzialbarriere, die das Elektron im Atom bzw. Valenzband hält. Das Elektron kann dann hindurch**tunneln**. Welcher Mechanismus überwiegt, sagt der **Keldysh-Parameter** ([[keldysh-parameter]]) $\\gamma$."
           ],
-          "verifiziert": false,
-          "quelle": "keldysh1965"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
+        },
+        {
+          "id": "k06.l02.fig1",
+          "typ": "bild",
+          "figur": "keldysh-bild",
+          "unterschrift": "Links sammelt das Elektron mehrere Photonen und kommt über die Barriere. Rechts kippt das starke Feld die Barriere so weit, dass es hindurchtunnelt."
         },
         {
           "id": "k06.l02.b02",
@@ -135,18 +139,23 @@
           "latex": "\\gamma=\\frac{\\omega}{e}\\sqrt{\\frac{m^\\ast c\\,n_0\\varepsilon_0E_\\mathrm{g}}{I}}",
           "titel": "Keldysh-Parameter",
           "sammlung": "Nichtlineare Absorption",
-          "erklaerung": "Kreisfrequenz $\\omega$, reduzierte Elektronen-Loch-Masse $m^\\ast$, Brechungsindex $n_0$, Intensität $I$, Bandlücke $E_\\mathrm{g}$. In der Literatur wird die Form häufig mit diesen Größen angegeben (nicht an der Primärquelle geprüft).",
-          "verifiziert": false,
-          "quelle": "schaffer2001"
+          "erklaerung": "Kreisfrequenz $\\omega$, reduzierte Elektronen-Loch-Masse $m^\\ast$, Brechungsindex $n_0$, Intensität $I$, Bandlücke $E_\\mathrm{g}$.",
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
+        },
+        {
+          "id": "k06.l02.b06",
+          "typ": "sim",
+          "modell": "keldysh"
         },
         {
           "id": "k06.l02.b03",
           "typ": "text",
           "inhalt": [
-            "$\\gamma\\gg1$: Mehrphotonenionisation dominiert (niedrige Intensität, hohe Frequenz). $\\gamma\\ll1$: Tunnelionisation dominiert (hohe Intensität, niedrige Frequenz). Dazwischen ist ein Übergang, in der Literatur wird der Bereich um $\\gamma\\approx1{,}5$ genannt."
+            "$\\gamma\\gg1$: Mehrphotonenionisation dominiert (niedrige Intensität, hohe Frequenz). $\\gamma\\ll1$: Tunnelionisation dominiert (hohe Intensität, niedrige Frequenz). Dazwischen ist ein Übergang, in der Literatur wird der Bereich um $\\gamma\\approx1$ genannt."
           ],
-          "verifiziert": false,
-          "quelle": "schaffer2001"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         },
         {
           "id": "k06.l02.b04",
@@ -160,7 +169,7 @@
           ],
           "ergebnis": "$\\gamma\\approx1{,}8$: Du bist im Übergangsbereich zwischen Mehrphotonen- und Tunnelionisation. Bei $10^{12}\\,\\mathrm{W/cm^2}$ wäre $\\gamma\\approx5{,}8$, bei $10^{14}\\,\\mathrm{W/cm^2}$ etwa $0{,}6$.",
           "quelle": "Rechnung nach der Formel oben; Zahlenwerte frei gewählt",
-          "verifiziert": false
+          "verifiziert": true
         },
         {
           "id": "k06.l02.b05",
@@ -204,8 +213,8 @@
           "typ": "karte",
           "vorne": "Was sagt der Keldysh-Parameter aus?",
           "hinten": "Verhältnis von Photonenfrequenz zur Tunnelfrequenz: $\\gamma\\gg1$ Mehrphotonen, $\\gamma\\ll1$ Tunneln, $\\gamma\\propto1/\\sqrt I$.",
-          "verifiziert": false,
-          "quelle": "keldysh1965"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         }
       ]
     },
@@ -221,17 +230,20 @@
             "Die Mehrphotonenionisation erzeugt zuerst nur wenige freie Elektronen. Diese **Startelektronen** (Seed-Elektronen) absorbieren nun im Leitungsband weitere Photonen (**Freie-Ladungsträger-Absorption**, inverse Bremsstrahlung). Sobald ein Elektron mehr Energie als ungefähr $E_\\mathrm{g}$ hat, kann es durch einen Stoß ein weiteres Valenzelektron ins Leitungsband befördern ([[avalanche-ionisation]], Stoßionisation). Aus einem werden zwei, aus zwei vier, und so weiter: eine Lawine.",
             "Vereinfacht beschreibt eine Ratengleichung beide Beiträge:"
           ],
-          "verifiziert": false,
-          "quelle": "schaffer2001"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         },
         {
           "id": "k06.l03.fig1",
           "typ": "bild",
-          "src": "assets/figures/avalanche.svg",
-          "src_en": "assets/figures/avalanche.en.svg",
-          "alt": "Baumdiagramm: Aus einem Startelektron werden durch Stoßionisation 2, dann 4, dann 8 freie Elektronen",
-          "unterschrift": "Lawine: Jeder Schritt verdoppelt im Idealfall die Zahl der freien Elektronen. Dafür braucht es Startelektronen, z. B. aus der Mehrphotonenionisation.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "avalanche",
+          "unterschrift": "Ohne Startelektron gibt es keine Lawine.",
+          "schritte": [
+            "**Start:** Ein erstes freies Elektron ist da, zum Beispiel aus der Mehrphotonenabsorption oder von einem Defekt.",
+            "**Aufheizen:** Im Laserfeld nimmt es weiter Energie auf und steigt im Leitungsband höher.",
+            "**Stoß:** Hat es mehr als etwa $E_\\mathrm{g}$ gesammelt, schlägt es ein gebundenes Elektron frei. Danach sind beide langsam, und alles beginnt von vorn.",
+            "**Lawine:** Aus 1 werden 2, 4, 8 … Im Idealfall verdoppelt jede Runde die Zahl der freien Elektronen."
+          ]
         },
         {
           "id": "k06.l03.b02",
@@ -240,8 +252,8 @@
           "titel": "Ratengleichung der Elektronendichte (vereinfacht)",
           "sammlung": "Nichtlineare Absorption",
           "erklaerung": "Elektronendichte $n_\\mathrm{e}$; $\\sigma_n$ Mehrphotonen-Koeffizient, $\\eta$ Lawinenkoeffizient, $\\tau_\\mathrm{r}$ Rekombinationszeit. Vereinfachte Form (Rate-Equation-Modell, Parameter materialabhängig).",
-          "verifiziert": false,
-          "quelle": "stuart1996"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         },
         {
           "id": "k06.l03.b03",
@@ -249,7 +261,7 @@
           "inhalt": [
             "Die Lawine braucht Zeit (mehrere Verdopplungen, jede mit einer gewissen Stoßzeit). Bei ns-Pulsen läuft sie ausgiebig und dominiert; bei Femtosekundenpulsen ist die Zeit knapp, und die Photoionisation übernimmt einen großen Teil der Ladungsträgererzeugung. Das ist ein Grund, warum die Schwelle bei sehr kurzen Pulsen anders skaliert als bei längeren (Stuart et al. 1996)."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "stuart1996"
         },
         {
@@ -292,15 +304,15 @@
           "typ": "karte",
           "vorne": "Wie funktioniert Avalanche-Ionisation?",
           "hinten": "Freie Elektronen absorbieren Photonen, ionisieren per Stoß weitere Valenzelektronen, die Elektronendichte wächst exponentiell.",
-          "verifiziert": false,
-          "quelle": "stuart1996"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         }
       ]
     },
     {
       "id": "k06.l04",
       "titel": "Plasma und kritische Dichte",
-      "minuten": 8,
+      "minuten": 10,
       "blocks": [
         {
           "id": "k06.l04.b01",
@@ -318,6 +330,17 @@
           "erklaerung": "Plasmafrequenz und kritische Dichte (bei $\\omega_\\mathrm{p}=\\omega$). Oberhalb von $n_\\mathrm{c}$ wird das Plasma für das Laserlicht stark reflektierend bzw. absorbierend.",
           "verifiziert": true,
           "quelle": "Lehrbuch Plasmaphysik, aus ε(ω) = 1 − ω_p²/ω²"
+        },
+        {
+          "id": "k06.l04.fig1",
+          "typ": "bild",
+          "figur": "plasma-dichte",
+          "unterschrift": "Dasselbe Glas bei steigender Elektronendichte: erst durchlässig, nahe der kritischen Dichte stark absorbierend, darüber spiegelnd wie ein Metall."
+        },
+        {
+          "id": "k06.l04.b06",
+          "typ": "sim",
+          "modell": "plasma"
         },
         {
           "id": "k06.l04.b03",
@@ -338,8 +361,8 @@
           "inhalt": [
             "Die Dichte freier Elektronen kann in Dielektrika bei UKP-Bestrahlung die Größenordnung der kritischen Dichte erreichen. In der Literatur wird das Erreichen von $n_\\mathrm{c}$ in Modellen als Schadens- bzw. Ablationskriterium verwendet (Stuart et al. 1996; Schaffer et al. 2001). Das gilt als Modellannahme, nicht als allgemeine Regel."
           ],
-          "verifiziert": false,
-          "quelle": "schaffer2001"
+          "verifiziert": true,
+          "quelle": "schwarz2023diss"
         },
         {
           "id": "k06.l04.b05",

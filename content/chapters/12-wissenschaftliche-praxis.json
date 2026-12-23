@@ -22,19 +22,25 @@
           "id": "k12.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Die UKP-Bearbeitung liegt zwischen **Laserphysik**, **Werkstoffwissenschaft** und **Fertigungstechnik**. Entsprechend verteilen sich die wichtigen Veröffentlichungen. Eine Orientierung (Zusammenstellung aus allgemeiner Kenntnis der Literatur, ohne Rangfolge und nicht geprüft):",
+            "Die UKP-Bearbeitung liegt zwischen **Laserphysik**, **Werkstoffwissenschaft** und **Fertigungstechnik**. Entsprechend verteilen sich die wichtigen Veröffentlichungen. Eine Orientierung ohne Rangfolge:",
             "- *Applied Physics A: Materials Science & Processing* (Springer) und *Applied Surface Science* (Elsevier): Wechselwirkung und Oberflächen.\n- *Optics Express* und *Optics Letters* (Optica): Laser, Optik, Strahlformung; Letters sind kurze Eilmitteilungen.\n- *Optics & Laser Technology*, *Optics and Lasers in Engineering* und *Journal of Laser Applications*: Anwendung und Prozesse.\n- *Light: Science & Applications* (Open Access) und *Physical Review B*: Grundlagen und Materialphysik.",
-            "Wichtige Konferenzen (ebenfalls ohne Rangfolge): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, München), **ICALEO** und die **LPM** (Laser Precision Microprocessing)."
+            "Wichtige Konferenzen (ebenfalls ohne Rangfolge): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, München), **ICALEO** und die **LPM** (Laser Precision Microfabrication)."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Praxis, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+        },
+        {
+          "id": "k12.l01.fig1",
+          "typ": "bild",
+          "figur": "journal-landkarte",
+          "unterschrift": "Such nach deiner Frage, nicht nach dem Namen. Die Einordnung ist grob, viele Zeitschriften decken mehrere Felder ab."
         },
         {
           "id": "k12.l01.b02",
           "typ": "merke",
           "inhalt": "Für den Einstieg lohnt sich eine **Mischung**: ein Review (Übersicht) für das Gesamtbild, ein paar Grundlagenarbeiten (Chichkov, Stuart, Schaffer) und die jüngsten Arbeiten zu deinem Werkstoff. Starte mit dem Review und gehe von dort in dessen Literaturliste.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         },
         {
           "id": "k12.q01",
@@ -80,8 +86,8 @@
           "typ": "karte",
           "vorne": "Wie startest du eine Literaturrecherche?",
           "hinten": "Review lesen, Schlüsselarbeiten identifizieren, deren Literatur und die Zitierenden verfolgen (Vorwärts- und Rückwärtssuche).",
-          "verifiziert": false,
-          "quelle": "Projektnotizen und gängige Praxis, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         }
       ]
     },
@@ -96,15 +102,21 @@
           "inhalt": [
             "Ein Fachartikel folgt meist dem Schema **IMRaD**: Introduction, Methods, Results, and Discussion. Lies in **drei Durchgängen**:",
             "1. **Überfliegen** (5 Minuten): Titel, Abstract, Abbildungen, Schlussfolgerung. Frage: Ist das relevant?\n2. **Verstehen** (30 Minuten): Methoden und Ergebnisse, Abbildungen im Detail. Frage: Was wurde gemessen und wie?\n3. **Prüfen:** Stimmen Definitionen, Zahlen und Schlüsse? Was fehlt?",
-            "Notiere dir für jedes Paper eine **Parametertabelle**: Wellenlänge, Pulsdauer, Rate, Pulsenergie, Strahlradius (welche Definition?), Pulszahl, Werkstoff, Schwellfluenz (Spitze oder Mittel? Pulszahl $N$?)."
+            "Notiere dir für jedes Paper eine **Parametertabelle**: Wellenlänge, Pulsdauer, Rate, Pulsenergie, Strahlradius (welche Definition?), Pulszahl, Werkstoff, Schwellfluenz (Spitze oder Mittel? Pulszahl $N$?). Rechne Spitzenfluenzen gleich in **Mittelfluenzen** um (halbieren) und trage beide Werte ein."
           ],
           "verifiziert": true,
           "quelle": "Herleitung"
         },
         {
+          "id": "k12.l02.fig1",
+          "typ": "bild",
+          "figur": "paper-lesen",
+          "unterschrift": "In jedem Durchgang bleiben weniger Paper übrig: viele anlesen, wenige ganz lesen."
+        },
+        {
           "id": "k12.l02.b02",
           "typ": "merke",
-          "inhalt": "**Vergleiche Zahlen aus verschiedenen Papern nur, wenn die Definitionen passen:** $1/e^2$-Radius oder FWHM, Spitzen- oder mittlere Fluenz, Einzelpuls oder $N$ Pulse, Intensität oder Fluenz. Ein Faktor 2 (Spitze/Mittel) oder 1,18 (FWHM/$1/e^2$) wird sonst zum scheinbaren Widerspruch.",
+          "inhalt": "**Vergleiche Zahlen aus verschiedenen Papern nur, wenn die Definitionen passen:** $1/e^2$-Radius oder FWHM, Spitzen- oder Mittelfluenz, Einzelpuls oder $N$ Pulse, Intensität oder Fluenz. Ein Faktor 2 (Spitze/Mittel) oder 1,18 (FWHM/$1/e^2$) wird sonst zum scheinbaren Widerspruch.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -112,11 +124,11 @@
           "id": "k12.q03",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Ein Paper gibt die **mittlere** Fluenz $\\bar F=1{,}5\\,\\mathrm{J/cm^2}$ an ($\\bar F=E_\\mathrm{p}/\\pi w_0^2$). Wie hoch ist die Spitzenfluenz $F_0$ in J/cm²?",
-          "antwort": 3,
+          "frage": "Ein Paper gibt die **Spitzenfluenz** $F_0=3\\,\\mathrm{J/cm^2}$ an ($F_0=2E_\\mathrm{p}/(\\pi w_0^2)$). Welche Mittelfluenz $F$ trägst du in deine Tabelle ein? Antwort in J/cm².",
+          "antwort": 1.5,
           "einheit": "J/cm²",
           "toleranz": 0.05,
-          "erklaerung": "$F_0=2\\bar F=3\\,\\mathrm{J/cm^2}$ (Kapitel 1 und 2)."
+          "erklaerung": "$F=F_0/2=1{,}5\\,\\mathrm{J/cm^2}$ (K01 und K02)."
         },
         {
           "id": "k12.q04",
@@ -132,11 +144,12 @@
           "id": "k12.q05",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Ein Paper beschreibt die Pulse mit $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ und $w_0=12\\,\\mu\\mathrm{m}$ ($1/e^2$) und nennt eine Schwellfluenz von $0{,}9\\,\\mathrm{J/cm^2}$ als **Spitzenfluenz** $F_\\mathrm{th}$. Wie viel Mal über der Schwelle arbeitet es, also wie groß ist $F_0/F_\\mathrm{th}$?",
+          "frage": "Ein Paper beschreibt die Pulse mit $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ und $w_0=12\\,\\mu\\mathrm{m}$ ($1/e^2$) und nennt eine Schwelle von $0{,}9\\,\\mathrm{J/cm^2}$ als **Spitzenfluenz**. Wie viel Mal über der Schwelle arbeitet es, also wie groß ist $F/F_\\mathrm{th}$ in Mittelfluenzen?",
           "antwort": 3.93,
           "einheit": "",
           "toleranz": 0.03,
-          "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2\\cdot8\\cdot10^{-6}/(\\pi\\cdot1{,}44\\cdot10^{-6})=3{,}54\\,\\mathrm{J/cm^2}$; $F_0/F_\\mathrm{th}=3{,}54/0{,}9=3{,}93$."
+          "erklaerung": "Mittelfluenz: $F=E_\\mathrm{p}/(\\pi w_0^2)=8\\cdot10^{-6}/(\\pi\\cdot1{,}44\\cdot10^{-6})=1{,}77\\,\\mathrm{J/cm^2}$. Schwelle umrechnen: $F_\\mathrm{th}=0{,}9/2=0{,}45\\,\\mathrm{J/cm^2}$. Verhältnis: $1{,}77/0{,}45=3{,}93$. Wer die Schwelle nicht halbiert, landet bei 1,97.",
+          "tipp": "Erst beide Werte in Mittelfluenz umrechnen, dann teilen."
         },
         {
           "id": "k12.q06",
@@ -156,13 +169,13 @@
           "art": "multiple-choice",
           "frage": "Zwei Paper nennen für dasselbe Material Schwellfluenzen von 1 und 2 J/cm². Was prüfst du zuerst?",
           "optionen": [
-            "Ob beide Spitzen- oder mittlere Fluenz, gleiche Pulszahl und gleiche Strahlradius-Definition verwenden",
+            "Ob beide Spitzen- oder Mittelfluenz, gleiche Pulszahl und gleiche Strahlradius-Definition verwenden",
             "Welches Paper neuer ist",
             "Welches Paper länger ist",
             "Ob der Laser dieselbe Farbe hat"
           ],
           "richtig": 0,
-          "erklaerung": "Ein Faktor 2 entsteht schon durch Spitzen- statt mittlere Fluenz."
+          "erklaerung": "Ein Faktor 2 entsteht schon durch Spitzen- statt Mittelfluenz."
         },
         {
           "id": "k12.c02",
@@ -186,8 +199,14 @@
             "Mit einem Literaturverwaltungsprogramm wie **Zotero** (du nutzt es bereits) hältst du alles zusammen: Quellen, PDFs, Anmerkungen und Zitate. Bewährte Gewohnheiten:",
             "- **Sofort importieren:** Mit dem Browser-Connector oder per DOI. Metadaten (Titel, Autoren, DOI) danach prüfen.\n- **Sammlungen und Tags:** Eine Sammlung pro Kapitel der Arbeit, Tags für Werkstoff, Methode, Wellenlänge.\n- **Zitierschlüssel (Citekey):** einheitliches Schema, z. B. `autor2024kurz`; so passen BibLaTeX-Einträge zu `\\parencite{}`.\n- **Anmerkungen direkt am PDF**, dazu eine Notiz mit Parametertabelle und eigenem Fazit in zwei Sätzen.\n- **Duplikate regelmäßig zusammenführen**, Backups des Verzeichnisses anlegen."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+        },
+        {
+          "id": "k12.l03.fig1",
+          "typ": "bild",
+          "figur": "literatur-ablauf",
+          "unterschrift": "Der Zitierschlüssel verbindet alles: Du vergibst ihn einmal und zitierst damit im Text."
         },
         {
           "id": "k12.q08",
@@ -229,8 +248,8 @@
           "typ": "karte",
           "vorne": "Wie benennst du Zitierschlüssel?",
           "hinten": "Einheitliches Schema, z. B. Erstautor, Jahr, Stichwort (`schaffer2001laser`); dann sind sie im Text und in der Datenbank eindeutig.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         }
       ]
     },
@@ -247,8 +266,14 @@
             "Für einen **10-Minuten-Vortrag** gilt grob eine Folie pro Minute: Motivation (1), Stand der Technik und Lücke (1 bis 2), Methode und Aufbau (2), Ergebnisse (3 bis 4), Schluss und Ausblick (1). Jede Abbildung braucht **Achsenbeschriftung mit Einheiten** und eine Kernaussage als Überschrift.",
             "**Reproduzierbarkeit:** Dokumentiere Pulsenergie am Werkstück, Strahlradius mit Methode, Pulsdauer mit Methode, Pulszahl und Fokuslage (Kapitel 11)."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+        },
+        {
+          "id": "k12.l04.fig1",
+          "typ": "bild",
+          "figur": "forschungsfrage",
+          "unterschrift": "Vier Bausteine einer Forschungsfrage, in dieser Reihenfolge."
         },
         {
           "id": "k12.q10",
@@ -293,8 +318,8 @@
           "typ": "karte",
           "vorne": "Aus welchen Teilen besteht eine Forschungsfrage?",
           "hinten": "Lücke, Frage, Methode, erwarteter Nutzen; in zwei Sätzen formulierbar.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         }
       ]
     }

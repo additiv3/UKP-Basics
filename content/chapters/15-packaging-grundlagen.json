@@ -1,7 +1,7 @@
 {
   "id": "k15",
   "titel": "Halbleiter-Packaging: vom Chip zum System",
-  "einleitung": "Der Einstieg in die Welt nach der Chipfabrik: was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo der Laser darin vorkommt. Am Ende rechnest du aus, warum eine schmale Sägestraße bares Geld wert ist. Fachaussagen beruhen auf Übersichtsliteratur und sind als ungeprüft markiert, bis du sie gegen die Quellen abgeglichen hast.",
+  "einleitung": "Der Einstieg in die Welt nach der Chipfabrik: was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo der Laser darin vorkommt. Am Ende rechnest du aus, warum eine schmale Sägestraße bares Geld wert ist. Das Badge „ungeprüft“ markiert Überblickswissen, für das noch eine Quelle fehlt.",
   "ziele": [
     "Die fünf Aufgaben eines Packages benennen",
     "Front-End, BEOL und Back-End sicher unterscheiden",
@@ -12,7 +12,8 @@
   "weiterlesen": [
     "tummala2001",
     "lau2022",
-    "hir"
+    "hir",
+    "maex2003"
   ],
   "lektionen": [
     {
@@ -26,10 +27,42 @@
           "inhalt": [
             "Ein fertiger Chip ([[die]]) ist allein nicht nutzbar: Seine Anschlussflächen liegen dicht an dicht, er ist spröde, empfindlich gegen Feuchte und Verunreinigung und wird im Betrieb warm. Die **Aufbau- und Verbindungstechnik** (AVT, englisch [[packaging]]) macht aus ihm ein Bauteil, das man auf eine Leiterplatte löten kann. Ein Package erfüllt dabei fünf Aufgaben:",
             "1. **Elektrisch verbinden:** Signale und Versorgung vom Chip zur Leiterplatte führen.\n2. **Raster aufweiten:** Die engen Anschlussabstände (Pitch) des Chips auf das gröbere Raster der Leiterplatte übersetzen.\n3. **Wärme abführen:** Verlustleistung an Kühlkörper oder Leiterplatte weitergeben.\n4. **Schützen:** gegen Feuchte, Korrosion, Partikel und mechanische Last.\n5. **Handhabbar und prüfbar machen:** Bestücken, Testen, Austauschen.",
-            "Für dich als Maschinenbauer ist Punkt 3 und 4 vertrautes Terrain: Wärmeleitung, Spannungen, Ermüdung. Neu sind die elektrischen Anforderungen und die Größenordnungen, in denen alles passiert."
+            "Punkt 3 und 4 kennst du aus dem Maschinenbau: Wärmeleitung, Spannungen, Ermüdung. Neu sind die elektrischen Anforderungen und die Größenordnungen, in denen alles passiert."
           ],
           "verifiziert": false,
           "quelle": "tummala2001"
+        },
+        {
+          "id": "k15.l01.fig1",
+          "typ": "bild",
+          "figur": "package-aufgaben",
+          "teile": [
+            {
+              "id": "verbinden",
+              "titel": "Verbinden",
+              "text": "Bumps und Lotkugeln führen Strom und Signale vom Chip zur Leiterplatte."
+            },
+            {
+              "id": "raster",
+              "titel": "Raster aufweiten",
+              "text": "Das Substrat fächert die engen Anschlüsse des Chips auf das grobe Raster der Leiterplatte auf."
+            },
+            {
+              "id": "waerme",
+              "titel": "Wärme abführen",
+              "text": "Eine wärmeleitende Schicht bringt die Verlustwärme vom Chip zum Deckel und weiter zum Kühlkörper."
+            },
+            {
+              "id": "schuetzen",
+              "titel": "Schützen",
+              "text": "Deckel oder Moldmasse halten Feuchte, Partikel und Stöße vom Chip fern."
+            },
+            {
+              "id": "handhabung",
+              "titel": "Handhaben",
+              "text": "Das Bauteil wird groß und robust genug, dass man es greifen, testen und löten kann."
+            }
+          ]
         },
         {
           "id": "k15.l01.b02",
@@ -40,7 +73,7 @@
             "Die Grenze verschwimmt gerade: Beim **Advanced Packaging** werden Verfahren der Waferfertigung (feine Umverdrahtungslagen, Wafer-zu-Wafer-Bonden) für das Packaging genutzt, oft von den Foundries selbst. Dafür ist auch der Begriff *Mid-End* im Umlauf."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k15.l01.b03",
@@ -169,7 +202,55 @@
             "Zwischen den Chips liegt der **[[ritzgraben]]** (Sägestraße, *dicing street* oder *scribe line*). Er ist nicht leer: Oft sitzen dort **Teststrukturen** (*test element groups*, TEG) mit Metall und Dielektrikum, mit denen die Fab den Prozess überwacht. Wer vereinzelt, schneidet also durch einen Schichtverbund, nicht nur durch Silizium."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k15.l02.fig1",
+          "typ": "bild",
+          "figur": "chip-schnitt",
+          "unterschrift": "Zwei Chips und die Straße dazwischen, schematisch.",
+          "teile": [
+            {
+              "id": "silizium",
+              "titel": "Silizium",
+              "text": "Der einkristalline Grundkörper. Er ist spröde und wird vor dem Vereinzeln dünn geschliffen."
+            },
+            {
+              "id": "transistoren",
+              "titel": "Transistoren",
+              "text": "Liegen ganz oben im Silizium (FEOL)."
+            },
+            {
+              "id": "beol",
+              "titel": "Metallebenen",
+              "text": "Kupferleitungen in einem Dielektrikum (BEOL): unten sehr fein, nach oben gröber."
+            },
+            {
+              "id": "pads",
+              "titel": "Pads",
+              "text": "Anschlussflächen für Draht oder Lothöcker."
+            },
+            {
+              "id": "passivierung",
+              "titel": "Passivierung",
+              "text": "Schutzschicht, zum Beispiel aus Siliziumnitrid oder Polyimid. Nur über den Pads ist sie offen."
+            },
+            {
+              "id": "sealring",
+              "titel": "Sealring",
+              "text": "Geschlossener Metallring um den Chip. Er hält Risse und Feuchte vom Inneren fern."
+            },
+            {
+              "id": "graben",
+              "titel": "Ritzgraben",
+              "text": "Die Straße zwischen zwei Chips. Hier wird getrennt, mitten durch den Schichtverbund."
+            },
+            {
+              "id": "teg",
+              "titel": "Teststrukturen",
+              "text": "Metall und Dielektrikum zum Überwachen der Fertigung. Beim Trennen musst du durch sie hindurch."
+            }
+          ]
         },
         {
           "id": "k15.l02.b02",
@@ -178,8 +259,8 @@
             "Warum nicht einfach Siliziumdioxid als Dielektrikum? Zwei benachbarte Leitungen bilden einen Kondensator. Je größer seine Kapazität $C$, desto länger braucht ein Signal (Verzögerung $\\tau\\propto RC$) und desto mehr Energie kostet jedes Umladen. Deshalb nutzt man **[[low-k]]-Dielektrika** mit kleinerer relativer Permittivität $k$ (in der Mikroelektronik schreibt man $k$ statt $\\varepsilon_\\mathrm{r}$) als Siliziumdioxid ($k\\approx3{,}9$).",
             "Der Preis: Viele Low-k-Materialien sind **porös**, haben einen niedrigen E-Modul und haften schlecht. Beim mechanischen Sägen platzen sie ab oder delaminieren. Das ist einer der Hauptgründe, warum man die Sägestraße zuerst mit dem Laser öffnet (*laser grooving*, K19)."
           ],
-          "verifiziert": false,
-          "quelle": "maex2003"
+          "verifiziert": true,
+          "quelle": "hsu2014"
         },
         {
           "id": "k15.l02.b03",
@@ -263,8 +344,8 @@
           "typ": "karte",
           "vorne": "Low-k: warum und welches Problem?",
           "hinten": "Kleineres $k$ gibt kleinere Leitungskapazität, also weniger RC-Verzögerung und Energie. Aber poröse Low-k-Schichten sind mechanisch schwach und haften schlecht, sie delaminieren beim Sägen.",
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "hsu2014"
         }
       ]
     },
@@ -277,12 +358,35 @@
           "id": "k15.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Ein typischer Ablauf für ein klassisches Package sieht so aus:",
-            "1. **Wafertest:** Jeder Chip wird elektrisch geprüft, defekte werden markiert.\n2. **Rückdünnen** ([[rueckduennen]], *backgrinding*): Der Wafer wird von der Rückseite abgeschliffen, für flache Packages und zum Stapeln.\n3. **Aufziehen:** Der Wafer klebt auf einer dehnbaren Sägefolie in einem Rahmen.\n4. **Vereinzeln** ([[dicing]]): Säge, Laser oder Plasma trennen die Chips.\n5. **Die-Attach:** Ein Bestückautomat nimmt die guten Chips und setzt sie auf Leadframe oder Substrat.\n6. **Verbinden:** [[drahtbonden|Drahtbonden]] oder [[flip-chip|Flip-Chip]] mit Lothöckern und [[underfill|Unterfüllung]].\n7. **Verkapseln:** Umspritzen mit [[moldmasse|Moldmasse]].\n8. **Markieren, Kugeln setzen, Packages trennen, Endtest.**",
+            "Vom fertigen Wafer zum geprüften Bauteil sind es in einem klassischen Package acht Schritte. Tippe dich einmal durch:"
+          ]
+        },
+        {
+          "id": "k15.l03.fig1",
+          "typ": "bild",
+          "figur": "backend-kette",
+          "schritte": [
+            "**Wafertest:** Jeder Chip wird elektrisch geprüft, defekte werden markiert.",
+            "**[[rueckduennen|Rückdünnen]]** (*backgrinding*): Der Wafer wird von der Rückseite abgeschliffen, für flache Packages und zum Stapeln.",
+            "**Aufziehen:** Der Wafer klebt auf einer dehnbaren Sägefolie in einem Rahmen.",
+            "**[[dicing|Vereinzeln]]** (*dicing*): Säge, Laser oder Plasma trennen die Chips.",
+            "**Die-Attach:** Ein Bestückautomat nimmt die guten Chips und setzt sie auf Leadframe oder Substrat.",
+            "**Verbinden:** [[drahtbonden|Drahtbonden]] oder [[flip-chip|Flip-Chip]] mit Lothöckern und [[underfill|Unterfüllung]].",
+            "**Verkapseln:** Umspritzen mit [[moldmasse|Moldmasse]].",
+            "**Fertigstellen:** Markieren, Kugeln setzen, Packages trennen, Endtest."
+          ],
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": false
+        },
+        {
+          "id": "k15.l03.b03",
+          "typ": "text",
+          "inhalt": [
+            "**In einer Zeile:** testen → dünnen → aufziehen → vereinzeln → aufsetzen → verbinden → verkapseln → Kugeln setzen und Endtest.",
             "Es gibt viele Varianten. Beim Flip-Chip werden die Lothöcker schon auf dem Wafer aufgebracht. Bei *dicing before grinding* ([[dbg]]) wird erst angeritzt und dann gedünnt, bis die Chips von selbst getrennt sind."
           ],
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": false
         },
         {
           "id": "k15.l03.b02",
@@ -374,7 +478,7 @@
     {
       "id": "k15.l04",
       "titel": "Rechentraining: Chips pro Wafer und Sägestraße",
-      "minuten": 14,
+      "minuten": 16,
       "blocks": [
         {
           "id": "k15.l04.b01",
@@ -395,6 +499,11 @@
           "sammlung": "Packaging",
           "verifiziert": true,
           "quelle": "Herleitung (Geometrie)"
+        },
+        {
+          "id": "k15.l04.b04",
+          "typ": "sim",
+          "modell": "waferkarte"
         },
         {
           "id": "k15.l04.b03",

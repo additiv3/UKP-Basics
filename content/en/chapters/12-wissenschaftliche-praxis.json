@@ -16,9 +16,9 @@
   "blocks": {
     "k12.l01.b01": {
       "inhalt": [
-        "Ultrashort-pulse processing sits between **laser physics**, **materials science** and **manufacturing engineering**. The important publications are spread accordingly. An orientation (compiled from general knowledge of the literature, without ranking and not checked):",
+        "Ultrashort-pulse processing sits between **laser physics**, **materials science** and **manufacturing engineering**. The important publications are spread accordingly. An orientation, not a ranking:",
         "- *Applied Physics A: Materials Science & Processing* (Springer) and *Applied Surface Science* (Elsevier): interaction and surfaces.\n- *Optics Express* and *Optics Letters* (Optica): lasers, optics, beam shaping; letters are short rapid communications.\n- *Optics & Laser Technology*, *Optics and Lasers in Engineering* and *Journal of Laser Applications*: applications and processes.\n- *Light: Science & Applications* (open access) and *Physical Review B*: fundamentals and materials physics.",
-        "Important conferences (also without ranking): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, Munich), **ICALEO** and the **LPM** (Laser Precision Microprocessing)."
+        "Important conferences (also without ranking): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, Munich), **ICALEO** and the **LPM** (Laser Precision Microfabrication)."
       ]
     },
     "k12.l01.b02": {
@@ -64,23 +64,24 @@
       "inhalt": [
         "A scientific article usually follows the **IMRaD** scheme: Introduction, Methods, Results, and Discussion. Read in **three passes**:",
         "1. **Skim** (5 minutes): title, abstract, figures, conclusion. Question: is it relevant?\n2. **Understand** (30 minutes): methods and results, figures in detail. Question: what was measured and how?\n3. **Check:** do definitions, numbers and conclusions hold? What is missing?",
-        "Write down a **parameter table** for every paper: wavelength, pulse duration, rate, pulse energy, beam radius (which definition?), pulse number, material, threshold fluence (peak or mean? pulse number $N$?)."
+        "Write down a **parameter table** for every paper: wavelength, pulse duration, rate, pulse energy, beam radius (which definition?), pulse number, material, threshold fluence (peak or mean? pulse number $N$?). Convert peak fluences to **mean fluences** right away (halve them) and enter both values."
       ]
     },
     "k12.l02.b02": {
       "inhalt": "**Compare numbers from different papers only if the definitions match:** $1/e^2$ radius or FWHM, peak or mean fluence, single pulse or $N$ pulses, intensity or fluence. A factor of 2 (peak/mean) or 1.18 (FWHM/$1/e^2$) otherwise becomes an apparent contradiction."
     },
     "k12.q03": {
-      "frage": "A paper states the **mean** fluence $\\bar F=1.5\\,\\mathrm{J/cm^2}$ ($\\bar F=E_\\mathrm{p}/\\pi w_0^2$). What is the peak fluence $F_0$ in J/cm²?",
-      "erklaerung": "$F_0=2\\bar F=3\\,\\mathrm{J/cm^2}$ (chapters 1 and 2)."
+      "frage": "A paper states the **peak fluence** $F_0=3\\,\\mathrm{J/cm^2}$ ($F_0=2E_\\mathrm{p}/(\\pi w_0^2)$). Which mean fluence $F$ do you enter in your table? Answer in J/cm².",
+      "erklaerung": "$F=F_0/2=1.5\\,\\mathrm{J/cm^2}$ (K01 and K02)."
     },
     "k12.q04": {
       "frage": "A paper gives a beam diameter of $d_\\mathrm{FWHM}=20\\,\\mu\\mathrm{m}$ (FWHM of the intensity). What is the $1/e^2$ radius $w$ in µm? ($d_\\mathrm{FWHM}=1.177\\,w$)",
       "erklaerung": "$w=d_\\mathrm{FWHM}/1.177=17.0\\,\\mu\\mathrm{m}$."
     },
     "k12.q05": {
-      "frage": "A paper describes pulses with $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ and $w_0=12\\,\\mu\\mathrm{m}$ ($1/e^2$) and gives a threshold of $0.9\\,\\mathrm{J/cm^2}$ as **peak fluence** $F_\\mathrm{th}$. How many times above the threshold does it work, i.e. what is $F_0/F_\\mathrm{th}$?",
-      "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2\\cdot8\\cdot10^{-6}/(\\pi\\cdot1.44\\cdot10^{-6})=3.54\\,\\mathrm{J/cm^2}$; $F_0/F_\\mathrm{th}=3.54/0.9=3.93$."
+      "frage": "A paper describes pulses with $E_\\mathrm{p}=8\\,\\mu\\mathrm{J}$ and $w_0=12\\,\\mu\\mathrm{m}$ ($1/e^2$) and gives a threshold of $0.9\\,\\mathrm{J/cm^2}$ as **peak fluence**. How many times above the threshold does it work, i.e. what is $F/F_\\mathrm{th}$ in mean fluences?",
+      "erklaerung": "Mean fluence: $F=E_\\mathrm{p}/(\\pi w_0^2)=8\\cdot10^{-6}/(\\pi\\cdot1.44\\cdot10^{-6})=1.77\\,\\mathrm{J/cm^2}$. Convert the threshold: $F_\\mathrm{th}=0.9/2=0.45\\,\\mathrm{J/cm^2}$. Ratio: $1.77/0.45=3.93$. If you do not halve the threshold you end up at 1.97.",
+      "tipp": "First convert both values to mean fluence, then divide."
     },
     "k12.q06": {
       "frage": "Put the three reading passes in the right order.",
@@ -178,6 +179,18 @@
     "k12.c04": {
       "vorne": "What parts make up a research question?",
       "hinten": "Gap, question, method, expected benefit; can be formulated in two sentences."
+    },
+    "k12.l02.fig1": {
+      "unterschrift": "Fewer papers remain after every pass: skim many, read few in full."
+    },
+    "k12.l04.fig1": {
+      "unterschrift": "Four building blocks of a research question, in this order."
+    },
+    "k12.l01.fig1": {
+      "unterschrift": "Go by your question, not by the name. The sorting is rough, many journals cover several fields."
+    },
+    "k12.l03.fig1": {
+      "unterschrift": "The citation key links everything: you assign it once and cite with it in your text."
     }
   }
 }

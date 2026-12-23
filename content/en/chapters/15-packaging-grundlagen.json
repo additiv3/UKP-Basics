@@ -1,6 +1,6 @@
 {
   "titel": "Semiconductor packaging: from chip to system",
-  "einleitung": "The entry into the world after the chip fab: what a package must do, what a chip looks like in cross-section, which steps follow in the back end and where the laser appears in it. At the end you calculate why a narrow dicing street is worth real money. Technical statements are based on overview literature and are marked as unchecked until you have compared them with the sources.",
+  "einleitung": "The entry into the world after the chip fab: what a package must do, what a chip looks like in cross-section, which steps follow in the back end and where the laser appears in it. At the end you calculate why a narrow dicing street is worth real money. The 'unchecked' badge marks general knowledge that still lacks a source.",
   "ziele": [
     "Name the five tasks of a package",
     "Reliably distinguish front end, BEOL and back end",
@@ -187,9 +187,7 @@
     },
     "k15.l03.b01": {
       "inhalt": [
-        "A typical flow for a classical package looks like this:",
-        "1. **Wafer test:** each chip is tested electrically, defective ones are marked.\n2. **Backgrinding** ([[rueckduennen]]): the wafer is ground from the back side, for thin packages and for stacking.\n3. **Mounting:** the wafer is stuck onto a stretchable dicing tape in a frame.\n4. **Singulation** ([[dicing]]): saw, laser or plasma separate the chips.\n5. **Die attach:** a pick-and-place machine takes the good chips and places them on a leadframe or substrate.\n6. **Interconnect:** [[drahtbonden|wire bonding]] or [[flip-chip]] with solder bumps and [[underfill]].\n7. **Encapsulation:** overmoulding with [[moldmasse|mould compound]].\n8. **Marking, ball attach, package singulation, final test.**",
-        "There are many variants. With flip chip, the solder bumps are applied on the wafer already. With *dicing before grinding* ([[dbg]]) the wafer is first grooved and then thinned until the chips separate by themselves."
+        "From the finished wafer to the tested component, a classical package takes eight steps. Tap through them once:"
       ]
     },
     "k15.l03.b02": {
@@ -300,6 +298,98 @@
     "k15.c05": {
       "vorne": "How does the chip count per wafer depend on the pitch?",
       "hinten": "$N\\propto1/p^2$ with $p=a+s$. Narrow streets pay off above all for small chips."
+    },
+    "k15.l01.fig1": {
+      "teile": [
+        {
+          "id": "verbinden",
+          "titel": "Connect",
+          "text": "Bumps and solder balls carry power and signals from the chip to the circuit board."
+        },
+        {
+          "id": "raster",
+          "titel": "Widen the pitch",
+          "text": "The substrate fans out the tight contacts of the chip to the coarse pitch of the circuit board."
+        },
+        {
+          "id": "waerme",
+          "titel": "Remove heat",
+          "text": "A heat-conducting layer carries the waste heat from the chip to the lid and on to the heat sink."
+        },
+        {
+          "id": "schuetzen",
+          "titel": "Protect",
+          "text": "Lid or mould compound keep moisture, particles and shocks away from the chip."
+        },
+        {
+          "id": "handhabung",
+          "titel": "Handle",
+          "text": "The component becomes large and robust enough to be picked, tested and soldered."
+        }
+      ]
+    },
+    "k15.l02.fig1": {
+      "unterschrift": "Two chips and the street between them, schematic.",
+      "teile": [
+        {
+          "id": "silizium",
+          "titel": "Silicon",
+          "text": "The single-crystal base. It is brittle and is ground thin before singulation."
+        },
+        {
+          "id": "transistoren",
+          "titel": "Transistors",
+          "text": "Sit at the very top of the silicon (FEOL)."
+        },
+        {
+          "id": "beol",
+          "titel": "Metal levels",
+          "text": "Copper lines in a dielectric (BEOL): very fine at the bottom, coarser towards the top."
+        },
+        {
+          "id": "pads",
+          "titel": "Pads",
+          "text": "Contact areas for wires or solder bumps."
+        },
+        {
+          "id": "passivierung",
+          "titel": "Passivation",
+          "text": "Protective layer, for example silicon nitride or polyimide. It is only open above the pads."
+        },
+        {
+          "id": "sealring",
+          "titel": "Seal ring",
+          "text": "Closed metal ring around the chip. It keeps cracks and moisture away from the inside."
+        },
+        {
+          "id": "graben",
+          "titel": "Street",
+          "text": "The gap between two chips. This is where you cut, right through the layer stack."
+        },
+        {
+          "id": "teg",
+          "titel": "Test structures",
+          "text": "Metal and dielectric for monitoring the process. When cutting you have to go through them."
+        }
+      ]
+    },
+    "k15.l03.fig1": {
+      "schritte": [
+        "**Wafer test:** each chip is tested electrically, defective ones are marked.",
+        "**[[rueckduennen|Backgrinding]]:** the wafer is ground from the back side, for thin packages and for stacking.",
+        "**Mounting:** the wafer is stuck onto a stretchable dicing tape in a frame.",
+        "**[[dicing|Singulation]]** (*dicing*): saw, laser or plasma separate the chips.",
+        "**Die attach:** a pick-and-place machine takes the good chips and places them on a leadframe or substrate.",
+        "**Interconnect:** [[drahtbonden|wire bonding]] or [[flip-chip]] with solder bumps and [[underfill]].",
+        "**Encapsulation:** overmoulding with [[moldmasse|mould compound]].",
+        "**Finishing:** marking, attaching the balls, separating the packages, final test."
+      ]
+    },
+    "k15.l03.b03": {
+      "inhalt": [
+        "**In one line:** test → thin → mount → singulate → place → connect → encapsulate → attach balls and final test.",
+        "There are many variants. With flip chip, the solder bumps are applied on the wafer already. With *dicing before grinding* ([[dbg]]) the wafer is first grooved and then thinned until the chips separate by themselves."
+      ]
     }
   }
 }

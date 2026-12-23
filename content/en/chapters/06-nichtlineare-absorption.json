@@ -49,7 +49,7 @@
     "k06.q03": {
       "frage": "Why does multiphoton absorption only become practically relevant with ultrashort pulses?",
       "optionen": [
-        "Because UKP lasers have a different wavelength",
+        "Because USP lasers have a different wavelength",
         "Because at the same pulse energy the peak intensity is very high",
         "Because photons have more energy in short pulses",
         "Because the material is thinner for short pulses"
@@ -68,11 +68,11 @@
     "k06.l02.b02": {
       "titel": "Keldysh parameter",
       "sammlung": "Nonlinear absorption",
-      "erklaerung": "Angular frequency $\\omega$, reduced electron–hole mass $m^\\ast$, refractive index $n_0$, intensity $I$, band gap $E_\\mathrm{g}$. In the literature the expression is often given in this form with these quantities (not checked against the primary source)."
+      "erklaerung": "Angular frequency $\\omega$, reduced electron–hole mass $m^\\ast$, refractive index $n_0$, intensity $I$, band gap $E_\\mathrm{g}$."
     },
     "k06.l02.b03": {
       "inhalt": [
-        "$\\gamma\\gg1$: multiphoton ionization dominates (low intensity, high frequency). $\\gamma\\ll1$: tunnel ionization dominates (high intensity, low frequency). In between lies a transition; the literature quotes the region around $\\gamma\\approx1.5$."
+        "$\\gamma\\gg1$: multiphoton ionization dominates (low intensity, high frequency). $\\gamma\\ll1$: tunnel ionization dominates (high intensity, low frequency). In between lies a transition; the literature quotes the region around $\\gamma\\approx1$."
       ]
     },
     "k06.l02.b04": {
@@ -176,7 +176,7 @@
     },
     "k06.l04.b04": {
       "inhalt": [
-        "In dielectrics under UKP irradiation the density of free electrons can reach the order of magnitude of the critical density. In the literature, reaching $n_\\mathrm{c}$ is used in models as a damage or ablation criterion (Stuart et al. 1996; Schaffer et al. 2001). This counts as a model assumption, not as a general rule."
+        "In dielectrics under USP irradiation the density of free electrons can reach the order of magnitude of the critical density. In the literature, reaching $n_\\mathrm{c}$ is used in models as a damage or ablation criterion (Stuart et al. 1996; Schaffer et al. 2001). This counts as a model assumption, not as a general rule."
       ]
     },
     "k06.l04.b05": {
@@ -263,7 +263,7 @@
       "hinten": "$n_\\mathrm{min}=\\lceil E_\\mathrm{g}/h\\nu\\rceil$, with $h\\nu=1239.84\\,\\mathrm{eV\\,nm}/\\lambda$. Always round up."
     },
     "k06.l06.b01": {
-      "inhalt": "In a **log-log** plot a power law $S\\propto I^n$ becomes a straight line with slope $n$. That is how you recognise how many photons are absorbed simultaneously. Model curves, freely chosen numbers."
+      "inhalt": "In a **log-log** plot a power law $S\\propto I^n$ becomes a straight line with slope $n$. That is how you recognize how many photons are absorbed simultaneously. Model curves, freely chosen numbers."
     },
     "k06.q17": {
       "frage": "Signal over intensity, log-log. What order $n$ does the process have?",
@@ -279,16 +279,26 @@
       "tipp": "Enter e.g. as 5e11."
     },
     "k06.c06": {
-      "vorne": "How do you recognise the number of photons in a plot?",
+      "vorne": "How do you recognize the number of photons in a plot?",
       "hinten": "Plot log-log: signal $\\propto I^n$ is a straight line, the slope is $n$."
     },
     "k06.l01.fig1": {
-      "alt": "Band diagram: a single photon cannot bridge the band gap, n photons absorbed at once lift the electron into the conduction band",
-      "unterschrift": "A single photon cannot bridge the band gap $E_\\mathrm{g}$. Only $n$ photons absorbed at once with $n\\,h\\nu\\ge E_\\mathrm{g}$ lift the electron into the conduction band."
+      "unterschrift": "A single photon fails at the band gap $E_\\mathrm{g}$. Only $n$ photons absorbed at the same time, with $n\\,h\\nu\\ge E_\\mathrm{g}$, lift the electron into the conduction band."
     },
     "k06.l03.fig1": {
-      "alt": "Tree diagram: one seed electron becomes 2, then 4, then 8 free electrons by impact ionization",
-      "unterschrift": "Avalanche: ideally, each step doubles the number of free electrons. Seed electrons are needed, for example from multiphoton ionization."
+      "unterschrift": "Without a seed electron there is no avalanche.",
+      "schritte": [
+        "**Start:** a first free electron exists, for example from multiphoton absorption or from a defect.",
+        "**Heating:** in the laser field it keeps absorbing energy and climbs higher in the conduction band.",
+        "**Impact:** once it has collected more than about $E_\\mathrm{g}$, it knocks a bound electron free. Afterwards both are slow and everything starts again.",
+        "**Avalanche:** 1 becomes 2, 4, 8 … Ideally, every round doubles the number of free electrons."
+      ]
+    },
+    "k06.l02.fig1": {
+      "unterschrift": "On the left the electron collects several photons and gets over the barrier. On the right the strong field tilts the barrier so far that it tunnels through."
+    },
+    "k06.l04.fig1": {
+      "unterschrift": "The same glass at increasing electron density: first transparent, strongly absorbing near the critical density, above it reflective like a metal."
     }
   }
 }

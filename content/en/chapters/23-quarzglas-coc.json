@@ -105,7 +105,7 @@
       "optionen": [
         "Check rear side and support for damage",
         "Very shallow craters: plan a suitable measurement method",
-        "Magnetise the sample before the experiment",
+        "Magnetize the sample before the experiment",
         "Clean surface, because dirt absorbs linearly"
       ],
       "erklaerung": "Transparency brings three error sources of its own: energy arrives at the rear side, craters are shallow, and any absorbing contamination distorts the threshold."
@@ -113,23 +113,23 @@
     "k23.l02.b02": {
       "titel": "What the literature says",
       "inhalt": [
-        "- **Pulse duration:** below about 10 ps the threshold of dielectrics departs from the square-root scaling of long pulses; damage then occurs by ablation instead of melting, boiling and fracture (Stuart et al. 1996, 1053 and 526 nm, 140 fs to 1 ns).\n- **Two thresholds:** the threshold for a permanent change (*damage*) and the one for material removal (*ablation*) are not the same for fused silica. Only for extremely short pulses of 7 fs do they coincide (Chimier et al. 2011, single pulses from 7 to 300 fs).\n- **Method:** Ben-Yakar and Byer (2004) determined on borosilicate glass (200 fs, 780 nm) the single-pulse threshold from the crater diameter and the multi-pulse threshold from the crater depth. They found a multi-pulse threshold of about 1.7 J/cm² and an effective penetration depth of about 238 nm.\n- **Fused silica on the AG alp machine:** when milling with 1030 nm femtosecond pulses the threshold without burst was 0.64 J/cm² (Schwarz et al. 2021). That is a multi-pulse value on an already processed surface, not a single-pulse value.",
-        "For your evaluation this means: decide beforehand **which** threshold you measure (visible change or measurable removal), and always state pulse number, pulse duration, wavelength and method."
+        "- **Pulse duration:** below about 10 ps the threshold of dielectrics departs from the square-root scaling of long pulses; damage then occurs by ablation instead of melting, boiling and fracture (Stuart et al. 1996, 1053 and 526 nm, 140 fs to 1 ns).\n- **Single pulse on fused silica:** with 160 to 260 fs (515 and 1030 nm) the thresholds of recent papers are 1.2 to 2.3 J/cm² **mean fluence**; the papers state 2.4 to 4.5 J/cm² peak fluence (García-Lechuga et al. 2023 and 2026, Metzner et al. 2026).\n- **Wavelength:** from the visible to 3.5 µm the threshold of dielectrics hardly changes with femtosecond pulses. Only in the deep UV at 258 nm is it about half as high (García-Lechuga et al. 2023).\n- **Two thresholds:** the threshold for a permanent change (*damage*) and the one for material removal (*ablation*) are not the same for fused silica. Only for extremely short pulses of 7 fs do they coincide (Chimier et al. 2011, single pulses from 7 to 300 fs).\n- **Method:** Ben-Yakar and Byer (2004) determined on borosilicate glass (200 fs, 780 nm) the single-pulse threshold from the crater diameter and the multi-pulse threshold from the crater depth. They found a multi-pulse threshold of about 1.7 J/cm² and an effective penetration depth of about 238 nm. The abstract does not say which fluence is meant; check the full text.\n- **Fused silica on the AG alp machine:** when milling with 1030 nm femtosecond pulses the threshold without burst was 0.64 J/cm² (Schwarz et al. 2021). That is a multi-pulse value on an already processed surface, not a single-pulse value. The AG alp otherwise calculates with the mean fluence.",
+        "For your evaluation this means: decide beforehand **which** threshold you measure (visible change or measurable removal), and always state fluence definition, edge criterion, pulse number, pulse duration and wavelength."
       ]
     },
     "k23.l02.b03": {
       "titel": "Two routes to the threshold",
       "sammlung": "Experiments",
-      "erklaerung": "Top: the diameter method after Liu for single-pulse craters (K07). Bottom: the depth method: the crater depth $z$ grows linearly with $\\ln F_0$; the slope is the effective penetration depth $\\delta$ ($\\alpha_\\mathrm{eff}^{-1}$ in Ben-Yakar and Byer), the axis intercept the multi-pulse threshold (Ben-Yakar and Byer 2004)."
+      "erklaerung": "Top: the diameter method after Liu for single-pulse craters (K07). Bottom: the depth method: the crater depth $z$ grows linearly with $\\ln F$; the slope is the effective penetration depth $\\delta$ ($\\alpha_\\mathrm{eff}^{-1}$ in Ben-Yakar and Byer), the axis intercept the multi-pulse threshold (Ben-Yakar and Byer 2004). If you plot mean fluences, you also read the thresholds as mean fluence."
     },
     "k23.q06": {
-      "frage": "Numerical example: you measure $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$ on the workpiece and determined $w_0=10\\,\\mu\\mathrm{m}$ on the Si wafer. What is the peak fluence in J/cm²?",
-      "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)\\approx63.7\\cdot20/10^2=12.7\\,\\mathrm{J/cm^2}$ (rule of thumb from Lab → Reference).",
-      "tipp": "$F_0\\,[\\mathrm{J/cm^2}]\\approx63.7\\cdot E_\\mathrm{p}\\,[\\mu\\mathrm{J}]/w_0^2\\,[\\mu\\mathrm{m}^2]$"
+      "frage": "Numerical example: you measure $E_\\mathrm{p}=20\\,\\mu\\mathrm{J}$ on the workpiece and determined $w_0=10\\,\\mu\\mathrm{m}$ on the Si wafer. What is the mean fluence in J/cm²?",
+      "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)\\approx31.8\\cdot20/10^2=6.4\\,\\mathrm{J/cm^2}$ (rule of thumb from Lab → Reference).",
+      "tipp": "$F\\,[\\mathrm{J/cm^2}]\\approx31.8\\cdot E_\\mathrm{p}\\,[\\mu\\mathrm{J}]/w_0^2\\,[\\mu\\mathrm{m}^2]$"
     },
     "k23.q07": {
-      "frage": "Numerical example: $F_0=3\\,\\mathrm{J/cm^2}$ at $\\tau=250\\,\\mathrm{fs}$. What is the peak intensity in W/cm² (approximation $I_0\\approx F_0/\\tau$)?",
-      "erklaerung": "$I_0\\approx3/(250\\cdot10^{-15})=1.2\\cdot10^{13}\\,\\mathrm{W/cm^2}$. This is the order of magnitude at which dielectrics are ablated with sub-picosecond pulses (K01)."
+      "frage": "Numerical example: mean fluence $F=1.5\\,\\mathrm{J/cm^2}$ at $\\tau=250\\,\\mathrm{fs}$. What is the peak intensity in W/cm² (approximation $I_0\\approx 2F/\\tau$)?",
+      "erklaerung": "$I_0\\approx2\\cdot1.5/(250\\cdot10^{-15})=1.2\\cdot10^{13}\\,\\mathrm{W/cm^2}$. This is the order of magnitude at which dielectrics are ablated with sub-picosecond pulses (K01)."
     },
     "k23.l02.b04": {
       "inhalt": [
@@ -177,19 +177,19 @@
     },
     "k23.c04": {
       "vorne": "Diameter method and depth method: which gives what?",
-      "hinten": "$D^2$ versus $\\ln F_0$: beam radius and single-pulse threshold. Crater depth $z$ versus $\\ln F_0$: effective penetration depth $\\delta$ and multi-pulse threshold."
+      "hinten": "$D^2$ versus $\\ln F$: beam radius and single-pulse threshold. Crater depth $z$ versus $\\ln F$: effective penetration depth $\\delta$ and multi-pulse threshold."
     },
     "k23.l03.b01": {
       "inhalt": [
         "Pockets, channels and 3D shapes are made by **layer-wise ablation**: the scanner rasters the area layer by layer (K09). From the papers of the AG alp a basic recipe can be read off:",
-        "1. **Roughen first.** The polished surface is roughened with a first pass of parallel lines. On a transparent, smooth sample the optical properties would otherwise change during ablation; the roughened surface has a lower threshold. With longer pulses, chipping and cracks occur in this step (Schwarz et al. 2018).\n2. **Overlap evenly.** Choose pulse spacing and line spacing equal. Above 50 % overlap the fluence peaks of the individual Gaussian spots are smoothed; in the group 65 % has become established as a compromise between surface and process time (Bischoff et al. 2022, after Schwarz et al.).\n3. **Rotate the hatch.** Rotate the line direction from layer to layer so that no preferred direction arises.\n4. **Track the focus.** With growing depth the floor moves out of focus; the z axis compensates this per layer."
+        "1. **Roughen first.** The polished surface is roughened with a first pass of parallel lines. On a transparent, smooth sample the optical properties would otherwise change during ablation; the roughened surface has a lower threshold. With longer pulses, chipping and cracks occur in this step (Schwarz et al. 2018).\n2. **Overlap evenly.** Choose pulse spacing and line spacing equal. Above 50 % overlap the fluence peaks of the individual Gaussian spots are smoothed; in the group 65 % has become established as a compromise between surface and process time (Bischoff et al. 2022, after Schwarz et al.).\n3. **Rotate the hatch.** Rotate the line direction from layer to layer so that no preferred direction arises.\n4. **Track the focus.** With growing depth the floor moves out of focus; the z axis compensates this in fixed depth steps (more on this in a moment)."
       ]
     },
     "k23.q17": {
       "frage": "Why is a polished, transparent sample roughened before the actual area ablation?",
       "optionen": [
         "So that the optical properties of the surface do not change during ablation; the roughened surface has a lower threshold",
-        "So that the scanner recognises the sample better",
+        "So that the scanner recognizes the sample better",
         "Because polished glass reflects the laser light completely"
       ],
       "erklaerung": "Without this step the first layer starts on a polished surface and all further ones on a rough surface, that is with different thresholds. Roughening makes the layers comparable."
@@ -197,7 +197,7 @@
     "k23.l03.b02": {
       "titel": "Pulse spacing, removal rate and efficiency",
       "sammlung": "Experiments",
-      "erklaerung": "Pulse spacing $\\Delta x$ from overlap $O$ and focus diameter $d=2w_0$ ($1/e^2$). Removal per pulse $V_\\mathrm{sp}$ from total depth $z_\\mathrm{ges}$, line spacing $h$, pulse spacing and number of layers $N_\\mathrm{l}$. Removal rate MRR with the repetition rate $f$, [[abtragseffizienz|ablation efficiency]] AE with the average power on the workpiece, usually in $\\mathrm{mm^3/(min\\,W)}$. This is how the AG alp papers evaluate; there the quantities are called $P_\\mathrm{d}$, $d_\\mathrm{f}$ and $H_\\mathrm{d}$."
+      "erklaerung": "Pulse spacing $\\Delta x$ from overlap $O$ and focus diameter $d=2w_0$ ($1/e^2$). Removal per pulse $V_\\mathrm{sp}$ from total depth $z_\\mathrm{tot}$, line spacing $h$, pulse spacing and number of layers $N_\\mathrm{l}$. Removal rate MRR with the repetition rate $f$, [[abtragseffizienz|ablation efficiency]] AE with the average power on the workpiece, usually in $\\mathrm{mm^3/(min\\,W)}$. This is how the AG alp papers evaluate; there the quantities are called $P_\\mathrm{d}$, $d_\\mathrm{f}$ and $H_\\mathrm{d}$."
     },
     "k23.q12": {
       "frage": "Focus diameter $d=15\\,\\mu\\mathrm{m}$ ($1/e^2$), overlap 65 %. What is the pulse spacing in µm?",
@@ -208,23 +208,23 @@
       "erklaerung": "$v=\\Delta x\\cdot f=5.25\\cdot10^{-3}\\,\\mathrm{mm}\\cdot5\\cdot10^{4}\\,\\mathrm{s^{-1}}=262.5\\,\\mathrm{mm/s}$."
     },
     "k23.q14": {
-      "frage": "Numerical example: after $N_\\mathrm{l}=10$ layers a field is $z_\\mathrm{ges}=20\\,\\mu\\mathrm{m}$ deep. $h=\\Delta x=5.25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0.5\\,\\mathrm{W}$. What is the ablation efficiency in mm³/(min·W)?",
+      "frage": "Numerical example: after $N_\\mathrm{l}=10$ layers a field is $z_\\mathrm{tot}=20\\,\\mu\\mathrm{m}$ deep. $h=\\Delta x=5.25\\,\\mu\\mathrm{m}$, $f=50\\,\\mathrm{kHz}$, $P_\\mathrm{av}=0.5\\,\\mathrm{W}$. What is the ablation efficiency in mm³/(min·W)?",
       "erklaerung": "$V_\\mathrm{sp}=20\\cdot5.25\\cdot5.25/10=55.1\\,\\mu\\mathrm{m}^3=5.51\\cdot10^{-8}\\,\\mathrm{mm^3}$. $\\mathrm{MRR}=5.51\\cdot10^{-8}\\cdot5\\cdot10^{4}\\cdot60=0.165\\,\\mathrm{mm^3/min}$. $\\mathrm{AE}=0.165/0.5=0.33\\,\\mathrm{mm^3/(min\\,W)}$. For orientation: Schwarz et al. (2021) report a maximum of 0.41 for fused silica without burst.",
       "tipp": "$1\\,\\mu\\mathrm{m}^3=10^{-9}\\,\\mathrm{mm^3}$; per minute means times 60."
     },
     "k23.l03.b03": {
       "titel": "Three levers and what the group found",
       "inhalt": [
-        "- **Pulse duration** (230 fs to 5 ps, Schwarz et al. 2018): for all pulse durations two ablation regimes appeared as a function of fluence. Longer pulses ablated more efficiently, but the surface became rougher. The 3D geometries of the paper (axicon, lenses) were made with 230 fs.\n- **Burst** (Schwarz et al. 2021, Yang et al. 2023): with GHz bursts (2.17 GHz) the maximum efficiency for ten sub-pulses rose from 0.41 to 3.05 mm³/(min·W), with MHz bursts (40 MHz) by a factor of about 1.6. The price is roughness: at high sub-pulse numbers the process changes from a gentle to a coarse regime in which the surface breaks out rather than being ablated. Two sub-pulses kept the roughness at the non-burst level for MHz bursts at high fluences.\n- **Wavelength** (Yang et al. 2024): in the UV the efficiency stayed stable with increasing fluence, in the infrared it fell at high fluences. The surface was smoother in the UV ($R_a$ down to 0.45 µm compared with 0.56 µm in the infrared).",
+        "- **Pulse duration** (230 fs to 5 ps, Schwarz et al. 2018): for all pulse durations two ablation regimes appeared as a function of fluence. Longer pulses ablated more efficiently, but the surface became rougher. The 3D geometries of the paper (axicon, lenses) were made with 230 fs. For steel it is the other way round between a few 100 fs and 10 ps: shorter pulses remove slightly more (Lauer et al. 2014).\n- **Burst** (Schwarz et al. 2021, Yang et al. 2023): with GHz bursts (2.17 GHz) the maximum efficiency for ten sub-pulses rose from 0.41 to 3.05 mm³/(min·W), with MHz bursts (40 MHz) by a factor of about 1.6. The price is roughness: at high sub-pulse numbers the process changes from a gentle to a coarse regime in which the surface breaks out rather than being ablated. Two sub-pulses kept the roughness at the non-burst level for MHz bursts at high fluences.\n- **Wavelength** (Yang et al. 2024): in the UV the efficiency stayed stable with increasing fluence, in the infrared it fell at high fluences. The surface was smoother in the UV ($Ra$ down to 0.45 µm compared with 0.56 µm in the infrared).",
         "Information from the abstracts; the exact conditions are given in the full texts."
       ]
     },
     "k23.l03.b04": {
-      "inhalt": "Always report **efficiency and roughness together**. Almost every lever that makes ablation of fused silica faster (longer pulses, more sub-pulses) makes the surface rougher. Your experiment B should therefore deliver depth **and** $R_a$ for every field."
+      "inhalt": "Always report **efficiency and roughness together**. Almost every lever that makes ablation of fused silica faster (longer pulses, more sub-pulses) makes the surface rougher. Your experiment B should therefore deliver depth **and** $Ra$ for every field."
     },
     "k23.q15": {
       "frage": "Schwarz et al. (2021) report 3.05 mm³/(min·W) with ten sub-pulses in the GHz burst compared with 0.41 mm³/(min·W) without burst. By what factor did the efficiency rise?",
-      "erklaerung": "$3.05/0.41\\approx7.4$. At the same time the threshold per sub-pulse fell from 0.64 to 0.15 J/cm², and the surface became rougher."
+      "erklaerung": "$3.05/0.41\\approx7.4$. At the same time the threshold per sub-pulse fell from 0.64 to 0.15 J/cm² (check in the full text which fluence is meant), and the surface became rougher."
     },
     "k23.q16": {
       "frage": "Match each lever with the finding of the AG alp on fused silica.",
@@ -279,7 +279,8 @@
     "k23.l04.b03": {
       "titel": "What the paper found",
       "inhalt": [
-        "- **Cooling time counts:** with fast jumps between the lines (1000 mm/s) the surface fused over large areas. With unidirectional scanning and slow jumps (100 mm/s) enough time remained for cooling. In the literature, low repetition rates are therefore often used for polymers.\n- **Infrared (1030 nm):** ablation from 1.3 J/cm², largest depth per layer 50.7 µm at 22.4 J/cm², efficiency 1.5 to 2 mm³/(min·W), more and larger debris.\n- **UV (343 nm):** efficiency rises with fluence up to 3.2 mm³/(min·W), up to about 70 µm per layer, roughness $R_a$ from about 0.6 µm (infrared: 0.8 µm). With a defocused beam (30 µm) ablation already set in at 0.3 J/cm².\n- **Upper limit:** at high fluence burrs form at the edges and troughs at the foot of the flanks, which are attributed to multiple reflections at the flanks; the roughness rises abruptly because of melt.",
+        "All fluences in this section are **mean fluences**.",
+        "- **Cooling time counts:** with fast jumps between the lines (1000 mm/s) the surface fused over large areas. With unidirectional scanning and slow jumps (100 mm/s) enough time remained for cooling. In the literature, low repetition rates are therefore often used for polymers.\n- **Infrared (1030 nm):** ablation from 1.3 J/cm², largest depth per layer 50.7 µm at 22.4 J/cm², efficiency 1.5 to 2 mm³/(min·W), more and larger debris.\n- **UV (343 nm):** efficiency rises with fluence up to 3.2 mm³/(min·W), up to about 70 µm per layer, roughness $Ra$ from about 0.6 µm (infrared: 0.8 µm). With a defocused beam (30 µm) ablation already set in at 0.3 J/cm².\n- **Upper limit:** at high fluence burrs form at the edges and troughs at the foot of the flanks, which are attributed to multiple reflections at the flanks; the roughness rises abruptly because of melt.",
         "As a demonstrator a Tesla mixer for microfluidics was made: 200 µm deep, 15 layers at 4.6 J/cm², without refocusing."
       ]
     },
@@ -388,7 +389,7 @@
     "k23.l05.b03": {
       "titel": "Critical power for self-focusing",
       "sammlung": "Experiments",
-      "erklaerung": "Critical power for a Gaussian beam (attributed in the literature to Marburger 1975; check the prefactor against the full text). It depends only on wavelength and material, not on the focusing. Insert $n_2$ in $\\mathrm{m^2/W}$: $1\\,\\mathrm{cm^2/W}=10^{-4}\\,\\mathrm{m^2/W}$."
+      "erklaerung": "Critical power for a Gaussian beam; the number 3.77 goes back to Marburger (1975). It depends only on wavelength and material, not on the focusing. Insert $n_2$ in $\\mathrm{m^2/W}$: $1\\,\\mathrm{cm^2/W}=10^{-4}\\,\\mathrm{m^2/W}$."
     },
     "k23.q23": {
       "frage": "Calculate $P_\\mathrm{cr}$ for fused silica at $\\lambda=1030\\,\\mathrm{nm}$ with $n_0\\approx1.45$ and $n_2=2.74\\cdot10^{-20}\\,\\mathrm{m^2/W}$. Answer in MW.",
@@ -434,7 +435,7 @@
     "k23.l05.b05": {
       "titel": "Measuring transparent samples",
       "inhalt": [
-        "- **Cleaning:** put the sample into the ultrasonic bath before measuring (about ten minutes in the COC paper), otherwise you measure loose particles as well.\n- **Laser scanning microscope:** average the depth over an area, determine the roughness on a smaller area on the floor. For very deep pockets the microscope no longer reaches the floor; in the COC paper the samples were ground down for this after the depth measurement.\n- **Scanning electron microscope:** glass and COC are insulators and are sputter coated with a conductive layer beforehand.\n- **Photoelasticity:** glass samples between crossed polarisers show residual stress as brightening. A quick test before cracks become visible.\n- **Both sides:** with glass the rear side is always part of the measurement programme."
+        "- **Cleaning:** put the sample into the ultrasonic bath before measuring (about ten minutes in the COC paper), otherwise you measure loose particles as well.\n- **Laser scanning microscope:** average the depth over an area, determine the roughness on a smaller area on the floor. For very deep pockets the microscope no longer reaches the floor; in the COC paper the samples were ground down for this after the depth measurement.\n- **Scanning electron microscope:** glass and COC are insulators and are sputter coated with a conductive layer beforehand.\n- **Photoelasticity:** glass samples between crossed polarizers show residual stress as brightening. A quick test before cracks become visible.\n- **Both sides:** with glass the rear side is always part of the measurement programme."
       ]
     },
     "k23.c09": {
@@ -443,7 +444,7 @@
     },
     "k23.c10": {
       "vorne": "When do you have to reckon with self-focusing?",
-      "hinten": "When the pulse travels through the glass and its peak power exceeds $P_\\mathrm{cr}=3.77\\lambda^2/(8\\pi n_0n_2)$. For fused silica at 1030 nm about 4 MW by calculation, so at 250 fs already from about 1 µJ."
+      "hinten": "When the pulse travels through the glass and its peak power exceeds $P_\\mathrm{cr}=3.77\\lambda^2/(8\\pi n_0n_2)$. For fused silica at 1030 nm this is about 3 to 4 MW depending on $n_2$, so at 250 fs already from about 1 µJ."
     },
     "k23.l06.b01": {
       "titel": "Questions for every new machine",
@@ -485,7 +486,7 @@
     "k23.l06.b03": {
       "titel": "Reading list in a sensible order",
       "inhalt": [
-        "1. Schwarz et al. 2018: pulse duration and layer-wise ablation of fused silica. Short, explains the basic recipe.\n2. Schwarz et al. 2021: GHz bursts in fused silica. Four pages, clear message.\n3. Yang et al. 2023 and 2024: MHz bursts and UV versus infrared in fused silica.\n4. Bischoff et al. 2022: COC with UV femtosecond pulses. Open access, detailed methods section.\n5. Franz et al. 2025: TGVs in Borofloat 33. The bridge to packaging.\n6. On the method: Ben-Yakar and Byer 2004 (thresholds from diameter and depth) and Ashkenasi et al. 1999 (incubation in dielectrics).",
+        "1. Schwarz et al. 2018: pulse duration and layer-wise ablation of fused silica. Short, explains the basic recipe.\n2. Schwarz et al. 2021: GHz bursts in fused silica. Four pages, clear message.\n3. Yang et al. 2023 and 2024: MHz bursts and UV versus infrared in fused silica.\n4. Bischoff et al. 2022: COC with UV femtosecond pulses. Open access, detailed methods section.\n5. Franz et al. 2025: TGVs in Borofloat 33. The bridge to packaging.\n6. Mücke et al. 2026: deep ablation of fused silica with refocusing. Open access, shows the way from the process window to the part.\n7. On the method: Ben-Yakar and Byer 2004 (thresholds from diameter and depth) and Ashkenasi et al. 1999 (incubation in dielectrics).",
         "Enter each paper in your literature matrix (K21): material, wavelength, pulse duration, repetition rate, focus, strategy, target quantity, result, open points. The bibliographic details are listed under “Further reading”."
       ]
     },
@@ -536,6 +537,96 @@
     "k23.c12": {
       "vorne": "Three starter experiments on fused silica and COC?",
       "hinten": "**A:** threshold and incubation on fused silica. **B:** area ablation in fused silica with depth, efficiency and roughness. **C:** COC with variation of fluence and cooling time. Before that: calibration on the Si wafer."
+    },
+    "k23.l01.fig1": {
+      "unterschrift": "Same laser, opposite damage: on the left the glass breaks, on the right the plastic melts."
+    },
+    "k23.l03.fig1": {
+      "schritte": [
+        "**Roughening:** a first pass roughens the polished surface. After that it behaves the same in every pass and has a lower threshold.",
+        "**Layer by layer:** choose equal pulse spacing and hatch and rotate the line direction after every layer. That way no direction is imprinted.",
+        "**Following with the focus:** the floor moves down. The z-axis follows, otherwise the fluence drops."
+      ]
+    },
+    "k23.l05.fig1": {
+      "unterschrift": "Six pictures you should recognize under the microscope.",
+      "teile": [
+        {
+          "id": "ausbruch",
+          "titel": "Break-out",
+          "text": "Pieces break out of the edge. In glass mainly with longer pulses or many sub-pulses in a burst."
+        },
+        {
+          "id": "riss",
+          "titel": "Cracks",
+          "text": "Run from the rim into the glass. Also look at the back side."
+        },
+        {
+          "id": "schmelze",
+          "titel": "Melt rim",
+          "text": "A rounded bead, typical of COC at high fluence."
+        },
+        {
+          "id": "riffel",
+          "titel": "LIPSS",
+          "text": "Fine parallel ripples on the floor. They show you the direction of the polarization and that you are working close to the threshold."
+        },
+        {
+          "id": "debris",
+          "titel": "Debris",
+          "text": "Deposited particles. Clean before measuring, otherwise you measure them as well."
+        },
+        {
+          "id": "farbe",
+          "titel": "Discolouration",
+          "text": "On fine structures in COC. The plastic is altered at the edge."
+        }
+      ]
+    },
+    "k23.l05.fig2": {
+      "unterschrift": "Most of the light passes through the glass. At the back side and in the support it can do just as much damage as at the front."
+    },
+    "k23.l06.fig1": {
+      "unterschrift": "The phases overlap: while you measure, you already evaluate the previous measurement."
+    },
+    "k23.l04.fig1": {
+      "unterschrift": "Schematic: temperature at one spot while the laser writes line by line. The two cases differ only in the pause between the lines."
+    },
+    "k23.l03.b05": {
+      "titel": "Deep ablation: let the focus follow",
+      "inhalt": [
+        "How much refocusing helps is shown by a paper from the AG alp (Mücke et al. 2026): fused silica, 1030 nm, 191 fs, 1 MHz, focal diameter $d=30\\,\\mu\\mathrm{m}$ ($1/e^2$). With about 1 µm per layer they ablated down to **1900 µm** and hit the target depth to within about 0.5 %.",
+        "- **Refocus every 100 µm**, starting 50 µm below the surface. This way the floor is never more than 50 µm away from the focus.\n- **Without refocusing** the fluence fell below the ablation threshold from a distance of about 600 µm. For comparison: the Rayleigh length was about 680 µm.\n- **Removal rate** 4.2 mm³/min at 1.48 J/cm² per pulse; $Sa$ stayed at 0.3 to 0.4 µm down to a depth of 1 mm.",
+        "Be careful with the 1.48 J/cm²: the paper does not state explicitly whether mean or peak fluence is meant. In its formula the value is the maximum of the Gaussian profile, which would suggest the peak fluence. Ask in the group before you use it."
+      ]
+    },
+    "k23.q32": {
+      "frage": "The floor of a pocket lies $z=600\\,\\mu\\mathrm{m}$ below the focus, the Rayleigh length is $z_\\mathrm{R}=680\\,\\mu\\mathrm{m}$. To what percentage of its value in the focus does the fluence drop?",
+      "tipp": "The fluence drops with the area: $F(z)/F(0)=1/\\big(1+(z/z_\\mathrm{R})^2\\big)$.",
+      "erklaerung": "$(600/680)^2=0.78$, so $1/1.78=0.56$. The beam radius is only one third larger there, but the area is 78 % larger."
+    },
+    "k23.q33": {
+      "frage": "Check the removal rate from the paper: scan speed $8775\\,\\mathrm{mm/s}$, line spacing $8\\,\\mu\\mathrm{m}$, $1\\,\\mu\\mathrm{m}$ depth per layer. Answer in mm³/min.",
+      "tipp": "Every second a strip of length $v$, width $h$ and the depth of one layer is removed.",
+      "erklaerung": "$8775\\cdot0.008\\cdot0.001=0.0702\\,\\mathrm{mm^3/s}$, times 60 gives $4.2\\,\\mathrm{mm^3/min}$, exactly as in the paper. Such a check is worthwhile for every number you want to use."
+    },
+    "k23.l03.fig2": {
+      "schritte": [
+        "100 µm deep: there is hardly any difference yet.",
+        "350 µm deep: on the left the beam gets wider at the floor, the fluence drops by a fifth. On the right the focus moves along every 100 µm (green marks).",
+        "600 µm deep: on the left only a little more than half arrives, and the ablation will soon stop. On the right everything is as at the beginning."
+      ]
+    },
+    "k23.c13": {
+      "vorne": "You want to ablate a 1 mm deep pocket in fused silica. What do you have to watch with the focus?",
+      "hinten": "With depth the floor moves out of the focus, and the fluence drops as $1/(1+(z/z_\\mathrm{R})^2)$. So refocus in steps that are small compared with the Rayleigh length. Mücke et al. (2026): every 100 µm at $z_\\mathrm{R}\\approx680\\,\\mu\\mathrm{m}$, starting 50 µm below the surface."
+    },
+    "k23.l02.fig1": {
+      "schritte": [
+        "**Ablation:** material is missing only where the local fluence lies above the ablation threshold. This is the inner edge.",
+        "**Modification:** even at a lower fluence the glass is permanently modified. This edge lies further out.",
+        "**Measuring:** the light microscope often shows the outer edge, the height profile the inner one. With the outer diameter you determine the lower of the two thresholds."
+      ]
     }
   }
 }

@@ -120,7 +120,7 @@
     {
       "id": "k04.l02",
       "titel": "Modenkopplung",
-      "minuten": 9,
+      "minuten": 11,
       "blocks": [
         {
           "id": "k04.l02.b01",
@@ -144,13 +144,18 @@
           "quelle": "diels"
         },
         {
+          "id": "k04.l02.b05",
+          "typ": "sim",
+          "modell": "moden"
+        },
+        {
           "id": "k04.l02.b03",
           "typ": "text",
           "inhalt": [
-            "Je mehr Moden gekoppelt sind (also je größer die Bandbreite), desto kürzer wird der Puls, das ist wieder das Zeit-Bandbreite-Produkt. Als Koppelmechanismen werden verbreitet **Kerr-Linsen-Modenkopplung** (z. B. in Titan-Saphir-Oszillatoren) und sättigbare Halbleiter-Absorberspiegel (**SESAM**) eingesetzt."
+            "Je mehr Moden gekoppelt sind (also je größer die Bandbreite), desto kürzer wird der Puls, das ist wieder das Zeit-Bandbreite-Produkt. Als Koppelmechanismen werden verbreitet **Kerr-Linsen-Modenkopplung** (z. B. in Titan-Saphir-Oszillatoren, Spence et al. 1991) und sättigbare Halbleiter-Absorberspiegel (**SESAM**) eingesetzt."
           ],
-          "verifiziert": false,
-          "quelle": "spence1991"
+          "verifiziert": true,
+          "quelle": "keller1996"
         },
         {
           "id": "k04.l02.b04",
@@ -258,6 +263,12 @@
           "quelle": "diels"
         },
         {
+          "id": "k04.l03.fig1",
+          "typ": "bild",
+          "figur": "chirp",
+          "unterschrift": "Glas bremst blaues Licht stärker als rotes. Der Puls kommt länger heraus: rot voraus, blau hinterher. Die Energie bleibt gleich, die Spitze wird niedriger."
+        },
+        {
           "id": "k04.l03.b05",
           "typ": "merke",
           "inhalt": "Ein Puls kann nur so kurz bleiben, wie die Dispersion auf dem Weg zum Werkstück kompensiert ist. Jede Linse, jedes Fenster und jede Luftstrecke fügt GDD hinzu, und das ist bei sehr kurzen Pulsen kritisch.",
@@ -308,19 +319,22 @@
           "typ": "text",
           "inhalt": [
             "Ein Oszillator liefert Pulse im Nanojoule-Bereich. Zum Abtragen braucht man Mikro- bis Millijoule. Direktes Verstärken eines Femtosekundenpulses würde das Verstärkermedium wegen der hohen Spitzenleistung und Nichtlinearitäten (Selbstfokussierung) zerstören.",
-            "Die Lösung heißt **Chirped Pulse Amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobelpreis 2018). Drei Schritte: Der Puls wird zeitlich **gestreckt** (Faktor $10^3$ bis $10^5$), im Verstärker bei niedriger Spitzenleistung **verstärkt** und danach wieder **komprimiert**."
+            "Die Lösung heißt **Chirped Pulse Amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobelpreis 2018). Drei Schritte: Der Puls wird zeitlich **gestreckt** (bis etwa auf das Zehntausendfache), im Verstärker bei niedriger Spitzenleistung **verstärkt** und danach wieder **komprimiert**."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "strickland1985"
         },
         {
           "id": "k04.l04.fig1",
           "typ": "bild",
-          "src": "assets/figures/cpa-schema.svg",
-          "src_en": "assets/figures/cpa-schema.en.svg",
-          "alt": "CPA-Kette: Oszillator, Strecker, Verstärker, Kompressor, darunter jeweils die Pulsform: kurz und schwach, lang und schwach, lang und energiereich, kurz mit sehr hoher Spitze",
-          "unterschrift": "CPA in vier Stationen. Entscheidend ist der dritte Schritt: Der Puls wird verstärkt, während er gestreckt ist und seine Spitzenleistung niedrig bleibt.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "cpa-schema",
+          "unterschrift": "Unter jeder Station siehst du den Puls, wie er sie verlässt (schematisch).",
+          "schritte": [
+            "**Oszillator:** Er liefert sehr kurze, aber schwache Pulse. Direkt verstärkt würden sie die Schadensgrenze überschreiten.",
+            "**Strecker:** Er zieht den Puls zeitlich auseinander, bis etwa auf das Zehntausendfache. Die Spitze sinkt.",
+            "**Verstärker:** Der lange Puls bekommt viel Energie. Seine Spitzenleistung bleibt trotzdem unter der Schadensgrenze.",
+            "**Kompressor:** Er schiebt den Puls wieder zusammen. Jetzt ist er kurz **und** energiereich. Die hohe Spitze entsteht erst hinter dem Verstärker."
+          ]
         },
         {
           "id": "k04.l04.b02",
@@ -341,7 +355,7 @@
             "**Verstärkerarchitekturen** (Überblick): regenerative Verstärker (der Puls läuft viele Male durch das Medium), Multipass-Verstärker, Faserverstärker (hohe Verstärkung, kompakt) und Scheibenlaser (Thin Disk, hohe mittlere Leistung). Welche Architektur gewählt wird, hängt von gewünschter Pulsenergie, Repetitionsrate und mittlerer Leistung ab."
           ],
           "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
         {
           "id": "k04.q09",
@@ -386,7 +400,7 @@
           "typ": "karte",
           "vorne": "Was bedeutet CPA?",
           "hinten": "Chirped Pulse Amplification: Puls strecken, verstärken, komprimieren.",
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "strickland1985"
         }
       ]

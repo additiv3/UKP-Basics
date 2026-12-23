@@ -18,7 +18,7 @@
   "blocks": {
     "k00.l01.b01": {
       "inhalt": [
-        "In ultrashort-pulse physics you work with numbers that span roughly thirty orders of magnitude: pulse durations of $10^{-15}$ s, intensities of $10^{13}$ W/cm², electron densities of $10^{21}$ cm⁻³. Without a secure handle on **powers of ten** and **prefixes** you keep making mistakes.",
+        "In ultrashort-pulse physics you work with numbers that span more than thirty orders of magnitude: pulse durations of $10^{-15}$ s, intensities of $10^{13}$ W/cm², electron densities of $10^{21}$ cm⁻³. Without a secure handle on **powers of ten** and **prefixes** you keep making mistakes.",
         "The prefixes you need all the time (a factor of $10^3$ between steps):",
         "- f (femto) $=10^{-15}$, p (pico) $=10^{-12}$, n (nano) $=10^{-9}$, µ (micro) $=10^{-6}$, m (milli) $=10^{-3}$\n- k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
       ]
@@ -90,7 +90,7 @@
       "inhalt": "**Convert areas quadratically:** from $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$ it follows that $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$. This square of the linear factor is the most common source of error for fluence."
     },
     "k00.l02.b03": {
-      "aufgabe": "A fluence of $2\\,\\mathrm{J/cm^2}$ and an intensity of $4\\cdot10^{12}\\,\\mathrm{W/cm^2}$ are to be expressed in SI units.",
+      "aufgabe": "A mean fluence of $2\\,\\mathrm{J/cm^2}$ and an intensity of $4\\cdot10^{12}\\,\\mathrm{W/cm^2}$ are to be expressed in SI units.",
       "schritte": [
         "$2\\,\\mathrm{J/cm^2}=2\\cdot10^{4}\\,\\mathrm{J/m^2}$",
         "$4\\cdot10^{12}\\,\\mathrm{W/cm^2}=4\\cdot10^{16}\\,\\mathrm{W/m^2}$"
@@ -182,14 +182,14 @@
       ]
     },
     "k00.q18": {
-      "frage": "You calculate the peak fluence for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=15\\,\\mu\\mathrm{m}$. Which order of magnitude is plausible?",
+      "frage": "You calculate the mean fluence for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=15\\,\\mu\\mathrm{m}$. Which order of magnitude is plausible?",
       "optionen": [
-        "0.028 J/cm²",
-        "2.8 J/cm²",
-        "280 J/cm²",
-        "28,000 J/cm²"
+        "0.014 J/cm²",
+        "1.4 J/cm²",
+        "140 J/cm²",
+        "14,000 J/cm²"
       ],
-      "erklaerung": "Estimate: $2\\cdot10^{-5}\\,\\mathrm{J}/(3\\cdot(1.5\\cdot10^{-3}\\,\\mathrm{cm})^2)\\approx2\\cdot10^{-5}/7\\cdot10^{-6}\\approx3$ J/cm²."
+      "erklaerung": "Estimate with $F=E_\\mathrm{p}/(\\pi w_0^2)$: $10^{-5}\\,\\mathrm{J}/(3\\cdot(1.5\\cdot10^{-3}\\,\\mathrm{cm})^2)\\approx10^{-5}/(7\\cdot10^{-6})\\approx1.4$ J/cm²."
     },
     "k00.q19": {
       "frage": "How many significant digits does $0.0450$ have?",
@@ -199,7 +199,7 @@
       "frage": "For a peak power ($E_\\mathrm{p}=5\\,\\mu\\mathrm{J}$, $\\tau=500\\,\\mathrm{fs}$) the calculator shows $10^{-2}$ W. What probably happened?",
       "optionen": [
         "The value is correct",
-        "The EE exponent for the time was forgotten or the sign was mixed up",
+        "The power-of-ten exponent (EE) of the time was forgotten or the sign was mixed up",
         "The pulse energy is too small",
         "The calculator is broken"
       ],
@@ -217,7 +217,7 @@
           "≈ 10 µm"
         ],
         [
-          "Pulse energy in the UKP amplifier",
+          "Pulse energy in the USP amplifier",
           "µJ to mJ"
         ],
         [
@@ -238,9 +238,9 @@
       ]
     },
     "k00.q22": {
-      "frage": "Peak fluence with a complete expression: $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$ for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=20\\,\\mu\\mathrm{m}$ (i.e. $2\\cdot10^{-3}$ cm). Answer in J/cm².",
-      "erklaerung": "$2\\cdot10^{-5}/(\\pi\\cdot4\\cdot10^{-6})=1.59\\,\\mathrm{J/cm^2}$. Entry: 2 × 10 EE − 6 ÷ ( π × ( 2 EE − 3 ) x² ).",
-      "tipp": "Put the denominator in brackets: $2\\cdot10^{-5}\\,/\\,(\\pi\\cdot(2\\cdot10^{-3})^2)$."
+      "frage": "Mean fluence with a complete expression: $F=E_\\mathrm{p}/(\\pi w_0^2)$ for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=20\\,\\mu\\mathrm{m}$ (i.e. $2\\cdot10^{-3}$ cm). Answer in J/cm².",
+      "erklaerung": "$10^{-5}/(\\pi\\cdot4\\cdot10^{-6})=0.796\\,\\mathrm{J/cm^2}$. Entry: 10 EE − 6 ÷ ( π × ( 2 EE − 3 ) x² ).",
+      "tipp": "Put the denominator in brackets: $10^{-5}\\,/\\,(\\pi\\cdot(2\\cdot10^{-3})^2)$."
     },
     "k00.q23": {
       "frage": "Photon energy with the constant keys: $E=\\dfrac{hc}{\\lambda\\,e_0}$ in eV for $\\lambda=343\\,\\mathrm{nm}$. Use **h**, **c** and **e₀** from “Constants and prefixes”.",
@@ -263,6 +263,18 @@
     "k00.c05": {
       "vorne": "How do you enter $3\\cdot10^{-13}$ on the pocket calculator?",
       "hinten": "3 EE − 13 (EE = ×10^). Negative exponents with the minus key right after EE."
+    },
+    "k00.l01.fig1": {
+      "unterschrift": "Each step is a factor of 1000. The examples on the right show where you meet the prefix in the lab."
+    },
+    "k00.l02.fig1": {
+      "unterschrift": "100 boxes of 1 mm² each. An area counts in two directions, so the conversion factor is squared as well."
+    },
+    "k00.l03.fig1": {
+      "unterschrift": "At the bottom, the distance from 1 to 10 is as long as from 100 to 1000. That is how many powers of ten fit on one axis."
+    },
+    "k00.l04.fig1": {
+      "unterschrift": "A wrong prefix shifts the result by a factor of 1000. With the estimate in mind you notice at once."
     }
   }
 }

@@ -10,7 +10,7 @@
     "Den Taschenrechner der App für typische Ausdrücke nutzen"
   ],
   "weiterlesen": [
-    "codata2018"
+    "codata2022"
   ],
   "lektionen": [
     {
@@ -22,12 +22,18 @@
           "id": "k00.l01.b01",
           "typ": "text",
           "inhalt": [
-            "In der UKP-Physik rechnest du mit Zahlen, die über rund dreißig Größenordnungen reichen: Pulsdauern von $10^{-15}$ s, Intensitäten von $10^{13}$ W/cm², Elektronendichten von $10^{21}$ cm⁻³. Ohne sicheren Umgang mit **Zehnerpotenzen** und **Vorsätzen** (Prefixes) verrechnest du dich dauernd.",
+            "In der UKP-Physik rechnest du mit Zahlen, die über mehr als dreißig Größenordnungen reichen: Pulsdauern von $10^{-15}$ s, Intensitäten von $10^{13}$ W/cm², Elektronendichten von $10^{21}$ cm⁻³. Ohne sicheren Umgang mit **Zehnerpotenzen** und **Vorsätzen** (Prefixes) verrechnest du dich dauernd.",
             "Die Vorsätze, die du ständig brauchst (Faktor $10^3$ zwischen den Stufen):",
             "- f (femto) $=10^{-15}$, p (pico) $=10^{-12}$, n (nano) $=10^{-9}$, µ (micro) $=10^{-6}$, m (milli) $=10^{-3}$\n- k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
           ],
           "verifiziert": true,
           "quelle": "Herleitung"
+        },
+        {
+          "id": "k00.l01.fig1",
+          "typ": "bild",
+          "figur": "praefixe",
+          "unterschrift": "Jede Stufe ist ein Faktor 1000. Die Beispiele rechts zeigen, wo dir der Vorsatz im Labor begegnet."
         },
         {
           "id": "k00.l01.b02",
@@ -123,7 +129,7 @@
         {
           "id": "k00.c01",
           "typ": "karte",
-          "vorne": "Welche Zehnerpotenz hat ein Femtosekunde?",
+          "vorne": "Welche Zehnerpotenz hat eine Femtosekunde?",
           "hinten": "1 fs $=10^{-15}$ s; 1 ps $=10^{-12}$ s; 1 ns $=10^{-9}$ s.",
           "verifiziert": true,
           "quelle": "Herleitung"
@@ -144,7 +150,8 @@
             "- 1 µm $=10^{-6}$ m $=10^{-4}$ cm, 1 nm $=10^{-7}$ cm\n- 1 cm² $=10^{-4}$ m², 1 µm² $=10^{-8}$ cm²\n- 1 J/cm² $=10^{4}$ J/m², 1 W/cm² $=10^{4}$ W/m²\n- 1 eV $=1{,}602\\cdot10^{-19}$ J"
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "keine"
         },
         {
           "id": "k00.l02.b02",
@@ -154,9 +161,15 @@
           "quelle": "Herleitung"
         },
         {
+          "id": "k00.l02.fig1",
+          "typ": "bild",
+          "figur": "einheiten-flaeche",
+          "unterschrift": "100 Kästchen mit je 1 mm². Eine Fläche zählt in zwei Richtungen, deshalb quadriert sich auch der Umrechnungsfaktor."
+        },
+        {
           "id": "k00.l02.b03",
           "typ": "beispiel",
-          "aufgabe": "Eine Fluenz von $2\\,\\mathrm{J/cm^2}$ und eine Intensität von $4\\cdot10^{12}\\,\\mathrm{W/cm^2}$ sollen in SI-Einheiten stehen.",
+          "aufgabe": "Eine Mittelfluenz von $2\\,\\mathrm{J/cm^2}$ und eine Intensität von $4\\cdot10^{12}\\,\\mathrm{W/cm^2}$ sollen in SI-Einheiten stehen.",
           "schritte": [
             "$2\\,\\mathrm{J/cm^2}=2\\cdot10^{4}\\,\\mathrm{J/m^2}$",
             "$4\\cdot10^{12}\\,\\mathrm{W/cm^2}=4\\cdot10^{16}\\,\\mathrm{W/m^2}$"
@@ -174,7 +187,8 @@
           "antwort": 30,
           "einheit": "kJ/m²",
           "toleranz": 0.05,
-          "erklaerung": "$3\\,\\mathrm{J/cm^2}=3\\cdot10^{4}\\,\\mathrm{J/m^2}=30\\,\\mathrm{kJ/m^2}$."
+          "erklaerung": "$3\\,\\mathrm{J/cm^2}=3\\cdot10^{4}\\,\\mathrm{J/m^2}=30\\,\\mathrm{kJ/m^2}$.",
+          "fluenz": "keine"
         },
         {
           "id": "k00.q07",
@@ -235,7 +249,8 @@
           ],
           "richtig": 1,
           "erklaerung": "$E_\\mathrm{p}/A$ ist J/cm² (Fluenz), geteilt durch $\\tau$ ergibt W/cm² (Intensität). $E_\\mathrm{p}f$ ist W; $\\tau f$ ist einheitenlos.",
-          "fest": true
+          "fest": true,
+          "fluenz": "keine"
         },
         {
           "id": "k00.c02",
@@ -260,12 +275,19 @@
             "Wichtige Regeln: $\\ln(ab)=\\ln a+\\ln b$, $\\ln(a/b)=\\ln a-\\ln b$, $\\ln(a^n)=n\\ln a$. Der Zehnerlogarithmus $\\log$ ist $\\log x=\\ln x/\\ln10$."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
+        },
+        {
+          "id": "k00.l03.fig1",
+          "typ": "bild",
+          "figur": "log-skala",
+          "unterschrift": "Unten ist die Strecke von 1 bis 10 genauso lang wie die von 100 bis 1000. So passen viele Zehnerpotenzen auf eine Achse."
         },
         {
           "id": "k00.l03.b02",
           "typ": "formel",
-          "latex": "\\ln(ab)=\\ln a+\\ln b,\\qquad \\ln(a^n)=n\\ln a,\\qquad \\log x=\\frac{\\ln x}{\\ln 10}",
+          "latex": "\\begin{gathered}\\ln(ab)=\\ln a+\\ln b,\\qquad \\ln(a^n)=n\\ln a,\\\\ \\log x=\\frac{\\ln x}{\\ln 10}\\end{gathered}",
           "erklaerung": "Logarithmengesetze.",
           "titel": "Logarithmengesetze",
           "sammlung": "Mathe-Werkzeug",
@@ -380,18 +402,24 @@
           "quelle": "Herleitung"
         },
         {
+          "id": "k00.l04.fig1",
+          "typ": "bild",
+          "figur": "schaetzen",
+          "unterschrift": "Ein falscher Vorsatz verschiebt das Ergebnis um den Faktor 1000. Mit der Schätzung im Kopf fällt das sofort auf."
+        },
+        {
           "id": "k00.q18",
           "typ": "quiz",
           "art": "multiple-choice",
-          "frage": "Du rechnest die Spitzenfluenz für $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $w_0=15\\,\\mu\\mathrm{m}$. Welche Größenordnung ist plausibel?",
+          "frage": "Du rechnest die Mittelfluenz für $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $w_0=15\\,\\mu\\mathrm{m}$. Welche Größenordnung ist plausibel?",
           "optionen": [
-            "0,028 J/cm²",
-            "2,8 J/cm²",
-            "280 J/cm²",
-            "28 000 J/cm²"
+            "0,014 J/cm²",
+            "1,4 J/cm²",
+            "140 J/cm²",
+            "14 000 J/cm²"
           ],
           "richtig": 1,
-          "erklaerung": "Schätzung: $2\\cdot10^{-5}\\,\\mathrm{J}/(3\\cdot(1{,}5\\cdot10^{-3}\\,\\mathrm{cm})^2)\\approx2\\cdot10^{-5}/7\\cdot10^{-6}\\approx3$ J/cm².",
+          "erklaerung": "Schätzung mit $F=E_\\mathrm{p}/(\\pi w_0^2)$: $10^{-5}\\,\\mathrm{J}/(3\\cdot(1{,}5\\cdot10^{-3}\\,\\mathrm{cm})^2)\\approx10^{-5}/(7\\cdot10^{-6})\\approx1{,}4$ J/cm².",
           "fest": true
         },
         {
@@ -411,7 +439,7 @@
           "frage": "Der Taschenrechner zeigt für eine Spitzenleistung ($E_\\mathrm{p}=5\\,\\mu\\mathrm{J}$, $\\tau=500\\,\\mathrm{fs}$) den Wert $10^{-2}$ W. Was ist wahrscheinlich passiert?",
           "optionen": [
             "Der Wert ist richtig",
-            "Das Zeit-Exponent EE wurde vergessen oder mit Vorzeichen verwechselt",
+            "Der Zehnerexponent (EE) der Zeit wurde vergessen oder mit Vorzeichen verwechselt",
             "Die Pulsenergie ist zu klein",
             "Der Rechner ist defekt"
           ],
@@ -472,12 +500,12 @@
           "id": "k00.q22",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Spitzenfluenz mit vollständigem Ausdruck: $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$ für $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $w_0=20\\,\\mu\\mathrm{m}$ (also $2\\cdot10^{-3}$ cm). Antwort in J/cm².",
-          "antwort": 1.59,
+          "frage": "Mittelfluenz mit vollständigem Ausdruck: $F=E_\\mathrm{p}/(\\pi w_0^2)$ für $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ und $w_0=20\\,\\mu\\mathrm{m}$ (also $2\\cdot10^{-3}$ cm). Antwort in J/cm².",
+          "antwort": 0.796,
           "einheit": "J/cm²",
           "toleranz": 0.02,
-          "erklaerung": "$2\\cdot10^{-5}/(\\pi\\cdot4\\cdot10^{-6})=1{,}59\\,\\mathrm{J/cm^2}$. Eingabe: 2 × 10 EE − 6 ÷ ( π × ( 2 EE − 3 ) x² ).",
-          "tipp": "Setze den Nenner in Klammern: $2\\cdot10^{-5}\\,/\\,(\\pi\\cdot(2\\cdot10^{-3})^2)$."
+          "erklaerung": "$10^{-5}/(\\pi\\cdot4\\cdot10^{-6})=0{,}796\\,\\mathrm{J/cm^2}$. Eingabe: 10 EE − 6 ÷ ( π × ( 2 EE − 3 ) x² ).",
+          "tipp": "Setze den Nenner in Klammern: $10^{-5}\\,/\\,(\\pi\\cdot(2\\cdot10^{-3})^2)$."
         },
         {
           "id": "k00.q23",

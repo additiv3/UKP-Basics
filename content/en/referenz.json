@@ -28,12 +28,12 @@
     {
       "symbol": "\\varepsilon_0",
       "name": "Vacuum permittivity",
-      "wert": "8.854\\,187\\,81\\cdot10^{-12}\\ \\mathrm{F/m}"
+      "wert": "8.854\\,187\\,82\\cdot10^{-12}\\ \\mathrm{F/m}"
     },
     {
       "symbol": "m_\\mathrm{e}",
       "name": "Electron mass",
-      "wert": "9.109\\,383\\,70\\cdot10^{-31}\\ \\mathrm{kg}"
+      "wert": "9.109\\,383\\,71\\cdot10^{-31}\\ \\mathrm{kg}"
     },
     {
       "symbol": "1\\,\\mathrm{eV}",
@@ -63,9 +63,24 @@
       "hinweis": "10 µJ at 100 kHz is 1000 mW = 1 W."
     },
     {
-      "titel": "Fluence from pulse energy and beam radius",
-      "latex": "F_0\\,[\\mathrm{J/cm^2}]\\approx 63.7\\cdot\\frac{E_\\mathrm{p}\\,[\\mu\\mathrm{J}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}",
-      "hinweis": "In short: F₀ = 2E_p/(πw₀²); with E_p in µJ and w₀ in µm this gives F₀ ≈ 63.7 · E_p / w₀² in J/cm²."
+      "titel": "Mean fluence from pulse energy and beam radius",
+      "latex": "F\\,[\\mathrm{J/cm^2}]\\approx 31.8\\cdot\\frac{E_\\mathrm{p}\\,[\\mu\\mathrm{J}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}",
+      "hinweis": "In short: F = E_p/(πw₀²) with the 1/e² radius w₀. 10 µJ on 15 µm give 1.4 J/cm²."
+    },
+    {
+      "titel": "Converting a literature value",
+      "latex": "F=\\frac{F_0}{2}",
+      "hinweis": "If the paper says 2E_p/(πw₀²) or “peak fluence”, it is the peak fluence F₀. Halving gives the mean fluence F."
+    },
+    {
+      "titel": "Peak intensity from the mean fluence",
+      "latex": "I_0\\,[10^{13}\\,\\mathrm{W/cm^2}]\\approx\\frac{200\\cdot F\\,[\\mathrm{J/cm^2}]}{\\tau\\,[\\mathrm{fs}]}",
+      "hinweis": "From I₀ ≈ 2F/τ. 1.5 J/cm² at 250 fs give 1.2 · 10¹³ W/cm²."
+    },
+    {
+      "titel": "Limit for heat accumulation",
+      "latex": "f_\\mathrm{crit}\\,[\\mathrm{MHz}]\\approx\\frac{100\\cdot D\\,[\\mathrm{cm^2/s}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}",
+      "hinweis": "From f = D/w₀² with the thermal diffusivity D. Above it heat builds up between the pulses. 1 cm²/s and 10 µm give 1 MHz."
     },
     {
       "titel": "Frequency and wavelength",

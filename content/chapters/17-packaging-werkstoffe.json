@@ -1,7 +1,7 @@
 {
   "id": "k17",
   "titel": "Werkstoffe und Thermomechanik im Package",
-  "einleitung": "Hier triffst du auf vertrautes Gelände: Wärmeausdehnung, Spannungen, Ermüdung, Bruchmechanik und Weibull. Neu sind die Werkstoffe (gefüllte Polymere, Glas, Low-k) und die Frage, was passiert, wenn ein Laser einen Verbund aus Metall, Polymer und Glas trifft. Werkstoffkennwerte sind als ungeprüft markiert; gerechnet wird mit frei gewählten Zahlen.",
+  "einleitung": "Hier triffst du auf vertrautes Gelände: Wärmeausdehnung, Spannungen, Ermüdung, Bruchmechanik und Weibull. Neu sind die Werkstoffe (gefüllte Polymere, Glas, Low-k) und die Frage, was passiert, wenn ein Laser einen Verbund aus Metall, Polymer und Glas trifft. Gerechnet wird mit frei gewählten Zahlen.",
   "ziele": [
     "Die Werkstoffe eines Packages ihrer Funktion zuordnen",
     "CTE-Fehlanpassung, Spannung, Lötstellenscherung und Verzug abschätzen",
@@ -29,7 +29,45 @@
             "Warum so viel Füllstoff? Polymere dehnen sich bei Erwärmung stark aus und schrumpfen beim Aushärten. Harte, kaum dehnende Siliziumdioxid-Partikel senken die Wärmeausdehnung und den Schrumpf des Verbunds und bringen ihn näher an Silizium und Kupfer."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k17.l01.fig1",
+          "typ": "bild",
+          "figur": "package-querschnitt",
+          "unterschrift": "Dasselbe Package wie in K16, diesmal nach Werkstoffen.",
+          "teile": [
+            {
+              "id": "chip",
+              "titel": "Silizium",
+              "text": "Einkristallin und spröde. Dehnt sich beim Erwärmen kaum aus."
+            },
+            {
+              "id": "bumps",
+              "titel": "Lot und Underfill",
+              "text": "Zinnlegierung, umgeben von Epoxid mit Siliziumdioxid-Füllstoff."
+            },
+            {
+              "id": "aufbau",
+              "titel": "ABF und Kupfer",
+              "text": "Gefülltes Epoxidharz, durchzogen von Kupfer. Hier bohrst du Microvias."
+            },
+            {
+              "id": "kern",
+              "titel": "Glasfaser und Epoxid",
+              "text": "Aufgebaut wie FR-4. Harz und Fasern reagieren auf den Laser völlig verschieden."
+            },
+            {
+              "id": "kugeln",
+              "titel": "Zinn-Silber-Kupfer",
+              "text": "Das übliche bleifreie Lot."
+            },
+            {
+              "id": "board",
+              "titel": "FR-4 und Kupfer",
+              "text": "Wieder Glasfaser, Epoxid und Kupfer, nur gröber."
+            }
+          ]
         },
         {
           "id": "k17.l01.b02",
@@ -37,7 +75,7 @@
           "inhalt": [
             "Für den Laser heißt das: Du triffst fast nie einen reinen Werkstoff, sondern einen **Verbund**. Polymer-Matrix und Siliziumdioxid-Füllstoff oder Glasfaser verhalten sich völlig verschieden: Das Polymer zersetzt sich bei niedriger Fluenz, das Siliziumdioxid ist bei 1030 nm transparent und braucht viel mehr. Ergebnis können herausstehende Glasfasern, Füllstoffreste und raue Wände sein. Untersuchungen an FR-4 zeigten zum Beispiel, dass die Pulsdauer beeinflusst, wie weit Glasfasern in die Bohrung ragen."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "franz2022"
         },
         {
@@ -96,15 +134,15 @@
           "typ": "karte",
           "vorne": "Warum ist ABF für den Laser ein Verbund-Problem?",
           "hinten": "Epoxid-Matrix mit niedriger Schwelle plus transparenter Siliziumdioxid-Füllstoff mit hoher Schwelle: Füllstoffreste, raue Wände, Prozessfenster hängt von beiden ab.",
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "franz2023"
         }
       ]
     },
     {
       "id": "k17.l02",
       "titel": "Wärmeausdehnung, Spannung und Verzug",
-      "minuten": 14,
+      "minuten": 16,
       "blocks": [
         {
           "id": "k17.l02.b01",
@@ -112,10 +150,20 @@
           "inhalt": [
             "Jeder Werkstoff dehnt sich mit seinem [[cte|Wärmeausdehnungskoeffizienten]] $\\alpha$ (*coefficient of thermal expansion*, CTE) aus. Sind zwei Werkstoffe fest verbunden und erwärmen sich gemeinsam, entsteht eine Dehnungsdifferenz $\\Delta\\alpha\\,\\Delta T$. Sie wird zu Spannung (wenn der Verbund steif ist) oder zu **Biegung** wie beim Bimetall. Im Package heißt diese Biegung [[verzug|Verzug]] (*warpage*).",
             "Zwei Folgen kennst du aus der Betriebsfestigkeit: Bei jedem Ein- und Ausschalten und bei jedem Temperaturwechsel werden die Lötstellen geschert und **ermüden**. Und ein verzogenes Package lässt sich schlecht löten, weil nicht alle Kugeln gleichzeitig aufliegen.",
-            "Als grobe Orientierung (gängige Literaturwerte, ungeprüft): Silizium liegt bei wenigen ppm/K, Kupfer und organische Substrate deutlich über 10 ppm/K. Gläser lassen sich über die Zusammensetzung in einem Bereich einstellen, der Silizium nahekommt. Das ist ein Hauptargument für Glaskern-Substrate."
+            "Als grobe Orientierung: Silizium liegt bei wenigen ppm/K, Kupfer und organische Substrate deutlich über 10 ppm/K. Gläser lassen sich über die Zusammensetzung in einem Bereich einstellen, der Silizium nahekommt. Das ist ein Hauptargument für Glaskern-Substrate."
           ],
           "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+        },
+        {
+          "id": "k17.l02.fig1",
+          "typ": "bild",
+          "figur": "verzug",
+          "schritte": [
+            "**Löten:** Das Lot erstarrt bei hoher Temperatur. In diesem Moment passt alles zusammen, nichts ist verspannt.",
+            "**Abkühlen:** Das Substrat schrumpft stärker als der Chip. Weil beide fest verbunden sind, wölbt sich das Paket.",
+            "**Betrieb:** Jeder Temperaturwechsel schert die Lötstellen. Außen ist der Weg am größten, dort reißen sie zuerst."
+          ]
         },
         {
           "id": "k17.l02.b02",
@@ -126,6 +174,11 @@
           "sammlung": "Packaging",
           "verifiziert": true,
           "quelle": "Herleitung"
+        },
+        {
+          "id": "k17.l02.b04",
+          "typ": "sim",
+          "modell": "verzug"
         },
         {
           "id": "k17.l02.b03",
@@ -217,18 +270,24 @@
     {
       "id": "k17.l03",
       "titel": "Bruchfestigkeit von Chips und Glas",
-      "minuten": 15,
+      "minuten": 17,
       "blocks": [
         {
           "id": "k17.l03.b01",
           "typ": "text",
           "inhalt": [
             "Silizium und Glas sind **spröde**: Sie fließen nicht plastisch, sondern brechen, sobald an einem Fehler die kritische Spannungsintensität erreicht ist ([[bruchzaehigkeit]]). Ihre Festigkeit ist deshalb keine Werkstoffkonstante, sondern hängt vom **größten Fehler** ab, und der sitzt meist an der Kante.",
-            "Genau die Kante entsteht beim Vereinzeln. Ausbrüche ([[chipping]]), Mikrorisse und eine geschädigte Randzone senken die **[[die-festigkeit|Chipfestigkeit]]** (*die strength*). Studien an dünnem Silizium zeigen, dass das Trennverfahren die Festigkeit stark verändert: Gesägte Proben sind deutlich schwächer als Proben mit trocken geätzten Kanten.",
-            "Gemessen wird meist im **Dreipunkt-Biegeversuch** (genormt als SEMI G86) oder im Vierpunkt- bzw. Ring-auf-Ring-Versuch. Weil die Festigkeit spröder Körper streut, wertet man nach **[[weibull]]** aus: das Modell des schwächsten Glieds, das du aus der Werkstoffprüfung kennst."
+            "Genau diese Kante entsteht beim Vereinzeln. Ausbrüche ([[chipping]]), Mikrorisse und eine geschädigte Randzone senken die **[[die-festigkeit|Chipfestigkeit]]** (*die strength*). Das Trennverfahren macht viel aus: Marks et al. (2022) stellen für gesägte Chips je nach Studie 260 bis 1240 MPa zusammen, für Plasma-Dicing 1306 MPa und für Stealth Dicing bis 2170 MPa.",
+            "Gemessen wird meist im **Drei- oder Vierpunkt-Biegeversuch** (Dreipunkt: SEMI G86). Weil die Festigkeit spröder Körper streut, wertet man nach **[[weibull]]** aus, dem Modell des schwächsten Glieds, das du aus der Werkstoffprüfung kennst."
           ],
-          "verifiziert": false,
-          "quelle": "schoenfelder2007"
+          "verifiziert": true,
+          "quelle": "marks2022"
+        },
+        {
+          "id": "k17.l03.fig1",
+          "typ": "bild",
+          "figur": "biegeversuch",
+          "unterschrift": "Der Bruch startet am schwersten Fehler auf der Zugseite. Sauberere Kanten bedeuten deshalb festere Chips."
         },
         {
           "id": "k17.l03.b02",
@@ -239,7 +298,13 @@
           "sammlung": "Packaging",
           "einheit": "\\mathrm{Pa}",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "keine"
+        },
+        {
+          "id": "k17.l03.b04",
+          "typ": "sim",
+          "modell": "weibull"
         },
         {
           "id": "k17.l03.b03",
@@ -253,7 +318,8 @@
           "ergebnis": "240 MPa. Mit N und mm rechnet man direkt in MPa.",
           "titel": "Rechenbeispiel",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "keine"
         },
         {
           "id": "k17.q08",
@@ -263,7 +329,8 @@
           "antwort": 960,
           "einheit": "MPa",
           "toleranz": 0.02,
-          "erklaerung": "$\\sigma\\propto1/h^2$: halbe Dicke, vierfache Spannung, $4\\cdot240=960\\,\\mathrm{MPa}$."
+          "erklaerung": "$\\sigma\\propto1/h^2$: halbe Dicke, vierfache Spannung, $4\\cdot240=960\\,\\mathrm{MPa}$.",
+          "fluenz": "keine"
         },
         {
           "id": "k17.q09",
@@ -345,8 +412,8 @@
           "typ": "karte",
           "vorne": "Warum ist Chipfestigkeit ein Prozessmerkmal?",
           "hinten": "Spröde Werkstoffe brechen am größten Fehler, und die Kantenfehler (Chipping, Mikrorisse) entstehen beim Trennen. Messung: Dreipunkt-Biegung, Auswertung nach Weibull.",
-          "verifiziert": false,
-          "quelle": "schoenfelder2007"
+          "verifiziert": true,
+          "quelle": "marks2022"
         }
       ]
     },
@@ -363,36 +430,71 @@
             "1. **Schwellenkontrast nutzen:** Liegen die [[ablationsschwelle|Ablationsschwellen]] zweier Schichten weit auseinander, gibt es ein **Prozessfenster**: Fluenz über der Schwelle des Dielektrikums, aber unter der des Kupfers. Dann trägt der Laser das Polymer ab und stoppt am Kupfer. So entsteht ein sauberer Via-Boden.\n2. **Einschlüsse mit hoher Schwelle:** Fasern und Füllstoffe bleiben stehen oder werden herausgerissen.\n3. **Wärme im Polymer:** Polymere zersetzen sich thermisch. Sammelt sich Wärme an (hohe Repetitionsrate, Burst), entstehen Hohlräume, Verkohlung und Ablösungen.\n4. **Grenzflächen:** Unterschiedliche Ausdehnung und Haftung machen Grenzflächen zu Sollbruchstellen für Delamination.",
             "Mit UKP-Pulsen wird die Wärmeeinflusszone klein ([[haz]], K05), aber Inkubation und [[waermeakkumulation|Wärmeakkumulation]] (K07) verschieben die Schwellen im Prozess. Das Fenster ist also kein fester Wert, sondern hängt von Pulszahl, Repetitionsrate und Strahlprofil ab."
           ],
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "franz2023"
+        },
+        {
+          "id": "k17.l04.fig1",
+          "typ": "bild",
+          "figur": "schichtverbund",
+          "unterschrift": "Die vier Grundmuster im Schnitt: beige Polymer, orange Kupfer, blau Glas.",
+          "teile": [
+            {
+              "id": "stopp",
+              "titel": "Stopp am Kupfer",
+              "text": "Die Fluenz liegt über der Schwelle des Polymers, aber unter der des Kupfers. Der Abtrag hört von selbst auf."
+            },
+            {
+              "id": "fasern",
+              "titel": "Fasern",
+              "text": "Glasfasern und Füllstoff haben eine höhere Schwelle als das Harz. Sie bleiben stehen oder werden herausgerissen."
+            },
+            {
+              "id": "waerme",
+              "titel": "Wärme im Polymer",
+              "text": "Sammelt sich Wärme an, entstehen Hohlräume, Verkohlung und Ablösungen."
+            },
+            {
+              "id": "grenze",
+              "titel": "Grenzfläche",
+              "text": "Unterschiedliche Ausdehnung und schwache Haftung: Hier löst sich der Verbund zuerst."
+            }
+          ]
         },
         {
           "id": "k17.l04.b02",
           "typ": "merke",
           "inhalt": "Prozessfenster im Verbund: $F_\\mathrm{th,Dielektrikum}<F<F_\\mathrm{th,Cu}$. Inkubation, Wärmeakkumulation und Strahlprofil verschieben es.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
+        },
+        {
+          "id": "k17.l04.fig2",
+          "typ": "bild",
+          "figur": "prozessfenster",
+          "unterschrift": "Je weiter die beiden Schwellen auseinander liegen, desto robuster ist der Prozess."
         },
         {
           "id": "k17.q13",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Zahlenbeispiel: Dielektrikum $F_\\mathrm{th}=0{,}4\\,\\mathrm{J/cm^2}$, Kupfer $F_\\mathrm{th}=1{,}2\\,\\mathrm{J/cm^2}$ (frei gewählt). Gauß-Strahl mit $w_0=10\\,\\mu\\mathrm{m}$. Bis zu welcher Pulsenergie bleibt die Spitzenfluenz unter der Kupferschwelle? Antwort in µJ.",
-          "antwort": 1.885,
+          "frage": "Zahlenbeispiel: Dielektrikum $F_\\mathrm{th}=0{,}4\\,\\mathrm{J/cm^2}$, Kupfer $F_\\mathrm{th}=1{,}2\\,\\mathrm{J/cm^2}$ (frei gewählt, Mittelfluenz). Gauß-Strahl mit $w_0=10\\,\\mu\\mathrm{m}$. Bis zu welcher Pulsenergie bleibt die Fluenz unter der Kupferschwelle? Antwort in µJ.",
+          "antwort": 3.77,
           "einheit": "µJ",
           "toleranz": 0.03,
-          "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)$, also $E_\\mathrm{p}=F\\pi w_0^2/2=1{,}2\\cdot\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2/2=1{,}88\\cdot10^{-6}\\,\\mathrm{J}$.",
-          "tipp": "$10\\,\\mu\\mathrm{m}=10^{-3}\\,\\mathrm{cm}$. Spitzenfluenz aus K01."
+          "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)$, also $E_\\mathrm{p}=F\\,\\pi w_0^2=1{,}2\\cdot\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3{,}77\\cdot10^{-6}\\,\\mathrm{J}$.",
+          "tipp": "$10\\,\\mu\\mathrm{m}=10^{-3}\\,\\mathrm{cm}$. Mittelfluenz aus K01."
         },
         {
           "id": "k17.q14",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Gleiche Zahlen: Ab welcher Pulsenergie beginnt überhaupt der Abtrag des Dielektrikums (Spitzenfluenz gleich dessen Schwelle)? Antwort in µJ.",
-          "antwort": 0.628,
+          "frage": "Gleiche Zahlen: Ab welcher Pulsenergie beginnt überhaupt der Abtrag des Dielektrikums (Mittelfluenz gleich dessen Schwelle)? Antwort in µJ.",
+          "antwort": 1.257,
           "einheit": "µJ",
           "toleranz": 0.03,
-          "erklaerung": "$E_\\mathrm{p}=0{,}4\\cdot\\pi\\cdot10^{-6}/2=0{,}63\\,\\mu\\mathrm{J}$. Das Fenster liegt hier zwischen etwa 0,63 und 1,88 µJ, ein Faktor 3."
+          "erklaerung": "$E_\\mathrm{p}=0{,}4\\cdot\\pi\\cdot10^{-6}=1{,}26\\,\\mu\\mathrm{J}$. Das Fenster liegt hier zwischen etwa 1,26 und 3,77 µJ, ein Faktor 3."
         },
         {
           "id": "k17.q15",
@@ -455,8 +557,8 @@
           "typ": "karte",
           "vorne": "Vier Grundmuster, wenn der Laser einen Schichtverbund trifft?",
           "hinten": "Schwellenkontrast (Prozessfenster, Stopp am Kupfer), Einschlüsse mit hoher Schwelle (Fasern, Füllstoff), Wärme im Polymer (Hohlräume, Verkohlung), Grenzflächen (Delamination).",
-          "verifiziert": false,
-          "quelle": "Übersichtswissen Packaging, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "franz2023"
         }
       ]
     }

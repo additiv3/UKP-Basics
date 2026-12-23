@@ -79,7 +79,7 @@
     },
     "k04.l02.b03": {
       "inhalt": [
-        "The more modes are locked (i.e. the larger the bandwidth), the shorter the pulse becomes, which is the time–bandwidth product again. Widely used coupling mechanisms are **Kerr-lens mode locking** (e.g. in titanium–sapphire oscillators) and saturable semiconductor absorber mirrors (**SESAM**)."
+        "The more modes are locked (i.e. the larger the bandwidth), the shorter the pulse becomes, which is the time–bandwidth product again. Widely used coupling mechanisms are **Kerr-lens mode locking** (e.g. in titanium–sapphire oscillators, Spence et al. 1991) and saturable semiconductor absorber mirrors (**SESAM**)."
       ]
     },
     "k04.l02.b04": {
@@ -167,7 +167,7 @@
     "k04.l04.b01": {
       "inhalt": [
         "An oscillator delivers pulses in the nanojoule range. For ablation you need micro- to millijoules. Directly amplifying a femtosecond pulse would destroy the amplifier medium because of the high peak power and nonlinearities (self-focusing).",
-        "The solution is **chirped pulse amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobel Prize 2018). Three steps: the pulse is **stretched** in time (factor $10^3$ to $10^5$), **amplified** in the amplifier at low peak power and afterwards **compressed** again."
+        "The solution is **chirped pulse amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobel Prize 2018). Three steps: the pulse is **stretched** in time (up to about ten thousand times its length), **amplified** in the amplifier at low peak power and afterwards **compressed** again."
       ]
     },
     "k04.l04.b03": {
@@ -302,8 +302,16 @@
       "hinten": "First $\\Delta\\nu=K/\\tau$ (Gaussian: $K=0.441$), then $\\Delta\\lambda=\\lambda_0^2\\Delta\\nu/c$."
     },
     "k04.l04.fig1": {
-      "alt": "CPA chain: oscillator, stretcher, amplifier, compressor, with the pulse shape below each: short and weak, long and weak, long and energetic, short with a very high peak",
-      "unterschrift": "CPA in four stages. The key is the third step: the pulse is amplified while it is stretched and its peak power stays low."
+      "unterschrift": "Below each station you see the pulse as it leaves it (schematic).",
+      "schritte": [
+        "**Oscillator:** it delivers very short but weak pulses. Amplified directly, they would exceed the damage limit.",
+        "**Stretcher:** it pulls the pulse apart in time, up to about ten thousand times its length. The peak drops.",
+        "**Amplifier:** the long pulse gains a lot of energy. Its peak power still stays below the damage limit.",
+        "**Compressor:** it pushes the pulse back together. Now it is short **and** energetic. The high peak only appears behind the amplifier."
+      ]
+    },
+    "k04.l03.fig1": {
+      "unterschrift": "Glass slows blue light more than red. The pulse comes out longer: red ahead, blue behind. The energy stays the same, the peak gets lower."
     }
   }
 }

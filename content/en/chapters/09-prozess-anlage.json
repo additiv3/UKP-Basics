@@ -6,14 +6,14 @@
     "Determine hatch, accumulated fluence and area rate for area ablation",
     "Place scanner, f-theta optics and focus position",
     "Know beam delivery and pulse shaping",
-    "Set up a DoE plan for UKP processes with sensible factors and responses"
+    "Set up a DoE plan for USP processes with sensible factors and responses"
   ],
   "lektionen": {
     "k09.l01": "Pulse spacing and overlap",
     "k09.l02": "Hatch, track spacing and accumulated fluence",
     "k09.l03": "Scanner, f-theta and focus position",
     "k09.l04": "Beam delivery and pulse shaping",
-    "k09.l05": "DoE for UKP processes",
+    "k09.l05": "DoE for USP processes",
     "k09.l06": "Calculation training: scanning and area ablation"
   },
   "blocks": {
@@ -25,7 +25,7 @@
     "k09.l01.b02": {
       "titel": "Pulse spacing, overlap, pulse number",
       "sammlung": "Process",
-      "erklaerung": "Pulse spacing $\\Delta x$, linear overlap $O$ (between 0 and 1) and mean pulse number per spot for track width $2w_0$. Refer to the spot diameter at $1/e^2$; the ablated diameter is smaller."
+      "erklaerung": "Pulse spacing $\\Delta x$, linear overlap $O$ (between 0 and 1) and mean pulse number per spot for track width $2w_0$. Refer to the spot diameter at $1/e^2$. The crater can be narrower or wider (K07)."
     },
     "k09.l01.b04": {
       "titel": "Worked example",
@@ -70,7 +70,7 @@
     "k09.l02.b02": {
       "titel": "Area ablation: pulse number, dose, area rate",
       "sammlung": "Process",
-      "erklaerung": "Mean pulse number per area point, **accumulated fluence** (dose) $\\Phi$ and area rate $\\dot A$. $\\Phi=P_\\mathrm{avg}/(v\\,h)$ is the same, calculated from the average power."
+      "erklaerung": "Mean pulse number per area point, **accumulated fluence** (dose) $\\Phi$ and area rate $\\dot A$. $\\Phi=P_\\mathrm{avg}/(v\\,h)$ is the same, calculated from the average power. With the mean fluence it is simply $\\Phi=N_\\mathrm{area}\\cdot F$."
     },
     "k09.l02.b03": {
       "titel": "Worked example",
@@ -82,7 +82,7 @@
       "ergebnis": "Around 20 J/cm² total dose and 10 mm²/s area rate. Note: that is a multiple of the fluence of a single pulse, because of the overlap."
     },
     "k09.l02.b04": {
-      "inhalt": "The accumulated fluence $\\Phi$ is **not** a process fluence in the sense of the threshold. Ablation per pulse happens with the peak fluence $F_0$. $\\Phi$ only says how much energy in total goes in per area and is a good comparison value for heat input."
+      "inhalt": "The accumulated fluence $\\Phi$ is **not** a process fluence in the sense of the threshold. Whether and how deep a pulse ablates is decided by its own mean fluence $F$. $\\Phi$ only says how much energy in total goes in per area and is a good comparison value for the heat input."
     },
     "k09.q04": {
       "frage": "How does the area rate $\\dot A=v\\,h$ change if you double the hatch (at the same $v$)?",
@@ -104,8 +104,8 @@
     },
     "k09.l03.b01": {
       "inhalt": [
-        "Fast movement of the focus is usually handled by a **galvanometer scanner**: two mirrors deflect the beam, an **f-theta lens** focuses it so that the focus moves on a plane and the position is proportional to the deflection angle: $x=f\\cdot\\theta$. That allows speeds in the m/s range.",
-        "The focal length determines both the focus size ($w_0\\propto f$) and the working field. A longer focal length gives a larger field but a larger focus. The compromise is a central design topic."
+        "Fast movement of the focus is usually done by a **galvanometer scanner**: two rotating mirrors deflect the beam in x and y. The [[f-theta|f-theta lens]] behind them does two things: the focus stays in one **plane**, and its position grows **in proportion** to the deflection angle, $x=f\\cdot\\theta$. This allows speeds in the m/s range.",
+        "The focal length sets both the focus size ($w_0\\propto f$) and the working field: a longer focal length gives a larger field, but also a larger focus."
       ]
     },
     "k09.l03.b02": {
@@ -115,7 +115,7 @@
     },
     "k09.l03.b03": {
       "inhalt": [
-        "**Focus position:** Because of the small Rayleigh length (chapter 2), peak fluence and ablation change noticeably even with small distance errors. When ablating deep structures the surface moves out of the focus. That is why the focus position is tracked (z axis) or material is removed layer by layer and the focus is readjusted after each layer."
+        "**Focus position:** Because of the small Rayleigh length (chapter 2), fluence and ablation change noticeably even with small distance errors. When ablating deep structures the surface moves out of the focus. That is why the focus position is tracked (z axis) or material is removed layer by layer and the focus is readjusted after each layer."
       ]
     },
     "k09.l03.b04": {
@@ -161,7 +161,7 @@
     },
     "k09.l04.b03": {
       "inhalt": [
-        "**Pulse shaping** changes the *temporal* profile: double and multiple pulses or bursts (chapter 7), setting the chirp. The aim is to steer energy coupling and ablation mechanism deliberately, for example less melt or a higher removal rate."
+        "**Temporal pulse shaping** changes how the energy arrives over time: double pulses, [[burst-mode|bursts]] (chapter 7) or an adjusted chirp. This lets you control how the energy couples in. Example: when drilling microvias in ABF, bursts of two pulses reduced both taper and drilling time (Franz et al. 2023)."
       ]
     },
     "k09.l04.b04": {
@@ -205,12 +205,12 @@
     },
     "k09.l05.b01": {
       "inhalt": [
-        "You know design of experiments (DoE) from the master's thesis. For UKP processes a physical approach pays off: instead of machine settings the factors should be **dimensionless characteristic quantities**, otherwise the number of experiments grows unnecessarily and the results are not transferable."
+        "You know design of experiments (DoE) from the master's thesis. For USP processes a physical approach pays off: instead of machine settings the factors should be **dimensionless characteristic quantities**, otherwise the number of experiments grows unnecessarily and the results are not transferable."
       ]
     },
     "k09.l05.b02": {
       "inhalt": [
-        "**Factors (settings):** pulse energy $E_\\mathrm{p}$ or peak fluence $F_0$ (better: $F_0/F_\\mathrm{th}$), pulse overlap $O$ or $\\Delta x$, hatch $h$, rate $f$, focus position $z$, pulse duration $\\tau$, wavelength, burst parameters.",
+        "**Factors (settings):** pulse energy $E_\\mathrm{p}$ or mean fluence $F$ (better: $F/F_\\mathrm{th}$), pulse overlap $O$ or $\\Delta x$, hatch $h$, rate $f$, focus position $z$, pulse duration $\\tau$, wavelength, burst parameters.",
         "**Responses:** ablation depth, removal rate (mm³/min), roughness $Sa$ (ISO 25178), heat-affected zone, crack density (for ceramics and glass), edge quality, process time."
       ]
     },
@@ -221,12 +221,12 @@
     },
     "k09.l05.b04": {
       "inhalt": [
-        "Sketch of a plan to start with: a **factorial design** ($2^k$) with the factors $F_0/F_\\mathrm{th}$, $O$ and $h/(2w_0)$ detects main effects and interactions with few experiments. A central composite design (CCD) or Box–Behnken design later adds quadratic terms, as are to be expected because of the logarithm and the optimum at $F_\\mathrm{opt}$.",
+        "Sketch of a plan to start with: a **factorial design** ($2^k$) with the factors $F/F_\\mathrm{th}$, $O$ and $h/(2w_0)$ detects main effects and interactions with few experiments. A central composite design (CCD) or Box–Behnken design later adds quadratic terms, as are to be expected because of the logarithm and the optimum at $F_\\mathrm{opt}$.",
         "As with your lattice structures, repetition pays off: **replicate measurements** per parameter set (scatter), randomization of the run order (laser drift) and a centre-point experiment to check curvature and reproducibility."
       ]
     },
     "k09.l05.b05": {
-      "inhalt": "Choose factors so that they are **decoupled**: fluence ratio $F_0/F_\\mathrm{th}$, overlap $O$, hatch overlap. If you vary $v$, $f$ and $E_\\mathrm{p}$ instead, several physical quantities change at the same time and the effects cannot be separated."
+      "inhalt": "Choose factors so that they are **decoupled**: fluence ratio $F/F_\\mathrm{th}$, overlap $O$, hatch overlap. If you vary $v$, $f$ and $E_\\mathrm{p}$ instead, several physical quantities change at the same time and the effects cannot be separated."
     },
     "k09.q10": {
       "frage": "Why are $v$, $f$ and $E_\\mathrm{p}$ unfavourable as DoE factors?",
@@ -236,7 +236,7 @@
         "Because they are always constant",
         "Because they have no influence"
       ],
-      "erklaerung": "Better are decoupled quantities: $F_0/F_\\mathrm{th}$ (energy), $O$ (overlap), hatch."
+      "erklaerung": "Better are decoupled quantities: $F/F_\\mathrm{th}$ (energy), $O$ (overlap), hatch."
     },
     "k09.q11": {
       "frage": "Which response quantity describes the areal roughness of an ablated floor according to ISO 25178?",
@@ -247,8 +247,8 @@
       "erklaerung": "$2^3=8$ parameter sets, times 3 replicates: 24."
     },
     "k09.c05": {
-      "vorne": "Which DoE factors make physical sense for UKP?",
-      "hinten": "Dimensionless characteristic quantities: $F_0/F_\\mathrm{th}$, overlap $O$, hatch relative to $2w_0$, focus position relative to $z_\\mathrm{R}$."
+      "vorne": "Which DoE factors make physical sense for USP?",
+      "hinten": "Dimensionless characteristic quantities: $F/F_\\mathrm{th}$, overlap $O$, hatch relative to $2w_0$, focus position relative to $z_\\mathrm{R}$."
     },
     "k09.l06.b01": {
       "inhalt": "Process calculations consist of many unit conversions. It is best to calculate everything in m and s, only the **dose** in J/cm² (then lengths in cm). The pocket calculator knows the prefixes under “Constants and prefixes”."
@@ -301,8 +301,58 @@
       "hinten": "$\\Delta x=v/f$ (m), $O=1-\\Delta x/(2w_0)$, $\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)$ (lengths in cm for J/cm²), $\\dot A=v\\,h$."
     },
     "k09.l02.fig1": {
-      "alt": "Two scan tracks of overlapping circles: pulse spacing along the track d equals v over f, track spacing h, spot diameter 2 w0",
-      "unterschrift": "Pulse spacing $\\Delta x=v/f$ along the track and hatch $h$ between tracks, each compared with the spot diameter $2w_0$."
+      "unterschrift": "Pulse spacing $\\Delta x=v/f$ along the line and hatch $h$ between the lines, both compared with the spot diameter $2w_0$."
+    },
+    "k09.l03.fig1": {
+      "unterschrift": "The deflection angle becomes a distance on the sample: $x=f\\cdot\\theta$. The mirror itself only turns by $\\theta/2$, the reflection doubles the angle."
+    },
+    "k09.l04.fig1": {
+      "unterschrift": "Typical order, simplified. Folding mirrors, shutter and pulse picker are left out.",
+      "teile": [
+        {
+          "id": "laser",
+          "titel": "Laser",
+          "text": "Sets wavelength, pulse duration, repetition rate and the largest pulse energy."
+        },
+        {
+          "id": "abschwaecher",
+          "titel": "Attenuator",
+          "text": "Half-wave plate and polarizer. Adjusts the pulse energy continuously without changing the laser. The rest goes into a beam dump."
+        },
+        {
+          "id": "aufweiter",
+          "titel": "Expander",
+          "text": "Telescope made of two lenses. A larger beam on the focusing lens gives a smaller focus."
+        },
+        {
+          "id": "formung",
+          "titel": "Beam shaper",
+          "text": "Turns the Gaussian profile into a top-hat, for example, or splits the beam into several."
+        },
+        {
+          "id": "scanner",
+          "titel": "Scanner",
+          "text": "Two rotating mirrors guide the beam across the sample. Speed divided by rate gives the pulse spacing."
+        },
+        {
+          "id": "linse",
+          "titel": "F-theta lens",
+          "text": "Focuses the beam and keeps the focus in one plane across the whole field."
+        },
+        {
+          "id": "probe",
+          "titel": "Sample",
+          "text": "This is where it counts: always measure pulse energy, beam radius and focus position here."
+        }
+      ]
+    },
+    "k09.l05.fig1": {
+      "unterschrift": "One cube, three factors: each axis is a setting, each point an experiment.",
+      "schritte": [
+        "**Corners ($2^3=8$ experiments):** each factor has two levels. This shows main effects and interactions.",
+        "**Centre point:** repeated several times, it shows the scatter and whether the response is curved between the levels.",
+        "**Star points:** six more settings turn it into a central composite design (CCD). Now quadratic terms and an optimum can be calculated."
+      ]
     }
   }
 }

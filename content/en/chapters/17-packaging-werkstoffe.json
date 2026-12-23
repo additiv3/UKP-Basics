@@ -1,6 +1,6 @@
 {
   "titel": "Materials and thermomechanics in the package",
-  "einleitung": "Here you are on familiar ground: thermal expansion, stresses, fatigue, fracture mechanics and Weibull. What is new are the materials (filled polymers, glass, low-k) and the question of what happens when a laser hits a composite of metal, polymer and glass. Material values are marked as unchecked; calculations use freely chosen numbers.",
+  "einleitung": "Here you are on familiar ground: thermal expansion, stresses, fatigue, fracture mechanics and Weibull. What is new are the materials (filled polymers, glass, low-k) and the question of what happens when a laser hits a composite of metal, polymer and glass. The calculations use freely chosen numbers.",
   "ziele": [
     "Assign the materials of a package to their function",
     "Estimate CTE mismatch, stress, solder-joint shear and warpage",
@@ -74,7 +74,7 @@
       "inhalt": [
         "Every material expands with its [[cte|coefficient of thermal expansion]] $\\alpha$ (CTE). If two materials are firmly joined and heat up together, a strain difference $\\Delta\\alpha\\,\\Delta T$ arises. It turns into stress (if the assembly is stiff) or into **bending** as in a bimetal strip. In the package this bending is called [[verzug|warpage]].",
         "You know two consequences from fatigue strength: with every switch-on and switch-off and every temperature cycle the solder joints are sheared and **fatigue**. And a warped package is hard to solder because not all balls touch down at the same time.",
-        "As a rough orientation (common literature values, unchecked): silicon lies at a few ppm/K, copper and organic substrates clearly above 10 ppm/K. Glasses can be tuned via their composition into a range close to silicon. This is a main argument for glass core substrates."
+        "As a rough orientation: silicon lies at a few ppm/K, copper and organic substrates clearly above 10 ppm/K. Glasses can be tuned via their composition into a range close to silicon. This is a main argument for glass core substrates."
       ]
     },
     "k17.l02.b02": {
@@ -123,9 +123,9 @@
     },
     "k17.l03.b01": {
       "inhalt": [
-        "Silicon and glass are **brittle**: they do not flow plastically but break as soon as the critical stress intensity is reached at a flaw ([[bruchzaehigkeit|fracture toughness]]). Their strength is therefore not a material constant but depends on the **largest flaw**, and that usually sits at the edge.",
-        "That very edge is created during singulation. Chipping ([[chipping]]), microcracks and a damaged edge zone lower the **[[die-festigkeit|die strength]]**. Studies on thin silicon show that the separation method changes the strength strongly: sawn samples are clearly weaker than samples with dry-etched edges.",
-        "It is mostly measured in the **three-point bending test** (standardized as SEMI G86) or in four-point or ring-on-ring tests. Because the strength of brittle bodies scatters, it is evaluated according to **[[weibull]]**: the weakest-link model you know from materials testing."
+        "Silicon and glass are **brittle**: they do not deform plastically but break as soon as the critical stress intensity is reached at a flaw ([[bruchzaehigkeit|fracture toughness]]). Their strength is therefore not a material constant but depends on the **largest flaw**, which usually sits at the edge.",
+        "This edge is created during singulation. Break-outs ([[chipping]]), microcracks and a damaged rim lower the **[[die-festigkeit|die strength]]**. The separation method matters a lot: Marks et al. (2022) list 260 to 1240 MPa for sawn dies depending on the study, 1306 MPa for plasma dicing and up to 2170 MPa for stealth dicing.",
+        "It is usually measured in a **three- or four-point bending test** (three-point: SEMI G86). Because the strength of brittle bodies scatters, it is evaluated with **[[weibull|Weibull]]** statistics, the weakest-link model you know from materials testing."
       ]
     },
     "k17.l03.b02": {
@@ -189,13 +189,13 @@
       "inhalt": "Process window in the stack: $F_\\mathrm{th,dielectric}<F<F_\\mathrm{th,Cu}$. Incubation, heat accumulation and beam profile shift it."
     },
     "k17.q13": {
-      "frage": "Numerical example: dielectric $F_\\mathrm{th}=0.4\\,\\mathrm{J/cm^2}$, copper $F_\\mathrm{th}=1.2\\,\\mathrm{J/cm^2}$ (freely chosen). Gaussian beam with $w_0=10\\,\\mu\\mathrm{m}$. Up to what pulse energy does the peak fluence stay below the copper threshold? Answer in µJ.",
-      "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)$, so $E_\\mathrm{p}=F\\pi w_0^2/2=1.2\\cdot\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2/2=1.88\\cdot10^{-6}\\,\\mathrm{J}$.",
-      "tipp": "$10\\,\\mu\\mathrm{m}=10^{-3}\\,\\mathrm{cm}$. Peak fluence from K01."
+      "frage": "Numerical example: dielectric $F_\\mathrm{th}=0.4\\,\\mathrm{J/cm^2}$, copper $F_\\mathrm{th}=1.2\\,\\mathrm{J/cm^2}$ (freely chosen, mean fluence). Gaussian beam with $w_0=10\\,\\mu\\mathrm{m}$. Up to what pulse energy does the fluence stay below the copper threshold? Answer in µJ.",
+      "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)$, so $E_\\mathrm{p}=F\\,\\pi w_0^2=1.2\\cdot\\pi\\cdot(10^{-3}\\,\\mathrm{cm})^2=3.77\\cdot10^{-6}\\,\\mathrm{J}$.",
+      "tipp": "$10\\,\\mu\\mathrm{m}=10^{-3}\\,\\mathrm{cm}$. Mean fluence from K01."
     },
     "k17.q14": {
-      "frage": "Same numbers: from what pulse energy does removal of the dielectric start at all (peak fluence equal to its threshold)? Answer in µJ.",
-      "erklaerung": "$E_\\mathrm{p}=0.4\\cdot\\pi\\cdot10^{-6}/2=0.63\\,\\mu\\mathrm{J}$. Here the window lies between about 0.63 and 1.88 µJ, a factor of 3."
+      "frage": "Same numbers: from what pulse energy does removal of the dielectric start at all (mean fluence equal to its threshold)? Answer in µJ.",
+      "erklaerung": "$E_\\mathrm{p}=0.4\\cdot\\pi\\cdot10^{-6}=1.26\\,\\mu\\mathrm{J}$. Here the window lies between about 1.26 and 3.77 µJ, a factor of 3."
     },
     "k17.q15": {
       "frage": "Match the defect to its most likely cause.",
@@ -250,6 +250,79 @@
     "k17.c04": {
       "vorne": "Four basic patterns when the laser hits a layer stack?",
       "hinten": "Threshold contrast (process window, stop at copper), inclusions with high threshold (fibres, filler), heat in the polymer (voids, charring), interfaces (delamination)."
+    },
+    "k17.l01.fig1": {
+      "unterschrift": "The same package as in K16, this time sorted by materials.",
+      "teile": [
+        {
+          "id": "chip",
+          "titel": "Silicon",
+          "text": "Single crystal and brittle. Hardly expands when heated."
+        },
+        {
+          "id": "bumps",
+          "titel": "Solder and underfill",
+          "text": "Tin alloy, surrounded by epoxy with silica filler."
+        },
+        {
+          "id": "aufbau",
+          "titel": "ABF and copper",
+          "text": "Filled epoxy resin with copper running through it. This is where you drill microvias."
+        },
+        {
+          "id": "kern",
+          "titel": "Glass fibre and epoxy",
+          "text": "Built like FR-4. Resin and fibres react completely differently to the laser."
+        },
+        {
+          "id": "kugeln",
+          "titel": "Tin-silver-copper",
+          "text": "The usual lead-free solder."
+        },
+        {
+          "id": "board",
+          "titel": "FR-4 and copper",
+          "text": "Glass fibre, epoxy and copper again, only coarser."
+        }
+      ]
+    },
+    "k17.l02.fig1": {
+      "schritte": [
+        "**Soldering:** the solder solidifies at high temperature. At this moment everything fits, nothing is under stress.",
+        "**Cooling:** the substrate shrinks more than the chip. Because both are firmly connected, the package bows.",
+        "**Operation:** every temperature change shears the joints. The offset is largest at the edge, so they crack there first."
+      ]
+    },
+    "k17.l03.fig1": {
+      "unterschrift": "Fracture starts at the worst flaw on the tension side. Cleaner edges therefore mean stronger chips."
+    },
+    "k17.l04.fig1": {
+      "unterschrift": "The four basic patterns in cross-section: beige polymer, orange copper, blue glass.",
+      "teile": [
+        {
+          "id": "stopp",
+          "titel": "Stop at the copper",
+          "text": "The fluence lies above the threshold of the polymer but below that of the copper. Ablation stops by itself."
+        },
+        {
+          "id": "fasern",
+          "titel": "Fibres",
+          "text": "Glass fibres and filler have a higher threshold than the resin. They remain standing or are torn out."
+        },
+        {
+          "id": "waerme",
+          "titel": "Heat in the polymer",
+          "text": "If heat accumulates, voids, charring and delamination appear."
+        },
+        {
+          "id": "grenze",
+          "titel": "Interface",
+          "text": "Different expansion and weak adhesion: this is where the stack separates first."
+        }
+      ]
+    },
+    "k17.l04.fig2": {
+      "unterschrift": "The further apart the two thresholds are, the more robust the process."
     }
   }
 }

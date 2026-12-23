@@ -1,6 +1,6 @@
 {
   "titel": "Materials: fused silica, ceramics, semiconductors",
-  "einleitung": "Why does fused silica behave differently from silicon, and both differently from aluminium oxide? Here you sort the material classes by band gap, absorption regime and brittleness and learn why cracks and residual stresses limit the process. Numerical values are orders of magnitude from the literature and marked as unchecked.",
+  "einleitung": "Why does fused silica behave differently from silicon, and both differently from aluminium oxide? Here you sort the material classes by band gap, absorption regime and brittleness and learn why cracks and residual stresses limit the process.",
   "ziele": [
     "Classify material classes by band gap and microstructure",
     "Derive the absorption regime from photon energy and band gap",
@@ -16,29 +16,29 @@
   "blocks": {
     "k08.l01.b01": {
       "inhalt": [
-        "This chapter sorts the materials that occur in your PhD by the properties that matter for UKP ablation. From chapter 3 you know the link between **band gap** and absorption, and from chapter 7 the mechanisms of ablation. Now comes the question: how do the material classes behave in the process?",
+        "This chapter sorts the materials that occur in your PhD by the properties that matter for USP ablation. From chapter 3 you know the link between **band gap** and absorption, and from chapter 7 the mechanisms of ablation. Now comes the question: how do the material classes behave in the process?",
         "- **Fused silica:** amorphous SiO₂, very pure, transparent from UV to the near infrared, very small thermal expansion.\n- **Sapphire:** single-crystal Al₂O₃, hard, transparent.\n- **Oxide ceramics** (e.g. aluminium oxide, zirconium oxide): polycrystalline, hard, brittle.\n- **Non-oxide ceramics** (e.g. silicon nitride, silicon carbide, aluminium nitride): mostly very hard and temperature-resistant.\n- **Semiconductors** (e.g. silicon, silicon carbide, gallium nitride): small to medium band gap, base material of electronics."
       ]
     },
     "k08.l01.b02": {
       "inhalt": [
-        "As an **order of magnitude** the literature often quotes the following band gaps (numbers not checked against the primary source):",
-        "- Fused silica and sapphire: about 9 eV\n- Silicon nitride: about 5 eV\n- Silicon carbide (4H): about 3.3 eV\n- Silicon: about 1.1 eV",
-        "For comparison, a transparent polymer: for the cyclic olefin copolymer TOPAS 6017 ([[coc|COC]]) the AG alp determined about 4 eV (Bischoff et al. 2022)."
+        "Keep these band gaps in mind as orders of magnitude:",
+        "- **Fused silica:** about 9 eV\n- **Sapphire:** 8.8 eV (García-Lechuga et al. 2023)\n- **Aluminium nitride:** about 6.2 eV (Shi et al. 2025)\n- **COC** (TOPAS 6017): about 4 eV (Bischoff et al. 2022)\n- **Gallium nitride:** 3.39 eV (Nolasco et al. 2021)\n- **4H silicon carbide:** 3.23 eV (Molian et al. 2009)\n- **Silicon:** 1.12 eV, indirect (Marks et al. 2022)",
+        "For fused silica you will find values between 8.9 and 9.9 eV depending on the measurement method. So always state which value you use in your texts."
       ]
     },
     "k08.l01.b03": {
       "inhalt": "Always compare the **photon energy** (1030 nm: 1.20 eV; 515 nm: 2.41 eV; 343 nm: 3.61 eV) with the **band gap**. This tells you whether the material absorbs linearly (one photon is enough), only nonlinearly (several photons) or stays practically transparent at that wavelength."
     },
     "k08.q01": {
-      "frage": "Sort the materials by their (approximate, unchecked) band gap, from small to large.",
+      "frage": "Sort the materials by their band gap, from small to large.",
       "items": [
         "Silicon",
         "Silicon carbide (4H)",
-        "Silicon nitride",
+        "Aluminium nitride",
         "Fused silica"
       ],
-      "erklaerung": "Order of magnitude from literature values: Si ≈ 1.1 eV, SiC ≈ 3.3 eV, Si₃N₄ ≈ 5 eV, SiO₂ ≈ 9 eV (unchecked).",
+      "erklaerung": "Si 1.12 eV, 4H-SiC 3.23 eV, AlN about 6.2 eV, fused silica about 9 eV.",
       "oben": "smallest band gap",
       "unten": "largest band gap"
     },
@@ -84,26 +84,27 @@
     },
     "k08.l02.b01": {
       "inhalt": [
-        "Three typical cases for ultrashort pulses (all numbers are orders of magnitude from the literature, not checked):",
+        "Three typical cases for ultrashort pulses:",
         "- **Large band gap (fused silica, sapphire):** $h\\nu\\ll E_\\mathrm{g}$. Linearly transparent; absorption only at high intensity via [[multiphotonenabsorption]] and avalanche in the focus. Volume processing is possible.",
-        "- **Medium band gap (SiC, Si₃N₄):** 2 to 5 photons depending on the wavelength. A shorter wavelength (515 nm, 343 nm) lowers the required photon number and the threshold.",
-        "- **Small band gap (silicon):** at 1030 nm, $h\\nu=1.20$ eV is larger than $E_\\mathrm{g}\\approx1.1$ eV. So there is linear absorption, but because of the **indirect** band gap of silicon only weak. At 1550 nm ($h\\nu=0.80$ eV) silicon, on the other hand, is largely transparent."
+        "- **Medium band gap (4H-SiC, GaN):** three photons at 1030 nm, two at 515 nm, and at 343 nm one is enough ($h\\nu=3.61$ eV). So the wavelength switches the absorption regime.",
+        "- **Small band gap (silicon):** at 1030 nm, $h\\nu=1.20$ eV is larger than $E_\\mathrm{g}=1.12$ eV. So there is linear absorption, but only weak because of the **indirect** band gap. At 1550 nm ($h\\nu=0.80$ eV) silicon is largely transparent.",
+        "**Careful with the rule of thumb “shorter wavelength, lower threshold”:** for wide-band-gap dielectrics García-Lechuga et al. (2023) found almost the same ablation threshold from the visible to 3.5 µm. Only in the deep UV (258 nm) did it drop clearly."
       ]
     },
     "k08.l02.b02": {
       "inhalt": "Whether energy lands at the **surface** or in the **volume** depends on the penetration depth $\\delta$. Small $\\delta$ (strongly absorbing): surface ablation. Large $\\delta$ (transparent): the energy spreads through the volume until nonlinear absorption starts in the focus."
     },
     "k08.q04": {
-      "frage": "At what wavelength does the photon energy equal the band gap $E_\\mathrm{g}=1.12\\,\\mathrm{eV}$ (silicon, literature value)? Answer in nm.",
+      "frage": "At what wavelength does the photon energy equal the band gap $E_\\mathrm{g}=1.12\\,\\mathrm{eV}$ (silicon)? Answer in nm.",
       "erklaerung": "$\\lambda=1239.84\\,\\mathrm{eV\\,nm}/1.12\\,\\mathrm{eV}\\approx1107\\,\\mathrm{nm}$. Above that, silicon is largely transparent."
     },
     "k08.q05": {
-      "frage": "For $E_\\mathrm{g}=3.3\\,\\mathrm{eV}$ (SiC, literature value): at what wavelength in nm is $h\\nu=E_\\mathrm{g}$?",
-      "erklaerung": "$\\lambda=1239.84/3.3\\approx376\\,\\mathrm{nm}$. Shorter wavelengths are absorbed linearly."
+      "frage": "For $E_\\mathrm{g}=3.23\\,\\mathrm{eV}$ (4H-SiC): at what wavelength in nm is $h\\nu=E_\\mathrm{g}$?",
+      "erklaerung": "$\\lambda=1239.84/3.23\\approx384\\,\\mathrm{nm}$. Shorter wavelengths (e.g. 343 nm) are absorbed linearly."
     },
     "k08.q06": {
-      "frage": "How many photons are needed at least for $E_\\mathrm{g}=5\\,\\mathrm{eV}$ (silicon nitride, literature value) at 1030 nm ($h\\nu=1.20$ eV)?",
-      "erklaerung": "$5/1.20=4.17\\Rightarrow n_\\mathrm{min}=5$ (round up)."
+      "frage": "How many photons are needed at least for $E_\\mathrm{g}=6.2\\,\\mathrm{eV}$ (aluminium nitride) at 1030 nm ($h\\nu=1.20$ eV)?",
+      "erklaerung": "$6.2/1.20=5.17\\Rightarrow n_\\mathrm{min}=6$ (round up)."
     },
     "k08.q07": {
       "frage": "Silicon at 1550 nm: what is to be expected?",
@@ -113,11 +114,11 @@
         "100 % reflection",
         "Plasma shielding at the lowest intensity"
       ],
-      "erklaerung": "$h\\nu=0.80$ eV lies below the band gap of about 1.1 eV (literature value)."
+      "erklaerung": "$h\\nu=0.80$ eV lies below the band gap of 1.12 eV."
     },
     "k08.q08": {
       "frage": "Complete the statements on the choice of wavelength.",
-      "text": "A ___ wavelength lowers the required photon number for a band gap. As a result, the ___ of the material usually falls.",
+      "text": "A ___ wavelength lowers the photon number needed for a band gap. If one photon is already enough, the material absorbs ___.",
       "luecken": [
         {
           "optionen": [
@@ -128,17 +129,17 @@
         },
         {
           "optionen": [
-            "ablation threshold",
-            "density"
+            "linearly",
+            "not at all"
           ],
           "richtig": 0
         }
       ],
-      "erklaerung": "Shorter wavelength, higher photon energy, fewer photons needed, lower threshold (qualitative)."
+      "erklaerung": "A shorter wavelength means higher photon energy and fewer photons. That does not have to lower the threshold: for fused silica and sapphire it stays almost the same from the visible to the mid-infrared (García-Lechuga et al. 2023)."
     },
     "k08.c02": {
       "vorne": "Why is silicon transparent at 1550 nm?",
-      "hinten": "The photon energy (≈ 0.8 eV) lies below the band gap (≈ 1.1 eV, literature value); without defects or nonlinearity nothing is absorbed."
+      "hinten": "The photon energy (0.80 eV) lies below the band gap (1.12 eV); without defects or nonlinearity almost nothing is absorbed."
     },
     "k08.l03.b01": {
       "inhalt": [
@@ -161,7 +162,7 @@
       "titel": "Worked example"
     },
     "k08.l03.b04": {
-      "inhalt": "What matters is the **temperature gradient**, not just $\\Delta T$: the faster and more locally heating takes place, the less the surroundings can follow. With UKP the gradient is high but the heated zone small; that is why **heat accumulation** (many pulses, small spacings) is the main enemy."
+      "inhalt": "What matters is the **temperature gradient**, not just $\\Delta T$: the faster and more locally heating takes place, the less the surroundings can follow. A single ultrashort pulse heats only a very thin layer. It becomes dangerous when many pulses hit the same spot in quick succession and the residual heat builds up (**heat accumulation**)."
     },
     "k08.q09": {
       "frage": "Build the formula for the thermal stress and calculate it for (numerical example) $E=100\\,\\mathrm{GPa}$, $\\alpha=4\\cdot10^{-6}\\,\\mathrm{K^{-1}}$ and $\\Delta T=150\\,\\mathrm{K}$. Answer in MPa.",
@@ -175,7 +176,7 @@
     "k08.q11": {
       "frage": "Which measure typically reduces cracking in laser ablation of brittle materials?",
       "optionen": [
-        "Avoid heat accumulation (larger pulse spacing, lower rate)",
+        "Avoid heat accumulation (larger pulse spacing on the sample, lower rate)",
         "Raise the fluence far above the threshold",
         "Raise the pulse overlap",
         "Ignore the focus position"
@@ -206,8 +207,8 @@
     },
     "k08.l04.b01": {
       "inhalt": [
-        "From the properties follows a **decision aid**. All statements are qualitative rules of thumb from the literature and the project notes; you have to determine the numerical values for your material yourself (threshold, crack limit):",
-        "- **Transparent (large band gap):** the surface is uncritical even at low intensity, volume processing ([[sle]], [[wellenleiter|waveguides]]) is possible. For surface ablation a short wavelength or high intensity counts.\n- **Absorbing (small band gap):** surface ablation without nonlinearity. Watch melt and debris.\n- **Brittle:** keep heat accumulation and gradients small; ablate layer by layer; plan pauses or cooling time.\n- **Good heat conduction:** heat flows away faster; higher rates are more likely tolerated."
+        "The properties lead to a **decision aid**. You still have to measure the threshold and crack limit for your material yourself:",
+        "- **Transparent (large band gap):** ablation only where the intensity is high enough for nonlinear absorption. In return you can also work inside the volume ([[sle]], [[wellenleiter|waveguides]]).\n- **Absorbing (small band gap):** the energy lands directly at the surface. Watch out for melt and deposits (debris).\n- **Brittle:** keep heat build-up and gradients small, ablate layer by layer and allow time to cool.\n- **Good heat conduction:** heat flows away faster, higher rates are more likely possible."
       ]
     },
     "k08.q13": {
@@ -276,6 +277,25 @@
     "k08.c04": {
       "vorne": "How do you proceed with a new material?",
       "hinten": "1) Band gap vs. photon energy, 2) penetration depth, 3) brittleness and heat conduction, 4) determine threshold and crack limit experimentally."
+    },
+    "k08.l01.fig1": {
+      "unterschrift": "This is how the atoms are arranged. In a ceramic, many small crystals meet at grain boundaries."
+    },
+    "k08.l01.fig2": {
+      "unterschrift": "If the bar ends to the left of a line, a single photon of that wavelength is enough. If it ends to the right, several have to act together."
+    },
+    "k08.l03.fig1": {
+      "schritte": [
+        "**Heating:** the hot zone wants to expand, the cold surroundings push back. It is under **compression**, which brittle materials tolerate well.",
+        "**Relaxing:** once the material is hot enough, it yields. The stress relaxes although the zone is still hot.",
+        "**Cooling:** now the zone wants to shrink and is held in place. **Tension** builds up, and only here does it crack."
+      ]
+    },
+    "k08.l02.fig1": {
+      "unterschrift": "Top: the band gap and the photons needed. Bottom: where the light is absorbed. The more photons are needed, the closer it stays to the focus."
+    },
+    "k08.l04.fig1": {
+      "unterschrift": "Four properties, four consequences. Often several apply: fused silica is transparent and brittle."
     }
   }
 }

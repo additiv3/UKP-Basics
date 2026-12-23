@@ -5,8 +5,8 @@
     { "symbol": "\\hbar", "name": "reduzierte Planck-Konstante h/2π", "wert": "1{,}054\\,571\\,817\\cdot10^{-34}\\ \\mathrm{J\\,s}" },
     { "symbol": "e", "name": "Elementarladung", "wert": "1{,}602\\,176\\,634\\cdot10^{-19}\\ \\mathrm{C}" },
     { "symbol": "k_\\mathrm{B}", "name": "Boltzmann-Konstante", "wert": "1{,}380\\,649\\cdot10^{-23}\\ \\mathrm{J/K}" },
-    { "symbol": "\\varepsilon_0", "name": "elektrische Feldkonstante", "wert": "8{,}854\\,187\\,81\\cdot10^{-12}\\ \\mathrm{F/m}" },
-    { "symbol": "m_\\mathrm{e}", "name": "Elektronenmasse", "wert": "9{,}109\\,383\\,70\\cdot10^{-31}\\ \\mathrm{kg}" },
+    { "symbol": "\\varepsilon_0", "name": "elektrische Feldkonstante", "wert": "8{,}854\\,187\\,82\\cdot10^{-12}\\ \\mathrm{F/m}" },
+    { "symbol": "m_\\mathrm{e}", "name": "Elektronenmasse", "wert": "9{,}109\\,383\\,71\\cdot10^{-31}\\ \\mathrm{kg}" },
     { "symbol": "1\\,\\mathrm{eV}", "name": "Elektronenvolt", "wert": "1{,}602\\,176\\,634\\cdot10^{-19}\\ \\mathrm{J}" },
     { "symbol": "hc", "name": "Photonen-Umrechnung", "wert": "1239{,}84\\ \\mathrm{eV\\,nm}" }
   ],
@@ -14,7 +14,10 @@
     { "titel": "Photonenenergie aus der Wellenlänge", "latex": "E_\\mathrm{Ph}\\,[\\mathrm{eV}]\\approx\\frac{1240}{\\lambda\\,[\\mathrm{nm}]}", "hinweis": "1030 nm ≈ 1,2 eV, 515 nm ≈ 2,4 eV, 343 nm ≈ 3,6 eV." },
     { "titel": "Lichtweg in der Pulsdauer", "latex": "\\Delta s\\approx 0{,}3\\,\\mu\\mathrm{m}\\cdot\\frac{\\tau}{1\\,\\mathrm{fs}}", "hinweis": "100 fs entsprechen 30 µm, 1 ps entspricht 0,3 mm." },
     { "titel": "Mittlere Leistung in Milliwatt", "latex": "P_\\mathrm{avg}\\,[\\mathrm{mW}]=E_\\mathrm{p}\\,[\\mu\\mathrm{J}]\\cdot f\\,[\\mathrm{kHz}]", "hinweis": "10 µJ bei 100 kHz sind 1000 mW = 1 W." },
-    { "titel": "Fluenz aus Pulsenergie und Strahlradius", "latex": "F_0\\,[\\mathrm{J/cm^2}]\\approx 63{,}7\\cdot\\frac{E_\\mathrm{p}\\,[\\mu\\mathrm{J}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}", "hinweis": "Kurz: F₀ = 2E_p/(πw₀²); mit E_p in µJ und w₀ in µm ergibt sich F₀ ≈ 63,7 · E_p / w₀² in J/cm²." },
+    { "titel": "Mittelfluenz aus Pulsenergie und Strahlradius", "latex": "F\\,[\\mathrm{J/cm^2}]\\approx 31{,}8\\cdot\\frac{E_\\mathrm{p}\\,[\\mu\\mathrm{J}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}", "hinweis": "Kurz: F = E_p/(πw₀²) mit dem 1/e²-Radius w₀. 10 µJ auf 15 µm ergeben 1,4 J/cm²." },
+    { "titel": "Literaturwert umrechnen", "latex": "F=\\frac{F_0}{2}", "hinweis": "Steht im Paper 2E_p/(πw₀²) oder „peak fluence“, ist es die Spitzenfluenz F₀. Halbieren ergibt die Mittelfluenz F." },
+    { "titel": "Spitzenintensität aus der Mittelfluenz", "latex": "I_0\\,[10^{13}\\,\\mathrm{W/cm^2}]\\approx\\frac{200\\cdot F\\,[\\mathrm{J/cm^2}]}{\\tau\\,[\\mathrm{fs}]}", "hinweis": "Aus I₀ ≈ 2F/τ. 1,5 J/cm² bei 250 fs ergeben 1,2 · 10¹³ W/cm²." },
+    { "titel": "Grenze für Wärmeakkumulation", "latex": "f_\\mathrm{krit}\\,[\\mathrm{MHz}]\\approx\\frac{100\\cdot D\\,[\\mathrm{cm^2/s}]}{w_0^2\\,[\\mu\\mathrm{m}^2]}", "hinweis": "Aus f = D/w₀² mit der Temperaturleitfähigkeit D. Darüber staut sich die Wärme zwischen den Pulsen. 1 cm²/s und 10 µm ergeben 1 MHz." },
     { "titel": "Frequenz und Wellenlänge", "latex": "\\nu=\\frac{c}{\\lambda},\\quad \\lambda=1030\\,\\mathrm{nm}\\Rightarrow\\nu\\approx291\\,\\mathrm{THz}", "hinweis": "Die optische Periode beträgt dann etwa 3,4 fs." }
   ],
   "normen": [

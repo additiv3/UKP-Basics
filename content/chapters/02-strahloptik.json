@@ -3,7 +3,7 @@
   "titel": "Strahloptik: vom Laser zum Fokus",
   "einleitung": "Die Fluenz am Werkstück entscheidet über den Abtrag, und sie hängt vom Fokus ab. Hier lernst du, wie sich ein Gauß-Strahl im Raum verhält, wie groß der Fokus wird, wie scharf er ist und was $M^2$ über deine Strahlquelle verrät.",
   "ziele": [
-    "Strahlradius, Spitzenfluenz und Leistungsanteil eines Gauß-Strahls berechnen",
+    "Strahlradius, Mittelfluenz und Leistungsanteil eines Gauß-Strahls berechnen",
     "Taille $w_0$, Rayleighlänge $z_\\mathrm{R}$ und Divergenz $\\theta$ bestimmen und die Abhängigkeiten von $\\lambda$, $w_0$ und $M^2$ erklären",
     "Den Fokusradius hinter einer Linse abschätzen ($w_0 \\approx M^2\\lambda f/\\pi w_\\mathrm{in}$)",
     "Strahlparameterprodukt und $M^2$ als Qualitätsmaß einordnen",
@@ -17,14 +17,14 @@
   "lektionen": [
     {
       "id": "k02.l01",
-      "titel": "Gauß-Strahl und Spitzenfluenz",
+      "titel": "Gauß-Strahl und Mittelfluenz",
       "minuten": 9,
       "blocks": [
         {
           "id": "k02.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Fast jeder Laser strahlt im Grundmodus ein **gaußsches** Intensitätsprofil ab ([[gauss-strahl]]): in der Mitte am hellsten, nach außen glockenförmig abfallend. Als Strahlradius $w$ gilt der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ des Maximums gefallen ist.",
+            "Ein Laser im Grundmodus strahlt ein **gaußsches** Intensitätsprofil ab ([[gauss-strahl]]), und die meisten UKP-Laser kommen diesem Ideal nahe: in der Mitte am hellsten, nach außen glockenförmig abfallend. Als Strahlradius $w$ gilt der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ des Maximums gefallen ist.",
             "Beim Gauß-Profil lässt sich vieles exakt ausrechnen. Dafür brauchst du nur das Integral über die Glockenfläche."
           ],
           "verifiziert": true,
@@ -43,11 +43,8 @@
         {
           "id": "k02.l01.b03",
           "typ": "bild",
-          "src": "assets/figures/gauss-profil.svg",
-          "src_en": "assets/figures/gauss-profil.en.svg",
-          "alt": "Gaußsches Fluenzprofil mit Spitzenfluenz, Strahlradius und Beispielschwelle",
-          "unterschrift": "Das Gauß-Profil: Spitzenwert $F_0$, Radius $w_0$ bei $F_0/e^2$ und eine Beispielschwelle.",
-          "quelle": "selbst erzeugt"
+          "figur": "gauss-anteile",
+          "unterschrift": "Wie groß der Strahl „ist“, hängt von der Definition ab: In der Halbwertsbreite steckt die Hälfte der Energie, im $1/e^2$-Kreis 86,5 %. Eine Blende mit dem Radius $1{,}5\\,w_0$ lässt fast alles durch."
         },
         {
           "id": "k02.l01.b04",
@@ -62,18 +59,18 @@
         {
           "id": "k02.l01.b05",
           "typ": "formel",
-          "latex": "\\begin{gathered}F_0=\\frac{2E_\\mathrm{p}}{\\pi w_0^2}=2\\,\\bar F,\\\\ I_0\\approx\\frac{F_0}{\\tau}\\end{gathered}",
-          "titel": "Spitzenfluenz",
+          "latex": "\\begin{gathered}F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}\\quad\\text{(Mittelfluenz)},\\\\ F_0=2F,\\qquad I_0\\approx\\frac{2F}{\\tau}\\end{gathered}",
+          "titel": "Mittelfluenz und Werte in der Strahlmitte",
           "sammlung": "Strahloptik",
           "einheit": "J/cm^2",
-          "erklaerung": "Spitzenfluenz $F_0$ in der Strahlmitte. Die mittlere Fluenz über die Kreisfläche $\\pi w_0^2$ ist nur $\\bar F=E_\\mathrm{p}/\\pi w_0^2$, also die Hälfte.",
+          "erklaerung": "$F$ ist die Mittelfluenz über den Kreis mit Radius $w_0$. In der Strahlmitte liegt das Doppelte an, die Spitzenfluenz $F_0$. Daraus folgt die Spitzenintensität $I_0$.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
         {
           "id": "k02.l01.b06",
           "typ": "merke",
-          "inhalt": "Die Spitzenfluenz eines Gauß-Strahls ist **doppelt** so groß wie der Quotient aus Pulsenergie und Kreisfläche $\\pi w_0^2$. Wer das vergisst, verschätzt sich bei jeder Fluenz um den Faktor 2, und damit bei der Schwelle.",
+          "inhalt": "Rechne mit der **Mittelfluenz** $F=E_\\mathrm{p}/(\\pi w_0^2)$ und schreib das Wort dazu. In der Strahlmitte ist die Fluenz **doppelt** so hoch. Wer Mittel- und Spitzenfluenz mischt, liegt bei der Schwelle um den Faktor 2 daneben.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -90,13 +87,13 @@
           "id": "k02.l01.b08",
           "typ": "beispiel",
           "titel": "Rechenbeispiel",
-          "aufgabe": "Welche Pulsenergie brauchst du, um bei $w_0=12\\,\\mu\\mathrm{m}$ eine Spitzenfluenz von $F_0=2\\,\\mathrm{J/cm^2}$ zu erreichen?",
+          "aufgabe": "Welche Pulsenergie brauchst du, um bei $w_0=12\\,\\mu\\mathrm{m}$ eine Mittelfluenz von $F=2\\,\\mathrm{J/cm^2}$ zu erreichen?",
           "schritte": [
-            "Umstellen: $E_\\mathrm{p}=F_0\\,\\pi w_0^2/2$",
+            "Umstellen: $E_\\mathrm{p}=F\\,\\pi w_0^2$",
             "Radius in cm: $w_0=12\\cdot10^{-4}\\,\\mathrm{cm}$, also $w_0^2=1{,}44\\cdot10^{-6}\\,\\mathrm{cm^2}$",
-            "$E_\\mathrm{p}=2\\,\\mathrm{J/cm^2}\\cdot\\pi\\cdot1{,}44\\cdot10^{-6}\\,\\mathrm{cm^2}/2=4{,}52\\cdot10^{-6}\\,\\mathrm{J}$"
+            "$E_\\mathrm{p}=2\\,\\mathrm{J/cm^2}\\cdot\\pi\\cdot1{,}44\\cdot10^{-6}\\,\\mathrm{cm^2}=9{,}05\\cdot10^{-6}\\,\\mathrm{J}$"
           ],
-          "ergebnis": "Etwa 4,5 µJ. Die Pulsenergie ist so klein, weil der Fokus winzig ist.",
+          "ergebnis": "Etwa 9 µJ. Die Pulsenergie ist so klein, weil der Fokus winzig ist.",
           "verifiziert": true,
           "quelle": "Rechnung aus den Definitionen"
         },
@@ -119,17 +116,17 @@
           "id": "k02.q02",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Ein Puls mit $E_\\mathrm{p}=40\\,\\mu\\mathrm{J}$ trifft mit $w_0=25\\,\\mu\\mathrm{m}$. Wie groß ist die Spitzenfluenz in $\\mathrm{J/cm^2}$?",
-          "antwort": 4.07,
+          "frage": "Ein Puls mit $E_\\mathrm{p}=40\\,\\mu\\mathrm{J}$ trifft mit $w_0=25\\,\\mu\\mathrm{m}$. Wie groß ist die Mittelfluenz in $\\mathrm{J/cm^2}$?",
+          "antwort": 2.04,
           "einheit": "J/cm²",
           "toleranz": 0.05,
-          "erklaerung": "$F_0=2E_\\mathrm{p}/(\\pi w_0^2)=2\\cdot40\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot6{,}25\\cdot10^{-6}\\,\\mathrm{cm^2})\\approx4{,}07\\,\\mathrm{J/cm^2}$."
+          "erklaerung": "$F=E_\\mathrm{p}/(\\pi w_0^2)=40\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot6{,}25\\cdot10^{-6}\\,\\mathrm{cm^2})\\approx2{,}04\\,\\mathrm{J/cm^2}$."
         },
         {
           "id": "k02.q03",
           "typ": "quiz",
           "art": "multiple-choice",
-          "frage": "Wie verhält sich die Spitzenfluenz $F_0$ eines Gauß-Strahls zur mittleren Fluenz $E_\\mathrm{p}/(\\pi w_0^2)$?",
+          "frage": "Wie verhält sich die Spitzenfluenz $F_0$ eines Gauß-Strahls zur Mittelfluenz $F=E_\\mathrm{p}/(\\pi w_0^2)$?",
           "optionen": [
             "Beide sind gleich",
             "$F_0$ ist doppelt so groß",
@@ -137,13 +134,13 @@
             "$F_0$ ist $e^2$-mal so groß"
           ],
           "richtig": 1,
-          "erklaerung": "Die Glockenform bündelt Energie in der Mitte: $F_0=2E_\\mathrm{p}/(\\pi w_0^2)$."
+          "erklaerung": "Die Glockenform bündelt Energie in der Mitte: $F_0=2F$."
         },
         {
           "id": "k02.c01",
           "typ": "karte",
-          "vorne": "Wie groß ist die Spitzenfluenz eines Gauß-Strahls?",
-          "hinten": "$F_0=\\dfrac{2E_\\mathrm{p}}{\\pi w_0^2}$, das Doppelte der mittleren Fluenz auf der Fläche $\\pi w_0^2$.",
+          "vorne": "Wie berechnest du die Mittelfluenz eines Gauß-Strahls, und was liegt in der Strahlmitte an?",
+          "hinten": "$F=\\dfrac{E_\\mathrm{p}}{\\pi w_0^2}$ mit dem $1/e^2$-Radius $w_0$. In der Strahlmitte liegt das Doppelte an: $F_0=2F$ (Spitzenfluenz).",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -172,11 +169,8 @@
         {
           "id": "k02.l02.fig1",
           "typ": "bild",
-          "src": "assets/figures/kaustik.svg",
-          "src_en": "assets/figures/kaustik.en.svg",
-          "alt": "Strahlkaustik eines Gauß-Strahls: engste Stelle mit Radius w0, bei plus/minus zR ist der Radius Wurzel 2 mal w0, gestrichelte Asymptoten zeigen die Divergenz",
-          "unterschrift": "Strahlkaustik: Um die Taille bleibt der Strahl über etwa $2z_\\mathrm{R}$ nahezu gleich groß, weiter weg wächst er linear mit dem Divergenzwinkel $\\theta$.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "kaustik",
+          "unterschrift": "Strahlkaustik: Um die Taille bleibt der Strahl über etwa $2z_\\mathrm{R}$ nahezu gleich groß, weiter weg wächst er linear mit dem Divergenzwinkel $\\theta$."
         },
         {
           "id": "k02.l02.b02",
@@ -184,7 +178,7 @@
           "latex": "\\begin{gathered}w(z)=w_0\\sqrt{1+\\left(\\frac{z}{z_\\mathrm{R}}\\right)^2},\\\\ z_\\mathrm{R}=\\frac{\\pi w_0^2}{M^2\\lambda}\\end{gathered}",
           "titel": "Strahlaufweitung und Rayleighlänge",
           "sammlung": "Strahloptik",
-          "erklaerung": "Aufweitung des Strahls entlang der Achse. Bei $z=\\pm z_\\mathrm{R}$ ist der Radius $\\sqrt2\\,w_0$ und die Spitzenfluenz auf die Hälfte gefallen.",
+          "erklaerung": "Aufweitung des Strahls entlang der Achse. Bei $z=\\pm z_\\mathrm{R}$ ist der Radius $\\sqrt2\\,w_0$ und die Fluenz auf die Hälfte gefallen.",
           "verifiziert": true,
           "quelle": "saleh2019"
         },
@@ -317,8 +311,14 @@
           "typ": "text",
           "inhalt": [
             "Der Fokus eines realen Lasers ist nie ganz so klein wie der eines perfekten Gauß-Strahls. Die Beugungsmaßzahl $M^2$ ([[m2]]) sagt dir, um wie viel schlechter er ist. Ein idealer Gauß-Strahl hat $M^2=1$; je größer $M^2$, desto mehr Modenanteile und desto schlechter fokussierbar.",
-            "Anschaulicher ist das **Strahlparameterprodukt** (BPP, [[bpp]]): Taillenradius mal Divergenz-Halbwinkel. Es ist entlang des Strahls erhalten, solange nichts Aberrationen erzeugt, und bei Optiken kann es nicht verkleinert werden."
+            "Anschaulicher ist das **Strahlparameterprodukt** (BPP, [[bpp]]): Taillenradius mal Divergenz-Halbwinkel. Linsen und Spiegel können es nicht verkleinern: Wer enger fokussiert, bekommt eine größere Divergenz. Fehler in der Optik (Aberrationen) machen es sogar größer."
           ]
+        },
+        {
+          "id": "k02.l03.fig1",
+          "typ": "bild",
+          "figur": "m2-vergleich",
+          "unterschrift": "Gleiche Linse, gleicher Strahl auf der Linse: Mit $M^2=2$ wird der Fokus doppelt so groß."
         },
         {
           "id": "k02.l03.b02",
@@ -345,7 +345,7 @@
           "inhalt": [
             "Wie $w_0$ und $M^2$ gemessen werden, regelt die Normenreihe ISO 11146 (Strahlradius aus den **zweiten Momenten** der Intensitätsverteilung, $M^2$ aus mehreren Messungen entlang der Strahlachse). Nur so sind Angaben verschiedener Hersteller vergleichbar. Siehe Labor → Normen."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "iso11146"
         },
         {
@@ -415,10 +415,16 @@
           "typ": "text",
           "inhalt": [
             "Die Polarisation beschreibt, in welche Richtung das elektrische Feld schwingt. Bei **linearer** Polarisation schwingt es in einer festen Richtung, bei **zirkularer** dreht es sich.",
-            "Wo die Polarisation sichtbar wird: Bei schrägem Lichteinfall absorbieren Metalle senkrecht und parallel polarisiertes Licht unterschiedlich (Fresnel-Gleichungen). Beim Schneiden mit linear polarisiertem Licht kann die Schnittqualität von der Vorschubrichtung relativ zur Polarisation abhängen, deshalb wird oft zirkular polarisiert. Und die Ausrichtung von LIPSS ([[lipss]]) folgt der Polarisationsrichtung."
+            "Wo du sie bemerkst: Trifft das Licht schräg auf, etwa auf die Wand eines tiefen Lochs, hängt die Reflexion von der Polarisationsrichtung ab (Fresnel-Gleichungen). Beim Bohren mit ultrakurzen Pulsen prägt die Polarisation deshalb deutlich die Form des Lochs (Nolte et al. 1999). Zirkular polarisiertes Licht hat keine Vorzugsrichtung; die AG alp nutzt es zum Beispiel für Durchgangslöcher in Glas (Franz et al. 2025). Auch LIPSS ([[lipss]]) richten sich nach der Polarisation aus."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "nolte1999"
+        },
+        {
+          "id": "k02.l04.fig1",
+          "typ": "bild",
+          "figur": "polarisation",
+          "unterschrift": "Blick entlang des Strahls. Der Pfeil zeigt das elektrische Feld: Es schwingt auf einer Linie, läuft im Kreis oder auf einer Ellipse."
         },
         {
           "id": "k02.q09",
@@ -453,10 +459,10 @@
         {
           "id": "k02.c06",
           "typ": "karte",
-          "vorne": "Warum wird oft zirkular polarisiert geschnitten?",
-          "hinten": "Bei linearer Polarisation hängt die Schnittqualität von der Vorschubrichtung ab; zirkular ist richtungsunabhängig.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "vorne": "Warum bohrt und schneidet man oft mit zirkular polarisiertem Licht?",
+          "hinten": "An schrägen Wänden hängt die Reflexion von der Polarisationsrichtung ab. Lineare Polarisation verzerrt deshalb die Lochform, zirkulare hat keine Vorzugsrichtung.",
+          "verifiziert": true,
+          "quelle": "nolte1999"
         },
         {
           "id": "k02.c07",
@@ -550,11 +556,11 @@
           "id": "k02.q14",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Wie hoch ist die Spitzenfluenz im Abstand $z=z_\\mathrm{R}$ vom Fokus, in Prozent der Spitzenfluenz im Fokus?",
+          "frage": "Wie hoch ist die Fluenz im Abstand $z=z_\\mathrm{R}$ vom Fokus, in Prozent der Fluenz im Fokus?",
           "antwort": 50,
           "einheit": "%",
           "toleranz": 0.02,
-          "erklaerung": "Bei $z=z_\\mathrm{R}$ ist $w=\\sqrt2\\,w_0$, die Fläche verdoppelt sich, also ist $F_0(z)=F_0/2=50\\,\\%$."
+          "erklaerung": "Bei $z=z_\\mathrm{R}$ ist $w=\\sqrt2\\,w_0$. Die Fläche verdoppelt sich, also halbiert sich die Fluenz: $50\\,\\%$."
         },
         {
           "id": "k02.q15",

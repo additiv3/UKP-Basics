@@ -14,7 +14,9 @@
     "nolte1997",
     "gamaly2002",
     "liu1982",
-    "kerse2016"
+    "kerse2016",
+    "mannion2004",
+    "bauer2015"
   ],
   "lektionen": [
     {
@@ -26,7 +28,7 @@
           "id": "k07.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Die [[ablationsschwelle]] $F_\\mathrm{th}$ ist die Fluenz, unterhalb der ein Puls kein Material dauerhaft entfernt. Oberhalb trägt er eine Schicht ab, deren Tiefe $z$ mit der Fluenz wächst, aber **nicht linear**.",
+            "Die [[ablationsschwelle]] $F_\\mathrm{th}$ ist die Fluenz, unterhalb der ein Puls kein Material dauerhaft entfernt. Wie überall in dieser App ist sie als **Mittelfluenz** angegeben. Oberhalb trägt der Puls eine Schicht ab, deren Tiefe $z$ mit der Fluenz wächst, aber **nicht linear**.",
             "Eine häufige Näherung für den Einzelpuls im mittleren Fluenzbereich ist ein logarithmisches Gesetz mit der **effektiven Eindringtiefe** $\\delta$ (*effective penetration depth*; Größenordnung der Energieeindringtiefe, abhängig von Material, Wellenlänge und Pulszahl):"
           ]
         },
@@ -36,15 +38,23 @@
           "latex": "\\begin{gathered}z(F)=\\delta\\,\\ln\\frac{F}{F_\\mathrm{th}}\\\\(F>F_\\mathrm{th})\\end{gathered}",
           "titel": "Logarithmisches Abtraggesetz",
           "sammlung": "Ablation",
-          "erklaerung": "Abtragtiefe pro Puls. Bei $F=F_\\mathrm{th}$ ist die Tiefe null, bei $F=e\\,F_\\mathrm{th}$ gerade $\\delta$. Für große Fluenzbereiche werden in der Literatur oft **zwei** Regime mit verschiedenen $\\delta$ beobachtet (Nolte et al. 1997, an Metallen).",
-          "verifiziert": false,
-          "quelle": "nolte1997"
+          "erklaerung": "Abtragtiefe pro Puls, beim Gauß-Strahl die Tiefe in der Kratermitte. Bei $F=F_\\mathrm{th}$ ist die Tiefe null, bei $F=e\\,F_\\mathrm{th}$ gerade $\\delta$. Für große Fluenzbereiche werden in der Literatur oft **zwei** Regime mit verschiedenen $\\delta$ beobachtet (Nolte et al. 1997, an Metallen).",
+          "verifiziert": true,
+          "quelle": "nolte1997",
+          "fluenz": "mittel"
+        },
+        {
+          "id": "k07.l01.fig1",
+          "typ": "bild",
+          "figur": "krater-tiefe",
+          "unterschrift": "Warum die Tiefe nur logarithmisch wächst: Die Fluenz fällt im Material exponentiell ab. Abgetragen wird bis dorthin, wo sie auf die Schwelle gesunken ist."
         },
         {
           "id": "k07.l01.b03",
           "typ": "text",
           "inhalt": [
-            "Bei einem Gauß-Strahl liegt in der Mitte die Spitzenfluenz $F_0$; außen fällt die Fluenz ab. Es wird nur dort abgetragen, wo $F(r)>F_\\mathrm{th}$, also auf einer Kreisfläche mit Radius $r_\\mathrm{abl}=w_0\\sqrt{\\tfrac12\\ln(F_0/F_\\mathrm{th})}$. Der Krater ist daher flacher und schmaler als der Strahl, und bei steigender Energie wächst er langsam."
+            "Bei einem Gauß-Strahl fällt die lokale Fluenz von der Mitte nach außen ab: $F(r)=2F\\,e^{-2r^2/w_0^2}$. Abgetragen wird nur dort, wo sie über der lokalen Schwelle liegt. Weil $F_\\mathrm{th}$ selbst eine Mittelfluenz ist, liegt diese lokale Schwelle bei $2F_\\mathrm{th}$. Die beiden Zweien kürzen sich, und übrig bleibt ein Kreis mit dem Radius $r_\\mathrm{abl}=w_0\\sqrt{\\tfrac12\\ln(F/F_\\mathrm{th})}$.",
+            "Knapp über der Schwelle trägt also nur die Mitte ab. Bei $F=e^2F_\\mathrm{th}$ (rund dem 7,4-Fachen der Schwelle) ist der Krater genau so breit wie der Strahl ($2w_0$), darüber sogar breiter. Mit steigender Energie wächst er nur langsam."
           ],
           "verifiziert": true,
           "quelle": "Herleitung"
@@ -57,19 +67,21 @@
         {
           "id": "k07.l01.b05",
           "typ": "formel",
-          "latex": "\\frac{V}{E_\\mathrm{p}}\\propto\\frac{\\ln^2(F_0/F_\\mathrm{th})}{F_0/F_\\mathrm{th}}\\ \\Rightarrow\\ F_\\mathrm{opt}=e^{2}F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}",
+          "latex": "\\begin{gathered}\\frac{V}{E_\\mathrm{p}}\\propto\\frac{\\ln^2(F/F_\\mathrm{th})}{F/F_\\mathrm{th}}\\\\ \\Rightarrow\\ F_\\mathrm{opt}=e^{2}F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}\\end{gathered}",
           "titel": "Energieeffizienteste Fluenz",
           "sammlung": "Ablation",
-          "erklaerung": "Abgetragenes Volumen pro Pulsenergie für einen Gauß-Strahl mit dem logarithmischen Gesetz: Das Maximum liegt bei $F_0=e^2F_\\mathrm{th}$. Herleitung: $V=\\tfrac{\\pi}{4}\\delta w_0^2\\ln^2(F_0/F_\\mathrm{th})$, $E_\\mathrm{p}=\\tfrac{\\pi}{2}w_0^2F_0$.",
+          "erklaerung": "Abgetragenes Volumen pro Pulsenergie für einen Gauß-Strahl mit dem logarithmischen Gesetz: Das Maximum liegt bei $F=e^2F_\\mathrm{th}$. Herleitung: $V=\\tfrac{\\pi}{4}\\delta w_0^2\\ln^2(F/F_\\mathrm{th})$, $E_\\mathrm{p}=\\pi w_0^2F$.",
           "verifiziert": true,
-          "quelle": "Herleitung (log. Gesetz, Gauß-Profil)"
+          "quelle": "Herleitung (log. Gesetz, Gauß-Profil)",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.l01.b06",
           "typ": "merke",
-          "inhalt": "Mehr Energie pro Puls ist nicht automatisch effizienter. Im Modell liegt die energieeffizienteste Spitzenfluenz bei etwa $7{,}4\\,F_\\mathrm{th}$. Darüber nimmt die Tiefe nur noch logarithmisch zu, die Energie aber linear, und die Qualität leidet oft (mehr Schmelze, Plasmaabschirmung). Die Aussage gilt für dieses Modell; reale Prozesse weichen ab.",
+          "inhalt": "Mehr Energie pro Puls ist nicht automatisch effizienter. Im Modell liegt die energieeffizienteste Fluenz bei etwa $7{,}4\\,F_\\mathrm{th}$. Darüber nimmt die Tiefe nur noch logarithmisch zu, die Energie aber linear, und die Qualität leidet oft (mehr Schmelze, Plasmaabschirmung). Die Aussage gilt für dieses Modell; reale Prozesse weichen ab.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q01",
@@ -77,37 +89,39 @@
           "art": "zahl",
           "frage": "Bei $F=3\\,F_\\mathrm{th}$ ist die Tiefe $\\delta\\ln3$. Bei welcher Fluenz (in Vielfachen von $F_\\mathrm{th}$) erreichst du die **doppelte** Tiefe?",
           "antwort": 9,
-          "einheit": "· F_th",
+          "einheit": "$\\cdot\\,F_\\mathrm{th}$",
           "toleranz": 0.02,
-          "erklaerung": "Doppelte Tiefe: $\\ln x=2\\ln3=\\ln9\\Rightarrow x=9$."
+          "erklaerung": "Doppelte Tiefe: $\\ln x=2\\ln3=\\ln9\\Rightarrow x=9$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q02",
           "typ": "quiz",
           "art": "multiple-choice",
-          "frage": "Warum trägt ein Gauß-Strahl mit $F_0$ knapp über der Schwelle nur im Zentrum ab?",
+          "frage": "Warum trägt ein Gauß-Strahl mit $F$ knapp über der Schwelle nur im Zentrum ab?",
           "optionen": [
             "Weil das Material dort dünner ist",
-            "Weil nur im Zentrum die lokale Fluenz über $F_\\mathrm{th}$ liegt",
+            "Weil nur im Zentrum die lokale Fluenz über der lokalen Schwelle liegt",
             "Weil die Wellenlänge außen größer ist",
             "Weil die Randbereiche reflektieren"
           ],
           "richtig": 1,
-          "erklaerung": "$F(r)=F_0\\,e^{-2r^2/w_0^2}$ fällt nach außen ab und unterschreitet die Schwelle bei $r_\\mathrm{abl}$."
+          "erklaerung": "$F(r)=2F\\,e^{-2r^2/w_0^2}$ fällt nach außen ab und unterschreitet die lokale Schwelle $2F_\\mathrm{th}$ bei $r_\\mathrm{abl}$."
         },
         {
           "id": "k07.c01",
           "typ": "karte",
           "vorne": "Wie hängt die Abtragtiefe pro Puls von der Fluenz ab?",
           "hinten": "Im einfachsten Modell logarithmisch: $z=\\delta\\ln(F/F_\\mathrm{th})$.",
-          "verifiziert": false,
-          "quelle": "nolte1997"
+          "verifiziert": true,
+          "quelle": "nolte1997",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.c02",
           "typ": "karte",
-          "vorne": "Bei welcher Spitzenfluenz ist das Gauß-Strahl-Modell am energieeffizientesten?",
-          "hinten": "Bei $F_0=e^{2}F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}$.",
+          "vorne": "Bei welcher Mittelfluenz ist das Gauß-Strahl-Modell am energieeffizientesten?",
+          "hinten": "Bei $F=e^{2}F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}$. Dort ist der Krater genau so breit wie der Strahl.",
           "verifiziert": true,
           "quelle": "Herleitung"
         }
@@ -123,7 +137,7 @@
           "typ": "text",
           "inhalt": [
             "Die Schwelle misst man nicht direkt, sondern über **Kraterdurchmesser** bei verschiedenen Pulsenergien. Die Methode ([[d2-methode]]) geht auf Liu (1982) zurück und ist heute Standard, wenn der Strahl gaußsch ist.",
-            "Idee: Der Kraterrand liegt dort, wo die lokale Fluenz gleich $F_\\mathrm{th}$ ist, also $F_0\\,e^{-2r^2/w_0^2}=F_\\mathrm{th}$. Mit $D=2r$:"
+            "Idee: Der Kraterrand liegt dort, wo die lokale Fluenz auf die lokale Schwelle gefallen ist, also $2F\\,e^{-2r^2/w_0^2}=2F_\\mathrm{th}$. Mit $D=2r$:"
           ],
           "verifiziert": true,
           "quelle": "liu1982"
@@ -131,30 +145,28 @@
         {
           "id": "k07.l02.b02",
           "typ": "formel",
-          "latex": "D^2=2w_0^2\\,\\ln\\frac{F_0}{F_\\mathrm{th}}=2w_0^2\\,\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}}",
+          "latex": "D^2=2w_0^2\\,\\ln\\frac{F}{F_\\mathrm{th}}=2w_0^2\\,\\ln\\frac{E_\\mathrm{p}}{E_\\mathrm{th}}",
           "titel": "D²-Methode",
           "sammlung": "Ablation",
           "erklaerung": "$D^2$ steigt **linear** mit $\\ln E_\\mathrm{p}$. Die Steigung ist $2w_0^2$ (liefert den Strahlradius), der Schnittpunkt mit $D^2=0$ liegt bei $E_\\mathrm{th}$.",
           "verifiziert": true,
-          "quelle": "liu1982"
+          "quelle": "liu1982",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.l02.fig1",
           "typ": "bild",
-          "src": "assets/figures/d2-plot.svg",
-          "src_en": "assets/figures/d2-plot.en.svg",
-          "alt": "Diagramm D-Quadrat über ln der Pulsenergie: Beispielpunkte liegen auf einer Geraden mit Steigung 2 w0 Quadrat, die die Achse bei ln E_th schneidet",
-          "unterschrift": "So sieht die Auswertung aus (Beispieldaten): Steigung der Geraden ergibt $2w_0^2$, der Schnittpunkt mit $D^2=0$ die Schwellenenergie $E_\\mathrm{th}$.",
-          "quelle": "selbst erzeugt (tools/gen_figures.py)"
+          "figur": "d2-plot",
+          "unterschrift": "So sieht die Auswertung aus (Beispieldaten): Die Steigung der Geraden ergibt $2w_0^2$, der Schnittpunkt mit $D^2=0$ die Schwellenenergie $E_\\mathrm{th}$."
         },
         {
           "id": "k07.l02.b03",
           "typ": "formel",
-          "latex": "F_\\mathrm{th}=\\frac{2E_\\mathrm{th}}{\\pi w_0^2}",
+          "latex": "F_\\mathrm{th}=\\frac{E_\\mathrm{th}}{\\pi w_0^2}",
           "titel": "Schwellfluenz aus E_th",
           "sammlung": "Ablation",
           "einheit": "J/cm^2",
-          "erklaerung": "Schwellfluenz aus der Schwellenenergie $E_\\mathrm{th}$ und dem aus der Steigung bestimmten $w_0$.",
+          "erklaerung": "Schwellfluenz als **Mittelfluenz** aus der Schwellenenergie $E_\\mathrm{th}$ und dem aus der Steigung bestimmten $w_0$. In Papern steht hier oft $2E_\\mathrm{th}/(\\pi w_0^2)$: Das ist die Schwelle als Spitzenfluenz, doppelt so groß.",
           "verifiziert": true,
           "quelle": "liu1982"
         },
@@ -170,16 +182,16 @@
           "aufgabe": "Eine Auswertung von $D^2$ gegen $\\ln E_\\mathrm{p}$ ergibt die Steigung $a=450\\,\\mu\\mathrm{m}^2$ und den Nulldurchgang bei $E_\\mathrm{th}=1{,}2\\,\\mu\\mathrm{J}$. Bestimme $w_0$ und $F_\\mathrm{th}$.",
           "schritte": [
             "$a=2w_0^2\\Rightarrow w_0=\\sqrt{225}\\,\\mu\\mathrm{m}=15\\,\\mu\\mathrm{m}$",
-            "$F_\\mathrm{th}=2E_\\mathrm{th}/(\\pi w_0^2)=2\\cdot1{,}2\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(15\\cdot10^{-4}\\,\\mathrm{cm})^2)=2{,}4\\cdot10^{-6}/(7{,}07\\cdot10^{-6})\\,\\mathrm{J/cm^2}$"
+            "$F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)=1{,}2\\cdot10^{-6}\\,\\mathrm{J}/(\\pi\\cdot(15\\cdot10^{-4}\\,\\mathrm{cm})^2)=1{,}2\\cdot10^{-6}/(7{,}07\\cdot10^{-6})\\,\\mathrm{J/cm^2}$"
           ],
-          "ergebnis": "$w_0=15\\,\\mu\\mathrm{m}$ und $F_\\mathrm{th}\\approx0{,}34\\,\\mathrm{J/cm^2}$ (Zahlenbeispiel).",
+          "ergebnis": "$w_0=15\\,\\mu\\mathrm{m}$ und $F_\\mathrm{th}\\approx0{,}17\\,\\mathrm{J/cm^2}$ als Mittelfluenz (Zahlenbeispiel).",
           "verifiziert": true,
           "quelle": "Rechnung aus den Definitionen"
         },
         {
           "id": "k07.l02.b06",
           "typ": "merke",
-          "inhalt": "Auswertung in drei Schritten: (1) Krater bei mehreren $E_\\mathrm{p}$ messen, (2) $D^2$ über $\\ln E_\\mathrm{p}$ auftragen und eine Gerade anpassen, (3) $w_0$ aus der Steigung und $E_\\mathrm{th}$ aus dem Nulldurchgang bestimmen. Die Schwelle hängt von der **Pulszahl** ab (Inkubation, nächste Lektion), sie muss also zu jeder Pulszahl $N$ angegeben werden.",
+          "inhalt": "Auswertung in drei Schritten: (1) Krater bei mehreren $E_\\mathrm{p}$ messen, (2) $D^2$ über $\\ln E_\\mathrm{p}$ auftragen und eine Gerade anpassen, (3) $w_0$ aus der Steigung und $E_\\mathrm{th}$ aus dem Nulldurchgang bestimmen. Zu jeder Schwelle gehören **drei Angaben**: die Fluenzdefinition (hier Mittelfluenz), die Pulszahl $N$ (Inkubation, übernächste Lektion) und die Kante, an der du den Krater misst.",
           "verifiziert": true,
           "quelle": "liu1982"
         },
@@ -215,6 +227,20 @@
           "hinten": "$D^2=2w_0^2\\ln(E_\\mathrm{p}/E_\\mathrm{th})$: Steigung gibt $w_0$, Nulldurchgang gibt $E_\\mathrm{th}$.",
           "verifiziert": true,
           "quelle": "liu1982"
+        },
+        {
+          "id": "k07.c10",
+          "typ": "karte",
+          "vorne": "Erkläre, warum der Krater eines Gauß-Strahls schmaler oder breiter sein kann als der Strahl.",
+          "hinten": "Abgetragen wird nur, wo die lokale Fluenz über der lokalen Schwelle liegt. Knapp über der Schwelle ist das nur die Mitte. Mit mehr Energie wandert der Rand nach außen: $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$. Bei $F=e^2F_\\mathrm{th}$ ist $D=2w_0$.",
+          "punkte": [
+            "Die lokale Fluenz fällt nach außen ab",
+            "Abtrag nur, wo die lokale Schwelle überschritten ist",
+            "Knapp über der Schwelle: nur die Mitte, $D<2w_0$",
+            "Bei $F=e^2F_\\mathrm{th}$ ist $D=2w_0$, darüber wird der Krater breiter als der Strahl"
+          ],
+          "verifiziert": true,
+          "quelle": "Herleitung"
         }
       ]
     },
@@ -227,29 +253,39 @@
           "id": "k07.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Wie genau Material den Festkörper verlässt, hängt von Material, Fluenz und Pulsdauer ab. Übersichtsarbeiten unterscheiden vor allem diese Mechanismen:"
+            "Wie genau Material den Festkörper verlässt, hängt von Material, Fluenz, Pulsdauer und Pulszahl ab. Unterschieden werden vor allem diese Mechanismen:"
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "marks2022"
+        },
+        {
+          "id": "k07.l03.fig1",
+          "typ": "bild",
+          "figur": "mechanismen",
+          "schritte": [
+            "**Spallation:** Knapp über der Schwelle. Die Druckwelle läuft zur Oberfläche und kommt als Zugwelle zurück. Eine dünne Schicht reißt ab.",
+            "**Phasenexplosion:** Bei höherer Fluenz. Die Schmelze ist so stark überhitzt, dass sie schlagartig in Dampf und Tröpfchen zerfällt.",
+            "**Coulomb-Explosion:** In Dielektrika. Elektronen haben die Oberfläche verlassen, die positiven Ionen stoßen sich gegenseitig ab."
+          ]
         },
         {
           "id": "k07.l03.b02",
           "typ": "text",
           "inhalt": [
-            "- **Spallation** ([[spallation]]): Der schnelle Energieeintrag erzeugt eine Druckwelle, die an der Rückseite oder an Grenzflächen als Zugwelle reflektiert wird. Material platzt in Schichten ab. Bevorzugt nahe der Schwelle.",
+            "- **Spallation** ([[spallation]]): Der Puls heizt eine dünne Schicht schneller auf, als sie sich ausdehnen kann. Es baut sich hoher Druck auf. Entspannt er sich an der freien Oberfläche, entsteht eine Zugwelle und reißt eine dünne Schicht ab. Bevorzugt nahe der Schwelle (Zhigilei et al. 2009, Simulationen an Metallen).",
             "- **Phasenexplosion** ([[phasenexplosion]], explosives Sieden): Die Schmelze wird auf Temperaturen nahe der kritischen Temperatur überhitzt und zerfällt schlagartig in Dampf und Tröpfchen. Typisch bei höherer Fluenz.",
-            "- **Coulomb-Explosion** ([[coulomb-explosion]]): Die Oberfläche lädt sich durch ausgetretene Elektronen positiv auf, die Ionen stoßen sich ab und werden herausgeschleudert. Wird vor allem für Dielektrika und Halbleiter nahe der Schwelle diskutiert.",
+            "- **Coulomb-Explosion** ([[coulomb-explosion]]): Die Oberfläche lädt sich durch ausgetretene Elektronen positiv auf, die Ionen stoßen sich ab und werden herausgeschleudert. Gemessen an Dielektrika. In Metallen und Halbleitern gleichen nachfließende Elektronen die Ladung zu schnell aus (Stoian et al. 2002, Bulgakova et al. 2004).",
             "- **Nichtthermisches Schmelzen:** Starke Elektronenanregung schwächt die Bindungen so, dass das Gitter in unter einer Pikosekunde ohne klassischen Wärmeübertrag schmilzt (v. a. bei Halbleitern)."
           ],
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "verifiziert": true,
+          "quelle": "zhigilei2009"
         },
         {
           "id": "k07.l03.b03",
           "typ": "merke",
-          "inhalt": "Es gibt **keinen** einzelnen UKP-Mechanismus. Mit steigender Fluenz verändert sich oft das Bild: von sanfter, schichtweiser Ablösung nahe der Schwelle zu heftigerem Auswurf (Phasenexplosion) bei hoher Fluenz. Welcher Mechanismus tatsächlich wirkt, ist material- und prozessabhängig.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "inhalt": "Es gibt **keinen** einzelnen UKP-Mechanismus. Mit steigender Fluenz verändert sich oft das Bild: von sanfter, schichtweiser Ablösung nahe der Schwelle zu heftigerem Auswurf (Phasenexplosion). Auch die Pulszahl zählt: An Stahl prägt die Spallation nur den ersten Puls; nach drei bis vier Pulsen auf derselben Stelle ähnelt der Abtrag einer Phasenexplosion (Redka et al. 2026, Preprint).",
+          "verifiziert": true,
+          "quelle": "redka2026"
         },
         {
           "id": "k07.q05",
@@ -290,17 +326,17 @@
           "id": "k07.c04",
           "typ": "karte",
           "vorne": "Was ist Spallation?",
-          "hinten": "Schichtweises Abplatzen durch Zugspannung, die nach einer schnellen Energiedeposition aus reflektierten Druckwellen entsteht.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "hinten": "Schichtweises Abplatzen durch eine Zugwelle: Der schlagartig aufgebaute Druck entspannt sich an der freien Oberfläche und reißt dabei eine dünne Schicht ab.",
+          "verifiziert": true,
+          "quelle": "zhigilei2009"
         },
         {
           "id": "k07.c05",
           "typ": "karte",
-          "vorne": "Was ist Coulomb-Explosion?",
-          "hinten": "Ionen werden aus einer positiv aufgeladenen Oberfläche herausgeschleudert, nachdem Elektronen den Festkörper verlassen haben.",
-          "verifiziert": false,
-          "quelle": "Projektnotizen"
+          "vorne": "Was ist Coulomb-Explosion, und bei welchen Werkstoffen tritt sie auf?",
+          "hinten": "Ionen werden aus einer positiv aufgeladenen Oberfläche herausgeschleudert, nachdem Elektronen den Festkörper verlassen haben. Gemessen an Dielektrika; in Metallen und Halbleitern gleicht sich die Ladung zu schnell aus.",
+          "verifiziert": true,
+          "quelle": "stoian2002"
         }
       ]
     },
@@ -314,7 +350,7 @@
           "typ": "text",
           "inhalt": [
             "Der zweite Puls an der gleichen Stelle trifft ein verändertes Material: Defekte, Farbzentren, Rauheit und Spannungen haben sich gebildet. Die Schwelle sinkt mit der Pulszahl. Dieses Phänomen heißt **Inkubation** ([[inkubation]]) und wird oft mit einem Potenzgesetz beschrieben. Es stammt von Jee et al. (1988), die es an Metall-Einkristallen mit Nanosekundenpulsen (10 ns, 1064 nm) aufgestellt haben. Für Ultrakurzpulse wird es als empirische Beschreibung übernommen:",
-            "Für Dielektrika wie Quarzglas passt das Potenzgesetz nur über einen begrenzten Pulszahlbereich. Messungen mit 100-fs-Pulsen zeigen, dass die Schwelle nach den ersten Pulsen stark fällt und dann einen nahezu konstanten Wert erreicht (Ashkenasi et al. 1999). Mehr dazu in K23."
+            "Für Dielektrika wie Quarzglas passt das Potenzgesetz nur über einen begrenzten Pulszahlbereich. Messungen mit 100-fs-Pulsen zeigen, dass die Schwelle nach den ersten Pulsen stark fällt und dann einen nahezu konstanten Wert erreicht (Ashkenasi et al. 1999). An Quarz ist diese Sättigung bei 1030 nm ab etwa 100 Pulsen erreicht (De Palo et al. 2022). Mehr dazu in K23."
           ],
           "verifiziert": true,
           "quelle": "jee1988"
@@ -327,7 +363,8 @@
           "sammlung": "Ablation",
           "erklaerung": "Schwelle nach $N$ Pulsen am selben Ort. $S\\le1$ ist der Inkubationskoeffizient; $S=1$ bedeutet keine Inkubation. $S$ ist materialabhängig; Jee et al. fanden an Kupfer- und Aluminium-Einkristallen $S\\approx0{,}92$.",
           "verifiziert": true,
-          "quelle": "jee1988"
+          "quelle": "jee1988",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.l04.b03",
@@ -338,21 +375,23 @@
           "id": "k07.l04.b04",
           "typ": "beispiel",
           "titel": "Rechenbeispiel",
-          "aufgabe": "Für ein Material gelte (als Zahlenbeispiel) $S=0{,}85$. Wie stark sinkt die Schwelle nach $N=100$ Pulsen, und wie viele Pulse braucht es bei $F_0=0{,}6\\,F_\\mathrm{th}(1)$ bis Abtrag einsetzt?",
+          "aufgabe": "Für ein Material gelte (als Zahlenbeispiel) $S=0{,}85$. Wie stark sinkt die Schwelle nach $N=100$ Pulsen, und wie viele Pulse braucht es bei $F=0{,}6\\,F_\\mathrm{th}(1)$ bis Abtrag einsetzt?",
           "schritte": [
             "$F_\\mathrm{th}(100)/F_\\mathrm{th}(1)=100^{-0{,}15}=e^{-0{,}15\\ln100}=e^{-0{,}69}\\approx0{,}50$",
             "$N^\\ast=(1/0{,}6)^{1/0{,}15}=1{,}667^{6{,}67}\\approx30$"
           ],
           "ergebnis": "Nach 100 Pulsen ist die Schwelle auf etwa die Hälfte gesunken; bei $0{,}6\\,F_\\mathrm{th}(1)$ setzt Abtrag nach rund 30 Pulsen ein.",
           "quelle": "Rechnung; S nur Zahlenbeispiel",
-          "verifiziert": false
+          "verifiziert": true,
+          "fluenz": "mittel"
         },
         {
           "id": "k07.l04.b05",
           "typ": "merke",
           "inhalt": "Beim Flächenabtrag mit hohem Pulsüberlapp trifft jede Stelle viele Pulse. Dann zählt nicht die Einzelpuls-Schwelle, sondern $F_\\mathrm{th}(N)$, die deutlich niedriger sein kann. Nach der Prozessplanung mit der Einzelpuls-Schwelle ist die effektive Fluenz relativ zur Schwelle also oft höher als gedacht.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q07",
@@ -384,30 +423,34 @@
           "typ": "karte",
           "vorne": "Wie beschreibt man Inkubation?",
           "hinten": "$F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}$ mit Inkubationskoeffizient $S\\le1$.",
-          "verifiziert": false,
-          "quelle": "jee1988"
+          "verifiziert": true,
+          "quelle": "jee1988",
+          "fluenz": "mittel"
         }
       ]
     },
     {
       "id": "k07.l05",
       "titel": "Burst-Mode und Wärmeakkumulation",
-      "minuten": 10,
+      "minuten": 13,
       "blocks": [
         {
           "id": "k07.l05.b01",
           "typ": "text",
           "inhalt": [
-            "Bei hohen Repetitionsraten kommt der nächste Puls, bevor die Wärme des vorigen abgeflossen ist: Die Temperatur der Zone steigt von Puls zu Puls, die **Wärmeakkumulation**. Eine einfache Abschätzung: Wärme bleibt relevant, wenn die Diffusionslänge im Pulsabstand die Größenordnung des Strahlradius erreicht."
-          ]
+            "Bei hohen Repetitionsraten kommt der nächste Puls, bevor die Wärme des vorigen abgeflossen ist: Die Temperatur der Zone steigt von Puls zu Puls. Das ist die **[[waermeakkumulation|Wärmeakkumulation]]**.",
+            "Eine einfache Abschätzung vergleicht zwei Längen: Wie weit kommt die Wärme bis zum nächsten Puls, und wie groß ist der Strahl? Kommt sie nicht aus dem Strahlbereich heraus, staut sie sich."
+          ],
+          "verifiziert": true,
+          "quelle": "weber2014"
         },
         {
           "id": "k07.l05.b02",
           "typ": "formel",
-          "latex": "\\sqrt{\\frac{D}{f}}\\gtrsim w_0\\ \\Rightarrow\\ \\text{Wärmeakkumulation wahrscheinlich}",
-          "titel": "Kriterium für Wärmeakkumulation",
+          "latex": "\\sqrt{\\frac{D}{f}}\\lesssim w_0\\quad\\Leftrightarrow\\quad f\\gtrsim\\frac{D}{w_0^2}",
+          "titel": "Wann staut sich die Wärme?",
           "sammlung": "Ablation",
-          "erklaerung": "Abschätzung: $L_\\mathrm{th}(1/f)=\\sqrt{D/f}$ verglichen mit dem Strahlradius. Heuristik; Fluenz, Überlapp und Material verschieben die Grenze.",
+          "erklaerung": "Trifft das zu, staut sich die Wärme. Verglichen wird die Diffusionslänge bis zum nächsten Puls, $L_\\mathrm{th}(1/f)=\\sqrt{D/f}$, mit dem Strahlradius $w_0$. Ist sie kleiner, ist die Wärme beim nächsten Puls noch da. Das ist eine Größenordnung, keine scharfe Grenze: Fluenz, Überlapp und Material verschieben sie.",
           "verifiziert": true,
           "quelle": "Abschätzung aus L_th = √(Dτ) mit τ = 1/f"
         },
@@ -417,12 +460,23 @@
           "titel": "Rechenbeispiel",
           "aufgabe": "Für $D=1\\,\\mathrm{cm^2/s}$ (Zahlenbeispiel) und $w_0=10\\,\\mu\\mathrm{m}$: Ab welcher Repetitionsrate wird Wärmeakkumulation wahrscheinlich?",
           "schritte": [
-            "Bedingung $\\sqrt{D/f}\\ge w_0\\Rightarrow f\\le D/w_0^2$",
+            "Bedingung $\\sqrt{D/f}\\le w_0\\Rightarrow f\\ge D/w_0^2$",
             "$f_\\mathrm{krit}=10^{-4}\\,\\mathrm{m^2/s}/(10^{-5}\\,\\mathrm{m})^2=10^{-4}/10^{-10}\\,\\mathrm{s^{-1}}=10^{6}\\,\\mathrm{s^{-1}}$"
           ],
-          "ergebnis": "Bei Repetitionsraten um 1 MHz und darüber liegt die Wärme im Strahlbereich. Je kleiner der Fokus, desto höher liegt diese Grenze.",
+          "ergebnis": "Ab etwa 1 MHz ist die Wärme beim nächsten Puls noch im Strahlbereich. Ein kleinerer Fokus kühlt schneller aus, seine Grenze liegt höher.",
           "quelle": "Rechnung; D nur Zahlenbeispiel",
           "verifiziert": true
+        },
+        {
+          "id": "k07.l05.b06",
+          "typ": "sim",
+          "modell": "akkumulation"
+        },
+        {
+          "id": "k07.l05.fig1",
+          "typ": "bild",
+          "figur": "burst-schema",
+          "unterschrift": "Dieselbe Energie, zwei Portionierungen: Im Burst folgen die Teilpulse so dicht aufeinander, dass die Restwärme des vorigen noch da ist."
         },
         {
           "id": "k07.l05.b04",
@@ -433,7 +487,8 @@
             "Zwei Arbeiten der AG alp zeigen das an Quarzglas (1030 nm, Femtosekundenpulse, Fräsen von Taschen). Mit GHz-Bursts (2,17 GHz) stieg die maximale Abtragseffizienz bei zehn Teilpulsen auf 3,05 mm³/(min·W) gegenüber 0,41 mm³/(min·W) ohne Burst, und die Schwelle je Teilpuls sank von 0,64 auf 0,15 J/cm² (Schwarz et al. 2021). Mit MHz-Bursts (40 MHz) betrug der Gewinn bei zehn Teilpulsen etwa das 1,6-Fache (Yang et al. 2023). In beiden Arbeiten wurde die Oberfläche mit steigender Teilpulszahl rauer."
           ],
           "verifiziert": true,
-          "quelle": "schwarz2021ghz"
+          "quelle": "schwarz2021ghz",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.l05.b05",
@@ -450,7 +505,7 @@
           "antwort": 10,
           "einheit": "µm",
           "toleranz": 0.05,
-          "erklaerung": "$D=0{,}1\\,\\mathrm{cm^2/s}=10^{-5}\\,\\mathrm{m^2/s}$; $\\sqrt{10^{-5}/10^{5}}\\,\\mathrm{m}=\\sqrt{10^{-10}}\\,\\mathrm{m}=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$."
+          "erklaerung": "$D=0{,}1\\,\\mathrm{cm^2/s}=10^{-5}\\,\\mathrm{m^2/s}$; $\\sqrt{10^{-5}/10^{5}}\\,\\mathrm{m}=\\sqrt{10^{-10}}\\,\\mathrm{m}=10^{-5}\\,\\mathrm{m}=10\\,\\mu\\mathrm{m}$. Bei einem Strahlradius über 10 µm ist die Wärme beim nächsten Puls also noch da."
         },
         {
           "id": "k07.q10",
@@ -467,12 +522,41 @@
           "erklaerung": "Kurze Zeit zwischen den Pulsen und viele Pulse pro Stelle halten die Wärme im Material."
         },
         {
+          "id": "k07.q23",
+          "typ": "quiz",
+          "art": "multiple-choice",
+          "frage": "Du verdoppelst den Strahlradius, Repetitionsrate und Material bleiben gleich. Was passiert mit der Grenze $f_\\mathrm{krit}=D/w_0^2$?",
+          "optionen": [
+            "Sie sinkt auf ein Viertel, Wärme staut sich früher",
+            "Sie steigt auf das Vierfache, Wärme staut sich später",
+            "Sie bleibt gleich, nur die Fluenz zählt",
+            "Sie halbiert sich"
+          ],
+          "richtig": 0,
+          "erklaerung": "Aus einem doppelt so großen Fleck braucht die Wärme viermal so lange nach draußen ($t\\propto w_0^2/D$). Die Grenze sinkt auf ein Viertel."
+        },
+        {
           "id": "k07.c07",
           "typ": "karte",
           "vorne": "Was ist Burst-Mode?",
           "hinten": "Aufteilung der Pulsenergie auf eine Gruppe von Teilpulsen. Abstand: einige zehn Nanosekunden (MHz-Burst) bis unter eine Nanosekunde (GHz-Burst). Die Gruppe wird mit der normalen Repetitionsrate wiederholt.",
           "verifiziert": true,
           "quelle": "schwarz2021ghz"
+        },
+        {
+          "id": "k07.c11",
+          "typ": "karte",
+          "vorne": "Erkläre Wärmeakkumulation: wann sie auftritt, was sie begünstigt und was du dagegen tust.",
+          "hinten": "Der nächste Puls kommt, bevor die Wärme des vorigen den Strahlbereich verlassen hat. Vergleiche die Diffusionslänge $\\sqrt{D/f}$ mit $w_0$. Gegenmittel sind mehr Pulsabstand auf dem Werkstück, eine niedrigere Repetitionsrate oder Pausen zwischen den Schichten.",
+          "punkte": [
+            "Der nächste Puls kommt, bevor die Wärme aus dem Strahlbereich abgeflossen ist",
+            "Kriterium: $\\sqrt{D/f}\\lesssim w_0$, also $f\\gtrsim D/w_0^2$",
+            "Begünstigt durch hohe Repetitionsrate, hohen Überlapp, großen Spot und schlechte Wärmeleitung",
+            "Folgen: Schmelze, größere Wärmeeinflusszone, Risse",
+            "Dagegen: schneller scannen, Repetitionsrate senken, Pausen einlegen"
+          ],
+          "verifiziert": true,
+          "quelle": "weber2014"
         }
       ]
     },
@@ -492,14 +576,14 @@
           "id": "k07.q11",
           "typ": "quiz",
           "art": "rechenweg",
-          "frage": "Baue die D²-Gleichung und berechne damit den Kraterdurchmesser $D$ für $w_0=12\\,\\mu\\mathrm{m}$ und $F_0/F_\\mathrm{th}=5$. Antwort in µm (Wurzel nicht vergessen).",
+          "frage": "Baue die D²-Gleichung und berechne damit den Kraterdurchmesser $D$ für $w_0=12\\,\\mu\\mathrm{m}$ und $F/F_\\mathrm{th}=5$. Antwort in µm (Wurzel nicht vergessen).",
           "vorlage": "$D^2=$ [] $\\cdot\\ \\ln$ {{ [] // [] }}",
           "richtig": [
             "$2w_0^2$",
-            "$F_0$",
+            "$F$",
             "$F_\\mathrm{th}$"
           ],
-          "erklaerung": "$D^2=2w_0^2\\ln(F_0/F_\\mathrm{th})=2\\cdot144\\cdot\\ln5=463{,}5\\,\\mu\\mathrm{m}^2\\Rightarrow D=21{,}5\\,\\mu\\mathrm{m}$.",
+          "erklaerung": "$D^2=2w_0^2\\ln(F/F_\\mathrm{th})=2\\cdot144\\cdot\\ln5=463{,}5\\,\\mu\\mathrm{m}^2\\Rightarrow D=21{,}5\\,\\mu\\mathrm{m}$.",
           "ablenker": [
             "$w_0$",
             "$E_\\mathrm{p}$"
@@ -507,41 +591,37 @@
           "antwort": 21.5,
           "einheit": "µm",
           "toleranz": 0.03,
-          "tipp": "$\\ln5\\approx1{,}609$. Erst $D^2$ ausrechnen, dann mit der √-Taste die Wurzel ziehen."
+          "tipp": "$\\ln5\\approx1{,}609$. Erst $D^2$ ausrechnen, dann mit der √-Taste die Wurzel ziehen.",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q12",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Wie groß ist der Kraterdurchmesser $D=w_0\\sqrt{2\\ln(F_0/F_\\mathrm{th})}$ für $w_0=15\\,\\mu\\mathrm{m}$ und $F_0=4\\,F_\\mathrm{th}$ in µm?",
+          "frage": "Wie groß ist der Kraterdurchmesser $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ für $w_0=15\\,\\mu\\mathrm{m}$ und $F=4\\,F_\\mathrm{th}$ in µm?",
           "antwort": 25,
           "einheit": "µm",
           "toleranz": 0.03,
-          "erklaerung": "$D=15\\,\\mu\\mathrm{m}\\cdot\\sqrt{2\\ln4}=15\\cdot\\sqrt{2{,}77}=15\\cdot1{,}665=25\\,\\mu\\mathrm{m}$."
+          "erklaerung": "$D=15\\,\\mu\\mathrm{m}\\cdot\\sqrt{2\\ln4}=15\\cdot\\sqrt{2{,}77}=15\\cdot1{,}665=25\\,\\mu\\mathrm{m}$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q13",
           "typ": "quiz",
           "art": "rechenweg",
-          "frage": "Baue die Formel für die Schwellfluenz aus der Schwellenenergie und berechne sie für $E_\\mathrm{th}=0{,}8\\,\\mu\\mathrm{J}$ und $w_0=10\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
-          "vorlage": "$F_\\mathrm{th}=$ {{ [] $\\cdot$ [] // $\\pi$ $\\cdot$ [] }}",
+          "frage": "Baue die Formel für die Schwellfluenz (Mittelfluenz) aus der Schwellenenergie und berechne sie für $E_\\mathrm{th}=0{,}8\\,\\mu\\mathrm{J}$ und $w_0=10\\,\\mu\\mathrm{m}$. Antwort in J/cm².",
+          "vorlage": "$F_\\mathrm{th}=$ {{ [] // $\\pi$ $\\cdot$ [] }}",
           "richtig": [
-            "$2$",
             "$E_\\mathrm{th}$",
             "$w_0^2$"
           ],
-          "erklaerung": "$F_\\mathrm{th}=\\dfrac{2E_\\mathrm{th}}{\\pi w_0^2}=\\dfrac{2\\cdot0{,}8\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(10^{-3}\\,\\mathrm{cm})^2}\\approx0{,}509\\,\\mathrm{J/cm^2}$.",
+          "erklaerung": "$F_\\mathrm{th}=\\dfrac{E_\\mathrm{th}}{\\pi w_0^2}=\\dfrac{0{,}8\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(10^{-3}\\,\\mathrm{cm})^2}\\approx0{,}255\\,\\mathrm{J/cm^2}$. Mit $2E_\\mathrm{th}$ käme die Schwelle als Spitzenfluenz heraus.",
           "ablenker": [
+            "$2E_\\mathrm{th}$",
             "$w_0$",
             "$\\tau$"
           ],
-          "tausch": [
-            [
-              0,
-              1
-            ]
-          ],
-          "antwort": 0.509,
+          "antwort": 0.255,
           "einheit": "J/cm²",
           "toleranz": 0.03
         },
@@ -549,7 +629,7 @@
           "id": "k07.q14",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Die Schwelle sei $F_\\mathrm{th}=0{,}4\\,\\mathrm{J/cm^2}$. Bei welcher Spitzenfluenz ist der Abtrag im Gauß-Modell am energieeffizientesten ($F_\\mathrm{opt}=e^2F_\\mathrm{th}$)? Antwort in J/cm².",
+          "frage": "Die Schwelle sei $F_\\mathrm{th}=0{,}4\\,\\mathrm{J/cm^2}$. Bei welcher Mittelfluenz ist der Abtrag im Gauß-Modell am energieeffizientesten ($F_\\mathrm{opt}=e^2F_\\mathrm{th}$)? Antwort in J/cm².",
           "antwort": 2.96,
           "einheit": "J/cm²",
           "toleranz": 0.02,
@@ -569,21 +649,22 @@
           "id": "k07.q16",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "$S=0{,}8$ und $F_0=0{,}5\\,F_\\mathrm{th}(1)$: Nach wie vielen Pulsen $N^\\ast=(F_\\mathrm{th}(1)/F_0)^{1/(1-S)}$ setzt Abtrag ein?",
+          "frage": "$S=0{,}8$ und $F=0{,}5\\,F_\\mathrm{th}(1)$: Nach wie vielen Pulsen $N^\\ast=(F_\\mathrm{th}(1)/F)^{1/(1-S)}$ setzt Abtrag ein?",
           "antwort": 32,
           "einheit": "",
           "toleranz": 0.02,
-          "erklaerung": "$N^\\ast=2^{1/0{,}2}=2^5=32$."
+          "erklaerung": "$N^\\ast=2^{1/0{,}2}=2^5=32$.",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q17",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Heat-Accumulation-Grenze $f_\\mathrm{krit}=D/w_0^2$ für $D=0{,}5\\,\\mathrm{cm^2/s}$ und $w_0=20\\,\\mu\\mathrm{m}$. Antwort in kHz.",
+          "frage": "Grenze für Wärmeakkumulation $f_\\mathrm{krit}=D/w_0^2$ für $D=0{,}5\\,\\mathrm{cm^2/s}$ und $w_0=20\\,\\mu\\mathrm{m}$. Antwort in kHz.",
           "antwort": 125,
           "einheit": "kHz",
           "toleranz": 0.03,
-          "erklaerung": "$f=5\\cdot10^{-5}\\,\\mathrm{m^2/s}/(2\\cdot10^{-5}\\,\\mathrm{m})^2=5\\cdot10^{-5}/4\\cdot10^{-10}=1{,}25\\cdot10^{5}\\,\\mathrm{Hz}=125\\,\\mathrm{kHz}$.",
+          "erklaerung": "$f=5\\cdot10^{-5}\\,\\mathrm{m^2/s}/(2\\cdot10^{-5}\\,\\mathrm{m})^2=5\\cdot10^{-5}/4\\cdot10^{-10}=1{,}25\\cdot10^{5}\\,\\mathrm{Hz}=125\\,\\mathrm{kHz}$. Darüber staut sich die Wärme.",
           "tipp": "$D$ in m²/s: 0,5 cm²/s $=5\\cdot10^{-5}$ m²/s; $w_0=2\\cdot10^{-5}$ m."
         },
         {
@@ -609,15 +690,17 @@
               "Effizienteste Fluenz im Modell"
             ]
           ],
-          "erklaerung": "Vier Kerngleichungen aus K07."
+          "erklaerung": "Vier Kerngleichungen aus K07.",
+          "fluenz": "mittel"
         },
         {
           "id": "k07.c08",
           "typ": "karte",
           "vorne": "Wie rechnest du den Kraterdurchmesser aus Fluenzverhältnis und Strahlradius?",
-          "hinten": "$D=w_0\\sqrt{2\\ln(F_0/F_\\mathrm{th})}$ (Gauß-Strahl): kein Abtrag bei $F_0\\le F_\\mathrm{th}$.",
+          "hinten": "$D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (Gauß-Strahl): kein Abtrag bei $F\\le F_\\mathrm{th}$.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
         }
       ]
     },
@@ -664,7 +747,8 @@
             ],
             "cursor": true,
             "cursor_start": 2
-          }
+          },
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q20",
@@ -697,7 +781,8 @@
             ],
             "cursor": true,
             "cursor_start": 1
-          }
+          },
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q21",
@@ -752,23 +837,24 @@
                 "label": "Fit"
               }
             ]
-          }
+          },
+          "fluenz": "mittel"
         },
         {
           "id": "k07.q22",
           "typ": "quiz",
           "art": "zahl",
-          "frage": "Energieeffizienz des Abtrags (abgetragenes Volumen pro Energie) über der Spitzenfluenz. Bei welcher Fluenz liegt das Maximum? Antwort in J/cm².",
+          "frage": "Energieeffizienz des Abtrags (abgetragenes Volumen pro Energie) über der Mittelfluenz. Bei welcher Fluenz liegt das Maximum? Antwort in J/cm².",
           "antwort": 3.69,
           "einheit": "J/cm²",
           "toleranz": 0.08,
-          "erklaerung": "Im Gauß-Modell ist das Maximum bei $F_0=e^2F_\\mathrm{th}=7{,}39\\cdot0{,}5\\approx3{,}7\\,\\mathrm{J/cm^2}$. Darüber steigt der Abtrag nur noch logarithmisch, die Effizienz sinkt.",
+          "erklaerung": "Im Gauß-Modell ist das Maximum bei $F=e^2F_\\mathrm{th}=7{,}39\\cdot0{,}5\\approx3{,}7\\,\\mathrm{J/cm^2}$. Darüber steigt der Abtrag nur noch logarithmisch, die Effizienz sinkt.",
           "plot": {
             "x": {
-              "label": "F₀ / (J/cm²)",
+              "label": "F / (J/cm²)",
               "min": 0.5,
               "max": 20,
-              "sym": "F₀"
+              "sym": "F"
             },
             "y": {
               "label": "η (rel.)",
@@ -790,9 +876,10 @@
           "id": "k07.c09",
           "typ": "karte",
           "vorne": "Welche Achsen braucht welcher Abtragsplot?",
-          "hinten": "$z$ über $\\ln F$: Gerade, Schnitt = $F_\\mathrm{th}$, Steigung = $\\delta$. $F_\\mathrm{th}$ über $N$ doppellogarithmisch: Steigung $S-1$. Effizienz über $F_0$: Maximum bei $e^2F_\\mathrm{th}$.",
+          "hinten": "$z$ über $\\ln F$: Gerade, Schnitt = $F_\\mathrm{th}$, Steigung = $\\delta$. $F_\\mathrm{th}$ über $N$ doppellogarithmisch: Steigung $S-1$. Effizienz über $F$: Maximum bei $e^2F_\\mathrm{th}$.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "fluenz": "mittel"
         }
       ]
     }
