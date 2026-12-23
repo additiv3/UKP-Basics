@@ -1,70 +1,165 @@
 {
   "sims": [
     {
+      "id": "fluenz",
+      "kapitel": "k01",
+      "stufe": "b",
+      "icon": "sigma",
+      "gruppe": "strahl"
+    },
+    {
       "id": "gauss",
       "kapitel": "k02",
       "stufe": "b",
-      "icon": "beam"
-    },
-    {
-      "id": "absorption",
-      "kapitel": "k03",
-      "stufe": "b",
-      "icon": "wave"
+      "icon": "beam",
+      "gruppe": "strahl"
     },
     {
       "id": "puls",
       "kapitel": "k04",
       "stufe": "c",
-      "icon": "pulse"
+      "icon": "pulse",
+      "gruppe": "strahl"
+    },
+    {
+      "id": "moden",
+      "kapitel": "k04",
+      "stufe": "c",
+      "icon": "wave",
+      "gruppe": "strahl"
     },
     {
       "id": "cpa",
       "kapitel": "k04",
       "stufe": "c",
-      "icon": "stack"
+      "icon": "stack",
+      "gruppe": "strahl"
     },
     {
-      "id": "diffusion",
-      "kapitel": "k05",
-      "stufe": "c",
-      "icon": "heat"
-    },
-    {
-      "id": "ttm",
-      "kapitel": "k05",
-      "stufe": "c",
-      "icon": "heat"
+      "id": "absorption",
+      "kapitel": "k03",
+      "stufe": "b",
+      "icon": "absorb",
+      "gruppe": "material"
     },
     {
       "id": "mpa",
       "kapitel": "k06",
       "stufe": "c",
-      "icon": "band"
+      "icon": "band",
+      "gruppe": "material"
+    },
+    {
+      "id": "keldysh",
+      "kapitel": "k06",
+      "stufe": "c",
+      "icon": "well",
+      "gruppe": "material"
+    },
+    {
+      "id": "plasma",
+      "kapitel": "k06",
+      "stufe": "c",
+      "icon": "mirror",
+      "gruppe": "material"
+    },
+    {
+      "id": "diffusion",
+      "kapitel": "k05",
+      "stufe": "c",
+      "icon": "heat",
+      "gruppe": "material"
+    },
+    {
+      "id": "ttm",
+      "kapitel": "k05",
+      "stufe": "c",
+      "icon": "vessels",
+      "gruppe": "material"
     },
     {
       "id": "schwelle",
       "kapitel": "k07",
       "stufe": "d",
-      "icon": "crater"
+      "icon": "crater",
+      "gruppe": "abtrag"
     },
     {
       "id": "effizienz",
       "kapitel": "k07",
       "stufe": "d",
-      "icon": "crater"
+      "icon": "target",
+      "gruppe": "abtrag"
     },
     {
       "id": "inkubation",
       "kapitel": "k07",
       "stufe": "d",
-      "icon": "stack"
+      "icon": "stack",
+      "gruppe": "abtrag"
+    },
+    {
+      "id": "akkumulation",
+      "kapitel": "k07",
+      "stufe": "d",
+      "icon": "heat",
+      "gruppe": "abtrag"
+    },
+    {
+      "id": "scanner",
+      "kapitel": "k09",
+      "stufe": "f",
+      "icon": "scan",
+      "gruppe": "anlage"
     },
     {
       "id": "ueberlapp",
       "kapitel": "k09",
       "stufe": "f",
-      "icon": "dots"
+      "icon": "dots",
+      "gruppe": "anlage"
+    },
+    {
+      "id": "bessel",
+      "kapitel": "k10",
+      "stufe": "e",
+      "icon": "needle",
+      "gruppe": "anlage"
+    },
+    {
+      "id": "autokorrelation",
+      "kapitel": "k11",
+      "stufe": "f",
+      "icon": "twin",
+      "gruppe": "anlage"
+    },
+    {
+      "id": "waferkarte",
+      "kapitel": "k15",
+      "stufe": "a",
+      "icon": "wafer",
+      "gruppe": "packaging"
+    },
+    {
+      "id": "verzug",
+      "kapitel": "k17",
+      "stufe": "d",
+      "icon": "bend",
+      "gruppe": "packaging"
+    },
+    {
+      "id": "weibull",
+      "kapitel": "k17",
+      "stufe": "d",
+      "icon": "crack",
+      "gruppe": "packaging"
+    },
+    {
+      "id": "ausbeute",
+      "kapitel": "k20",
+      "stufe": "g",
+      "icon": "grid",
+      "gruppe": "packaging"
     }
   ],
   "spiele": [
