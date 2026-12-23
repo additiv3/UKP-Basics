@@ -43,9 +43,9 @@ test('syntax errors throw', () => {
   }
 });
 
-test('physics example: peak fluence', () => {
-  // F0 = 2 Ep / (pi w0^2), Ep = 5 uJ, w0 = 10 um = 1e-3 cm
-  close(evaluate('2×5E−6÷(π×(1E−3)^2)'), 3.1830988618, 1e-9);
+test('physics example: mean fluence', () => {
+  // F = Ep / (pi w0^2), Ep = 5 uJ, w0 = 10 um = 1e-3 cm
+  close(evaluate('5E−6÷(π×(1E−3)^2)'), 1.5915494309, 1e-9);
 });
 
 test('formatting', () => {

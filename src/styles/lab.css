@@ -1,4 +1,231 @@
-/* Lab games (focus search, beam walking, Liu plot, compressor, power) and plot questions. */
+/* Lab: list of simulations and games, formula sheet, standards, and the games themselves. */
+
+/* ---------- Page frame ---------- */
+.segmented.lab-tabs {
+  gap: 0; /* five tabs fit next to each other on a phone */
+}
+.segmented.lab-tabs .seg {
+  padding: 0 5px;
+  font-size: 0.8rem;
+}
+.lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sim-section h2 {
+  margin-top: 1.3em;
+}
+.sim-section:first-child h2 {
+  margin-top: 0.4em;
+}
+.lab-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lab-links h2 {
+  margin: 1.1em 0 0;
+}
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.row-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.row-title {
+  flex: 1;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+/* ---------- Tiles ---------- */
+.tile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (min-width: 620px) {
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.tile {
+  --tile: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 13px 11px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+}
+.tile::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tile) 28%, transparent), transparent 70%);
+}
+.tile.game {
+  --tile: var(--laser);
+}
+.tile-ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tile) 16%, transparent);
+  color: var(--tile);
+}
+.tile-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.2;
+  margin-top: 6px;
+}
+.tile-kurz {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tile-foot {
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tile);
+}
+
+/* ---------- Formula sheet, constants, standards ---------- */
+.formula-list,
+.std-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.fcard,
+.std {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.fcard-top,
+.std-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fcard .formula {
+  background: var(--surface-2);
+  border-radius: 12px;
+  margin: 8px 0;
+  padding: 12px 8px;
+}
+.fcard-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 36px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.std-num {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+.std-title {
+  margin: 4px 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.const-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .const-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.const {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  grid-template-areas: 'sym name' 'sym val';
+  column-gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.const-sym {
+  grid-area: sym;
+  align-self: center;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.const-name {
+  grid-area: name;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.const-val {
+  grid-area: val;
+  font-size: 0.86rem;
+  overflow-x: auto;
+}
+
+/* ---------- Games ---------- */
+.game-head {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+}
+.game-task {
+  font-size: 1.1rem;
+  font-weight: 650;
+  margin: 6px 0;
+}
+.game-live {
+  margin: 4px 0 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.game-result {
+  margin-top: 10px;
+}
 .game-stage {
   display: flex;
   flex-direction: column;
@@ -71,8 +298,6 @@
   background: var(--ok);
   color: #fff;
 }
-
-/* beam walking */
 .iris-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -85,10 +310,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 12px 24px;
 }
 .justage-seg {
+  flex: 1 1 220px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -124,8 +350,6 @@
   margin: 14px;
   background: var(--surface-3);
 }
-
-/* signal meter */
 .meter-row {
   display: flex;
   align-items: center;
@@ -149,7 +373,6 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-
 .data-table {
   width: 100%;
   margin-top: 6px;
@@ -162,23 +385,4 @@
   padding: 4px 6px;
   border-bottom: 1px solid var(--line);
   text-align: right;
-}
-
-/* plot questions */
-.plot-figure {
-  margin: 4px 0 10px;
-}
-.plot-figure figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 4px;
-}
-.plot-readout {
-  margin: 0;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-.plot-figure .hint {
-  font-size: 0.8rem;
 }

@@ -1,0 +1,276 @@
+/* Simulations (src/blocks/sim.js, src/sims) and everything with sliders. */
+
+/* ---------- Card and canvas ---------- */
+.sim {
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 14px 14px 10px;
+}
+.sim-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 4px;
+}
+.sim-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  flex: 1;
+  min-width: 10ch;
+}
+.sim-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sim-canvas-box {
+  margin: 6px 0;
+  border-radius: 14px;
+  background: var(--surface-2);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.sim-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A figure and its controls belong together: the figure stays in view while you scroll through the sliders. */
+.sim-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sim-group > .segmented {
+  margin: 4px 0;
+}
+.sim-group > .sim-canvas-box:first-child {
+  position: sticky;
+  top: calc(var(--sat) + 6px);
+  z-index: 3;
+  box-shadow: 0 0 0 7px var(--surface);
+}
+body.immersive .sim-group > .sim-canvas-box:first-child {
+  top: calc(var(--sat) + 62px); /* below the lesson bar */
+}
+@media (max-height: 620px) {
+  .sim-group > .sim-canvas-box:first-child {
+    position: static;
+  }
+}
+.sim-canvas.scrub {
+  cursor: ew-resize;
+}
+.sim-sub {
+  display: block;
+  margin: 14px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+}
+.sim-note {
+  margin: 6px 0 2px;
+  font-size: 0.8rem;
+}
+.sim-verdict {
+  margin: 8px 0 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ---------- Sliders and read-outs (also used by the calculators in the lessons) ---------- */
+.calc-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 10px;
+  align-items: center;
+  margin: 2px 0;
+}
+.calc-label {
+  grid-row: 1;
+  grid-column: 1;
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+/* the value is a button: tap it to type an exact number */
+.calc-val {
+  position: relative;
+  grid-row: 1;
+  grid-column: 2;
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: text;
+}
+.calc-val::after {
+  content: '';
+  position: absolute; /* larger touch target than the visible field */
+  inset: -8px -6px -4px;
+}
+.calc-editwrap {
+  grid-row: 1;
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.calc-edit {
+  width: 84px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 2px solid var(--accent);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 16px; /* >= 16px prevents iOS auto-zoom */
+  font-weight: 700;
+}
+.calc-row input[type='range'] {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.calc-out {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.calc-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.calc-item-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.calc-bar {
+  position: relative;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+.calc-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--fig-warm);
+}
+.calc-bar.over .calc-bar-fill {
+  background: var(--ok);
+}
+.calc-bar-mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 50%;
+  width: 2px;
+  background: var(--text);
+}
+.calc-item.accent {
+  background: var(--accent-soft);
+}
+.calc-item.ok {
+  background: var(--ok-soft);
+}
+.calc-item.warn {
+  background: var(--laser-soft);
+}
+.calc-item strong {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Try it: one task at a time ---------- */
+.try {
+  margin: 2px 0 8px;
+  padding: 10px 12px 6px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+}
+.try-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--accent);
+}
+.try-head span {
+  display: inline-flex;
+}
+.try-n {
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.try-ask,
+.try-answer {
+  margin: 4px 0 2px;
+  font-size: 0.94rem;
+  line-height: 1.42;
+}
+.try-answer {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+.try-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.try-btn {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Folded tips of a game ---------- */
+.sim-tasks {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.sim-tasks summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim-tasks ul {
+  margin: 4px 0 6px;
+  padding-left: 1.2em;
+  font-size: 0.92rem;
+}
+.sim-tasks li {
+  margin-bottom: 6px;
+}

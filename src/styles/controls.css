@@ -1,0 +1,379 @@
+/* Shared building blocks: buttons, chips, switches, progress, notices. */
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-ghost {
+  background: transparent;
+}
+.btn-danger {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: transparent;
+}
+.btn-wide {
+  width: 100%;
+}
+.btn-small {
+  min-height: 36px;
+  padding: 0 12px;
+  background: var(--accent-ink);
+  color: var(--accent);
+  border: 0;
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.icon-btn:disabled {
+  opacity: 0.3;
+}
+.icon-btn.round {
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+.input,
+.select {
+  min-height: 46px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 16px; /* >= 16px prevents iOS auto-zoom */
+}
+.select.inline {
+  width: auto;
+  min-height: 40px;
+  margin: 0 4px;
+}
+.input.ok,
+.select.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.input.bad,
+.select.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+.btn-row .hint {
+  flex: 1;
+  min-width: 14ch;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.btn.btn-slim {
+  min-height: 42px;
+  padding: 6px 11px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Links and rows ---------- */
+.chev {
+  display: grid;
+  color: var(--muted);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.row-between {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ---------- Chips and badges ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+.chip.link {
+  color: var(--accent);
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-warn {
+  background: var(--warn-soft);
+  color: var(--xp);
+  border: 1px solid color-mix(in srgb, var(--xp) 40%, transparent);
+}
+.badge.static {
+  margin: 4px 0 12px;
+}
+.tag-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--laser-soft);
+  color: var(--laser);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+.chip.warn {
+  background: var(--laser-soft);
+  color: var(--laser);
+}
+.chips.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.btn-chip {
+  border: 0;
+  white-space: nowrap;
+  min-height: 36px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--text);
+}
+.btn-chip.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.chip.small {
+  font-size: 0.72rem;
+  padding: 2px 9px;
+}
+
+/* ---------- Segmented control ---------- */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  margin: 6px 0 10px;
+}
+.segmented.wide {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 4px 0 14px;
+}
+.seg {
+  flex: 1;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.seg.on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.segmented.wide .seg {
+  font-size: 0.84rem;
+  min-width: 0;
+  flex: 1 0 auto;
+  padding: 0 11px;
+}
+
+/* ---------- Language switch ---------- */
+.langswitch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.langswitch button {
+  min-width: 44px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.langswitch button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow);
+}
+.lang-flip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.lang-flip span {
+  padding: 5px 7px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.lang-flip span.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Progress bar ---------- */
+.xpbar,
+.progress {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.xpbar-fill,
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.xpbar-fill {
+  background: linear-gradient(90deg, var(--accent), var(--xp));
+}
+
+/* ---------- Notices and empty states ---------- */
+.notice {
+  display: block;
+  margin: 8px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+}
+.empty-icon {
+  color: var(--accent);
+}
+
+/* ---------- Numbers at a glance ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.stat strong {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.stats.three {
+  grid-template-columns: repeat(3, 1fr);
+}

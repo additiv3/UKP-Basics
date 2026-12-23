@@ -7,7 +7,7 @@ import { weakCount } from './review.js';
 import { toDay, diffDays, addDays } from '../../core/dates.js';
 import { t, getLang } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
-import { openCalculator } from '../calculator.js';
+import { calcButton } from '../calculator.js';
 import { APP_VERSION } from '../../version.js';
 
 function goalRing(done, goal) {
@@ -130,12 +130,12 @@ export async function render(_params, app) {
     h('div', { class: 'hm-brand' }, h('span', { class: 'brand-name' }, 'UKP', h('b', {}, '-Basics')), h('span', { class: 'brand-sub' }, t('UKP-Ablation im Halbleiter-Packaging'))),
     h('span', { class: 'spacer' }),
     langSwitch(app),
-    h('button', { type: 'button', class: 'icon-btn round', 'aria-label': t('Taschenrechner'), onClick: () => openCalculator(), html: icon('calc', 22) }),
+    calcButton(),
   );
 
   const hero = h(
     'section',
-    { class: 'hero hm-hero' },
+    { class: 'hero' },
     h('div', { class: 'hero-scene', html: SCENE }),
     h(
       'div',
@@ -157,7 +157,13 @@ export async function render(_params, app) {
         'a',
         { class: 'hm-continue', href: `#/kapitel/${nxt.chapter.id}/${nxt.lesson.id}`, dataset: { stage: nxt.meta.stufe } },
         h('span', { class: 'play', html: icon('play', 22) }),
-        h('span', { class: 'continue-body' }, h('small', {}, `${nxt.chapter.id.toUpperCase()} · ${nxt.chapter.titel}`), h('strong', {}, nxt.started ? t('Weiter lernen') : t('Loslegen')), h('small', {}, `${nxt.lesson.titel} · ${t('ca. {m} min', { m: nxt.lesson.minuten })}`)),
+        h(
+          'span',
+          { class: 'continue-body' },
+          h('small', {}, `${nxt.started ? t('Weiter lernen') : t('Loslegen')} · ${nxt.chapter.id.toUpperCase()}`),
+          h('strong', {}, nxt.lesson.titel),
+          h('small', {}, `${nxt.chapter.titel} · ${t('ca. {m} min', { m: nxt.lesson.minuten })}`),
+        ),
         h('span', { class: 'chev', html: icon('chevron', 18) }),
       )
     : null;

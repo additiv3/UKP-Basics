@@ -8,6 +8,7 @@ import { review, GRADE } from '../core/sm2.js';
 import { toDay } from '../core/dates.js';
 import { scoreCard, isKnown, suggestGrade } from './scoring.js';
 import { t } from '../core/i18n.js';
+import { readUpButton } from '../ui/readup.js';
 
 const GRADES = [
   ['Nochmal', GRADE.again],
@@ -16,7 +17,7 @@ const GRADES = [
   ['Leicht', GRADE.easy],
 ];
 
-export const intervalText = (days) => (days <= 0 ? t('heute') : days === 1 ? t('1 Tag') : t('{n} Tage', { n: days }));
+const intervalText = (days) => (days <= 0 ? t('heute') : days === 1 ? t('1 Tag') : t('{n} Tage', { n: days }));
 
 export function render(block, ctx) {
   const flags = { known: isKnown(block.id) };
@@ -44,7 +45,7 @@ export function render(block, ctx) {
     : null;
   // block.extra = { label, text }: optional folded section on the answer side (e.g. the term in the other language)
   const extra = block.extra?.text ? h('details', { class: 'fc-extra' }, h('summary', {}, block.extra.label), h('div', { class: 'prose', html: rich(block.extra.text) })) : null;
-  const back = h('div', { class: 'fc-back', hidden: true }, points ? h('p', { class: 'explain-points-title' }, t('Musterantwort')) : null, h('div', { class: 'prose', html: rich(block.hinten) }), checklist, extra);
+  const back = h('div', { class: 'fc-back', hidden: true }, points ? h('p', { class: 'explain-points-title' }, t('Musterantwort')) : null, h('div', { class: 'prose', html: rich(block.hinten) }), checklist, extra, readUpButton(block.id, ctx, 'chip btn-chip read-up-chip'));
   const controls = h('div', { class: 'fc-controls' });
   const revealBtn = h(
     'button',

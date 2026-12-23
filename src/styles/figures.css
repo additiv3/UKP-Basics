@@ -1,0 +1,372 @@
+/* Lesson figures (assets/figures/*.svg, drawn by tools/figures). The SVGs are inlined and carry only class names,
+   so colours, text sizes and motion live here and follow light/dark mode. */
+
+/* ---------- lines ---------- */
+.figure-box svg [class^='fg-'] {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fg-line { fill: none; stroke: var(--fig-line); stroke-width: 1.8; }
+.fg-soft { fill: none; stroke: var(--fig-soft); stroke-width: 1.4; }
+.fg-axis { fill: none; stroke: var(--fig-soft); stroke-width: 1.6; }
+.fg-leader { fill: none; stroke: var(--fig-line); stroke-width: 1; stroke-opacity: 0.55; }
+.fg-accent { fill: none; stroke: var(--fig-accent); stroke-width: 2.6; }
+.fg-laser { fill: none; stroke: var(--fig-laser); stroke-width: 2.4; }
+.fg-heat { fill: none; stroke: var(--fig-warm); stroke-width: 2.4; }
+.fg-violet { fill: none; stroke: var(--fig-violet); stroke-width: 2.6; }
+.fg-ok { fill: none; stroke: var(--fig-ok); stroke-width: 2.6; }
+.fg-crack { fill: none; stroke: var(--fig-crack); stroke-width: 1.7; }
+.fg-thin { stroke-width: 1.2; }
+.fg-thick { stroke-width: 3.4; }
+.fg-dash { stroke-dasharray: 5 5; }
+.fg-dots { stroke-dasharray: 1 5; }
+.fg-edge { stroke: color-mix(in srgb, var(--fig-line) 55%, transparent); stroke-width: 1.2; }
+
+/* ---------- fills ---------- */
+.fg-f-line { fill: var(--fig-line); }
+.fg-f-soft { fill: var(--fig-soft); }
+.fg-f-grid { fill: var(--fig-grid); }
+.fg-f-fill { fill: var(--fig-fill); }
+.fg-f-accent { fill: var(--fig-accent); }
+.fg-f-laser { fill: var(--fig-laser); }
+.fg-f-heat { fill: var(--fig-warm); }
+.fg-f-violet { fill: var(--fig-violet); }
+.fg-f-ok { fill: var(--fig-ok); }
+.fg-f-crack { fill: var(--fig-crack); }
+.fg-hole { fill: var(--surface); }
+.fg-plain { stroke: none; }
+.fg-area-accent { fill: var(--fig-accent); fill-opacity: 0.2; }
+.fg-area-laser { fill: var(--fig-laser); fill-opacity: 0.2; }
+.fg-area-heat { fill: var(--fig-warm); fill-opacity: 0.26; }
+.fg-area-violet { fill: var(--fig-violet); fill-opacity: 0.2; }
+.fg-area-ok { fill: var(--fig-ok); fill-opacity: 0.18; }
+.fg-area-crack { fill: var(--fig-crack); fill-opacity: 0.16; }
+.fg-area-soft { fill: var(--fig-soft); fill-opacity: 0.28; }
+.fg-beam { fill: var(--fig-laser); fill-opacity: 0.24; }
+.fg-pill-accent { fill: color-mix(in srgb, var(--fig-accent) 15%, var(--surface)); }
+.fg-pill-laser { fill: color-mix(in srgb, var(--fig-laser) 15%, var(--surface)); }
+.fg-pill-heat { fill: color-mix(in srgb, var(--fig-warm) 18%, var(--surface)); }
+.fg-pill-violet { fill: color-mix(in srgb, var(--fig-violet) 15%, var(--surface)); }
+.fg-pill-ok { fill: color-mix(in srgb, var(--fig-ok) 16%, var(--surface)); }
+.fg-pill-crack { fill: color-mix(in srgb, var(--fig-crack) 14%, var(--surface)); }
+.fg-box { fill: color-mix(in srgb, var(--fig-accent) 9%, var(--surface)); stroke: var(--fig-accent); stroke-width: 1.4; }
+.fg-card { fill: var(--surface-2); }
+
+/* ---------- materials: one colour each, in every figure ---------- */
+.fg-si { fill: var(--mat-si); }
+.fg-cu { fill: var(--mat-cu); }
+.fg-glass { fill: var(--mat-glass); }
+.fg-poly { fill: var(--mat-poly); }
+.fg-core { fill: var(--mat-core); }
+.fg-solder { fill: var(--mat-solder); }
+.fg-mold { fill: var(--mat-mold); }
+.fg-lowk { fill: var(--mat-lowk); }
+.fg-cer { fill: var(--mat-cer); }
+.fg-tape { fill: var(--mat-tape); }
+.fg-cu-l { fill: none; stroke: var(--mat-cu); stroke-width: 3; }
+
+/* ---------- text ---------- */
+.fg-l, .fg-t, .fg-s, .fg-x {
+  font-family: var(--font-text, -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
+  fill: var(--fig-line);
+  stroke: none;
+}
+.fg-l { font-size: 17px; }
+.fg-t { font-size: 13px; }
+.fg-s { font-size: 12px; fill: var(--muted); }
+.fg-x { font-size: 11px; fill: var(--muted); }
+.fg-b { font-weight: 700; }
+.fg-s.fg-b, .fg-x.fg-b { fill: var(--fig-line); }
+.figure-box svg .fg-c-line { fill: var(--fig-line); }
+.figure-box svg .fg-c-accent { fill: var(--fig-accent-t); }
+.figure-box svg .fg-c-laser { fill: var(--fig-laser-t); }
+.figure-box svg .fg-c-heat { fill: var(--fig-warm-t); }
+.figure-box svg .fg-c-violet { fill: var(--fig-violet-t); }
+.figure-box svg .fg-c-ok { fill: var(--fig-ok-t); }
+.figure-box svg .fg-c-crack { fill: var(--fig-crack-t); }
+.fg-halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+
+/* ---------- frame ---------- */
+figure {
+  margin: 0;
+}
+.figure-box {
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.figure-box svg,
+.figure-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+figcaption {
+  flex: 1;
+  padding-top: 5px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+/* with a self-test button: caption above, buttons in one row below */
+.figure-foot.wide {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.figure-foot.wide figcaption {
+  flex-basis: 100%;
+  padding-top: 2px;
+}
+.figure-tools {
+  display: flex;
+  flex: none;
+  margin: 0 -6px 0 auto;
+}
+.figure-tool {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.figure-tool:active {
+  background: var(--surface-2);
+}
+
+/* ---------- arrows, dots and text below the picture ---------- */
+.figure-box.steps {
+  cursor: pointer;
+}
+.figure-box.steps [data-s] {
+  opacity: 0;
+  visibility: hidden;
+}
+.figure-box.steps [data-s].on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease;
+}
+.figure-nav {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fig-go {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+.fig-go:disabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  opacity: 0.5;
+}
+.fig-dots {
+  display: flex;
+  justify-content: center;
+}
+.fig-dot {
+  width: 26px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fig-dot::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto;
+  border-radius: 5px;
+  background: var(--fig-soft);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.fig-dot.on::before {
+  width: 22px;
+  background: var(--accent);
+}
+
+/* all texts share one grid cell, so the page does not jump between steps or parts */
+.fig-texts {
+  display: grid;
+  margin-top: 6px;
+}
+.fig-texts > * {
+  grid-area: 1 / 1;
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.fig-texts > .on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.fig-no {
+  color: var(--accent);
+}
+
+/* ---------- tap a part ---------- */
+.figure-box.parts [data-p] {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.figure-box.picked [data-p]:not(.on) {
+  opacity: 0.25;
+}
+.fig-test {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 14px 4px 11px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fig-zoom-below .fig-test {
+  margin-top: 8px;
+}
+/* self-test: the labels in the picture would give the answer away */
+.figure-box.testing svg text,
+.figure-box.testing .fg-leader {
+  visibility: hidden;
+}
+.figure-box [data-p].right {
+  filter: drop-shadow(0 0 2px var(--ok)) drop-shadow(0 0 5px var(--ok));
+}
+.figure-box [data-p].wrong {
+  filter: drop-shadow(0 0 2px var(--bad)) drop-shadow(0 0 5px var(--bad));
+}
+.fig-miss {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* ---------- motion: only while the figure is on screen (.play); without it the drawing is complete and still ---------- */
+.play .fa {
+  animation: 2.4s ease-in-out 0s infinite both;
+  animation-duration: var(--t, 2.4s);
+  animation-delay: var(--d, 0s);
+  transform-box: view-box;
+}
+.halt .fa,
+.halt .fa > * {
+  animation-play-state: paused !important;
+}
+.play .fa-flow { animation-name: fa-flow; animation-timing-function: linear; }
+.play .fa-flow > * { stroke-dasharray: 6 8; animation: inherit; }
+.play .fa-move { animation-name: fa-move; }
+.play .fa-shuttle { animation-name: fa-shuttle; animation-direction: alternate; }
+.play .fa-sweep { animation-name: fa-shuttle; animation-timing-function: linear; }
+.play .fa-pulse { animation-name: fa-pulse; }
+.play .fa-appear { animation-name: fa-appear; animation-timing-function: linear; }
+.play .fa-spin { animation-name: fa-spin; animation-timing-function: linear; transform-origin: var(--cx) var(--cy); }
+.play .fa-swing { animation-name: fa-swing; animation-direction: alternate; transform-origin: var(--cx) var(--cy); }
+.play .fa-stretch { animation-name: fa-stretch; transform-origin: var(--cx) var(--cy); }
+.play .fa-grow { animation-name: fa-grow; transform-origin: var(--cx) var(--cy); }
+@keyframes fa-flow { to { stroke-dashoffset: -28px; } }
+/* fly from the drawn position by (x, y): fades in and out */
+@keyframes fa-move {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)); }
+}
+@keyframes fa-shuttle { to { transform: translate(var(--x, 0), var(--y, 0)); } }
+@keyframes fa-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+/* series: parts with growing delay appear one after the other and stay for most of the cycle */
+@keyframes fa-appear {
+  0% { opacity: 0; }
+  4%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes fa-spin { to { transform: rotate(360deg); } }
+/* field vector of linear polarization: one full oscillation */
+@keyframes fa-stretch { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1, -1); } }
+@keyframes fa-swing { from { transform: rotate(calc(var(--a, 6deg) * -1)); } to { transform: rotate(var(--a, 6deg)); } }
+@keyframes fa-grow { 0% { transform: scale(0.2); opacity: 0; } 60%, 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fig-motion { display: none; }
+}
+
+/* ---------- full screen ---------- */
+.fig-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  animation: fade-in 0.18s ease;
+}
+.fig-zoom-bar {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--sat) + 6px) max(10px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+}
+.fig-zoom-bar .hint {
+  flex: 1;
+}
+.fig-zoom-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.fig-zoom-stage.zoomed {
+  cursor: grab;
+}
+.fig-zoom-stage .figure-box {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: inherit;
+}
+.fig-zoom-stage .figure-box svg {
+  height: 100%;
+}
+.fig-zoom-below {
+  width: 100%;
+  max-width: 640px;
+  max-height: 42dvh;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 4px 16px calc(14px + env(safe-area-inset-bottom));
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .fig-zoom-below { max-height: 34dvh; }
+}

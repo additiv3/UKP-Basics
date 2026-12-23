@@ -1,0 +1,308 @@
+/* Bottom sheets (src/ui/sheet.js): glossary look-up, source, read-up after a wrong answer, calculator. */
+
+body.modal-open {
+  overflow: hidden;
+}
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(5 10 25 / 50%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  animation: fade-in 0.18s ease-out;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  max-height: 86dvh;
+  padding: 0 16px calc(12px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+  animation: sheet-up 0.22s ease-out;
+}
+/* grip and head: drag down to close */
+.sheet-top {
+  flex: none;
+  padding-top: 8px;
+  touch-action: none;
+  cursor: grab;
+}
+.sheet-grip {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 4px;
+  border-radius: 99px;
+  background: var(--surface-3);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.sheet-head .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 8px;
+}
+.sheet-actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.sheet-actions .btn {
+  flex: 1 1 0;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Glossary look-up ---------- */
+.term-title {
+  margin: 2px 0 2px;
+  font-size: 1.45rem;
+}
+.term-alt {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.term-kurz {
+  font-weight: 600;
+}
+.term-more {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+.term-more-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+.term-more .prose p:first-child {
+  margin-top: 6px;
+}
+.term-example {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--laser);
+  background: var(--surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.term-example p {
+  margin: 2px 0 0;
+  font-style: italic;
+}
+.term-example-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.term-other,
+.fc-extra {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.term-other summary,
+.fc-extra summary {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.term-see {
+  margin-top: 12px;
+}
+.term-see button.chip {
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Source ---------- */
+.source-entry + .source-entry {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.source-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+/* ---------- Read-up: the passage that fits the question is marked ---------- */
+.read-up .lesson-blocks {
+  padding: 4px 0 40vh;
+}
+.read-hit {
+  position: relative;
+}
+.read-hit::before {
+  content: '';
+  position: absolute;
+  inset: -8px auto -8px -12px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.read-up-chip {
+  margin-top: 10px;
+}
+
+/* ---------- Calculator ---------- */
+.sheet.calc {
+  width: min(100%, 440px);
+  max-height: 96dvh;
+  padding-inline: 12px;
+}
+.calc-display {
+  padding: 10px 14px 8px;
+  border-radius: 16px;
+  background: #0b1630;
+  color: #eaf3ff;
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 2px;
+}
+.calc-display.shake {
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.calc-expr {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  font: 500 1.35rem/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  scrollbar-width: none;
+}
+.calc-result {
+  min-height: 1.6em;
+  color: #8fd4ff;
+  font: 650 1.6rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+.calc-result.final {
+  color: #ffd27a;
+  font-size: 1.9rem;
+}
+.calc-hist {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  min-height: 8px;
+  padding: 6px 0 2px;
+}
+.calc-hist .chip {
+  min-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.calc-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 6px 0 10px;
+}
+.ckey {
+  min-height: 46px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line), var(--shadow);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.ckey:active {
+  transform: scale(0.95);
+}
+.ckey.fn {
+  background: var(--surface-2);
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.ckey.op {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+.ckey.clr {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.ckey.eq {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 1.4rem;
+}
+.ckey.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.95rem;
+}
+.calc-more {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.calc-more summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calc-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+.calc-strip .chip {
+  flex: none;
+  min-height: 38px;
+  background: var(--surface);
+}

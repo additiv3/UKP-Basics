@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseNumber } from '../src/blocks/quiz.js';
+import { parseNumber } from '../src/core/format.js';
+import { answerScales } from '../src/blocks/quiz/number.js';
 
 test('parseNumber accepts german and english notations', () => {
   assert.equal(parseNumber('12,5'), 12.5);
@@ -11,8 +12,7 @@ test('parseNumber accepts german and english notations', () => {
   assert.ok(Number.isNaN(parseNumber('abc')));
 });
 
-test('answerScales: scaled and prefixed units also accept the plain SI value', async () => {
-  const { answerScales } = await import('../src/blocks/quiz.js');
+test('answerScales: scaled and prefixed units also accept the plain SI value', () => {
   assert.deepEqual(answerScales('J/cm²'), [1]);
   assert.deepEqual(answerScales('MW'), [1, 1e6]);
   assert.deepEqual(answerScales('µm'), [1, 1e-6]);

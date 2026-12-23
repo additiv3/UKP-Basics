@@ -1,5 +1,6 @@
 // Game "Fokussuche": find the focal plane on a freshly mounted sample with a spot row at different z positions.
-// Model: Gaussian beam w(z) = w0·sqrt(1+((z−z0)/zR)²), crater D² = 2w² ln(F0/Fth), F0 = 2Ep/(πw²). Freely chosen numbers.
+// Model: Gaussian beam w(z) = w0·sqrt(1+((z−z0)/zR)²), crater D² = 2w² ln(F/Fth) with the mean fluence F = Ep/(πw²).
+// Freely chosen numbers.
 import { h } from '../ui/dom.js';
 import { num } from '../core/format.js';
 import { canvasView, control, Plot, alpha } from '../sims/kit.js';
@@ -18,16 +19,16 @@ function newRound() {
   const M2 = pick([1.1, 1.2, 1.3]);
   const zR = (Math.PI * (w0 * 1e-3) ** 2) / (M2 * LAMBDA); // mm
   const z0 = Math.round(rand(-2.2, 2.2) * 100) / 100;
-  const Fth = pick([0.3, 0.5, 0.8, 1.2]); // J/cm²
-  const EthFocus = (Fth * Math.PI * (w0 * 1e-4) ** 2) / 2 / 1e-6; // µJ at the focus
+  const Fth = pick([0.15, 0.25, 0.4, 0.6]); // J/cm², mean fluence
+  const EthFocus = (Fth * Math.PI * (w0 * 1e-4) ** 2) / 1e-6; // µJ at the focus
   return { w0, M2, zR, z0, Fth, EthFocus, shots: [] };
 }
 
 const wAt = (r, z) => r.w0 * Math.sqrt(1 + ((z - r.z0) / r.zR) ** 2);
 function crater(r, z, Ep) {
   const w = wAt(r, z);
-  const F0 = (2 * Ep * 1e-6) / (Math.PI * (w * 1e-4) ** 2);
-  return F0 > r.Fth ? w * Math.sqrt(2 * Math.log(F0 / r.Fth)) : 0;
+  const F = (Ep * 1e-6) / (Math.PI * (w * 1e-4) ** 2);
+  return F > r.Fth ? w * Math.sqrt(2 * Math.log(F / r.Fth)) : 0;
 }
 
 export function mount(root, ctx) {

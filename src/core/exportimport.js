@@ -56,7 +56,7 @@ export function mergeStates(local, incoming) {
   return out;
 }
 
-export function exportFileName(date = new Date()) {
+function exportFileName(date = new Date()) {
   return `ukp-basics-fortschritt-${date.toISOString().slice(0, 10)}.json`;
 }
 

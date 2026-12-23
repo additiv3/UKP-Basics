@@ -1,13 +1,15 @@
 // Lesson page: the blocks are split into pages (reading, question, card, interactive) that you swipe through.
 // Finish unlocks when every question was answered once.
-import { h, append, clear } from '../dom.js';
+import { h, toast } from '../dom.js';
 import { icon } from '../icons.js';
 import * as store from '../../core/store.js';
-import { completeLesson, lessonDone, levelInfo, totalXp, XP } from '../../core/progress.js';
-import { toDay } from '../../core/dates.js';
+import { lessonDone } from '../../core/progress.js';
 import { chapterMeta } from '../../core/content.js';
-import { renderBlock } from '../../blocks/registry.js';
+import { renderBlocks } from '../../blocks/registry.js';
 import { attachSwipe, slide } from '../swipe.js';
+import { modalOpen } from '../modal.js';
+import { calcButton } from '../calculator.js';
+import { finishPage } from './finish.js';
 import { paginate } from '../../core/paginate.js';
 import { t, isEn } from '../../core/i18n.js';
 
@@ -16,21 +18,32 @@ const isItem = (b) => b.typ === 'quiz' || b.typ === 'karte';
 // Set right before a language switch so the re-rendered lesson opens on the same page and scroll position.
 let resume = null;
 
-const posKey = (id) => `ukp.pos.${id}`;
-const loadPos = (id) => {
-  try {
-    return Number(localStorage.getItem(posKey(id))) || 0;
-  } catch {
-    return 0;
-  }
+// Small device notes (page position, hint already shown); not part of the exported progress.
+const note = {
+  get(key) {
+    try {
+      return localStorage.getItem(`ukp.${key}`);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(`ukp.${key}`, String(value));
+    } catch {
+      /* private mode */
+    }
+  },
 };
-const savePos = (id, i) => {
-  try {
-    localStorage.setItem(posKey(id), String(i));
-  } catch {
-    /* private mode */
-  }
-};
+const loadPos = (id) => Number(note.get(`pos.${id}`)) || 0;
+const savePos = (id, i) => note.set(`pos.${id}`, i);
+
+/** Once per device: pages can be swiped. */
+function swipeHint() {
+  if (note.get('hint.swipe') || !matchMedia('(pointer: coarse)').matches) return;
+  note.set('hint.swipe', 1);
+  toast(t('Du kannst auch wischen, um weiterzublättern.'));
+}
 
 export async function render({ id, lektion }, app) {
   const { data } = app;
@@ -44,7 +57,6 @@ export async function render({ id, lektion }, app) {
   pages.push({ kind: 'finish', blocks: [] });
   const items = lesson.blocks.filter(isItem);
   const seen = (b) => (store.get().items[b.id]?.seen ?? 0) > 0;
-  const answered = () => items.filter(seen).length;
   const pageDone = (p) => p.kind === 'finish' ? lessonDone(store.get(), lesson.id) : p.blocks.filter(isItem).every(seen);
   const quizNo = new Map(items.map((b, i) => [b.id, i + 1]));
 
@@ -89,8 +101,7 @@ export async function render({ id, lektion }, app) {
   /* ---------- bottom bar ---------- */
   const prevBtn = h('button', { type: 'button', class: 'pager-btn ghost', 'aria-label': t('Zurück'), html: icon('back', 22), onClick: () => go(cur - 1) });
   const nextBtn = h('button', { type: 'button', class: 'pager-btn primary', onClick: () => go(cur + 1) });
-  const hint = h('span', { class: 'pager-hint' });
-  const bar = h('nav', { class: 'pager-bar', 'aria-label': t('Seitennavigation') }, prevBtn, hint, nextBtn);
+  const bar = h('nav', { class: 'pager-bar', 'aria-label': t('Seitennavigation') }, prevBtn, calcButton(), h('span', { class: 'grow' }), nextBtn);
 
   /* ---------- pages ---------- */
   const stage = h('div', { class: 'pager-stage' });
@@ -103,11 +114,12 @@ export async function render({ id, lektion }, app) {
     const el = h('section', { class: `pager-page kind-${p.kind}`, 'aria-roledescription': t('Seite') });
     const promise = (async () => {
       if (p.kind === 'finish') {
-        el.append(finishPage());
+        finish.draw();
+        el.append(finish.el);
         return el;
       }
       el.append(pageHead(p, i));
-      for (const b of p.blocks) el.append(await renderBlock(b, ctx));
+      el.append(...(await renderBlocks(p.blocks, ctx)));
       return el;
     })();
     built.set(i, promise);
@@ -137,64 +149,16 @@ export async function render({ id, lektion }, app) {
   }
 
   /* ---------- finish page ---------- */
-  const finish = h('div', { class: 'finish-page' });
-  const navLinks = () => [next ? h('a', { class: 'btn btn-primary btn-wide', href: `#/kapitel/${id}/${next.id}` }, t('Weiter: {x}', { x: next.titel })) : null, h('a', { class: next ? 'btn btn-ghost btn-wide' : 'btn btn-primary btn-wide', href: `#/kapitel/${id}` }, t('Zum Kapitel'))];
-
-  function finishPage() {
-    drawFinish();
-    return finish;
-  }
-
-  function overview() {
-    return h(
-      'div',
-      { class: 'q-overview' },
-      items.map((b) => {
-        const pi = pages.findIndex((p) => p.blocks.includes(b));
-        return h('button', { type: 'button', class: `q-dot ${seen(b) ? 'done' : ''} ${b.typ === 'karte' ? 'card' : ''}`, onClick: () => go(pi), 'aria-label': t('Zu Frage {n}', { n: quizNo.get(b.id) }) }, seen(b) ? h('span', { html: icon('check', 14) }) : String(quizNo.get(b.id)));
-      }),
-    );
-  }
-
-  function drawFinish() {
-    const done = lessonDone(store.get(), lesson.id);
-    const open = items.length - answered();
-    if (done && !finish.classList.contains('celebrate')) {
-      finish.replaceChildren(h('div', { class: 'finish-badge ok', html: icon('check', 34) }), h('h2', {}, t('Lektion abgeschlossen')), overview(), h('div', { class: 'finish-actions' }, navLinks()));
-      return;
-    }
-    if (done) return;
-    finish.replaceChildren(
-      h('div', { class: `finish-badge ${open ? '' : 'ok'}`, html: icon(open ? 'target' : 'star', 34) }),
-      h('h2', {}, open ? t('Fast geschafft') : t('Alles beantwortet')),
-      h('p', { class: 'hint' }, open ? t(open === 1 ? 'Noch {n} Frage offen. Tippe darauf, um hinzuspringen.' : 'Noch {n} Fragen offen. Tippe darauf, um hinzuspringen.', { n: open }) : t('Schließe die Lektion ab, damit die Fragen in die Wiederholung kommen.')),
-      overview(),
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'btn btn-primary btn-wide',
-          disabled: open > 0,
-          onClick: () => {
-            const before = levelInfo(totalXp(store.get())).level;
-            store.mutate((s) => completeLesson(s, lesson.id, toDay()));
-            savePos(lesson.id, 0);
-            const after = levelInfo(totalXp(store.get()));
-            finish.classList.add('celebrate');
-            append(clear(finish), [
-              h('div', { class: 'finish-badge ok pop', html: icon('star', 36) }),
-              h('h2', {}, t('Geschafft!'), h('span', { class: 'xp-chip' }, ` +${XP.lesson} XP`)),
-              after.level > before ? h('p', { class: 'levelup' }, `Level ${after.level}: ${after.title}`) : null,
-              h('p', { class: 'hint' }, t('Deine Fragen und Karten sind jetzt in der Wiederholung.')),
-              h('div', { class: 'finish-actions' }, navLinks()),
-            ]);
-            refresh();
-          },
-        },
-        t('Lektion abschließen'),
-      ),
-    );
-  }
+  const finish = finishPage({
+    lesson,
+    items,
+    goTo: (b) => go(pages.findIndex((p) => p.blocks.includes(b))),
+    links: () => [next ? h('a', { class: 'btn btn-primary btn-wide', href: `#/kapitel/${id}/${next.id}` }, t('Weiter: {x}', { x: next.titel })) : null, h('a', { class: next ? 'btn btn-ghost btn-wide' : 'btn btn-primary btn-wide', href: `#/kapitel/${id}` }, t('Zum Kapitel'))],
+    onDone: () => {
+      savePos(lesson.id, 0);
+      refresh();
+    },
+  });
 
   /* ---------- state ---------- */
   function refresh(scored = false) {
@@ -217,8 +181,7 @@ export async function render({ id, lektion }, app) {
       void nextBtn.offsetWidth;
       nextBtn.classList.add('nudge');
     }
-    hint.textContent = last ? '' : pending ? t('Erst antworten, dann weiter') : t('Wischen zum Blättern');
-    if (pages[cur].kind === 'finish') drawFinish();
+    if (last) finish.draw();
   }
 
   let busy = false;
@@ -248,7 +211,7 @@ export async function render({ id, lektion }, app) {
 
   const onKey = (e) => {
     if (!stage.isConnected) return document.removeEventListener('keydown', onKey);
-    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (modalOpen() || e.target.closest?.('input, textarea, select, [contenteditable]')) return;
     if (e.key === 'ArrowRight') go(cur + 1);
     else if (e.key === 'ArrowLeft') go(cur - 1);
   };
@@ -257,6 +220,7 @@ export async function render({ id, lektion }, app) {
   stage.replaceChildren(await build(cur));
   refresh();
   build(cur + 1);
+  swipeHint();
   // after the shell has mounted the view (it scrolls to the top)
   if (restoreY) setTimeout(() => window.scrollTo(0, restoreY), 30);
 

@@ -1,7 +1,8 @@
-// Gaussian beam: waist, Rayleigh length, divergence and the drop of peak intensity away from the focus.
+// Gaussian beam in a fixed window of real size: waist, Rayleigh length, divergence and the drop of the fluence away from
+// the focus. The dashed envelope keeps the start values, so every slider shows what it changes.
 import { h } from '../ui/dom.js';
 import { si, num } from '../core/format.js';
-import { canvasView, control, readouts, alpha } from './kit.js';
+import { canvasView, control, readouts, group, note, heatmap, ramp, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
 export const meta = { titel: 'Gauß-Strahl im Fokus', kurz: 'Taille, Rayleighlänge und Divergenz live verändern' };
@@ -10,156 +11,119 @@ export const formel = [
   'z_\\mathrm{R}=\\frac{\\pi w_0^2}{M^2\\lambda},\\qquad \\theta=\\frac{M^2\\lambda}{\\pi w_0}',
 ];
 export const aufgaben = [
-  'Verdopple $w_0$: Wie ändert sich die Rayleighlänge? (Quadratisch: Faktor 4.)',
-  'Stelle $M^2$ von 1 auf 3: Was passiert mit Fokusgröße und Schärfentiefe bei gleichem $w_0$?',
-  'Wähle eine kurze Wellenlänge (UV) und vergleiche die Rayleighlänge mit der von 1030 nm.',
+  'Halbiere $w_0$: Was passiert mit der Rayleighlänge und mit der Öffnung des Strahls? ($z_\\mathrm{R}$ sinkt auf ein Viertel, der Winkel verdoppelt sich.)',
+  'Stelle $M^2$ von 1 auf 3 bei gleichem $w_0$: Was ändert sich? (Der Fokus bleibt gleich groß, aber die Schärfentiefe sinkt auf ein Drittel und der Strahl öffnet sich dreimal so weit.)',
+  'Wechsle von 1030 nm auf 343 nm: Was gewinnst du bei gleichem $w_0$? (Die dreifache Rayleighlänge. Oder umgekehrt: bei gleicher Optik einen dreimal kleineren Fokus.)',
+  'Schiebe die Marke auf $z=z_\\mathrm{R}$: Wie viel von der Fluenz im Fokus ist noch da? (Die Hälfte, denn $w^2$ hat sich verdoppelt.)',
 ];
 
+const ZMAX = 1000; // µm shown on each side of the focus
+const RMAX = 60; // µm
+const START = { lam: 1030, w0: 10, m2: 1.2 };
+
+/** Rayleigh length in µm for the wavelength in nm and the waist radius in µm. */
+export const rayleigh = ({ lam, w0, m2 }) => (Math.PI * w0 * w0) / (m2 * lam * 1e-3);
+/** Beam radius in µm at the distance z (µm) from the focus. */
+export const radius = (beam, z) => beam.w0 * Math.hypot(1, z / rayleigh(beam));
+
 export function mount(root) {
-  let lam = 1030;
-  let w0 = 10;
-  let m2 = 1.2;
-  let zr_rel = 1.5; // marker position in units of z_R
+  const b = { ...START };
+  let z = 380; // µm, position of the marker
 
-  const out = readouts();
-  const ctrls = [
-    control({ label: 'Wellenlänge λ', unit: 'nm', min: 250, max: 2000, value: lam, log: true, onInput: (v) => { lam = v; update(); } }),
-    control({ label: 'Strahltaille w₀ (1/e²-Radius)', unit: 'µm', min: 1, max: 100, value: w0, log: true, onInput: (v) => { w0 = v; update(); } }),
-    control({ label: 'Beugungsmaßzahl M²', unit: '', min: 1, max: 4, value: m2, step: 0.05, fmt: (v) => num(v, 3), onInput: (v) => { m2 = v; update(); } }),
-    control({ label: 'Position z (in Vielfachen von z_R)', unit: '', min: -3, max: 3, value: zr_rel, step: 0.05, fmt: (v) => `${num(v, 2)} · z_R`, onInput: (v) => { zr_rel = v; update(); } }),
-  ];
-
+  const map = heatmap(110, 100);
+  let plot = null;
   const box = h('div', { class: 'sim-canvas-box' });
   const view = canvasView(box, {
-    aspect: 0.62,
+    aspect: 0.8,
     draw(ctx, W, H, pal) {
-      const padX = 14;
-      const cy = H / 2;
-      const zmax = 3; // x axis spans +-3 z_R
-      const rmax = 3.4; // y axis spans +-3.4 w0
-      const X = (z) => padX + ((z + zmax) / (2 * zmax)) * (W - 2 * padX);
-      const R = (r) => (r / rmax) * (H / 2 - 18);
-      const wz = (z) => Math.sqrt(1 + z * z);
-
-      // beam body
-      const grad = ctx.createLinearGradient(0, cy - R(3), 0, cy + R(3));
-      grad.addColorStop(0, alpha(pal.bright, 0.1));
-      grad.addColorStop(0.5, alpha(pal.laser, 0.55));
-      grad.addColorStop(1, alpha(pal.bright, 0.1));
-      ctx.beginPath();
-      for (let i = 0; i <= 120; i += 1) {
-        const z = -zmax + (i / 120) * 2 * zmax;
-        ctx[i ? 'lineTo' : 'moveTo'](X(z), cy - R(wz(z)));
-      }
-      for (let i = 120; i >= 0; i -= 1) {
-        const z = -zmax + (i / 120) * 2 * zmax;
-        ctx.lineTo(X(z), cy + R(wz(z)));
-      }
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // asymptotes (far-field divergence)
-      ctx.save();
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = pal.soft;
-      ctx.lineWidth = 1.2;
-      for (const s of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(X(-zmax), cy + s * R(zmax));
-        ctx.lineTo(X(zmax), cy - s * R(zmax));
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      // axis
-      ctx.strokeStyle = pal.soft;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(padX, cy);
-      ctx.lineTo(W - padX, cy);
-      ctx.stroke();
-
-      // envelope
-      ctx.strokeStyle = pal.accent;
-      ctx.lineWidth = 2.5;
-      for (const s of [-1, 1]) {
-        ctx.beginPath();
-        for (let i = 0; i <= 120; i += 1) {
-          const z = -zmax + (i / 120) * 2 * zmax;
-          ctx[i ? 'lineTo' : 'moveTo'](X(z), cy + s * R(wz(z)));
+      const p = new Plot(ctx, pal, { x: 38, y: 40, w: W - 52, h: H - 80 }, { xmin: -ZMAX, xmax: ZMAX, ymin: -RMAX, ymax: RMAX });
+      plot = p;
+      const ws = Array.from({ length: map.cols }, (_, i) => radius(b, -ZMAX + ((i + 0.5) / map.cols) * 2 * ZMAX));
+      map.paint(ctx, p, ramp(pal), (i, j) => {
+        const r = -RMAX + ((j + 0.5) / map.rows) * 2 * RMAX;
+        const w = ws[i];
+        return ((b.w0 / w) ** 2 * Math.exp((-2 * r * r) / (w * w))) ** 0.55; // exponent: the wide beam stays visible
+      });
+      p.axes({ xlabel: 'Abstand z vom Fokus in µm', ylabel: 'Radius r in µm', xticks: [-1000, -500, 0, 500, 1000], yticks: [-50, -25, 0, 25, 50], yfmt: (v) => num(Math.abs(v), 2) });
+      const envelope = (beam, style) => {
+        for (const s of [-1, 1]) p.curve((v) => s * radius(beam, v), style);
+      };
+      if (b.lam !== START.lam || b.w0 !== START.w0 || b.m2 !== START.m2) envelope(START, { color: pal.muted, width: 1.4, dash: [5, 4] });
+      envelope(b, { color: pal.accent, width: 2.6 });
+      const zR = rayleigh(b);
+      if (zR < ZMAX * 0.97) {
+        for (const s of [-1, 1]) {
+          const w = radius(b, zR);
+          ctx.save();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = pal.text;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(p.X(s * zR), p.Y(w) - 5);
+          ctx.lineTo(p.X(s * zR), p.Y(-w) + 5);
+          ctx.stroke();
+          ctx.restore();
+          label(ctx, s > 0 ? 'z_R' : '−z_R', p.X(s * zR), Math.min(p.y + p.h - 5, p.Y(-w) + 18), { color: pal.text, bold: true, size: 12, align: 'center', halo: pal.surface2 });
         }
-        ctx.stroke();
       }
-
-      // z_R markers
-      ctx.fillStyle = pal.muted;
-      ctx.font = '600 11.5px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      for (const z of [-1, 1]) {
+      label(ctx, 'w₀', p.X(0), p.Y(b.w0) - 6, { color: pal.accent, bold: true, size: 12.5, align: 'center', halo: pal.surface2 });
+      // marker with the profile at this position
+      const w = radius(b, z);
+      const peak = (b.w0 / w) ** 2;
+      const mx = p.X(z);
+      const dir = z > ZMAX * 0.45 ? -1 : 1;
+      p.clip(() => {
         ctx.beginPath();
-        ctx.setLineDash([3, 4]);
-        ctx.strokeStyle = pal.soft;
-        ctx.moveTo(X(z), cy - R(wz(z)));
-        ctx.lineTo(X(z), cy + R(wz(z)));
+        ctx.moveTo(mx, p.Y(RMAX));
+        for (let i = -60; i <= 60; i += 1) {
+          const r = -(i / 60) * RMAX;
+          ctx.lineTo(mx + dir * 78 * peak * Math.exp((-2 * r * r) / (w * w)), p.Y(r));
+        }
+        ctx.lineTo(mx, p.Y(-RMAX));
+        ctx.closePath();
+        ctx.fillStyle = alpha(pal.violet, 0.3);
+        ctx.fill();
+        ctx.strokeStyle = pal.violet;
+        ctx.lineWidth = 2;
         ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillText(z > 0 ? '+z_R' : '−z_R', X(z), cy + R(wz(z)) + 15);
-      }
-      ctx.fillText(t('Fokus'), X(0), cy + R(1) + 15);
-      ctx.textAlign = 'left';
-      ctx.fillText(t('w₀'), X(0) + 5, cy - R(1) - 5);
-
-      // marker with transverse intensity profile
-      const mz = zr_rel;
-      const mx = X(mz);
-      const mw = wz(mz);
-      ctx.strokeStyle = pal.text;
-      ctx.lineWidth = 1.5;
+      });
       ctx.beginPath();
-      ctx.moveTo(mx, cy - R(mw) - 6);
-      ctx.lineTo(mx, cy + R(mw) + 6);
-      ctx.stroke();
-      const peak = 1 / (mw * mw); // I(0,z)/I(0,0)
-      const amp = Math.min(W * 0.24, 90) * peak;
-      ctx.beginPath();
-      ctx.moveTo(mx, cy - R(mw * 1.6));
-      for (let i = -40; i <= 40; i += 1) {
-        const r = (i / 40) * mw * 1.6;
-        ctx.lineTo(mx + amp * Math.exp((-2 * r * r) / (mw * mw)), cy + R(r));
-      }
-      ctx.lineTo(mx, cy + R(mw * 1.6));
-      ctx.closePath();
-      ctx.fillStyle = alpha(pal.laser, 0.38);
+      ctx.arc(mx, p.Y(0), 7, 0, 2 * Math.PI);
+      ctx.fillStyle = pal.surface;
       ctx.fill();
-      ctx.strokeStyle = pal.laser;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = pal.violet;
+      ctx.lineWidth = 2.6;
       ctx.stroke();
-      ctx.fillStyle = pal.text;
-      ctx.font = '700 11.5px system-ui, sans-serif';
-      ctx.textAlign = mx > W - 70 ? 'right' : 'left';
-      ctx.fillText(`w(z)=${num(mw, 3)}·w₀`, mx + (ctx.textAlign === 'left' ? 8 : -8), cy - R(mw) - 10);
+      label(ctx, t('An der Marke: w = {w} µm, {p} % der Fluenz im Fokus', { w: num(w, 3), p: num(peak * 100, 3) }), W / 2, 16, { color: pal.text, bold: true, size: 12.5, align: 'center', maxWidth: W - 16 });
     },
   });
   view.canvas.setAttribute('aria-label', t('Strahlverlauf eines Gauß-Strahls mit Taille, Rayleighlänge und Intensitätsprofil an einer wählbaren Position'));
+  scrub(view.canvas, (px) => {
+    if (!plot) return;
+    z = Math.round(clamp(plot.inv(px), -ZMAX, ZMAX) / 10) * 10;
+    ctrls[3].set(z);
+    update();
+  });
+
+  const out = readouts();
+  const ctrls = [
+    control({ label: 'Strahltaille w₀ (1/e²-Radius)', unit: 'µm', min: 3, max: 40, value: b.w0, log: true, onInput: (v) => { b.w0 = v; update(); } }),
+    control({ label: 'Wellenlänge λ', unit: 'nm', min: 250, max: 2000, value: b.lam, log: true, onInput: (v) => { b.lam = v; update(); } }),
+    control({ label: 'Beugungsmaßzahl M²', min: 1, max: 4, value: b.m2, step: 0.05, onInput: (v) => { b.m2 = v; update(); } }),
+    control({ label: 'Marke bei z', unit: 'µm', min: -ZMAX, max: ZMAX, value: z, step: 10, onInput: (v) => { z = v; update(); } }),
+  ];
 
   function update() {
-    const w = w0 * 1e-6;
-    const l = lam * 1e-9;
-    const zR = (Math.PI * w * w) / (m2 * l);
-    const theta = (m2 * l) / (Math.PI * w);
-    const mw = Math.sqrt(1 + zr_rel * zr_rel);
+    const zR = rayleigh(b);
     out.update([
-      { label: 'Rayleighlänge z_R', value: si(zR, 'm') },
-      { label: 'Schärfentiefe 2·z_R', value: si(2 * zR, 'm') },
-      { label: 'Fokusdurchmesser 2w₀', value: si(2 * w, 'm') },
-      { label: 'Divergenz (Halbwinkel) θ', value: `${num(theta * 1e3, 3)} mrad` },
-      { label: 'Radius w(z) an der Marke', value: si(w * mw, 'm') },
-      { label: 'Spitzenfluenz relativ zum Fokus', value: `${num(100 / (mw * mw), 3)} %`, tone: 'accent' },
+      { label: 'Rayleighlänge z_R', value: si(zR * 1e-6, 'm'), tone: 'accent' },
+      { label: 'Schärfentiefe 2·z_R', value: si(2 * zR * 1e-6, 'm') },
+      { label: 'Fokusdurchmesser 2w₀', value: `${num(2 * b.w0, 3)} µm` },
+      { label: 'Divergenz (Halbwinkel) θ', value: `${num((b.w0 / zR) * 1e3, 3)} mrad` },
     ]);
     view.redraw();
   }
   update();
 
-  root.append(box, ...ctrls.map((c) => c.el), out.el);
+  root.append(group(box, ...ctrls.map((c) => c.el), out.el), note('Der Ausschnitt bleibt immer gleich groß, die gestrichelte Linie zeigt die Startwerte. Längs- und Querachse sind verschieden skaliert, sonst wäre der Strahl fast ein Strich.'));
 }

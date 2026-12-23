@@ -1,0 +1,569 @@
+/* Questions of every kind and flashcards (src/blocks/quiz.js, src/blocks/quiz/, karte.js, src/ui/board.js). */
+
+/* ---------- Question card ---------- */
+.quiz,
+.flashcard {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.quiz-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.quiz-q {
+  font-weight: 600;
+}
+.review-stage .quiz,
+.review-stage .flashcard {
+  margin-top: 8px;
+}
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.quiz-top .quiz-tag {
+  margin: 0;
+}
+.hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--xp);
+  background: var(--xp-soft);
+}
+.hint-box {
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border-left: 4px solid var(--xp);
+  background: var(--xp-soft);
+}
+.quiz.art-zahl .quiz-tag,
+.quiz.art-rechenweg .quiz-tag {
+  background: var(--laser-soft);
+  color: var(--laser);
+}
+
+/* ---------- Answer options ---------- */
+.opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.opt {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.opt.sel {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.opt.ok,
+.sortlist li.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--text);
+  opacity: 1;
+}
+.opt.bad,
+.sortlist li.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--text);
+  opacity: 1;
+}
+.opt:disabled {
+  opacity: 1;
+}
+.opt.ok,
+.opt.bad {
+  animation: answer-pop 0.25s ease-out;
+}
+@keyframes answer-pop {
+  0% {
+    transform: scale(0.97);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Tiles and slots ---------- */
+.match-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.match-left {
+  font-weight: 600;
+}
+.tile-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 56px;
+  margin: 12px 0 4px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+.tile-pool.empty::after {
+  content: '✓';
+  margin: auto;
+  color: var(--muted);
+}
+.tile-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+  font-weight: 600;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.tile-chip.drag-src {
+  opacity: 0.35;
+}
+.tile-chip.ghost {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  opacity: 0.96;
+}
+.slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  min-height: 52px;
+  margin: 2px 3px;
+  padding: 2px;
+  border: 2px dashed var(--fig-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  vertical-align: middle;
+  transition: border-color 0.15s, background 0.15s;
+}
+.slot.wide {
+  display: flex;
+  width: 100%;
+}
+.slot.filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--surface-2);
+}
+.slot.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.slot.hover {
+  border-color: var(--laser);
+  background: var(--laser-soft);
+}
+.slot.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.slot.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+.slot .tile-chip {
+  min-height: 42px;
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ---------- Formula builder ---------- */
+.given {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.given-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.given-chip {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.tpl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 4px;
+  margin: 8px 0 4px;
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 1.05rem;
+}
+.tpl-text {
+  white-space: nowrap;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  vertical-align: middle;
+}
+.frac-num,
+.frac-den {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 4px 6px;
+}
+.frac-num {
+  border-bottom: 2.5px solid var(--text);
+}
+.calc-step {
+  margin-top: 12px;
+}
+.quiz .right-answer.block .tpl {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--text);
+}
+
+/* ---------- Numbers ---------- */
+.number-answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.number-answer .unit {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.number-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.num-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.num-tools .chip {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 0.95rem;
+}
+.calc-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ---------- Cloze gaps ---------- */
+.cloze {
+  line-height: 2.7;
+}
+.gap {
+  min-width: 78px;
+  min-height: 40px;
+  margin: 0 3px;
+  padding: 0 12px;
+  border: 2px dashed var(--fig-soft);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  cursor: pointer;
+}
+.gap.filled {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.gap.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.gap.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--text);
+}
+.gap.bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  color: var(--text);
+}
+.gap-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tilebtn {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 22px;
+  text-align: left;
+  white-space: normal;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 0.95rem;
+}
+.tilebtn.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Sorting ---------- */
+.sortlist {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sortlist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  min-height: 52px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  justify-content: flex-start;
+  touch-action: pan-y;
+}
+.sort-btns {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.sort-end {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.sortlist li.dragging {
+  position: relative;
+  z-index: 5;
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.sort-label {
+  flex: 1;
+  min-width: 0;
+}
+.drag-handle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  margin-left: -8px;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+.sort-btns .icon-btn {
+  width: 38px;
+  height: 38px;
+}
+
+/* ---------- Plot questions ---------- */
+.plot-figure {
+  margin: 4px 0 10px;
+}
+.plot-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+.plot-readout {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.plot-figure .hint {
+  font-size: 0.8rem;
+}
+
+/* ---------- Result ---------- */
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.verdict {
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+.verdict.ok {
+  color: var(--ok);
+}
+.verdict.bad {
+  color: var(--bad);
+}
+.xp-chip {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--xp-soft);
+  color: var(--xp);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.explanation {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.right-answer {
+  font-size: 0.88rem;
+  color: var(--ok);
+}
+.right-answer.block {
+  margin-top: 10px;
+}
+.quiz-actions.col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- Flashcard ---------- */
+.fc-front {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.fc-back {
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.grades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.grade {
+  flex-direction: column;
+  gap: 0;
+  min-height: 56px;
+  padding: 0 4px;
+  font-size: 0.92rem;
+}
+.grade-int {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.grade-1 {
+  border-color: var(--bad);
+}
+.grade-3 {
+  border-color: var(--xp);
+}
+.grade-4 {
+  border-color: var(--accent);
+}
+.grade-5 {
+  border-color: var(--ok);
+}
+.grade.suggested {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.vocab-card .quiz-tag {
+  background: var(--st-b);
+  color: #fff;
+}
+
+/* ---------- Explain card: own answer first, then the model answer with key points to tick ---------- */
+.explain-input {
+  min-height: 110px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.explain-input[readonly] {
+  opacity: 0.8;
+}
+.explain-points-title {
+  margin: 10px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.explain-point {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.explain-point input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.explain-point span p {
+  margin: 0;
+}

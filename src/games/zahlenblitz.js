@@ -2,6 +2,7 @@
 import { h } from '../ui/dom.js';
 import { si, num } from '../core/format.js';
 import { t } from '../core/i18n.js';
+import { HC_EV_NM } from '../core/constants.js';
 
 export const meta = { titel: 'Zahlen-Blitz', kurz: '60 Sekunden Kopfrechnen mit UKP-Größen', max: 40 };
 
@@ -36,14 +37,15 @@ const PROBLEMS = [
   },
   () => {
     const lam = pick([343, 355, 515, 532, 800, 1030, 1064]);
-    const E = 1239.84 / lam;
+    const E = HC_EV_NM / lam;
     return { q: t('Photonenenergie bei λ = {a} nm', { a: lam }), hint: 'hν ≈ 1240 eV·nm / λ', val: E, fmt: (x) => `${num(x, 3)} eV`, distract: [E * 2, E / 2, E * 4, E / 3] };
   },
   () => {
     const Ep = pick([5, 10, 20, 40, 100]);
     const w0 = pick([5, 10, 15, 20, 25]);
-    const F = (2 * Ep * 1e-6) / (Math.PI * (w0 * 1e-4) ** 2);
-    return { q: t('Spitzenfluenz: E_p = {a} µJ, w₀ = {b} µm', { a: Ep, b: w0 }), hint: 'F₀ = 2E_p / (π w₀²)', val: F, fmt: (x) => `${num(x, 2)} J/cm²`, distract: [F * Math.PI, F / 2, F * 10, F / 10] };
+    const F = (Ep * 1e-6) / (Math.PI * (w0 * 1e-4) ** 2);
+    // distractor F·2 is the peak fluence
+    return { q: t('Mittelfluenz: E_p = {a} µJ, w₀ = {b} µm', { a: Ep, b: w0 }), hint: 'F = E_p / (π w₀²)', val: F, fmt: (x) => `${num(x, 2)} J/cm²`, distract: [F * Math.PI, F * 2, F * 10, F / 10] };
   },
 ];
 

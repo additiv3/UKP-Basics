@@ -28,6 +28,7 @@
   --radius: 18px;
   --radius-sm: 12px;
   --tabbar-h: 60px;
+  --sat: env(safe-area-inset-top, 0px); /* status bar / Dynamic Island in the installed app */
   --font-display: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
 
   /* stage colors (A orientierung, B laser-fundament, C ukp-physik, D abtrag/werkstoffe,
@@ -45,11 +46,34 @@
   /* figure colors (SVG figures and canvases read these) */
   --fig-line: #34415e;
   --fig-soft: #a6b2cb;
-  --fig-accent: #0072bd;
-  --fig-warm: #e2561f;
-  --fig-fill: #dff0fb;
   --fig-grid: #dbe3f0;
+  --fig-fill: #dff0fb;
+  /* series colors, checked for colour-blind distance and contrast; laser = light, warm = heat, crack = damage */
+  --fig-accent: #0072bd;
   --fig-laser: #ee4f1c;
+  --fig-violet: #7a4fe0;
+  --fig-warm: #c47a00;
+  --fig-ok: #0f8a5f;
+  --fig-crack: #b0124f;
+  /* the same colors as text (AA contrast on the surface) */
+  --fig-accent-t: #00619f;
+  --fig-laser-t: #c2380b;
+  --fig-violet-t: #5f37c4;
+  --fig-warm-t: #8a5600;
+  --fig-ok-t: #0b6b49;
+  --fig-crack-t: #a01048;
+
+  /* materials in cross-sections */
+  --mat-si: #bcc6da;
+  --mat-cu: #dc9560;
+  --mat-glass: #cdeaf6;
+  --mat-poly: #f1e4bf;
+  --mat-core: #c3d6b4;
+  --mat-solder: #d3d7df;
+  --mat-mold: #a9b0c0;
+  --mat-lowk: #d3c5f0;
+  --mat-cer: #ead9cf;
+  --mat-tape: #9fd3c7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,12 +112,61 @@
     --st-h: #ff7ab5;
     --st-p: #b6e85c;
 
-    --fig-line: #c9d3ea;
-    --fig-soft: #4a5680;
-    --fig-accent: #3cc4ff;
-    --fig-warm: #ff8a58;
-    --fig-fill: #0f2f45;
+    --fig-line: #d3dcf0;
+    --fig-soft: #56638f;
     --fig-grid: #1d2a4c;
-    --fig-laser: #ff7a4a;
+    --fig-fill: #0f2f45;
+    --fig-accent: #35b3ef;
+    --fig-laser: #f7713f;
+    --fig-violet: #9d8bfa;
+    --fig-warm: #dba02c;
+    --fig-ok: #22b089;
+    --fig-crack: #f0558a;
+    --fig-accent-t: #74d0ff;
+    --fig-laser-t: #ff9d78;
+    --fig-violet-t: #c3b7ff;
+    --fig-warm-t: #ffcb70;
+    --fig-ok-t: #74e2b9;
+    --fig-crack-t: #ff93b8;
+
+    --mat-si: #56627f;
+    --mat-cu: #b0683a;
+    --mat-glass: #1c4a61;
+    --mat-poly: #5c5136;
+    --mat-core: #415b3d;
+    --mat-solder: #7d879e;
+    --mat-mold: #3c4560;
+    --mat-lowk: #574784;
+    --mat-cer: #6b564c;
+    --mat-tape: #1f6157;
   }
+}
+
+/* ---------- Stage colours: --stage is the colour of the stage a page belongs to ---------- */
+[data-stage='A'] {
+  --stage: var(--st-a);
+}
+[data-stage='B'] {
+  --stage: var(--st-b);
+}
+[data-stage='C'] {
+  --stage: var(--st-c);
+}
+[data-stage='D'] {
+  --stage: var(--st-d);
+}
+[data-stage='E'] {
+  --stage: var(--st-e);
+}
+[data-stage='F'] {
+  --stage: var(--st-f);
+}
+[data-stage='G'] {
+  --stage: var(--st-g);
+}
+[data-stage='H'] {
+  --stage: var(--st-h);
+}
+[data-stage='P'] {
+  --stage: var(--st-p);
 }

@@ -2,6 +2,7 @@
 // (Underscore name: not loadable as a game id.)
 import { h } from '../ui/dom.js';
 import { icon } from '../ui/icons.js';
+import { sub } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
 
 /** replaceChildren that skips null/false (conditional children). */
@@ -36,7 +37,7 @@ export function intro(stage, { lead, steps = [], checklist = [], onStart }) {
       'div',
       { class: 'game-intro' },
       h('p', { class: 'lead' }, t(lead)),
-      steps.length ? h('div', { class: 'lab-steps' }, h('strong', {}, t('So läuft es im Labor')), h('ol', {}, steps.map((s) => h('li', {}, t(s))))) : null,
+      steps.length ? h('div', { class: 'lab-steps' }, h('strong', {}, t('So läuft es im Labor')), h('ol', {}, steps.map((s) => h('li', { html: sub(t(s)) })))) : null,
       ticks.length ? h('div', { class: 'checklist' }, h('strong', { html: `${icon('lock', 16)} ${t('Sicherheitscheck vor dem Einschalten')}` }), ticks) : null,
       startBtn,
     ),
@@ -48,7 +49,7 @@ export function head(round, rounds, total, ...extra) {
 }
 
 export function verdict(n, text) {
-  return h('p', { class: `verdict ${n ? 'ok' : 'bad'}` }, `${stars(n)}  ${text}`);
+  return h('p', { class: `verdict ${n ? 'ok' : 'bad'}`, html: sub(`${stars(n)}  ${text}`) });
 }
 
 export function finishScreen(stage, ctx, total, max, lesson, onRestart) {
@@ -59,7 +60,7 @@ export function finishScreen(stage, ctx, total, max, lesson, onRestart) {
       { class: 'empty' },
       h('h2', {}, t('{a} von {b} Sternen', { a: total, b: max })),
       h('p', {}, res.newBest ? t('Neuer Bestwert!') : t('Bestwert: {n} ★', { n: res.best }), res.xp ? h('span', { class: 'xp-chip' }, ` +${res.xp} XP`) : null),
-      h('div', { class: 'callout' }, h('strong', { class: 'callout-title' }, t('Merke')), h('p', {}, t(lesson))),
+      h('div', { class: 'callout' }, h('strong', { class: 'callout-title' }, t('Merke')), h('p', { html: sub(t(lesson)) })),
       h('button', { type: 'button', class: 'btn btn-primary', onClick: onRestart }, t('Nochmal spielen')),
     ),
   );

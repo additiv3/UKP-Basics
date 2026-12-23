@@ -4,6 +4,8 @@
 //   implicit multiplication: 2π  3(4+1)  (2)(3)      Ans = previous result
 //   Unclosed parentheses are closed automatically so a live preview works while typing.
 
+import { C, H, HBAR, QE, KB, NA, EPS0, ME } from './constants.js';
+
 const FUNCS = {
   sin: (x, c) => Math.sin(c.toRad(x)),
   cos: (x, c) => Math.cos(c.toRad(x)),
@@ -178,17 +180,17 @@ export function plainResult(x) {
   return String(Number(x.toPrecision(10)));
 }
 
-/** Physical constants offered as keys: SI exact values and CODATA 2018 (rounded as published). */
+/** Physical constants offered as keys. */
 export const CONSTANTS = [
-  { id: 'c', sym: 'c', name: 'Lichtgeschwindigkeit', value: '299792458' },
-  { id: 'h', sym: 'h', name: 'Planck-Konstante', value: '6.62607015e-34' },
-  { id: 'hbar', sym: 'ħ', name: 'reduzierte Planck-Konstante', value: '1.054571817e-34' },
-  { id: 'qe', sym: 'e₀', name: 'Elementarladung', value: '1.602176634e-19' },
-  { id: 'kB', sym: 'kB', name: 'Boltzmann-Konstante', value: '1.380649e-23' },
-  { id: 'NA', sym: 'NA', name: 'Avogadro-Konstante', value: '6.02214076e23' },
-  { id: 'eps0', sym: 'ε₀', name: 'elektrische Feldkonstante', value: '8.8541878128e-12' },
-  { id: 'me', sym: 'mₑ', name: 'Elektronenmasse', value: '9.1093837015e-31' },
-];
+  { id: 'c', sym: 'c', name: 'Lichtgeschwindigkeit', value: C },
+  { id: 'h', sym: 'h', name: 'Planck-Konstante', value: H },
+  { id: 'hbar', sym: 'ħ', name: 'reduzierte Planck-Konstante', value: HBAR },
+  { id: 'qe', sym: 'e₀', name: 'Elementarladung', value: QE },
+  { id: 'kB', sym: 'kB', name: 'Boltzmann-Konstante', value: KB },
+  { id: 'NA', sym: 'NA', name: 'Avogadro-Konstante', value: NA },
+  { id: 'eps0', sym: 'ε₀', name: 'elektrische Feldkonstante', value: EPS0 },
+  { id: 'me', sym: 'mₑ', name: 'Elektronenmasse', value: ME },
+].map((k) => ({ ...k, value: String(k.value).replace('e+', 'e') })); // as typed on the keys
 
 /** SI prefix factors as insertable text. */
 export const PREFIXES = [

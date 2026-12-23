@@ -4,7 +4,7 @@ import { review, isDue, maturity } from './sm2.js';
 import { t } from './i18n.js';
 
 export const XP = { quizFirst: 10, quizRetry: 3, card: 5, lesson: 20, review: 3, practice: 1 };
-export const UNLOCK_THRESHOLD = 0.8;
+const UNLOCK_THRESHOLD = 0.8;
 
 const LEVEL_TITLES = [
   'Photon-Neuling',
@@ -90,6 +90,23 @@ export function dueIds(state, today) {
     .filter(([, it]) => isDue(it, today))
     .sort((a, b) => a[1].due.localeCompare(b[1].due) || b[1].lapses - a[1].lapses)
     .map(([id]) => id);
+}
+
+/**
+ * Mix ids so that neighbours come from different groups where possible (interleaved practice): takes one item per
+ * group in turn, starting with the group of the first id. The order within a group stays.
+ */
+export function interleave(ids, groupOf) {
+  const groups = new Map();
+  for (const id of ids) {
+    const g = groupOf(id);
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(id);
+  }
+  const queues = [...groups.values()];
+  const out = [];
+  for (let i = 0; out.length < ids.length; i++) for (const q of queues) if (i < q.length) out.push(q[i]);
+  return out;
 }
 
 /** How shaky an item is: lapses, a low ease factor and a miss on the last answer push it up. 0 = not weak. */

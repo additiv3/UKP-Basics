@@ -3,11 +3,12 @@
 import { h, append, shuffled } from '../dom.js';
 import { icon } from '../icons.js';
 import * as store from '../../core/store.js';
-import { dueIds, totalXp, weakIds, weakness, chapterItemIds } from '../../core/progress.js';
+import { dueIds, totalXp, weakIds, weakness, chapterItemIds, interleave } from '../../core/progress.js';
 import { chapterMeta } from '../../core/content.js';
 import { toDay, diffDays } from '../../core/dates.js';
 import { renderBlock } from '../../blocks/registry.js';
 import { t } from '../../core/i18n.js';
+import { calcButton } from '../calculator.js';
 
 const MAX_REQUEUE = 2;
 
@@ -28,7 +29,7 @@ export async function runSession(app, page, ids, { backHref = '#/', kicker, more
   const fill = h('div', { class: 'progress-fill' });
   const count = h('span', { class: 'topbar-count' });
   const stage = h('div', { class: 'review-stage' });
-  page.append(h('header', { class: 'topbar' }, h('a', { class: 'back', href: backHref, 'aria-label': t('Beenden'), html: icon('back', 22) }), h('div', { class: 'progress grow' }, fill), count), stage);
+  page.append(h('header', { class: 'topbar' }, h('a', { class: 'back', href: backHref, 'aria-label': t('Beenden'), html: icon('back', 22) }), h('div', { class: 'progress grow' }, fill), count, calcButton()), stage);
 
   async function show() {
     fill.style.width = `${Math.round((done / total) * 100)}%`;
@@ -96,7 +97,7 @@ export async function render(_params, app) {
   const today = toDay();
   const state = store.get();
   const valid = dueIds(state, today).filter((id) => data.items.has(id));
-  const queue = valid.slice(0, state.settings.reviewBatch);
+  const queue = interleave(valid.slice(0, state.settings.reviewBatch), (id) => data.items.get(id).chapter.id);
   const page = h('div', { class: 'page review' });
   const weak = weakCount(state, data);
 

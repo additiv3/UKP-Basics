@@ -1,11 +1,11 @@
 // Interactive calculators. block.modell selects a model below; sliders are logarithmic.
 // Models are physics definitions only (no material data); thresholds are free user inputs.
 import { h } from '../ui/dom.js';
-import { math } from '../core/richtext.js';
+import { math, tex, sub } from '../core/richtext.js';
 import { num, si, sci } from '../core/format.js';
 import { t } from '../core/i18n.js';
-
-const HC_EV_NM = 1239.84; // h*c in eV*nm (CODATA, rounded)
+import { HC_EV_NM } from '../core/constants.js';
+import { control } from '../sims/kit.js';
 
 const MODELS = {
   fluenz: {
@@ -21,18 +21,19 @@ const MODELS = {
       const Ep = v.Ep * 1e-6; // J
       const tau = v.tau * 1e-15; // s
       const w0cm = v.w0 * 1e-4; // cm
-      const F0 = (2 * Ep) / (Math.PI * w0cm ** 2); // J/cm^2
+      const F = Ep / (Math.PI * w0cm ** 2); // mean fluence, J/cm^2
       return [
         { label: 'Spitzenleistung ≈ Eₚ/τ', value: si(Ep / tau, 'W') },
         { label: 'Mittlere Leistung Eₚ·f', value: si(Ep * v.f * 1e3, 'W') },
-        { label: 'Spitzenfluenz F₀', value: `${num(F0)} J/cm²` },
-        { label: 'Spitzenintensität ≈ F₀/τ', value: `${sci(F0 / tau)} W/cm²` },
-        { label: 'Pulsabstand 1/f', value: si(1 / (v.f * 1e3), 's') },
-        { label: 'F₀ / F_th', value: num(F0 / v.Fth), bar: F0 / v.Fth },
+        { label: 'Mittelfluenz F', value: `${num(F)} J/cm²`, tone: 'accent' },
+        { label: 'Spitzenfluenz 2F', value: `${num(2 * F)} J/cm²` },
+        { label: 'Spitzenintensität ≈ 2F/τ', value: `${sci((2 * F) / tau)} W/cm²` },
+        { label: 'Zeit zwischen zwei Pulsen 1/f', value: si(1 / (v.f * 1e3), 's') },
+        { label: 'F / F_th', value: num(F / v.Fth), bar: F / v.Fth },
       ];
     },
-    formel: 'F_0=\\frac{2E_\\mathrm{p}}{\\pi w_0^2},\\quad I_0\\approx\\frac{F_0}{\\tau}',
-    hinweis: 'Intensität mit rechteckigem Zeitprofil genähert; der Formfaktor des echten Pulses (z. B. ≈0,94 bei sech²) ist vernachlässigt.',
+    formel: 'F=\\frac{E_\\mathrm{p}}{\\pi w_0^2},\\qquad I_0\\approx\\frac{2F}{\\tau}',
+    hinweis: 'F und F_th sind Mittelfluenzen. Die Spitzenintensität gilt für die Strahlmitte und ein rechteckiges Zeitprofil; der echte Puls hat einen Formfaktor (Gauß 0,94, sech² 0,88).',
   },
   photon: {
     titel: 'Photonenenergie-Rechner',
@@ -54,45 +55,23 @@ const MODELS = {
   },
 };
 
-/** slider position t in [0,1] <-> log scale value */
-const fromT = (inp, t) => inp.min * (inp.max / inp.min) ** t;
-const toT = (inp, v) => Math.log(v / inp.min) / Math.log(inp.max / inp.min);
-const round2 = (x) => Number(x.toPrecision(2));
-
 export function render(block) {
   const model = MODELS[block.modell];
   if (!model) return h('div', {}, `Unbekannter Rechner „${block.modell}"`);
 
   const values = Object.fromEntries(model.inputs.map((i) => [i.id, i.value]));
   const outputs = h('div', { class: 'calc-out' });
-  const rows = model.inputs.map((inp) => {
-    const readout = h('output', { class: 'calc-val' });
-    const slider = h('input', {
-      type: 'range',
-      min: 0,
-      max: 1,
-      step: 0.001,
-      value: toT(inp, inp.value),
-      'aria-label': `${t(inp.label)} (${inp.unit})`,
-      onInput: () => {
-        values[inp.id] = round2(fromT(inp, Number(slider.value)));
-        update();
-      },
-    });
-    const update1 = () => {
-      readout.textContent = `${num(values[inp.id], 3)} ${inp.unit}`;
-    };
-    return { el: h('label', { class: 'calc-row' }, h('span', { class: 'calc-label' }, t(inp.label)), slider, readout), update1 };
-  });
+  const rows = model.inputs.map((inp) =>
+    control({ label: inp.label, unit: inp.unit, min: inp.min, max: inp.max, value: inp.value, log: true, onInput: (v) => { values[inp.id] = v; update(); } }),
+  );
 
   function update() {
-    rows.forEach((r) => r.update1());
     outputs.replaceChildren(
       ...model.compute(values).map((o) =>
         h(
           'div',
-          { class: 'calc-item' },
-          h('span', { class: 'calc-item-label' }, t(o.label)),
+          { class: `calc-item ${o.tone ?? ''}` },
+          h('span', { class: 'calc-item-label', html: sub(t(o.label)) }),
           h('strong', {}, o.value),
           o.bar === undefined
             ? null
@@ -108,5 +87,5 @@ export function render(block) {
   }
   update();
 
-  return h('div', {}, h('strong', { class: 'callout-title' }, block.titel ?? t(model.titel)), h('div', { class: 'formula small', html: math(model.formel, true) }), ...rows.map((r) => r.el), outputs, h('p', { class: 'hint' }, t(model.hinweis)));
+  return h('div', {}, h('strong', { class: 'callout-title' }, block.titel ?? t(model.titel)), h('div', { class: 'formula small', html: math(tex(model.formel), true) }), ...rows.map((r) => r.el), outputs, h('p', { class: 'hint', html: sub(t(model.hinweis)) }));
 }

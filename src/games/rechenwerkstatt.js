@@ -1,9 +1,10 @@
 // Game "Rechenwerkstatt": randomised calculation tasks for the phone. Pocket calculator built in, formula hint on demand.
 // All tasks are definitions of pulse and beam quantities (no material data). 3 points per task, 2 with the formula hint.
 import { h } from '../ui/dom.js';
-import { math, inline } from '../core/richtext.js';
+import { math, inline, tex } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
-import { numberField } from '../blocks/quiz.js';
+import { HC_EV_NM } from '../core/constants.js';
+import { numberField } from '../blocks/quiz/number.js';
 
 export const meta = { titel: 'Rechenwerkstatt', kurz: 'Zufällige Rechenaufgaben mit Taschenrechner und Formelhinweis', max: 24 };
 
@@ -47,20 +48,33 @@ const TOPICS = {
       () => {
         const Ep = pick([2, 5, 8, 10, 20, 40]);
         const w0 = pick([5, 8, 10, 12, 15, 20, 25]);
-        const ans = (2 * Ep * 1e-6) / (Math.PI * (w0 * 1e-4) ** 2);
-        return { q: 'Wie hoch ist die Spitzenfluenz eines Gauß-Strahls?', given: [`$E_\\mathrm{p}=${Ep}\\,\\mu\\mathrm{J}$`, `$w_0=${w0}\\,\\mu\\mathrm{m}$`], formula: 'F_0=\\frac{2E_\\mathrm{p}}{\\pi w_0^2}', steps: `F_0=\\frac{2\\cdot${Ep}\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(${w0}\\cdot10^{-4}\\,\\mathrm{cm})^2}=${fx(ans)}\\,\\mathrm{J/cm^2}`, ans, unit: 'J/cm²', tip: 'Rechne w₀ erst in cm um: 1 µm = 10⁻⁴ cm.' };
+        const ans = (Ep * 1e-6) / (Math.PI * (w0 * 1e-4) ** 2);
+        return { q: 'Wie hoch ist die Mittelfluenz?', given: [`$E_\\mathrm{p}=${Ep}\\,\\mu\\mathrm{J}$`, `$w_0=${w0}\\,\\mu\\mathrm{m}$`], formula: 'F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}', steps: `F=\\frac{${Ep}\\cdot10^{-6}\\,\\mathrm{J}}{\\pi\\,(${w0}\\cdot10^{-4}\\,\\mathrm{cm})^2}=${fx(ans)}\\,\\mathrm{J/cm^2}`, ans, unit: 'J/cm²', tip: 'Rechne w₀ erst in cm um: 1 µm = 10⁻⁴ cm.' };
       },
       () => {
-        const F0 = pick([0.5, 1, 2, 3, 5, 8]);
+        const F = pick([0.25, 0.5, 1, 1.5, 2, 4]);
         const tau = pick([100, 200, 300, 500, 1000]);
-        const ans = F0 / (tau * 1e-15) / 1e12;
-        return { q: 'Wie hoch ist die Spitzenintensität (Näherung)? Antwort in 10¹² W/cm².', given: [`$F_0=${F0}\\,\\mathrm{J/cm^2}$`, `$\\tau=${tau}\\,\\mathrm{fs}$`], formula: 'I_0\\approx\\frac{F_0}{\\tau}', steps: `I_0\\approx\\frac{${F0}\\,\\mathrm{J/cm^2}}{${tau}\\cdot10^{-15}\\,\\mathrm{s}}=${fx(ans)}\\cdot10^{12}\\,\\mathrm{W/cm^2}`, ans, unit: '·10¹² W/cm²' };
+        const ans = (2 * F) / (tau * 1e-15) / 1e12;
+        return { q: 'Wie hoch ist die Spitzenintensität (Näherung)? Antwort in 10¹² W/cm².', given: [`$F=${F}\\,\\mathrm{J/cm^2}$ (${t('Mittelfluenz')})`, `$\\tau=${tau}\\,\\mathrm{fs}$`], formula: 'I_0\\approx\\frac{2F}{\\tau}', steps: `I_0\\approx\\frac{2\\cdot${F}\\,\\mathrm{J/cm^2}}{${tau}\\cdot10^{-15}\\,\\mathrm{s}}=${fx(ans)}\\cdot10^{12}\\,\\mathrm{W/cm^2}`, ans, unit: '·10¹² W/cm²', tip: 'In der Strahlmitte ist die Fluenz doppelt so hoch wie die Mittelfluenz.' };
       },
       () => {
         const w0 = pick([8, 10, 15, 20, 25]);
         const k = pick([2, 3, 4, 5, 6]);
         const D = w0 * Math.sqrt(2 * Math.log(k));
-        return { q: 'Welchen Kraterdurchmesser erzeugt der Puls (Gauß-Strahl, logarithmisches Abtragsgesetz)? Antwort in µm.', given: [`$w_0=${w0}\\,\\mu\\mathrm{m}$`, `$F_0/F_\\mathrm{th}=${k}$`], formula: 'D^2=2w_0^2\\ln\\frac{F_0}{F_\\mathrm{th}}', steps: `D=w_0\\sqrt{2\\ln k}=${w0}\\,\\mu\\mathrm{m}\\cdot\\sqrt{2\\ln ${k}}=${fx(D)}\\,\\mu\\mathrm{m}`, ans: D, unit: 'µm', tip: 'ln ist die ln-Taste des Rechners (natürlicher Logarithmus).' };
+        return { q: 'Welchen Kraterdurchmesser erzeugt der Puls (Gauß-Strahl, logarithmisches Abtragsgesetz)? Antwort in µm.', given: [`$w_0=${w0}\\,\\mu\\mathrm{m}$`, `$F/F_\\mathrm{th}=${k}$`], formula: 'D^2=2w_0^2\\ln\\frac{F}{F_\\mathrm{th}}', steps: `D=w_0\\sqrt{2\\ln k}=${w0}\\,\\mu\\mathrm{m}\\cdot\\sqrt{2\\ln ${k}}=${fx(D)}\\,\\mu\\mathrm{m}`, ans: D, unit: 'µm', tip: 'ln ist die ln-Taste des Rechners (natürlicher Logarithmus).' };
+      },
+      () => {
+        const F0 = pick([0.6, 1.2, 1.8, 2.4, 3, 4.4, 5, 7]);
+        const ans = F0 / 2;
+        return { q: 'Ein Paper gibt die Fluenz als peak fluence an. Welche Mittelfluenz vergleichst du mit deinen Werten?', given: [`$F_0=${F0}\\,\\mathrm{J/cm^2}$`], formula: 'F=\\frac{F_0}{2}', steps: `F=\\frac{${F0}\\,\\mathrm{J/cm^2}}{2}=${fx(ans)}\\,\\mathrm{J/cm^2}`, ans, unit: 'J/cm²' };
+      },
+      () => {
+        const F = pick([0.5, 1, 1.5, 2, 3]);
+        const w0 = pick([8, 10, 12, 15, 20]);
+        const f = pick([50, 100, 200, 400]);
+        const Ep = F * Math.PI * (w0 * 1e-4) ** 2; // J
+        const ans = Ep * f * 1e3;
+        return { q: 'Welche mittlere Leistung brauchst du am Werkstück für diese Mittelfluenz?', given: [`$F=${F}\\,\\mathrm{J/cm^2}$`, `$w_0=${w0}\\,\\mu\\mathrm{m}$`, `$f=${f}\\,\\mathrm{kHz}$`], formula: 'P=F\\,\\pi w_0^2\\,f', steps: `P=${F}\\,\\mathrm{J/cm^2}\\cdot\\pi\\,(${w0}\\cdot10^{-4}\\,\\mathrm{cm})^2\\cdot${f}\\cdot10^{3}\\,\\mathrm{s^{-1}}=${fx(ans)}\\,\\mathrm{W}`, ans, unit: 'W', tip: 'Erst die Pulsenergie E_p = F·πw₀², dann P = E_p·f.' };
       },
     ],
   },
@@ -74,13 +88,13 @@ const TOPICS = {
       },
       () => {
         const lam = pick([343, 355, 515, 532, 800, 1030, 1064]);
-        const ans = 1239.84 / lam;
+        const ans = HC_EV_NM / lam;
         return { q: 'Welche Photonenenergie hat das Licht? Antwort in eV.', given: [`$\\lambda=${lam}\\,\\mathrm{nm}$`, `$hc\\approx1239{,}84\\,\\mathrm{eV\\,nm}$`], formula: 'h\\nu=\\frac{hc}{\\lambda}', steps: `h\\nu=\\frac{1239{,}84\\,\\mathrm{eV\\,nm}}{${lam}\\,\\mathrm{nm}}=${fx(ans)}\\,\\mathrm{eV}`, ans, unit: 'eV', tol: 0.02 };
       },
       () => {
         const lam = pick([343, 515, 1030]);
         const Eg = pick([3, 4.5, 6, 7, 8, 9]);
-        const E = 1239.84 / lam;
+        const E = HC_EV_NM / lam;
         const ans = Math.ceil(Eg / E);
         return { q: 'Wie viele Photonen braucht es mindestens, um die Bandlücke in einem Schritt zu überwinden? (Ganze Zahl)', given: [`$\\lambda=${lam}\\,\\mathrm{nm}$`, `$E_\\mathrm{g}=${Eg}\\,\\mathrm{eV}$ (${t('frei gewählt')})`], formula: 'n_\\mathrm{min}=\\left\\lceil\\frac{E_\\mathrm{g}}{h\\nu}\\right\\rceil', steps: `h\\nu=${fx(E)}\\,\\mathrm{eV},\\quad \\frac{${Eg}}{${fx(E)}}=${fx(Eg / E)}\\ \\Rightarrow\\ n_\\mathrm{min}=${ans}`, ans, unit: '', tol: 0, tip: 'Immer aufrunden: ein halbes Photon gibt es nicht.' };
       },
@@ -105,13 +119,20 @@ const TOPICS = {
         const v = pick([0.5, 1, 2, 5, 10]);
         const f = pick([50, 100, 200, 500, 1000]);
         const ans = (v / (f * 1e3)) * 1e6;
-        return { q: 'Wie groß ist der Pulsabstand auf der Spur? Antwort in µm.', given: [`$v=${v}\\,\\mathrm{m/s}$`, `$f=${f}\\,\\mathrm{kHz}$`], formula: 'd=\\frac{v}{f}', steps: `d=\\frac{${v}\\,\\mathrm{m/s}}{${f}\\cdot10^{3}\\,\\mathrm{s^{-1}}}=${fx(ans)}\\,\\mu\\mathrm{m}`, ans, unit: 'µm' };
+        return { q: 'Wie groß ist der Pulsabstand auf der Spur? Antwort in µm.', given: [`$v=${v}\\,\\mathrm{m/s}$`, `$f=${f}\\,\\mathrm{kHz}$`], formula: '\\Delta x=\\frac{v}{f}', steps: `\\Delta x=\\frac{${v}\\,\\mathrm{m/s}}{${f}\\cdot10^{3}\\,\\mathrm{s^{-1}}}=${fx(ans)}\\,\\mu\\mathrm{m}`, ans, unit: 'µm' };
       },
       () => {
         const w0 = pick([10, 15, 20, 25]);
         const d = pick([2, 4, 5, 10]);
         const ans = (2 * w0) / d;
-        return { q: 'Wie viele Pulse treffen (näherungsweise) einen Punkt der Spur? Die Näherung ist Spotdurchmesser durch Pulsabstand.', given: [`$w_0=${w0}\\,\\mu\\mathrm{m}$`, `$d=${d}\\,\\mu\\mathrm{m}$`], formula: 'N\\approx\\frac{2w_0}{d}', steps: `N\\approx\\frac{2\\cdot${w0}\\,\\mu\\mathrm{m}}{${d}\\,\\mu\\mathrm{m}}=${fx(ans)}`, ans, unit: '' };
+        return { q: 'Wie viele Pulse treffen (näherungsweise) einen Punkt der Spur? Die Näherung ist Spotdurchmesser durch Pulsabstand.', given: [`$w_0=${w0}\\,\\mu\\mathrm{m}$`, `$\\Delta x=${d}\\,\\mu\\mathrm{m}$`], formula: 'N\\approx\\frac{2w_0}{\\Delta x}', steps: `N\\approx\\frac{2\\cdot${w0}\\,\\mu\\mathrm{m}}{${d}\\,\\mu\\mathrm{m}}=${fx(ans)}`, ans, unit: '' };
+      },
+      () => {
+        const Ep = pick([2, 5, 10, 20]);
+        const dx = pick([2, 4, 5, 10]);
+        const h2 = pick([5, 8, 10]);
+        const ans = (Ep * 1e-6) / (dx * 1e-4 * h2 * 1e-4);
+        return { q: 'Wie hoch ist die akkumulierte Fluenz einer Überfahrt? Antwort in J/cm².', given: [`$E_\\mathrm{p}=${Ep}\\,\\mu\\mathrm{J}$`, `$\\Delta x=${dx}\\,\\mu\\mathrm{m}$`, `$h=${h2}\\,\\mu\\mathrm{m}$`], formula: '\\Phi=\\frac{E_\\mathrm{p}}{\\Delta x\\,h}', steps: `\\Phi=\\frac{${Ep}\\cdot10^{-6}\\,\\mathrm{J}}{${dx}\\cdot10^{-4}\\,\\mathrm{cm}\\cdot${h2}\\cdot10^{-4}\\,\\mathrm{cm}}=${fx(ans)}\\,\\mathrm{J/cm^2}`, ans, unit: 'J/cm²', tip: 'Beide Abstände in cm: 1 µm = 10⁻⁴ cm.' };
       },
       () => {
         const v = pick([1, 2, 5]);
@@ -160,7 +181,7 @@ export function mount(root, ctx) {
       const task = makeTask(topic);
       let usedHint = false;
       let done = false;
-      const hint = h('div', { class: 'hint-box prose small', hidden: true }, h('div', { html: math(task.formula, true) }), task.tip ? h('p', { class: 'hint' }, t(task.tip)) : null);
+      const hint = h('div', { class: 'hint-box prose small', hidden: true }, h('div', { html: math(tex(task.formula), true) }), task.tip ? h('p', { class: 'hint' }, t(task.tip)) : null);
       const hintBtn = h('button', { type: 'button', class: 'chip btn-chip hint-btn', onClick: () => { usedHint = true; hint.hidden = false; hintBtn.remove(); } }, t('Formelhinweis (−1 Punkt)'));
       const block = { antwort: task.ans, einheit: task.unit, toleranz: task.tol };
       const checkBtn = h('button', { type: 'button', class: 'btn btn-primary', onClick: () => check() }, t('Prüfen'));
@@ -180,8 +201,8 @@ export function mount(root, ctx) {
         points += gain;
         result.replaceChildren(
           h('p', { class: `verdict ${ok ? 'ok' : 'bad'}` }, ok ? t('Richtig!') : t('Nicht ganz.'), gain ? h('span', { class: 'xp-chip' }, ` +${gain}`) : null),
-          ok ? null : h('p', { class: 'right-answer' }, field.solution()),
-          h('div', { class: 'formula small', html: math(`${task.formula}\\ \\Rightarrow\\ ${task.steps}`, true) }),
+          ok ? null : field.solution(),
+          h('div', { class: 'formula small', html: math(tex(`${task.formula}\\ \\Rightarrow\\ ${task.steps}`), true) }),
           h('button', { type: 'button', class: 'btn btn-primary btn-wide', onClick: next }, round === ROUNDS ? t('Auswertung') : t('Nächste Aufgabe')),
         );
       }
@@ -189,7 +210,7 @@ export function mount(root, ctx) {
       stage.replaceChildren(
         h('div', { class: 'game-head' }, h('span', { class: 'chip' }, t('Aufgabe {r}/{n}', { r: round, n: ROUNDS })), h('span', { class: 'chip' }, t('{n} Punkte', { n: points }))),
         h('p', { class: 'game-task' }, t(task.q)),
-        h('div', { class: 'given' }, h('span', { class: 'given-label' }, t('Gegeben')), task.given.map((g) => h('span', { class: 'chip given-chip', html: inline(g) }))),
+        h('div', { class: 'given' }, h('span', { class: 'given-label' }, t('Gegeben')), task.given.map((g) => h('span', { class: 'chip given-chip', html: inline(tex(g)) }))),
         hintBtn,
         hint,
         field.el,

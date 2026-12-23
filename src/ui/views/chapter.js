@@ -5,9 +5,10 @@ import { inline } from '../../core/richtext.js';
 import * as store from '../../core/store.js';
 import { chapterStatus, chapterStats, lessonDone } from '../../core/progress.js';
 import { chapterMeta } from '../../core/content.js';
-import { renderBlock } from '../../blocks/registry.js';
 import { t } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
+import { chapterSources } from '../../core/citations.js';
+import { sourceRows } from '../sources.js';
 
 const back = () => h('a', { class: 'back', href: '#/' }, h('span', { html: icon('back', 18) }), t('Lernpfad'));
 
@@ -73,8 +74,6 @@ export async function render({ id }, app) {
       )
     : null;
 
-  const further = chapter.weiterlesen?.length ? await renderBlock({ typ: 'quelle', refs: chapter.weiterlesen }, { data, mode: 'lesson' }) : null;
-
   return h(
     'div',
     { class: 'page', dataset: { stage: meta.stufe } },
@@ -91,7 +90,23 @@ export async function render({ id }, app) {
       : null,
     h('section', {}, h('h2', {}, t('Lernziele')), h('ul', { class: 'goals' }, chapter.ziele.map((z) => h('li', { html: inline(z) })))),
     h('section', {}, h('h2', {}, t('Lektionen')), h('div', { class: 'lesson-list' }, lessons)),
-    further,
+    literature(chapter, data),
+  );
+}
+
+/** Recommended reading first, everything else the chapter cites behind a tap. */
+function literature(chapter, data) {
+  const all = chapterSources(chapter, data.sources);
+  if (!all.size) return null;
+  const tips = chapter.weiterlesen ?? [];
+  const rest = [...all].filter((id) => !tips.includes(id)).sort((a, b) => data.sources.get(a).kurz.localeCompare(data.sources.get(b).kurz));
+  return h(
+    'section',
+    {},
+    h('h2', {}, t('Literatur')),
+    tips.length ? sourceRows(tips, data) : null,
+    rest.length ? h('details', { class: 'more-sources' }, h('summary', {}, t('Außerdem zitiert ({n})', { n: rest.length })), sourceRows(rest, data)) : null,
+    h('a', { class: 'btn btn-ghost btn-wide', href: '#/quellen' }, t('Alle Quellen der App')),
   );
 }
 

@@ -4,7 +4,6 @@
 import EN from '../i18n/en.js';
 
 let lang = 'de';
-const listeners = new Set();
 export const missing = new Set(); // keys requested in EN mode without a translation (dev aid: window.__missing)
 
 export const getLang = () => lang;
@@ -13,12 +12,6 @@ export const isEn = () => lang === 'en';
 export function setLang(next) {
   lang = next === 'en' ? 'en' : 'de';
   if (typeof document !== 'undefined') document.documentElement.lang = lang;
-  for (const fn of listeners) fn(lang);
-}
-
-export function onLang(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
 }
 
 const fill = (s, params) => (params ? s.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? `{${k}}`)) : s);

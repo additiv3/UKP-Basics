@@ -1,21 +1,39 @@
-/* Paged lessons: full-screen pages, segmented progress, bottom navigation bar. */
+/* Lesson pager (src/ui/views/lesson.js), its text blocks and the finish page. */
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* reaches up behind the status bar, so its buttons never slide under the clock */
+  margin: calc(-1 * var(--sat)) -16px 8px;
+  padding: calc(4px + var(--sat)) 16px 4px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.topbar-count {
+  min-width: 3ch;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+}
 :root {
   --pager-h: 64px;
 }
-
 body.immersive .tabbar {
   display: none;
 }
 body.immersive #view {
   padding-bottom: calc(var(--pager-h) + env(safe-area-inset-bottom) + 20px);
 }
-body.immersive .calc-fab {
-  bottom: calc(var(--pager-h) + env(safe-area-inset-bottom) + 14px);
-}
-
 .pager-top {
   gap: 10px;
-  padding-top: 8px;
+  padding-top: calc(8px + var(--sat));
   padding-bottom: 8px;
 }
 .back.icon-only {
@@ -68,6 +86,7 @@ body.immersive .calc-fab {
   border-radius: 3px;
 }
 
+/* ---------- Pages ---------- */
 .pager-stage {
   touch-action: pan-y;
   min-height: calc(100dvh - 160px);
@@ -131,7 +150,6 @@ body.immersive .calc-fab {
   background: var(--xp-soft);
   color: var(--xp);
 }
-
 /* question pages: the card is the hero */
 .kind-quiz .quiz,
 .kind-card .flashcard {
@@ -147,7 +165,129 @@ body.immersive .calc-fab {
   font-size: 1.02rem;
 }
 
-/* bottom bar */
+/* ---------- Blocks ---------- */
+.lesson-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.block {
+  position: relative;
+}
+.block-merke,
+.callout,
+.block-beispiel,
+.block-rechner,
+.block-quelle {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+}
+.callout.warn {
+  background: var(--warn-soft);
+}
+.block-beispiel,
+.block-rechner,
+.block-quelle {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.callout-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.3em;
+}
+.prose li {
+  margin-bottom: 0.25em;
+}
+a.gl {
+  color: var(--accent);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* works named in the text: quiet, they are many */
+a.cite:not(.source-row) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+}
+button a.cite,
+label a.cite {
+  text-decoration: none;
+  pointer-events: none; /* the tap belongs to the button around it */
+}
+.formula {
+  overflow-x: auto;
+  padding: 10px 0;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
+}
+.formula .katex-display {
+  margin: 0;
+}
+.formula-unit {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.src-note,
+.fluence-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.quiz .fluence-note,
+.flashcard .fluence-note {
+  margin: -4px 0 12px;
+}
+.steps {
+  padding-left: 1.3em;
+}
+.example-solution {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.example-result {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ok-soft);
+  font-weight: 600;
+}
+.callout.bezug {
+  margin: 4px 0 18px;
+  background: color-mix(in srgb, var(--stage, var(--accent)) 12%, var(--surface));
+  border-left: 4px solid var(--stage, var(--accent));
+}
+.callout.bezug .callout-title {
+  color: var(--stage, var(--accent));
+}
+.callout.bezug p {
+  margin: 0;
+}
+/* sim blocks inside lessons */
+.lesson-blocks .sim {
+  margin: 4px 0;
+}
+.lesson .block-merke {
+  border-left: 4px solid var(--accent);
+}
+
+/* ---------- Bottom bar ---------- */
 .pager-bar {
   position: fixed;
   left: 0;
@@ -164,14 +304,9 @@ body.immersive .calc-fab {
   backdrop-filter: blur(14px) saturate(1.4);
   border-top: 1px solid var(--line);
 }
-.pager-hint {
-  flex: 1;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.pager-bar .icon-btn {
+  width: 48px;
+  height: 48px;
 }
 .pager-btn {
   display: inline-flex;
@@ -220,7 +355,46 @@ body.immersive .calc-fab {
   }
 }
 
-/* finish page */
+/* ---------- Finish page ---------- */
+.finish {
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.levelup {
+  font-weight: 700;
+  color: var(--xp);
+}
+.finish.celebrate {
+  position: relative;
+  overflow: hidden;
+}
+.finish.celebrate::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
+  border-radius: 50%;
+  border: 3px solid var(--laser);
+  opacity: 0;
+  animation: ring 1.1s ease-out 2;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(12);
+    opacity: 0;
+  }
+}
 .finish-page {
   display: flex;
   flex-direction: column;
@@ -287,10 +461,61 @@ body.immersive .calc-fab {
   background: var(--ok-soft);
   color: var(--ok);
 }
+.q-dot.again {
+  border: 0;
+  background: var(--warn-soft);
+  color: var(--fig-warm-t);
+}
+.again-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+/* recap: folded, so that you try to recall it first */
+.recap {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+}
+.recap summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.recap summary::-webkit-details-marker {
+  display: none;
+}
+.recap summary > span:first-child {
+  color: var(--stage, var(--accent));
+}
+.recap summary small {
+  display: block;
+  color: var(--muted);
+}
+.recap .chev {
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.recap[open] .chev {
+  transform: rotate(180deg);
+}
+.recap-note,
+.recap-formula {
+  margin: 0 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
 .finish-page .btn-wide {
   width: 100%;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .pager-btn.nudge,
   .finish-badge.pop {

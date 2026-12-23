@@ -1,9 +1,9 @@
 // SM-2 spaced repetition (Wozniak), day granularity. See docs/adr/0004-sm2-wiederholung.md.
 import { addDays } from './dates.js';
 
-export const EF_START = 2.5;
+const EF_START = 2.5;
 export const EF_MIN = 1.3;
-export const MATURE_DAYS = 21;
+const MATURE_DAYS = 21;
 
 /** Quality grades used by the app (SM-2 scale 0..5). */
 export const GRADE = { again: 1, hard: 3, good: 4, easy: 5 };

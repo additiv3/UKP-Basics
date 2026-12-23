@@ -28,7 +28,7 @@ body {
 }
 
 #view {
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--sat);
   padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px);
   outline: none;
 }
@@ -122,6 +122,25 @@ select {
   outline-offset: 2px;
 }
 
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--surface-3, var(--surface-2));
+  font: 0.86em ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* a formula with its brackets and punctuation: moves to the next line as a whole */
+.unit {
+  display: inline-block;
+  max-width: 100%;
+}
+
+sub,
+sup {
+  line-height: 0; /* indices must not push lines apart */
+}
+
 [hidden] {
   display: none !important;
 }
@@ -197,7 +216,7 @@ select {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  padding: calc(8px + var(--sat)) 16px 8px;
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
@@ -211,8 +230,11 @@ select {
   transform: translate(-50%, 20px);
   opacity: 0;
   pointer-events: none;
-  padding: 10px 16px;
-  border-radius: 999px;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  padding: 10px 18px;
+  border-radius: 22px;
+  text-align: center;
   background: var(--text);
   color: var(--bg);
   font-size: 0.92rem;
@@ -229,4 +251,12 @@ select {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Stage colours */
+.page[data-stage] .kicker {
+  color: var(--stage);
+}
+.page[data-stage] .chip {
+  border: 1px solid color-mix(in srgb, var(--stage) 35%, var(--line));
 }

@@ -1,8 +1,9 @@
 // Game "Liu-Plot": determine beam radius and threshold from measured crater diameters (D² method, Liu 1982).
-// D² = 2w0² ln(Ep/Eth): a straight line over ln(Ep). You place the line with two handles; reference is the least-squares fit.
+// D² = 2w0² ln(Ep/Eth): a straight line over ln(Ep). Thresholds are given as mean fluence F_th = Eth/(pi w0²). You place the line with two handles; reference is the least-squares fit.
 import { h } from '../ui/dom.js';
 import { num } from '../core/format.js';
 import { canvasView, Plot, clamp } from '../sims/kit.js';
+import { sub } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, pick, rand, gauss } from './_common.js';
 
@@ -45,7 +46,7 @@ export function mount(root, ctx) {
   };
   function next() {
     round += 1;
-    if (round > ROUNDS) return finishScreen(stage, ctx, total, ROUNDS * 3, 'Im halblogarithmischen Liu-Plot ist D² über ln(E_p) eine Gerade. Die Steigung ist 2w₀², der Schnittpunkt mit D² = 0 ist die Schwellenenergie. Daraus folgt F_th = 2E_th/(πw₀²), ohne den Strahl separat vermessen zu müssen.', start);
+    if (round > ROUNDS) return finishScreen(stage, ctx, total, ROUNDS * 3, 'Im halblogarithmischen Liu-Plot ist D² über ln(E_p) eine Gerade. Die Steigung ist 2w₀², der Schnittpunkt mit D² = 0 ist die Schwellenenergie. Daraus folgt die Schwelle als Mittelfluenz, F_th = E_th/(πw₀²), ohne den Strahl separat vermessen zu müssen.', start);
     r = newRound();
     draw();
   }
@@ -128,12 +129,12 @@ export function mount(root, ctx) {
     const live = h('div', { class: 'calc-out' });
     function update() {
       const L = line();
-      const F = (2 * L.Eth * 1e-6) / (Math.PI * (L.w0 * 1e-4) ** 2);
+      const F = (L.Eth * 1e-6) / (Math.PI * (L.w0 * 1e-4) ** 2);
       live.replaceChildren(
         h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label' }, t('Steigung 2w₀²')), h('strong', {}, Number.isFinite(L.m) ? `${num(L.m, 3)} µm²` : '–')),
         h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label' }, 'w₀'), h('strong', {}, Number.isFinite(L.w0) ? `${num(L.w0, 3)} µm` : '–')),
-        h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label' }, 'E_th'), h('strong', {}, Number.isFinite(L.Eth) ? `${num(L.Eth, 3)} µJ` : '–')),
-        h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label' }, 'F_th'), h('strong', {}, Number.isFinite(F) ? `${num(F, 3)} J/cm²` : '–')),
+        h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label', html: sub('E_th') }), h('strong', {}, Number.isFinite(L.Eth) ? `${num(L.Eth, 3)} µJ` : '–')),
+        h('div', { class: 'calc-item' }, h('span', { class: 'calc-item-label', html: sub(t('F_th (Mittelfluenz)')) }), h('strong', {}, Number.isFinite(F) ? `${num(F, 3)} J/cm²` : '–')),
       );
       view.redraw();
     }
@@ -142,7 +143,7 @@ export function mount(root, ctx) {
       'details',
       { class: 'sim-tasks' },
       h('summary', {}, t('Messwerte')),
-      h('table', { class: 'data-table' }, h('tr', {}, h('th', {}, 'E_p / µJ'), h('th', {}, 'D / µm'), h('th', {}, 'D² / µm²')), r.pts.map(([E, D2]) => h('tr', {}, h('td', {}, num(E, 3)), h('td', {}, num(Math.sqrt(D2), 3)), h('td', {}, num(D2, 3))))),
+      h('table', { class: 'data-table' }, h('tr', {}, h('th', { html: sub('E_p / µJ') }), h('th', {}, 'D / µm'), h('th', {}, 'D² / µm²')), r.pts.map(([E, D2]) => h('tr', {}, h('td', {}, num(E, 3)), h('td', {}, num(Math.sqrt(D2), 3)), h('td', {}, num(D2, 3))))),
     );
 
     const result = h('div', { class: 'game-result', 'aria-live': 'polite' });
@@ -156,16 +157,16 @@ export function mount(root, ctx) {
       const e = Number.isFinite(ew + ee) ? Math.max(ew, ee) : 1;
       const s = e <= 0.06 ? 3 : e <= 0.15 ? 2 : e <= 0.3 ? 1 : 0;
       total += s;
-      const Ff = (2 * r.fit.Eth * 1e-6) / (Math.PI * (r.fit.w0 * 1e-4) ** 2);
+      const Ff = (r.fit.Eth * 1e-6) / (Math.PI * (r.fit.w0 * 1e-4) ** 2);
       view.redraw();
       fill(result, 
         verdict(s, t('Abweichung zur Ausgleichsgeraden: w₀ {a} %, E_th {b} %', { a: num(ew * 100, 2), b: num(ee * 100, 2) })),
-        h('p', { class: 'hint' }, t('Ausgleichsgerade (grün): w₀ = {w} µm, E_th = {e} µJ, F_th = {f} J/cm². Wahre Modellwerte: w₀ = {w0} µm, E_th = {e0} µJ.', { w: num(r.fit.w0, 3), e: num(r.fit.Eth, 3), f: num(Ff, 3), w0: r.w0, e0: num(r.Eth, 3) })),
+        h('p', { class: 'hint', html: sub(t('Ausgleichsgerade (grün): w₀ = {w} µm, E_th = {e} µJ, F_th = {f} J/cm². Wahre Modellwerte: w₀ = {w0} µm, E_th = {e0} µJ.', { w: num(r.fit.w0, 3), e: num(r.fit.Eth, 3), f: num(Ff, 3), w0: r.w0, e0: num(r.Eth, 3) })) }),
         h('button', { type: 'button', class: 'btn btn-primary btn-wide', onClick: next }, round === ROUNDS ? t('Auswertung') : t('Nächste Messreihe')),
       );
     } }, t('Auswerten'));
 
-    fill(stage, head(round, ROUNDS, total), h('p', { class: 'hint' }, t('Ziehe die beiden Griffe, bis die Gerade gut durch die Messpunkte läuft. Der Schnitt mit der x-Achse ist E_th.')), box, live, table, go, result);
+    fill(stage, head(round, ROUNDS, total), h('p', { class: 'hint', html: sub(t('Ziehe die beiden Griffe, bis die Gerade gut durch die Messpunkte läuft. Der Schnitt mit der x-Achse ist E_th.')) }), box, live, table, go, result);
     update();
   }
 

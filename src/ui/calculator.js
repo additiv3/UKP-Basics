@@ -2,11 +2,12 @@
 // Scientific keys, physical constants and SI prefixes, so calculation tasks can be solved on the phone.
 import { h } from './dom.js';
 import { icon } from './icons.js';
+import { openSheet } from './sheet.js';
 import { t, getLang } from '../core/i18n.js';
 import { evaluate, formatResult, plainResult, exprResult, CONSTANTS, PREFIXES } from '../core/calc.js';
 
 const state = { expr: '', ans: 0, angle: 'deg', second: false, fresh: false, history: [] };
-let sheet = null;
+let sheet = null; // open sheet: { el, body, close }
 let onUseCb = null;
 
 const dec = () => (getLang() === 'en' ? '.' : ',');
@@ -97,8 +98,9 @@ function press(key) {
 }
 
 function flash() {
-  sheet?.querySelector('.calc-display')?.classList.add('shake');
-  setTimeout(() => sheet?.querySelector('.calc-display')?.classList.remove('shake'), 300);
+  const display = sheet?.body.querySelector('.calc-display');
+  display?.classList.add('shake');
+  setTimeout(() => display?.classList.remove('shake'), 300);
 }
 
 const KEYS = (second) => [
@@ -126,21 +128,22 @@ const KEYS = (second) => [
 function draw() {
   if (!sheet) return;
   const v = current();
-  const exprEl = sheet.querySelector('.calc-expr');
-  const resEl = sheet.querySelector('.calc-result');
+  const find = (cls) => sheet.el.querySelector(cls);
+  const exprEl = find('.calc-expr');
+  const resEl = find('.calc-result');
   exprEl.textContent = state.expr ? showExpr(state.expr) : state.fresh ? '' : '0';
   exprEl.scrollLeft = exprEl.scrollWidth;
-  resEl.textContent = v === null ? (state.expr && state.expr.length > 1 ? '' : '') : `${state.fresh ? '' : '= '}${formatResult(v, dec())}`;
+  resEl.textContent = v === null ? '' : `${state.fresh ? '' : '= '}${formatResult(v, dec())}`;
   resEl.classList.toggle('final', state.fresh);
-  sheet.querySelector('.calc-pad').replaceChildren(
+  find('.calc-pad').replaceChildren(
     ...KEYS(state.second).flat().map((key) =>
       h('button', { type: 'button', class: `ckey ${key.cls ?? 'num'}`, onClick: () => press(key.k), 'aria-label': key.l }, key.l),
     ),
   );
-  sheet.querySelector('.calc-hist').replaceChildren(
+  find('.calc-hist').replaceChildren(
     ...state.history.map((x) => h('button', { type: 'button', class: 'chip btn-chip', onClick: () => { append(exprResult(x)); draw(); } }, formatResult(x, dec()))),
   );
-  const use = sheet.querySelector('.calc-use');
+  const use = find('.calc-use');
   if (use) use.disabled = v === null;
 }
 
@@ -160,50 +163,37 @@ function open() {
     { class: 'calc-strip' },
     PREFIXES.map(([p, e]) => h('button', { type: 'button', class: 'chip btn-chip', title: `10^${e}`, onClick: () => { append(`×10^(${e})`); draw(); } }, `${p} ·10${e < 0 ? '⁻' : ''}${String(Math.abs(e)).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`)),
   );
-  sheet = h(
-    'div',
-    { class: 'calc-backdrop', onClick: (e) => { if (e.target === sheet) close(); } },
-    h(
-      'div',
-      { class: 'calc-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('Taschenrechner') },
-      h('div', { class: 'calc-head' }, h('strong', {}, t('Taschenrechner')), h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('Schließen'), onClick: close }, '✕')),
-      h('div', { class: 'calc-display' }, h('div', { class: 'calc-expr' }), h('div', { class: 'calc-result' })),
-      h('div', { class: 'calc-hist' }),
-      h('div', { class: 'calc-pad' }),
-      h('details', { class: 'calc-more' }, h('summary', {}, t('Konstanten und Vorsätze')), consts, prefixes, h('p', { class: 'hint' }, t('Konstanten: SI-Festlegung 2019 bzw. CODATA 2018.'))),
-      onUseCb
-        ? h('button', { type: 'button', class: 'btn btn-primary btn-wide calc-use', onClick: () => {
-            const v = current();
-            if (v === null) return;
-            const cb = onUseCb;
-            close();
-            cb(plainResult(v));
-          } }, t('Ergebnis übernehmen'))
-        : null,
-    ),
+  const use = () => {
+    const v = current();
+    if (v === null) return;
+    const cb = onUseCb;
+    sheet.close();
+    cb(plainResult(v));
+  };
+  sheet = openSheet({
+    label: t('Taschenrechner'),
+    title: t('Taschenrechner'),
+    cls: 'calc',
+    actions: onUseCb ? [h('button', { type: 'button', class: 'btn btn-primary btn-wide calc-use', onClick: use }, t('Ergebnis übernehmen'))] : [],
+    onClose: () => {
+      sheet = null;
+    },
+  });
+  sheet.body.append(
+    h('div', { class: 'calc-display' }, h('div', { class: 'calc-expr' }), h('div', { class: 'calc-result' })),
+    h('div', { class: 'calc-hist' }),
+    h('div', { class: 'calc-pad' }),
+    h('details', { class: 'calc-more' }, h('summary', {}, t('Konstanten und Vorsätze')), consts, prefixes, h('p', { class: 'hint' }, t('Konstanten: SI-Festlegung 2019 bzw. CODATA 2022.'))),
   );
-  document.body.append(sheet);
-  document.body.classList.add('modal-open');
   draw();
-  document.addEventListener('keydown', onKey);
-}
-
-function onKey(e) {
-  if (e.key === 'Escape') close();
-}
-
-export function close() {
-  sheet?.remove();
-  sheet = null;
-  document.body.classList.remove('modal-open');
-  document.removeEventListener('keydown', onKey);
 }
 
 /** Open the calculator. onUse(resultString) is called when the user taps "Ergebnis übernehmen". */
 export function openCalculator({ onUse } = {}) {
-  close();
+  sheet?.close();
   onUseCb = onUse ?? null;
   open();
 }
 
-export const calcButtonIcon = (size = 22) => icon('calc', size);
+/** Icon button for the bars of pages where people calculate (lesson, session, lab). */
+export const calcButton = () => h('button', { type: 'button', class: 'icon-btn round', 'aria-label': t('Taschenrechner'), title: t('Taschenrechner'), html: icon('calc', 22), onClick: () => openCalculator() });

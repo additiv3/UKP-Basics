@@ -1,0 +1,135 @@
+/* Chapter page, glossary list, bibliography and profile. */
+
+/* ---------- Rows of lessons and terms ---------- */
+.lesson-row,
+.gloss-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.lesson-row.disabled {
+  opacity: 0.65;
+}
+.lesson-body,
+.gloss-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chapter-kurz,
+.lesson-body small,
+.gloss-short {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.lesson-list,
+.gloss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.gloss-short {
+  display: block;
+}
+/* sources: one card, rows divided by lines (chapters cite up to twenty works) */
+.source-list {
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.source-list:empty {
+  display: none;
+}
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 8px 8px 14px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.source-row + .source-row {
+  border-top: 1px solid var(--line);
+}
+.source-row small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.more-sources summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Chapter page ---------- */
+.node {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+}
+.node.small {
+  width: 36px;
+  height: 36px;
+}
+.done .node {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.goals {
+  padding-left: 1.2em;
+}
+.prereq {
+  font-size: 0.92rem;
+}
+.practice-btn {
+  gap: 8px;
+  width: 100%;
+  margin: 4px 0 14px;
+}
+.lesson-row .tag-live svg {
+  fill: currentColor;
+  stroke: none;
+}
+.goals li::marker {
+  color: var(--accent);
+}
+
+/* ---------- Profile ---------- */
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.setting .select {
+  width: 110px;
+}
+.import-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
