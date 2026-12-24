@@ -1,6 +1,6 @@
 {
   "titel": "Quality, reliability and research landscape",
-  "einleitung": "How to recognize good laser processes in packaging, how to measure them, what fails later in the field and what throughput and yield mean economically. Finally a map: who works on what, where results are published, a reading list for getting started and open questions as a compass for your own work.",
+  "einleitung": "How to recognize good laser processes in packaging, how to measure them, what fails later in the field and what throughput and yield mean. Plus a map of the research: who works on what, where results are published, a reading list and open questions.",
   "ziele": [
     "Assign quality features of microvias, TGVs and cut edges to measurement methods",
     "Explain late consequences of laser damage and accelerated tests",
@@ -13,14 +13,16 @@
     "k20.l03": "Throughput, cost and yield",
     "k20.l04": "Research map: where to read up"
   },
+  "lektionen_kurz": {
+    "k20.l01": "For a hole, diameter, taper, wall, bottom and copper pad count, for dicing it is chipping and die strength. For every feature there is a suitable measuring method.",
+    "k20.l02": "A flaw can pass the first electrical test and only fail after many changes of temperature. That is why testing is accelerated.",
+    "k20.l03": "A substrate has so many vias that even tiny defect rates destroy the yield. Throughput is often limited by heat, not by laser power.",
+    "k20.l04": "Packaging conferences show you the requirements, laser conferences the processes. For your topic you need both."
+  },
   "blocks": {
     "k20.l01.b01": {
-      "inhalt": [
-        "Every laser process in packaging has its own features:",
-        "- **Microvia:** top and bottom diameter, taper, wall roughness, voids and delamination in the dielectric, resin residue at the bottom, damage to the copper pad, glass fibre protrusion.\n- **TGV:** entry and exit diameter, taper, microcracks, back-side chipping, residual stress in the glass.\n- **Singulation:** chipping at front and back, kerf width, delamination, debris, side-wall roughness, die strength.",
-        "And the measurement methods, many of which you know from materials engineering:",
-        "- **Light microscope and automated optical inspection (AOI):** diameters, chipping, debris.\n- **Confocal or white-light microscope:** 3D shape, depth, roughness (K11).\n- **Scanning electron microscope (SEM):** walls, fillers, microcracks.\n- **[[querschliff|Cross-section]]** and **FIB cut:** via profile, interfaces, taper in section.\n- **Scanning acoustic microscopy** ([[csam|CSAM]]): delamination and voids, non-destructively.\n- **X-ray and CT:** vias, fill, voids in the volume.\n- **Photoelasticity:** residual stresses in glass via birefringence in polarized light.\n- **Bending test:** die and edge strength (K17).\n- **Electrical tests:** resistance of via chains (*daisy chain*)."
-      ]
+      "inhalt": "- **Microvia:** top and bottom diameter, taper, wall roughness, voids and delamination in the dielectric, resin residue at the bottom, damage to the copper pad, glass fibre protrusion.\n- **TGV:** entrance and exit diameter, taper, microcracks, chipping on the back side, residual stress in the glass.\n- **Dicing:** chipping on front and back side, kerf width, delamination, debris, roughness of the side wall, die strength.",
+      "titel": "Which features count"
     },
     "k20.q01": {
       "frage": "Match the defect to the suitable measurement method.",
@@ -67,12 +69,8 @@
       "hinten": "Microscope/AOI, confocal/white light, SEM, cross-section/FIB, ultrasound (CSAM), X-ray/CT, photoelasticity, bending test, electrical via chains."
     },
     "k20.l02.b01": {
-      "inhalt": [
-        "A defect that passes the first electrical test can still fail later. Typical late consequences of laser damage:",
-        "- **Microcracks** at glass or chip edges grow under temperature cycles until the residual strength is no longer sufficient.\n- **Resin residues** at the via bottom weaken copper adhesion; the via tears off during cycling.\n- **Delamination** grows with absorbed moisture; during the next soldering it vaporizes abruptly (*popcorn effect*).",
-        "That is why accelerated tests are used: **temperature cycling**, **damp heat storage**, **preconditioning with moisture and reflow soldering** and electrical measurements on via chains. The test procedures are laid down in JEDEC and IPC standards (please check numbers and editions in the standards database).",
-        "Solder joints fatigue according to the **Coffin-Manson approach** known from fatigue strength: life falls with a power of the plastic strain range. Every reduction of shear (K17) pays off disproportionately."
-      ]
+      "inhalt": "- **Microcracks** at glass or chip edges grow with changes of temperature until the remaining strength is no longer enough.\n- **Resin residue** at the via bottom weakens the adhesion of the copper. The via tears off during cycling.\n- **Delamination** grows with absorbed moisture. At the next soldering step it evaporates suddenly (*popcorn effect*).",
+      "titel": "Three typical late effects"
     },
     "k20.l02.b02": {
       "erklaerung": "Coffin-Manson in power form: cycles to failure $N_\\mathrm{f}$ over the plastic strain range $\\Delta\\varepsilon_\\mathrm{p}$, with material-dependent constants $C$ and $k$. The ratio of two lifetimes depends only on $k$.",
@@ -116,10 +114,10 @@
     },
     "k20.l03.b01": {
       "inhalt": [
-        "In industry what counts is not the most beautiful hole but the **reliable hole at low cost**. Three quantities determine this:",
-        "- **Throughput:** holes or wafers per hour, limited by drilling time and idle times (scanner jumps, stage motion, alignment).\n- **Cost per hour:** machine, laser, floor space, staff, energy (often summarized as *cost of ownership*).\n- **Yield:** fraction of good parts. Because a substrate has very many vias, the defect rate per via must be extremely small.",
-        "Levers for ultrashort pulse machines: more average power via **multi-beam optics** (e.g. [[doe-element|diffractive beam splitters]]), faster scanners, burst and beam shaping. The limit is often not the laser power but **heat accumulation** (K07) and the mechanics of beam delivery."
-      ]
+        "In industry it is not the prettiest hole that counts but the **reliable hole at low cost**:",
+        "- **Throughput:** holes or wafers per hour, limited by drilling time and idle times (scanner jumps, stage movement, alignment).\n- **Cost per hour:** machine, laser, floor space, staff, energy (often summed up as *cost of ownership*).\n- **Yield:** share of good parts. A substrate has a great many vias, so the defect rate per via must be extremely small."
+      ],
+      "titel": "Three quantities decide"
     },
     "k20.l03.b02": {
       "erklaerung": "Yield $Y$ of a component with $N$ vias if each via is defective independently with probability $q$ (approximation for small $q$). Cost per via from hourly rate $K_\\mathrm{h}$ and rate $\\dot N$ (vias per second).",
@@ -154,24 +152,24 @@
     },
     "k20.l04.b01": {
       "inhalt": [
-        "**Who works on what?** A first orientation, without claiming completeness:",
-        "- **Chip makers and foundries** drive advanced packaging (e.g. Intel with glass core substrates).\n- **Assembly and test service providers** ([[osat|OSATs]]) and **substrate makers** manufacture in high volume.\n- **Equipment makers** supply the processes: DISCO (sawing, grooving, stealth dicing), Hamamatsu (origin of stealth dicing), LPKF (LIDE), EV Group (bonding and debonding), Schmoll Maschinen (drilling machines for circuit boards and substrates).\n- **Research:** Fraunhofer institutes for reliability and microintegration and for laser technology, imec, university groups such as the AG alp in Aschaffenburg, which publishes on USP microvias and TGVs together with Schmoll Maschinen and Ruhr University Bochum.",
-        "**Where is it published?** Packaging conferences: ECTC (IEEE Electronic Components and Technology Conference), ESTC (European counterpart), EPTC, IMAPS Symposium. Laser conferences: LPM (Laser Precision Microfabrication), LAMP, Photonics West (LASE), ICALEO, LiM (Lasers in Manufacturing). Journals: *IEEE Transactions on Components, Packaging and Manufacturing Technology*, *Microelectronics Reliability*, *Journal of Laser Applications*, *Journal of Laser Micro/Nanoengineering*, *Optics & Laser Technology*.",
-        "**Roadmap:** the *Heterogeneous Integration Roadmap* (HIR) of the IEEE Electronics Packaging Society is freely available and describes requirements and challenges many years ahead."
-      ]
+        "An orientation that does not claim to be complete:",
+        "- **Chip makers and foundries** drive advanced packaging (e.g. Intel with glass-core substrates).\n- **Assembly and test service providers** ([[osat|OSATs]]) and **substrate makers** produce in large volumes.\n- **Equipment makers** supply the processes: DISCO (sawing, grooving, stealth dicing), Hamamatsu (origin of stealth dicing), LPKF (LIDE), EV Group (bonding and debonding), Schmoll Maschinen (drilling machines for circuit boards and substrates).\n- **Research:** Fraunhofer institutes for reliability and microintegration and for laser technology, imec and university groups such as the AG alp in Aschaffenburg, which publishes on ultrafast microvias and TGVs together with Schmoll Maschinen and Ruhr University Bochum."
+      ],
+      "titel": "Who works on what?"
     },
     "k20.l04.b02": {
       "inhalt": [
-        "**Reading list for getting started**, in this order:",
-        "1. Overview: Lau 2022 (*Recent Advances and Trends in Advanced Packaging*) and the relevant HIR chapters.\n2. Your own group: Franz et al. 2022 (FR-4) and Franz et al. 2023 (ABF, MHz burst), then the LAMP 2025 contribution on TGVs for glass core packaging.\n3. Glass: Ostholt et al. 2014 (laser-induced etching), Intel 2023, the glass review by Nimbalkar et al. 2025.\n4. Separation: Kumagai et al. 2007 (stealth dicing), Evertsen et al. 2023 (USP grooving plus plasma), Schönfelder et al. 2007 (die strength).",
-        "The bibliographic details are listed directly below. Transfer them to Zotero and check them via the DOI."
-      ]
+        "1. **Overview:** Lau 2022 (*Recent Advances and Trends in Advanced Packaging*) and the matching HIR chapters.\n2. **Your own group:** Franz et al. 2022 (FR-4) and Franz et al. 2023 (ABF, MHz burst), then the LAMP 2025 contribution on TGVs for glass-core packaging.\n3. **Glass:** Ostholt et al. 2014 (laser-induced etching), Intel 2023, the glass review by Nimbalkar et al. 2025.\n4. **Dicing:** Kumagai et al. 2007 (stealth dicing), Evertsen et al. 2023 (ultrafast grooving plus plasma), Schönfelder et al. 2007 (die strength).",
+        "Import the references into Zotero and check them via the DOI."
+      ],
+      "titel": "Reading list"
     },
     "k20.l04.b04": {
       "inhalt": [
-        "**Open questions as a compass.** Not answers, but questions you should get stuck on while reading:",
-        "- How are taper, wall quality and drilling time of USP microvias related for new ABF generations with finer structures and different filler?\n- Can TGVs in glass be drilled directly, without an etching step, with few cracks and low stress, and how can the damage be measured non-destructively?\n- How can throughput be raised (burst, high repetition rates, multi-beam) without heat building up?\n- How robust is the process window in the layer stack against variations in layer thickness, filler and focal position? This is where DoE helps you.\n- How can one detect during the process when the copper has been reached, e.g. via plasma emission or acoustics?\n- How does laser damage affect reliability in thermal cycling?"
-      ]
+        "No answers, but questions that should make you stop while reading:",
+        "- How are taper, wall quality and drilling time of ultrafast microvias related in new ABF generations with finer structures and different filler?\n- Can TGVs be drilled directly, without an etching step, with few cracks and little stress? And how do you measure the damage non-destructively?\n- How do you raise the throughput (burst, high repetition rates, multi-beam) without heat building up?\n- How robust is the process window in the layer stack against variations in layer thickness, filler and focus position? DoE helps here.\n- How do you detect during the process when the copper is reached, for example through plasma emission or acoustics?\n- How does laser damage affect the reliability under temperature cycling?"
+      ],
+      "titel": "Open questions"
     },
     "k20.q11": {
       "frage": "Match the conference to its focus.",
@@ -254,6 +252,25 @@
     },
     "k20.l04.fig1": {
       "unterschrift": "Four groups, one topic. The arrows go both ways: demand comes from production, new processes come from research."
+    },
+    "k20.l01.b02": {
+      "titel": "How to measure them",
+      "inhalt": "- **Optical microscope and automated optical inspection (AOI):** diameter, chipping, debris.\n- **Confocal or white-light microscope:** 3D shape, depth, roughness (K11).\n- **Scanning electron microscope (SEM):** walls, fillers, microcracks.\n- **[[querschliff|Cross-section]]** and **FIB cut:** via profile, interfaces, taper in section.\n- **Acoustic microscopy** ([[csam|CSAM]]): delamination and voids, non-destructive.\n- **X-ray and CT:** vias, filling, voids inside the volume.\n- **Photoelasticity:** residual stress in glass through birefringence in polarized light.\n- **Bending test:** die and edge strength (K17).\n- **Electrical tests:** resistance of via chains (*daisy chain*)."
+    },
+    "k20.l02.b03": {
+      "titel": "Accelerated testing",
+      "inhalt": [
+        "Common are **temperature cycling**, **storage in damp heat**, **preconditioning with moisture and reflow soldering** and electrical measurements on via chains. The procedures are laid down in JEDEC and IPC standards. It is best to check numbers and editions in the standards database.",
+        "Solder joints fatigue according to the **Coffin-Manson approach** known from structural durability: the lifetime falls with a power of the plastic strain range. So every reduction of the shear (K17) pays off more than proportionally."
+      ]
+    },
+    "k20.l03.b04": {
+      "titel": "More throughput with ultrafast lasers",
+      "inhalt": "You use more average power through **multi-beam optics** (e.g. [[doe-element|diffractive beam splitters]]), faster scanners, burst and beam shaping. The limit is often not the laser power but **heat accumulation** (K07) and the mechanics of the beam delivery."
+    },
+    "k20.l04.b05": {
+      "titel": "Where are results published?",
+      "inhalt": "- **Packaging conferences:** ECTC (IEEE Electronic Components and Technology Conference), ESTC (European counterpart), EPTC, IMAPS symposium.\n- **Laser conferences:** LPM (Laser Precision Microfabrication), LAMP, Photonics West (LASE), ICALEO, LiM (Lasers in Manufacturing).\n- **Journals:** *IEEE Transactions on Components, Packaging and Manufacturing Technology*, *Microelectronics Reliability*, *Journal of Laser Applications*, *Journal of Laser Micro/Nanoengineering*, *Optics & Laser Technology*.\n- **Roadmap:** the *Heterogeneous Integration Roadmap* (HIR) of the IEEE Electronics Packaging Society is freely available and describes requirements many years ahead."
     }
   }
 }

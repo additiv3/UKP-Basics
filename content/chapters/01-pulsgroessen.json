@@ -1,7 +1,7 @@
 {
   "id": "k01",
   "titel": "Pulsgrößen und Zahlengefühl",
-  "einleitung": "Bevor es um Mechanismen geht, brauchst du ein sicheres Gefühl für die Größen, mit denen jeder UKP-Prozess beschrieben wird: Zeit, Energie, Leistung, Fluenz und Intensität.",
+  "einleitung": "Zeit, Energie, Leistung, Fluenz und Intensität beschreiben jeden UKP-Prozess. Hier bekommst du ein Gefühl für diese Größen und für ihre Umrechnung.",
   "ziele": [
     "Pulsdauern von ns bis fs einordnen und in Längen umrechnen",
     "Pulsenergie, mittlere Leistung und Spitzenleistung sicher berechnen",
@@ -16,19 +16,20 @@
     {
       "id": "k01.l01",
       "titel": "Zeitskalen: von Nanosekunden zu Femtosekunden",
+      "kurz": "Eine Pikosekunde ist ein Tausendstel einer Nanosekunde, eine Femtosekunde ein Tausendstel davon. Ein Puls von 300 fs ist im Vakuum nur etwa $90\\,\\mu\\mathrm{m}$ lang.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k01.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Ultrakurzpuls ([[ukp]]) dauert Pikosekunden bis Femtosekunden. Das ist nicht nur „kürzer“: Es ist so kurz, dass sich Material und Licht in völlig anderen Zeitfenstern begegnen als im PBF-LB/M, wo das Schmelzbad Zeit hat zu entstehen, zu fließen und zu erstarren.",
-            "Zuerst brauchst du ein Gefühl für die Zahlen:",
+            "Ein Ultrakurzpuls ([[ukp]]) dauert Pikosekunden bis Femtosekunden. Das ist mehr als nur „kürzer“: Im PBF-LB/M hat das Schmelzbad Zeit zu entstehen, zu fließen und zu erstarren. Ein UKP-Puls ist vorbei, bevor Schmelze fließen kann.",
             "- 1 ns $=10^{-9}$ s\n- 1 ps $=10^{-12}$ s\n- 1 fs $=10^{-15}$ s",
-            "Zwischen den Stufen liegt jeweils der Faktor $10^3$."
+            "Zwischen zwei Stufen liegt jeweils der Faktor $10^3$."
           ],
           "verifiziert": true,
-          "quelle": "Definition (SI-Vorsätze)"
+          "quelle": "Definition (SI-Vorsätze)",
+          "titel": "Von Nano über Piko zu Femto"
         },
         {
           "id": "k01.l01.b02",
@@ -42,7 +43,9 @@
           "latex": "\\Delta s = c \\cdot \\tau",
           "erklaerung": "Strecke $\\Delta s$, die Licht (Vakuumlichtgeschwindigkeit $c\\approx 3\\cdot 10^{8}$ m/s) in der Zeit $\\tau$ zurücklegt. Damit entspricht 1 fs etwa 0,3 µm, 1 ps etwa 0,3 mm und 1 ns etwa 30 cm.",
           "verifiziert": true,
-          "quelle": "Herleitung (c = 299 792 458 m/s)"
+          "quelle": "Herleitung (c = 299 792 458 m/s)",
+          "sammlung": "Pulsgrößen",
+          "titel": "Lichtweg während des Pulses"
         },
         {
           "id": "k01.l01.b04",
@@ -112,15 +115,18 @@
     {
       "id": "k01.l02",
       "titel": "Pulsenergie, mittlere Leistung und Spitzenleistung",
+      "kurz": "Mittlere Leistung ist Pulsenergie mal Pulse pro Sekunde, Spitzenleistung ist Pulsenergie durch Pulsdauer. 1 W im Mittel kann im Puls 33 MW bedeuten.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k01.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Ein gepulster Laser wird durch drei Größen beschrieben: die [[pulsenergie]] $E_\\mathrm{p}$ (Joule), die [[pulsdauer]] $\\tau$ (Sekunden) und die [[repetitionsrate]] $f$ (Hertz, Pulse pro Sekunde).",
-            "Daraus folgen zwei sehr verschiedene Leistungen. Die **mittlere Leistung** sagt dir, wie viel Energie pro Sekunde ankommt (Wärmelast, Durchsatz). Die **Spitzenleistung** sagt dir, wie stark es während des Pulses wirklich wird. Beim PBF-LB/M zählt praktisch nur die mittlere Leistung; bei UKP entscheidet die Spitzenleistung."
-          ]
+            "Drei Größen beschreiben einen gepulsten Laser: die [[pulsenergie]] $E_\\mathrm{p}$ in Joule, die [[pulsdauer]] $\\tau$ in Sekunden und die [[repetitionsrate]] $f$ in Hertz (Pulse pro Sekunde). Daraus folgen zwei sehr verschiedene Leistungen:",
+            "- Die **mittlere Leistung** sagt, wie viel Energie pro Sekunde ankommt. Sie bestimmt Wärmelast und Durchsatz.\n- Die **Spitzenleistung** sagt, wie stark der Strahl während des Pulses ist.",
+            "Beim PBF-LB/M zählt praktisch nur die mittlere Leistung. Bei UKP entscheidet die Spitzenleistung."
+          ],
+          "titel": "Zwei Leistungen, zwei Aussagen"
         },
         {
           "id": "k01.l02.b02",
@@ -129,7 +135,9 @@
           "einheit": "W",
           "erklaerung": "Mittlere Leistung: Energie pro Puls mal Pulse pro Sekunde.",
           "verifiziert": true,
-          "quelle": "Definition"
+          "quelle": "Definition",
+          "sammlung": "Pulsgrößen",
+          "titel": "Mittlere Leistung"
         },
         {
           "id": "k01.l02.b03",
@@ -138,7 +146,9 @@
           "einheit": "W",
           "erklaerung": "Spitzenleistung als Näherung. Ein von der Pulsform abhängiger Faktor in der Größenordnung von 1 (z. B. ≈ 0,94 für einen sech²-Puls) ist hier vernachlässigt.",
           "verifiziert": true,
-          "quelle": "Definition, Näherung"
+          "quelle": "Definition, Näherung",
+          "sammlung": "Pulsgrößen",
+          "titel": "Spitzenleistung"
         },
         {
           "id": "k01.l02.b04",
@@ -163,7 +173,7 @@
         {
           "id": "k01.l02.b06",
           "typ": "merke",
-          "inhalt": "Bei gleicher Pulsenergie steigt die Spitzenleistung umgekehrt proportional zur Pulsdauer. Halbe Pulsdauer bedeutet doppelte Spitzenleistung, bei unveränderter mittlerer Leistung."
+          "inhalt": "Halbe Pulsdauer bei gleicher Pulsenergie heißt **doppelte Spitzenleistung**. Die mittlere Leistung ändert sich dabei nicht."
         },
         {
           "id": "k01.q04",
@@ -258,32 +268,32 @@
     {
       "id": "k01.l03",
       "titel": "Fluenz und Intensität",
+      "kurz": "Fluenz ist Pulsenergie pro Fläche. In dieser App ist $F$ immer die Mittelfluenz $E_\\mathrm{p}/(\\pi w_0^2)$. In der Strahlmitte ist der Wert doppelt so hoch.",
       "minuten": 18,
       "blocks": [
         {
           "id": "k01.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Leistung und Energie allein sagen wenig, solange die Fläche fehlt, auf die sie trifft. Zwei Größen beziehen sie auf die Fläche:",
-            "- Die [[fluenz]] $F=E_\\mathrm{p}/A$ in J/cm² ist die pro Fläche eingebrachte Energie. Sie entscheidet, ob [[ablationsschwelle|Abtrag]] einsetzt.\n- Die [[intensitaet]] $I$ in W/cm² ist die Leistung pro Fläche; für einen Puls gilt $I\\approx F/\\tau$. Sie entscheidet, ob nichtlineare Absorption möglich wird (Kapitel K06)."
+            "Die Pulsenergie allein sagt wenig: Auf einem großen Fleck passiert nichts, auf einem kleinen wird abgetragen. Erst mit der Fläche wird die Zahl brauchbar.",
+            "- Die [[fluenz]] $F=E_\\mathrm{p}/A$ in J/cm² ist die Energie pro Fläche. Sie entscheidet, ob [[ablationsschwelle|Abtrag]] einsetzt.\n- Die [[intensitaet]] $I\\approx F/\\tau$ in W/cm² ist die Leistung pro Fläche. Sie entscheidet, ob nichtlineare Absorption möglich wird (K06)."
           ],
-          "fluenz": "keine"
+          "fluenz": "keine",
+          "titel": "Energie und Leistung pro Fläche"
         },
         {
           "id": "k01.l03.b02",
           "typ": "text",
           "titel": "Der Gauß-Strahl",
-          "inhalt": [
-            "Reale Laserstrahlen sind keine Zylinder mit konstantem Profil. Im Idealfall hat der Strahl ein gaußförmiges Profil ([[gauss-strahl]]): in der Mitte am stärksten, nach außen exponentiell abfallend. Als Strahlradius $w_0$ gilt der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ gefallen ist ([[strahlradius]])."
-          ]
+          "inhalt": "Ein realer Laserstrahl ist kein Zylinder mit scharfem Rand. Im Idealfall ist er ein [[gauss-strahl]]: in der Mitte am stärksten, nach außen immer schwächer. Als [[strahlradius]] $w_0$ gilt der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ gefallen ist."
         },
         {
           "id": "k01.l03.b09",
           "typ": "text",
           "titel": "Eine Fluenz, zwei Definitionen",
           "inhalt": [
-            "Ein Gauß-Strahl hat keinen Rand. Welche Fläche $A$ gehört dann in $F=E_\\mathrm{p}/A$? Üblich ist der Kreis mit dem Radius $w_0$. Das Ergebnis ist die **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Du verteilst die ganze Pulsenergie gedanklich gleichmäßig auf diesen Kreis.",
-            "In Wirklichkeit ballt sich die Energie in der Mitte. Dort ist die Fluenz genau **doppelt so hoch**. Dieser Wert heißt **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$."
+            "Ein Gauß-Strahl hat keinen Rand. Welche Fläche $A$ gehört dann in $F=E_\\mathrm{p}/A$?",
+            "- **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Du verteilst die ganze Pulsenergie gedanklich gleichmäßig auf den Kreis mit dem Radius $w_0$. Das ist die Zahl, mit der du rechnest.\n- **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$: In Wirklichkeit ballt sich die Energie in der Mitte. Dort ist die Fluenz genau **doppelt so hoch**."
           ],
           "verifiziert": true,
           "quelle": "Herleitung durch Integration des Gauß-Profils"
@@ -302,7 +312,8 @@
           "erklaerung": "Mittelfluenz mit dem $1/e^2$-Radius $w_0$ oder dem $1/e^2$-Durchmesser $d=2w_0$. Merkhilfe: $E_\\mathrm{p}$ in µJ durch $w_0^2$ in µm², mal 31,8, ergibt J/cm².",
           "verifiziert": true,
           "quelle": "Herleitung durch Integration des Gauß-Profils",
-          "titel": "Mittelfluenz"
+          "titel": "Mittelfluenz",
+          "sammlung": "Pulsgrößen"
         },
         {
           "id": "k01.l03.b10",
@@ -311,7 +322,8 @@
           "titel": "Werte in der Strahlmitte",
           "erklaerung": "Lokale Fluenz im Abstand $r$ von der Achse, Spitzenfluenz $F_0$ und Spitzenintensität $I_0$. Die 2 folgt aus der Integration: $E_\\mathrm{p}=\\int 2F\\,e^{-2r^2/w_0^2}\\,2\\pi r\\,\\mathrm{d}r=F\\,\\pi w_0^2$. Für einen Gauß-Puls ist $I_0$ genau $0{,}94\\cdot2F/\\tau$.",
           "verifiziert": true,
-          "quelle": "Herleitung durch Integration des Gauß-Profils"
+          "quelle": "Herleitung durch Integration des Gauß-Profils",
+          "sammlung": "Pulsgrößen"
         },
         {
           "id": "k01.l03.b11",
@@ -364,7 +376,7 @@
           "inhalt": "Für Quarzglas nennen neuere Arbeiten mit Pulsen von 160 bis 260 fs (515 und 1030 nm) Einzelpulsschwellen von 2,4 bis 4,5 J/cm² **als Spitzenfluenz** (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026). Als **Mittelfluenz** sind das 1,2 bis 2,3 J/cm². Die Spitzenintensität liegt dabei bei rund 1 bis $2\\cdot10^{13}\\,\\mathrm{W/cm^2}$. Mehr als $10^{14}\\,\\mathrm{W/cm^2}$ knapp unter der Zerstörschwelle erreichen erst Pulse unter 10 fs (Lenzner et al. 1998).",
           "verifiziert": true,
           "quelle": "garcialechuga2026",
-          "titel": "Zum Einordnen"
+          "titel": "Zum Einordnen: Quarzglas"
         },
         {
           "id": "k01.q08",
@@ -500,14 +512,14 @@
     {
       "id": "k01.l04",
       "titel": "Photonen und Wellenlänge",
+      "kurz": "Je kürzer die Wellenlänge, desto energiereicher das Photon: $h\\nu\\approx1240/\\lambda$ in eV, mit $\\lambda$ in nm. Bei 1030 nm sind es 1,2 eV.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k01.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Licht besteht aus Photonen. Jedes trägt die Energie $h\\nu=hc/\\lambda$ ([[photonenenergie]]). Das klingt nach Schulphysik, entscheidet aber später darüber, wie ein Werkstoff Laserlicht aufnimmt: Reicht die Energie eines einzelnen Photons, um ein Elektron über die Bandlücke zu heben, oder müssen mehrere Photonen gleichzeitig mitwirken?"
-          ]
+          "inhalt": "Jedes Photon trägt die Energie $h\\nu=hc/\\lambda$ ([[photonenenergie]]). Davon hängt ab, wie ein Werkstoff Laserlicht aufnimmt: Reicht ein einzelnes Photon, um ein Elektron über die Bandlücke zu heben? Oder müssen mehrere gleichzeitig mitwirken?",
+          "titel": "Licht kommt in Portionen"
         },
         {
           "id": "k01.l04.b02",
@@ -515,7 +527,9 @@
           "latex": "h\\nu=\\frac{hc}{\\lambda}\\approx\\frac{1239{,}84\\ \\mathrm{eV\\,nm}}{\\lambda}",
           "erklaerung": "Mit der Wellenlänge in Nanometern erhältst du die Photonenenergie direkt in Elektronenvolt.",
           "verifiziert": true,
-          "quelle": "Naturkonstanten (CODATA), Herleitung"
+          "quelle": "Naturkonstanten (CODATA), Herleitung",
+          "sammlung": "Pulsgrößen",
+          "titel": "Photonenenergie"
         },
         {
           "id": "k01.l04.fig1",
@@ -546,9 +560,10 @@
         {
           "id": "k01.l04.b05",
           "typ": "text",
-          "inhalt": "Ein Ausblick auf Kapitel K06: Quarzglas hat eine Bandlücke von etwa 9 eV. Ein Photon bei 1030 nm bringt nur rund 1,2 eV mit. Es müssten also mindestens 8 Photonen gleichzeitig absorbiert werden. Dass das überhaupt vorkommt, liegt an der hohen Intensität der UKP-Pulse. Deshalb lassen sich mit ihnen auch transparente Werkstoffe bearbeiten.",
+          "inhalt": "Quarzglas hat eine Bandlücke von etwa 9 eV, ein Photon bei 1030 nm bringt nur rund 1,2 eV mit. Es müssten also mindestens 8 Photonen gleichzeitig wirken. Bei der hohen Intensität der UKP-Pulse passiert genau das. Deshalb lassen sich mit ihnen auch transparente Werkstoffe bearbeiten (K06).",
           "verifiziert": true,
-          "quelle": "schwarz2023diss"
+          "quelle": "schwarz2023diss",
+          "titel": "Ausblick: Warum Glas trotzdem absorbiert"
         },
         {
           "id": "k01.q12",
@@ -596,18 +611,20 @@
     {
       "id": "k01.l05",
       "titel": "Rechentraining: Größen sicher berechnen",
+      "kurz": "Rechenaufgaben zu Pulslänge, Leistung, Fluenz und Photonenenergie, mit Taschenrechner und Formel-Kacheln.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k01.l05.b01",
           "typ": "text",
           "inhalt": [
-            "Hier rechnest du die Größen aus Lektion 1 bis 4 selbst. Du musst nichts im Kopf rechnen: Bei jeder Aufgabe bekommst du den **Taschenrechner** (Knopf unter dem Antwortfeld). Er kennt Zehnerpotenzen (Taste EE), Klammern, Wurzeln und die Konstanten.",
-            "Bei den **Rechenweg-Aufgaben** baust du zuerst die Formel aus Kacheln zusammen: antippen oder in das Feld ziehen. Danach setzt du die Zahlen ein und rechnest. Tipp: Rechne vor dem Eintippen alle Größen in SI-Einheiten (oder J/cm² bzw. cm) um, sonst rutschen Zehnerpotenzen."
+            "In den Fragen zu dieser Lektion rechnest du die Größen aus Lektion 1 bis 4 selbst. Der **Taschenrechner** ist immer dabei.",
+            "Bei den **Rechenweg-Aufgaben** baust du zuerst die Formel aus Kacheln, danach setzt du die Zahlen ein. Bring vorher alle Größen in SI-Einheiten (oder in J/cm² und cm), sonst verrutschen die Zehnerpotenzen."
           ],
           "verifiziert": true,
           "quelle": "Herleitung",
-          "fluenz": "keine"
+          "fluenz": "keine",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k01.q15",

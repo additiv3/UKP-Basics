@@ -1,6 +1,6 @@
 {
   "titel": "Scientific practice in photonics",
-  "einleitung": "How do you find the relevant literature, how do you read a paper critically, how do you manage sources and how do you present your own results? This chapter gives you working methods for the PhD, with calculation tasks that expose typical comparison errors when reading papers.",
+  "einleitung": "Finding literature, reading papers critically, managing sources and presenting your own results. Plus calculation tasks that reveal typical mistakes when comparing papers.",
   "ziele": [
     "Know the relevant journals and conferences",
     "Read papers in a structured way and compare definitions",
@@ -13,16 +13,22 @@
     "k12.l03": "Reference management and notes",
     "k12.l04": "Placing and presenting your own work"
   },
+  "lektionen_kurz": {
+    "k12.l01": "Papers on ultrafast lasers are spread over laser physics, materials and manufacturing. So search for your question, not for the name of the journal.",
+    "k12.l02": "Three passes: skim, understand, check. Only compare numbers once the definitions match: beam radius, fluence, number of pulses.",
+    "k12.l03": "Import every source right away, give it a fixed citation key and write a conclusion of two sentences for every paper.",
+    "k12.l04": "Gap, question, method, benefit: a good research question fits into two sentences. In a talk, about one slide per minute is a good rule."
+  },
   "blocks": {
     "k12.l01.b01": {
       "inhalt": [
-        "Ultrashort-pulse processing sits between **laser physics**, **materials science** and **manufacturing engineering**. The important publications are spread accordingly. An orientation, not a ranking:",
-        "- *Applied Physics A: Materials Science & Processing* (Springer) and *Applied Surface Science* (Elsevier): interaction and surfaces.\n- *Optics Express* and *Optics Letters* (Optica): lasers, optics, beam shaping; letters are short rapid communications.\n- *Optics & Laser Technology*, *Optics and Lasers in Engineering* and *Journal of Laser Applications*: applications and processes.\n- *Light: Science & Applications* (open access) and *Physical Review B*: fundamentals and materials physics.",
-        "Important conferences (also without ranking): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, Munich), **ICALEO** and the **LPM** (Laser Precision Microfabrication)."
-      ]
+        "An orientation without ranking:",
+        "- **Interaction and surfaces:** *Applied Physics A: Materials Science & Processing* (Springer), *Applied Surface Science* (Elsevier)\n- **Lasers, optics, beam shaping:** *Optics Express* and *Optics Letters* (Optica). Letters are short, fast communications.\n- **Application and processes:** *Optics & Laser Technology*, *Optics and Lasers in Engineering*, *Journal of Laser Applications*\n- **Fundamentals and materials physics:** *Light: Science & Applications* (open access), *Physical Review B*"
+      ],
+      "titel": "Important journals"
     },
     "k12.l01.b02": {
-      "inhalt": "To get started, a **mix** pays off: a review for the overall picture, a few foundational papers (Chichkov, Stuart, Schaffer) and the most recent works on your material. Start with the review and go from there into its reference list."
+      "inhalt": "To get into a new topic, read a **mixture**: a review for the overall picture, a few fundamental papers (Chichkov, Stuart, Schaffer) and the latest papers on your material. Start with the review and follow its reference list."
     },
     "k12.q01": {
       "frage": "Match the conference or journal to its role (rough classification, unchecked).",
@@ -62,13 +68,13 @@
     },
     "k12.l02.b01": {
       "inhalt": [
-        "A scientific article usually follows the **IMRaD** scheme: Introduction, Methods, Results, and Discussion. Read in **three passes**:",
-        "1. **Skim** (5 minutes): title, abstract, figures, conclusion. Question: is it relevant?\n2. **Understand** (30 minutes): methods and results, figures in detail. Question: what was measured and how?\n3. **Check:** do definitions, numbers and conclusions hold? What is missing?",
-        "Write down a **parameter table** for every paper: wavelength, pulse duration, rate, pulse energy, beam radius (which definition?), pulse number, material, threshold fluence (peak or mean? pulse number $N$?). Convert peak fluences to **mean fluences** right away (halve them) and enter both values."
-      ]
+        "A research article mostly follows the **IMRaD** scheme: Introduction, Methods, Results, and Discussion.",
+        "1. **Skim** (5 minutes): title, abstract, figures, conclusion. Is it relevant?\n2. **Understand** (30 minutes): methods and results, figures in detail. What was measured and how?\n3. **Check:** are definitions, numbers and conclusions right? What is missing?"
+      ],
+      "titel": "Three passes"
     },
     "k12.l02.b02": {
-      "inhalt": "**Compare numbers from different papers only if the definitions match:** $1/e^2$ radius or FWHM, peak or mean fluence, single pulse or $N$ pulses, intensity or fluence. A factor of 2 (peak/mean) or 1.18 (FWHM/$1/e^2$) otherwise becomes an apparent contradiction."
+      "inhalt": "**Only compare numbers from different papers if the definitions match:** $1/e^2$ radius or FWHM, peak or mean fluence, single pulse or $N$ pulses, intensity or fluence. A factor of 2 (peak/mean) or 1.18 (FWHM/$1/e^2$) otherwise looks like a contradiction."
     },
     "k12.q03": {
       "frage": "A paper states the **peak fluence** $F_0=3\\,\\mathrm{J/cm^2}$ ($F_0=2E_\\mathrm{p}/(\\pi w_0^2)$). Which mean fluence $F$ do you enter in your table? Answer in J/cm².",
@@ -107,10 +113,8 @@
       "hinten": "Wavelength, pulse duration, rate, pulse energy, beam radius (definition), pulse number, material, threshold fluence (peak/mean, $N$)."
     },
     "k12.l03.b01": {
-      "inhalt": [
-        "With a reference manager such as **Zotero** (which you already use) you keep everything together: sources, PDFs, annotations and citations. Proven habits:",
-        "- **Import immediately:** with the browser connector or via DOI. Check the metadata (title, authors, DOI) afterwards.\n- **Collections and tags:** one collection per chapter of the thesis, tags for material, method, wavelength.\n- **Citation key (citekey):** a uniform scheme, e.g. `author2024short`; that way BibLaTeX entries match `\\parencite{}`.\n- **Annotations directly on the PDF**, plus a note with the parameter table and your own conclusion in two sentences.\n- **Merge duplicates regularly**, back up the library."
-      ]
+      "inhalt": "- **Import right away:** with the browser connector or by DOI. Then check title, authors and DOI.\n- **Collections and tags:** one collection per chapter of the thesis, tags for material, method, wavelength.\n- **Citation key (citekey):** a uniform scheme, e.g. `autor2024kurz`. Then BibLaTeX entries match `\\parencite{}`.\n- **Annotate directly in the PDF**, plus a note with the parameter table and your own conclusion in two sentences.\n- **Tidy up:** merge duplicates regularly and make backups.",
+      "titel": "Five habits with Zotero"
     },
     "k12.q08": {
       "frage": "What is a DOI in a reference entry used for?",
@@ -145,11 +149,8 @@
       "hinten": "A uniform scheme, e.g. first author, year, keyword (`schaffer2001laser`); then they are unique in the text and in the database."
     },
     "k12.l04.b01": {
-      "inhalt": [
-        "A good research question has four parts: **gap** (what is not known?), **question**, **method**, **expected benefit**. Formulate it in two sentences and test it against every new paper: is the gap already closed?",
-        "For a **10-minute talk** roughly one slide per minute applies: motivation (1), state of the art and gap (1 to 2), method and setup (2), results (3 to 4), conclusion and outlook (1). Every figure needs **axis labels with units** and a key message as title.",
-        "**Reproducibility:** document pulse energy at the workpiece, beam radius with method, pulse duration with method, pulse number and focus position (chapter 11)."
-      ]
+      "inhalt": "**Gap** (what is not known?), **question**, **method**, **expected benefit**. Put it into two sentences and test it against every new paper: has the gap already been closed?",
+      "titel": "The research question in four parts"
     },
     "k12.q10": {
       "frage": "Order the parts of a 10-minute talk.",
@@ -191,6 +192,23 @@
     },
     "k12.l03.fig1": {
       "unterschrift": "The citation key links everything: you assign it once and cite with it in your text."
+    },
+    "k12.l01.b03": {
+      "titel": "Important conferences",
+      "inhalt": "Also without ranking: **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, Munich), **ICALEO** and **LPM** (Laser Precision Microfabrication). The packaging conferences are in K20."
+    },
+    "k12.l02.b03": {
+      "titel": "One parameter table per paper",
+      "inhalt": "Note wavelength, pulse duration, rate, pulse energy, beam radius (which definition?), number of pulses, material and threshold fluence (peak or mean? which pulse number $N$?). Convert peak fluences into **mean fluences** right away (halve them) and enter both values."
+    },
+    "k12.l04.b02": {
+      "titel": "A ten-minute talk",
+      "inhalt": [
+        "Roughly one slide per minute:",
+        "- motivation (1)\n- state of the art and gap (1 to 2)\n- method and setup (2)\n- results (3 to 4)\n- conclusion and outlook (1)",
+        "Every figure needs **axis labels with units** and a key message as its heading.",
+        "Your work becomes **reproducible** if you state pulse energy at the workpiece, beam radius and pulse duration (each with the method), number of pulses and focus position (K11)."
+      ]
     }
   }
 }

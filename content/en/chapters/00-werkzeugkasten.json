@@ -1,6 +1,6 @@
 {
   "titel": "Toolkit: numbers, units, calculating",
-  "einleitung": "All chapters of this app work with extreme numbers. Here you train the tools: powers of ten and prefixes, unit conversion, logarithm and exponential function, estimating orders of magnitude and secure use of the app’s pocket calculator.",
+  "einleitung": "All chapters work with extreme numbers. Here you find the tools for that: powers of ten, units, logarithms, estimating and the calculator of the app.",
   "ziele": [
     "Apply powers of ten and SI prefixes confidently",
     "Convert units (especially areas and fluence) without errors",
@@ -15,16 +15,27 @@
     "k00.l04": "Estimating orders of magnitude",
     "k00.l05": "Pocket calculator training"
   },
+  "lektionen_kurz": {
+    "k00.l01": "Each SI prefix is one step of $10^3$. You write numbers as mantissa times power of ten and work out both parts separately.",
+    "k00.l02": "First bring everything into one system of units, then calculate. Areas convert with the square: $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$.",
+    "k00.l03": "$e^x$, $\\ln$ and square roots are part of almost every formula in this app. You recognize a power law as a straight line in a log-log plot.",
+    "k00.l04": "Round every number to one digit and a power of ten and estimate before you type. A wrong exponent then stands out at once.",
+    "k00.l05": "The calculator of the app knows powers of ten, brackets, inverse functions, physical constants and SI prefixes."
+  },
   "blocks": {
     "k00.l01.b01": {
       "inhalt": [
-        "In ultrashort-pulse physics you work with numbers that span more than thirty orders of magnitude: pulse durations of $10^{-15}$ s, intensities of $10^{13}$ W/cm², electron densities of $10^{21}$ cm⁻³. Without a secure handle on **powers of ten** and **prefixes** you keep making mistakes.",
-        "The prefixes you need all the time (a factor of $10^3$ between steps):",
-        "- f (femto) $=10^{-15}$, p (pico) $=10^{-12}$, n (nano) $=10^{-9}$, µ (micro) $=10^{-6}$, m (milli) $=10^{-3}$\n- k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
-      ]
+        "In ultrashort-pulse physics the numbers span more than thirty orders of magnitude: pulse durations of $10^{-15}$ s, intensities of $10^{13}$ W/cm², electron densities of $10^{21}$ cm⁻³. **Powers of ten** and **prefixes** keep them manageable.",
+        "There is always a factor of $10^3$ between two steps:",
+        "- **smaller:** m (milli) $=10^{-3}$, µ (micro) $=10^{-6}$, n (nano) $=10^{-9}$, p (pico) $=10^{-12}$, f (femto) $=10^{-15}$\n- **larger:** k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
+      ],
+      "titel": "Prefixes: steps of a thousand"
     },
     "k00.l01.b02": {
-      "inhalt": "Rules: $10^a\\cdot10^b=10^{a+b}$, $10^a/10^b=10^{a-b}$, $(10^a)^n=10^{an}$. For numbers in scientific notation $m\\cdot10^e$ you calculate mantissas and exponents **separately**: $(3\\cdot10^{8})\\cdot(4\\cdot10^{-13})=12\\cdot10^{-5}=1.2\\cdot10^{-4}$."
+      "inhalt": [
+        "Multiplying means adding the exponents: $10^a\\cdot10^b=10^{a+b}$. Dividing means subtracting: $10^a/10^b=10^{a-b}$. Raising to a power means multiplying: $(10^a)^n=10^{an}$.",
+        "You work out the mantissas **separately**: $(3\\cdot10^{8})\\cdot(4\\cdot10^{-13})=12\\cdot10^{-5}=1.2\\cdot10^{-4}$."
+      ]
     },
     "k00.q01": {
       "frage": "Match each prefix to its power of ten.",
@@ -81,13 +92,15 @@
     },
     "k00.l02.b01": {
       "inhalt": [
-        "Most calculation errors in laser physics are **unit errors**. The rule of thumb: first bring all quantities into a consistent system (SI, or cm for fluence and intensity), then calculate, then convert the result to the requested unit.",
-        "The most important conversions:",
-        "- 1 µm $=10^{-6}$ m $=10^{-4}$ cm, 1 nm $=10^{-7}$ cm\n- 1 cm² $=10^{-4}$ m², 1 µm² $=10^{-8}$ cm²\n- 1 J/cm² $=10^{4}$ J/m², 1 W/cm² $=10^{4}$ W/m²\n- 1 eV $=1.602\\cdot10^{-19}$ J"
-      ]
+        "Most calculation errors in laser physics are **unit errors**. This is how you avoid them:",
+        "1. Bring all quantities into one system: SI, or cm for fluence and intensity.\n2. Calculate.\n3. Convert the result into the unit you want.",
+        "You need these conversions all the time:",
+        "- **Length:** 1 µm $=10^{-6}$ m $=10^{-4}$ cm, 1 nm $=10^{-7}$ cm\n- **Area:** 1 cm² $=10^{-4}$ m², 1 µm² $=10^{-8}$ cm²\n- **Fluence, intensity:** 1 J/cm² $=10^{4}$ J/m², 1 W/cm² $=10^{4}$ W/m²\n- **Energy:** 1 eV $=1.602\\cdot10^{-19}$ J"
+      ],
+      "titel": "Three steps against unit errors"
     },
     "k00.l02.b02": {
-      "inhalt": "**Convert areas quadratically:** from $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$ it follows that $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$. This square of the linear factor is the most common source of error for fluence."
+      "inhalt": "**Areas convert with the square:** from $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$ follows $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$. If you forget this, your fluence is off by a factor of $10^{4}$. It is the most common mistake."
     },
     "k00.l02.b03": {
       "aufgabe": "A mean fluence of $2\\,\\mathrm{J/cm^2}$ and an intensity of $4\\cdot10^{12}\\,\\mathrm{W/cm^2}$ are to be expressed in SI units.",
@@ -124,9 +137,10 @@
     },
     "k00.l03.b01": {
       "inhalt": [
-        "Three functions meet you throughout the course: the **exponential function** $e^x$ (Beer–Lambert, Gaussian profile), the **natural logarithm** $\\ln$ (ablation depth $z=\\delta\\ln(F/F_\\mathrm{th})$) and the **square root** (diffusion length $\\sqrt{D\\tau}$). $\\ln$ and $e^x$ are inverse functions: $\\ln(e^x)=x$.",
-        "Important rules: $\\ln(ab)=\\ln a+\\ln b$, $\\ln(a/b)=\\ln a-\\ln b$, $\\ln(a^n)=n\\ln a$. The common logarithm $\\log$ is $\\log x=\\ln x/\\ln10$."
-      ]
+        "- **Exponential function** $e^x$: this is how light fades in a material (Lambert-Beer), and what a Gaussian profile looks like.\n- **Natural logarithm** $\\ln$: this is how the ablation depth grows, $z=\\delta\\ln(F/F_\\mathrm{th})$. It undoes $e^x$: $\\ln(e^x)=x$.\n- **Square root:** this is how heat spreads, $L_\\mathrm{th}\\approx\\sqrt{D\\tau}$.",
+        "The logarithm turns multiplying into adding. That is why the ablation depth grows more and more slowly with fluence."
+      ],
+      "titel": "Three functions you meet everywhere"
     },
     "k00.l03.b02": {
       "erklaerung": "Laws of logarithms.",
@@ -177,9 +191,11 @@
     },
     "k00.l04.b01": {
       "inhalt": [
-        "Before using the pocket calculator you estimate the result. For that you round every number to **one digit and one power of ten**. Example: peak power for $5.3\\,\\mu\\mathrm{J}$ and $480\\,\\mathrm{fs}$: $5\\cdot10^{-6}/(5\\cdot10^{-13})=10^{7}$ W, so roughly 10 MW. The calculator shows 11 MW: plausible.",
-        "This catches typing errors (forgotten EE, wrong exponent, reciprocal). Also mind the **significant digits**: a result has no more valid digits than the least accurate input. From $0.0450$ (3 significant digits) and $2.1$ (2 digits) follows a product with 2 digits."
-      ]
+        "Round every number to **one digit and a power of ten**. Example: the peak power for $5.3\\,\\mu\\mathrm{J}$ and $480\\,\\mathrm{fs}$. In your head that is $5\\cdot10^{-6}/(5\\cdot10^{-13})=10^{7}$ W, so about 10 MW. The calculator shows 11 MW: plausible.",
+        "This catches typing errors such as a forgotten EE or an inverted fraction.",
+        "Mind the **significant figures** too: a result is never more precise than the least precise input. $0.0450$ (3 figures) times $2.1$ (2 figures) gives a product with 2 figures."
+      ],
+      "titel": "Estimate first, then type"
     },
     "k00.q18": {
       "frage": "You calculate the mean fluence for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=15\\,\\mu\\mathrm{m}$. Which order of magnitude is plausible?",
@@ -233,9 +249,11 @@
     },
     "k00.l05.b01": {
       "inhalt": [
-        "In this lesson you practise the app’s **pocket calculator** on typical expressions. You reach it at any time via the calculator button (bottom right) or in any calculation task via “Pocket calculator”.",
-        "Keys: **EE** for powers of ten (3 EE 8 $=3\\cdot10^{8}$), **( )** for brackets, **xʸ** and **x²** for powers, **√**, **ln**, **log**, **2nd** for eˣ, 10ˣ and the inverse functions, **Ans** for the last result. Under “Constants and prefixes” you find $c$, $h$, $e_0$ and the SI prefixes. **DEG/RAD** switches the angle unit (start: DEG). “Use result” puts the result into the answer field."
-      ]
+        "You find the calculator on the start page, in the lab and in every calculation task.",
+        "- **EE** sets the power of ten: 3 EE 8 $=3\\cdot10^{8}$.\n- **2nd** switches to eˣ, 10ˣ and the inverse functions.\n- **Ans** brings back the last result.\n- **Constants and prefixes** holds $c$, $h$, $e_0$ and the SI prefixes.\n- **DEG/RAD** changes the angle unit (start: DEG).",
+        "In a task, “Use result” puts the value into the answer field."
+      ],
+      "titel": "The most important keys"
     },
     "k00.q22": {
       "frage": "Mean fluence with a complete expression: $F=E_\\mathrm{p}/(\\pi w_0^2)$ for $E_\\mathrm{p}=10\\,\\mu\\mathrm{J}$ and $w_0=20\\,\\mu\\mathrm{m}$ (i.e. $2\\cdot10^{-3}$ cm). Answer in J/cm².",

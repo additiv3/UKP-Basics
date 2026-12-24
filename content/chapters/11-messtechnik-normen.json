@@ -1,7 +1,7 @@
 {
   "id": "k11",
   "titel": "Messtechnik, Normen und Diagnostik",
-  "einleitung": "Was du nicht misst, kannst du nicht reproduzieren. Hier lernst du, wie Pulsdauer, Strahlprofil und Leistung gemessen werden, wie sich Messunsicherheiten auf die Fluenz übertragen, wie Oberflächen nach Norm beschrieben werden und welche Normen du im Alltag brauchst.",
+  "einleitung": "Was du nicht misst, kannst du nicht reproduzieren. Hier steht, wie du Pulsdauer, Strahlradius und Leistung misst, wie sich Unsicherheiten auf die Fluenz übertragen, was Rauheitswerte aussagen und welche Normen du brauchst.",
   "ziele": [
     "Die Pulsdauer aus einer Autokorrelationsmessung bestimmen",
     "Strahlradius per Messerschneidenverfahren auswerten und die Fluenzunsicherheit fortpflanzen",
@@ -19,16 +19,16 @@
     {
       "id": "k11.l01",
       "titel": "Pulsdauer messen (Autokorrelation)",
+      "kurz": "Der Puls misst sich selbst: Zwei Kopien werden gegeneinander verschoben. Die gemessene Breite geteilt durch 1,41 (Gauß) oder 1,54 (sech²) ist die Pulsdauer.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k11.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Kein Detektor ist schnell genug, um einen Femtosekundenpuls direkt zu messen. Die Lösung: Der Puls misst sich selbst. In der **Autokorrelation** ([[autokorrelation]]) wird der Puls in zwei Teile geteilt, einer gegen den anderen zeitlich verschoben und in einem nichtlinearen Kristall überlagert. Die erzeugte Frequenzverdopplung (SHG) ist nur dort stark, wo sich beide Pulse zeitlich überlappen. Die gemessene Kurve gegen die Verzögerung hat die Breite $\\tau_\\mathrm{AC}$."
-          ],
+          "inhalt": "Kein Detektor ist schnell genug für einen Femtosekundenpuls. Deshalb tastet sich der Puls in der **[[autokorrelation|Autokorrelation]]** selbst ab: Er wird in zwei Kopien geteilt, eine davon wird verzögert, und beide treffen sich in einem nichtlinearen Kristall. Der erzeugt nur dann viel frequenzverdoppeltes Licht (SHG), wenn beide gleichzeitig ankommen. Über der Verzögerung aufgetragen entsteht eine Kurve mit der Breite $\\tau_\\mathrm{AC}$.",
           "verifiziert": true,
-          "quelle": "diels"
+          "quelle": "diels",
+          "titel": "Der Puls misst sich selbst"
         },
         {
           "id": "k11.l01.fig1",
@@ -94,11 +94,10 @@
         {
           "id": "k11.l01.b04",
           "typ": "text",
-          "inhalt": [
-            "Für die vollständige Charakterisierung (Phase, Chirp) werden Verfahren wie **FROG** und **SPIDER** eingesetzt, die Amplitude und Phase des Pulses rekonstruieren. Das ist wichtig, wenn du Dispersion kompensieren oder Pulsformen gezielt einstellen willst."
-          ],
+          "inhalt": "Phase und Chirp zeigt die Autokorrelation nicht. **[[frog|FROG]]** und **[[spider|SPIDER]]** rekonstruieren Amplitude und Phase des Pulses. Das brauchst du, wenn du Dispersion kompensieren oder Pulsformen gezielt einstellen willst.",
           "verifiziert": false,
-          "quelle": "diels"
+          "quelle": "diels",
+          "titel": "Wenn die Breite nicht reicht: FROG und SPIDER"
         },
         {
           "id": "k11.q01",
@@ -137,23 +136,22 @@
     {
       "id": "k11.l02",
       "titel": "Strahlprofil, Leistung und Messunsicherheit",
+      "kurz": "Eine Fluenz braucht zwei Messungen: Pulsenergie und Strahlradius. Der Radius zählt doppelt: 5 % Fehler dort sind 10 % bei der Fluenz.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k11.l02.b01",
           "typ": "text",
-          "inhalt": [
-            "Zwei Messgrößen bestimmen jede Fluenzangabe: die **Pulsenergie** (aus mittlerer Leistung durch $E_\\mathrm{p}=P_\\mathrm{avg}/f$, mit einem thermischen Leistungsmessgerät am Werkstückort) und der **Strahlradius** $w_0$ im Fokus (mit Strahlprofilkamera oder Messerschneidenverfahren, nach ISO 11146 über die zweiten Momente)."
-          ]
+          "inhalt": "- **Pulsenergie:** mittlere Leistung mit einem thermischen Messkopf **am Werkstückort** messen, dann $E_\\mathrm{p}=P_\\mathrm{avg}/f$ rechnen.\n- **Strahlradius** $w_0$ im Fokus: mit einer Strahlprofilkamera oder dem Messerschneidenverfahren, nach ISO 11146 über die zweiten Momente.",
+          "titel": "Zwei Messungen, eine Fluenz"
         },
         {
           "id": "k11.l02.b02",
           "typ": "text",
-          "inhalt": [
-            "Beim **Messerschneidenverfahren** (Knife-Edge) schiebt man eine scharfe Kante durch den Strahl und misst die durchgelassene Leistung. Für einen Gauß-Strahl folgt $P(x)/P_0=\\tfrac12\\,\\mathrm{erfc}(\\sqrt2\\,x/w)$. Der Abstand zwischen 10 %- und 90 %-Punkt ist dann $\\Delta x_{10\\text{–}90}=1{,}28\\,w$:"
-          ],
+          "inhalt": "Beim **[[knife-edge|Messerschneidenverfahren]]** schiebst du eine scharfe Kante durch den Strahl und misst die durchgelassene Leistung. Für einen Gauß-Strahl gilt $P(x)/P_0=\\tfrac12\\,\\mathrm{erfc}(\\sqrt2\\,x/w)$. Der Weg zwischen dem 10-%- und dem 90-%-Punkt ist dann $\\Delta x_{10\\text{–}90}=1{,}28\\,w$.",
           "verifiziert": true,
-          "quelle": "Herleitung aus erfc"
+          "quelle": "Herleitung aus erfc",
+          "titel": "Messerschneide"
         },
         {
           "id": "k11.l02.fig1",
@@ -209,7 +207,7 @@
         {
           "id": "k11.l02.b06",
           "typ": "merke",
-          "inhalt": "Eine Schwellfluenz ist nur so genau wie dein Strahlradius. Wer $w_0$ mit 5 % Unsicherheit misst, kann $F_\\mathrm{th}$ nicht auf besser als etwa 10 % angeben. Die D²-Methode erspart dir die zweite Messung, nicht die Unsicherheit: Der Radius steckt in der Steigung $a=2w_0^2$, und 10 % Unsicherheit der Steigung sind 10 % Unsicherheit der Fluenz.",
+          "inhalt": "Eine Schwellfluenz ist nur so genau wie dein Strahlradius: 5 % Unsicherheit bei $w_0$ sind etwa 10 % bei $F_\\mathrm{th}$. Die D²-Methode erspart dir die zweite Messung, nicht die Unsicherheit. Der Radius steckt in der Steigung $a=2w_0^2$, und 10 % Unsicherheit der Steigung sind 10 % Unsicherheit der Fluenz.",
           "verifiziert": true,
           "quelle": "Herleitung",
           "fluenz": "mittel"
@@ -263,17 +261,20 @@
     },
     {
       "id": "k11.l03",
-      "titel": "Oberflächencharakterisierung (ISO 21920, ISO 25178)",
+      "titel": "Rauheit messen (ISO 21920, ISO 25178)",
+      "kurz": "$Ra$ kommt aus einer Linie, $Sa$ aus einer Fläche. Vergleichen lassen sich Werte nur, wenn Messgerät, Messfeld und Filter dabeistehen.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k11.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Abgetragene Oberflächen werden mit **Rauheitskenngrößen** beschrieben. Zwei Systeme sind zu unterscheiden: Profilkenngrößen ($R$-Werte, ISO 21920) aus einem Linienschnitt und flächenhafte Kenngrößen ($S$-Werte, ISO 25178) aus einer 3D-Messung."
+            "- **Profilkenngrößen** ($R$-Werte, ISO 21920) kommen aus einem Linienschnitt.\n- **Flächenkenngrößen** ($S$-Werte, ISO 25178) kommen aus einer 3D-Messung.",
+            "Auf einer Fläche mit Laserspuren hängt $Ra$ davon ab, ob du längs oder quer zu den Spuren misst. $Sa$ hat dieses Problem nicht."
           ],
           "verifiziert": true,
-          "quelle": "iso21920"
+          "quelle": "iso21920",
+          "titel": "Linie oder Fläche"
         },
         {
           "id": "k11.l03.b02",
@@ -295,10 +296,17 @@
           "id": "k11.l03.b03",
           "typ": "text",
           "inhalt": [
-            "Gemessen wird mit Tastschnittgeräten, konfokaler Mikroskopie, Weißlichtinterferometrie oder dem Laser-Scanning-Mikroskop. Wichtig sind **Filter** und **Grenzwellenlängen** ($\\lambda_\\mathrm{s}$, $\\lambda_\\mathrm{c}$ bzw. S-/L-Filter): Ohne sie sind Rauheitswerte nicht vergleichbar. Ablationsflächen haben oft Rauheit auf mehreren Skalen (LIPSS, Schmelztröpfchen, Welligkeit)."
+            "Gemessen wird mit Tastschnittgerät, Konfokalmikroskop, Weißlichtinterferometer oder [[lsm|Laser-Scanning-Mikroskop]]. Vor der Auswertung wird gefiltert: Die **Grenzwellenlängen** $\\lambda_\\mathrm{s}$ und $\\lambda_\\mathrm{c}$ (bei Flächen S- und L-Filter) trennen Rauschen, Rauheit und Welligkeit. Ohne diese Angabe sind Rauheitswerte nicht vergleichbar.",
+            "Auf Ablationsflächen überlagern sich oft mehrere Skalen: LIPSS, Schmelztröpfchen und Welligkeit."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Ohne Filter kein Vergleich"
+        },
+        {
+          "id": "k11.l03.sim1",
+          "typ": "sim",
+          "modell": "rauheit"
         },
         {
           "id": "k11.l03.b04",
@@ -372,14 +380,13 @@
     {
       "id": "k11.l04",
       "titel": "Normen und In-situ-Überwachung",
+      "kurz": "ISO 21254 regelt, wie man Schwellen prüft: ein Puls pro Stelle (1-on-1) oder viele (S-on-1). Während des Abtragens hilft zum Beispiel ein Mikrofon.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k11.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Normen sorgen dafür, dass Messwerte über Labore hinweg vergleichbar sind. Die wichtigsten für dich (vollständige Liste: Labor → Normen):"
-          ]
+          "inhalt": "Normen sorgen dafür, dass Messwerte über Labore hinweg vergleichbar sind. Die ganze Liste findest du auf der Startseite unter „Normen“."
         },
         {
           "id": "k11.q09",
@@ -414,10 +421,13 @@
           "id": "k11.l04.b02",
           "typ": "text",
           "inhalt": [
-            "**Schwellenbestimmung nach Norm:** ISO 21254 beschreibt Prüfverfahren für laserinduzierte Zerstörschwellen (z. B. Messung mit einem Puls pro Stelle, 1-on-1, oder mit vielen Pulsen pro Stelle, S-on-1). Gib bei Schwellfluenzen immer an, welches Verfahren und welche Pulszahl du verwendet hast, sonst sind Werte nicht vergleichbar (siehe Inkubation, Kapitel 7)."
+            "ISO 21254 beschreibt Prüfverfahren für laserinduzierte Zerstörschwellen ([[zerstoerschwelle|LIDT]]):",
+            "- **1-on-1:** ein Puls pro Stelle\n- **S-on-1:** viele Pulse pro Stelle",
+            "Gib bei jeder Schwellfluenz Verfahren und Pulszahl an, sonst ist sie nicht vergleichbar (siehe Inkubation, K07)."
           ],
           "verifiziert": true,
-          "quelle": "iso21254"
+          "quelle": "iso21254",
+          "titel": "Schwellen nach Norm prüfen"
         },
         {
           "id": "k11.l04.fig1",
@@ -429,16 +439,17 @@
           "id": "k11.l04.b03",
           "typ": "text",
           "inhalt": [
-            "**In-situ-Überwachung:** Schon während des Prozesses kannst du messen, was an der Probe passiert, etwa mit Plasmaemission (Spektroskopie, LIBS), einer Hochgeschwindigkeitskamera, reflektiertem Licht oder Schall.",
-            "Beispiel aus der AG alp: Ein optisches Mikrofon hört den Abtrag im Ultraschallbereich ab. Am Signal erkennt man, wann der Laser in einem Schichtverbund die nächste **Schicht** erreicht (Lutz et al. 2025)."
+            "Schon während des Prozesses kannst du messen, was an der Probe passiert (**In-situ-Überwachung**): mit Plasmaemission (Spektroskopie, LIBS), Hochgeschwindigkeitskamera, reflektiertem Licht oder Schall.",
+            "Ein Beispiel aus der AG alp: Ein optisches Mikrofon hört den Abtrag im Ultraschallbereich ab. Am Signal erkennt man, wann der Laser in einem Schichtverbund die nächste **Schicht** erreicht (Lutz et al. 2025)."
           ],
           "verifiziert": true,
-          "quelle": "lutz2025"
+          "quelle": "lutz2025",
+          "titel": "Beim Abtragen zuhören"
         },
         {
           "id": "k11.l04.b04",
           "typ": "merke",
-          "inhalt": "Dokumentiere bei jedem Versuch: Pulsenergie **am Werkstück**, Strahlradius mit Methode, Pulsdauer mit Methode, Pulszahl, Fokuslage. Ohne diese Angaben lässt sich ein Ergebnis später nicht einordnen.",
+          "inhalt": "Zu jedem Versuch gehören fünf Angaben: Pulsenergie **am Werkstück**, Strahlradius mit Methode, Pulsdauer mit Methode, Pulszahl und Fokuslage. Ohne sie lässt sich ein Ergebnis später nicht einordnen.",
           "verifiziert": true,
           "quelle": "Praxisregel"
         },
@@ -493,14 +504,16 @@
     {
       "id": "k11.l05",
       "titel": "Rechentraining: Messwerte auswerten",
+      "kurz": "Rechenaufgaben zu Autokorrelation, Strahlradius, Messunsicherheit und Rauheit.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k11.l05.b01",
           "typ": "text",
-          "inhalt": "Messwerte auszuwerten heißt rechnen **und** Unsicherheiten mitführen. Bei der Fortpflanzung unkorrelierter relativer Unsicherheiten addierst du die Quadrate und ziehst die Wurzel.",
+          "inhalt": "Messwerte auswerten heißt rechnen **und** Unsicherheiten mitführen. Bei unabhängigen relativen Unsicherheiten addierst du die Quadrate und ziehst die Wurzel.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k11.q12",

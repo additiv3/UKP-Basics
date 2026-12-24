@@ -1,13 +1,13 @@
 {
   "id": "k21",
   "titel": "Dein Forschungsthema: UKP im Packaging",
-  "einleitung": "Der Einstieg in deinen Lernpfad. Du bekommst ein Bild davon, worum es in deinem Thema geht, warum das Halbleiter-Packaging UKP-Laser braucht, wie die Kapitel dieser App zusammenhängen und wie aus einem Oberthema eine prüfbare Forschungsfrage wird. Das Kapitel ist kurz und kommt ohne Formeln aus; es ist der Kompass für alles Weitere.",
+  "einleitung": "Worum es in deinem Thema geht, kurz und ohne Formeln: warum das Halbleiter-Packaging UKP-Laser braucht, wo du in dieser App was findest und wie aus einem Oberthema eine prüfbare Forschungsfrage wird.",
   "ziele": [
     "Das Thema „UKP-Ablation im Halbleiter-Packaging“ in eigenen Worten erklären",
     "Begründen, was UKP-Laser für Packaging-Werkstoffe interessant macht und wo ihre Grenzen liegen",
-    "Die Etappen des Lernpfads und ihren Zweck benennen",
+    "Wissen, in welchem Kapitel du welche Antwort findest",
     "Die Kette vom Thema zur Forschungsfrage anwenden und schwache Fragen erkennen",
-    "Den Fahrplan Grundlagen, Vorversuche, Recherche und Richtung beschreiben"
+    "Den Weg von Vorversuchen über die Recherche zur eigenen Richtung beschreiben"
   ],
   "weiterlesen": [
     "lau2022",
@@ -19,18 +19,16 @@
     {
       "id": "k21.l01",
       "titel": "Das Thema in drei Schritten",
+      "kurz": "Packages werden kleiner und mischen immer mehr Werkstoffe. UKP-Laser bohren und trennen sie mit wenig Wärme. Dein Thema liegt zwischen der Physik des Abtrags und diesen Anforderungen.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k21.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "**1. Das Anwendungsfeld.** [[packaging|Halbleiter-Packaging]] ist alles, was nach der Chipfertigung passiert: Der [[die|Chip]] wird mit der Außenwelt verbunden, elektrisch, thermisch und mechanisch, und geschützt. Der Trend heißt *Advanced Packaging*: mehrere [[chiplet|Chiplets]] in einem Gehäuse, [[interposer|Interposer]] mit feiner Verdrahtung, neue Substrate wie Glas. Die Strukturen werden kleiner und die Werkstoffe vielfältiger.",
-            "**2. Der Bedarf.** In diesen Aufbauten müssen Löcher, Gräben und Öffnungen entstehen, oft durch einen Stapel verschiedener Werkstoffe: Polymer auf Kupfer, Glas, Silizium, Moldmasse. Ein Laser arbeitet berührungslos, ohne Maske und digital positionierbar. Deshalb ist er im Back-End seit Langem im Einsatz, etwa für [[microvia|Microvias]].",
-            "**3. Die Frage nach dem Werkzeug.** Was ändert sich, wenn die Pulse nur Piko- oder Femtosekunden dauern? Genau das ist dein Thema: die Physik des [[ukp|UKP]]-Abtrags angewandt auf die Werkstoffe und Anforderungen des Packagings."
-          ],
+          "inhalt": "1. **Anwendungsfeld:** [[packaging|Halbleiter-Packaging]] ist alles, was nach der Chipfertigung passiert. Der [[die|Chip]] wird elektrisch, thermisch und mechanisch mit der Außenwelt verbunden und geschützt. Der Trend heißt *Advanced Packaging*: mehrere [[chiplet|Chiplets]] in einem Gehäuse, [[interposer|Interposer]] mit feiner Verdrahtung, neue Substrate wie Glas.\n2. **Bedarf:** Löcher, Gräben und Öffnungen, oft durch einen Stapel verschiedener Werkstoffe: Polymer auf Kupfer, Glas, Silizium, Moldmasse. Ein Laser arbeitet berührungslos, ohne Maske und digital positionierbar. Im Back-End ist er deshalb seit Langem im Einsatz, etwa für [[microvia|Microvias]].\n3. **Werkzeug:** Was ändert sich, wenn die Pulse nur Piko- oder Femtosekunden dauern? Das ist dein Thema: die Physik des [[ukp|UKP]]-Abtrags, angewandt auf die Werkstoffe und Anforderungen des Packagings.",
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Anwendung, Bedarf, Werkzeug"
         },
         {
           "id": "k21.l01.fig1",
@@ -46,11 +44,16 @@
         {
           "id": "k21.l01.b02",
           "typ": "text",
-          "inhalt": [
-            "Was UKP-Laser für das Packaging interessant macht:",
-            "- **Wenig Wärmeeinfluss.** Die Energie wird schneller deponiert, als Wärme abfließt (K05). Das schont Polymere und dünne Schichten.\n- **Transparente und spröde Werkstoffe.** Über [[multiphotonenabsorption|nichtlineare Absorption]] lassen sich auch Glas und andere Dielektrika bearbeiten (K06).\n- **Kleine Strukturen.** Abgetragen wird nur, wo die Fluenz über der Schwelle liegt (K07). Damit sind Strukturen kleiner als der Fokus möglich.\n- **Selektivität.** Verschiedene Werkstoffe haben verschiedene Schwellen. Liegt die Fluenz dazwischen, wird der eine abgetragen und der andere bleibt stehen (K17).",
-            "Und wo es hakt: **Durchsatz** (Industrie zählt Löcher pro Sekunde), **Wärmeakkumulation** bei hoher Repetitionsrate, **Risse** in Glas, **Delamination** im Schichtverbund und **Kosten** der Laserquellen. Genau an diesen Stellen entstehen Forschungsfragen."
-          ],
+          "inhalt": "- **Wenig Wärmeeinfluss:** Die Energie wird schneller deponiert, als Wärme abfließt (K05). Das schont Polymere und dünne Schichten.\n- **Transparente und spröde Werkstoffe:** Über [[multiphotonenabsorption|nichtlineare Absorption]] lassen sich auch Glas und andere Dielektrika bearbeiten (K06).\n- **Kleine Strukturen:** Abgetragen wird nur, wo die Fluenz über der Schwelle liegt (K07). So entstehen Strukturen, die kleiner sind als der Fokus.\n- **Selektivität:** Liegt die Fluenz zwischen den Schwellen zweier Werkstoffe, wird der eine abgetragen und der andere bleibt stehen (K17).",
+          "verifiziert": false,
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Was für UKP spricht"
+        },
+        {
+          "id": "k21.l01.b04",
+          "typ": "text",
+          "titel": "Wo es hakt",
+          "inhalt": "**Durchsatz** (die Industrie zählt Löcher pro Sekunde), **Wärmeakkumulation** bei hoher Repetitionsrate, **Risse** in Glas, **Delamination** im Schichtverbund und die **Kosten** der Laserquellen. An diesen Stellen entstehen Forschungsfragen.",
           "verifiziert": false,
           "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
@@ -131,19 +134,20 @@
     },
     {
       "id": "k21.l02",
-      "titel": "Der Lernpfad als Landkarte",
+      "titel": "Wo du was findest",
+      "kurz": "Alle Kapitel sind offen. Schlag nach, was du gerade brauchst, oder folge dem roten Faden: vom Packaging über Laser und Abtrag bis ins Labor.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k21.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Die App führt dich in sieben Etappen von der Anwendung zur eigenen Forschung:",
-            "1. **Orientierung:** dieses Kapitel und die Grundlagen des Packagings (K15, K16). Erst das *Wofür*.\n2. **Laser-Fundament:** Zahlen, Strahl, Licht-Materie (K00 bis K03). Das Handwerkszeug.\n3. **UKP-Physik:** Pulserzeugung, Zeitskalen, nichtlineare Absorption (K04 bis K06). Warum kurz anders ist.\n4. **Abtrag und Werkstoffe:** Schwelle, Mechanismen, Werkstoffe und der Schichtverbund im Package (K07, K08, K17).\n5. **Laser im Packaging:** Microvias, Glaskern und TGV, Trennen und Lösen, Sonderverfahren (K18, K19, K10).\n6. **Ins Labor:** Prozessparameter, Laborhandgriffe, Messtechnik, deine ersten Versuche und ihre Auswertung (K09, K14, K11, K22 bis K24).\n7. **Forschung:** Qualität, Forschungslandkarte, wissenschaftliches Arbeiten (K20, K12).",
-            "**Englisch** (K13) läuft nebenher. Jedes Kapitel zeigt oben unter *Wofür du das brauchst*, wie es zu deinem Thema beiträgt."
+            "1. **Orientierung:** dieses Kapitel und die Grundlagen des Packagings (K15, K16). Erst das *Wofür*.\n2. **Laser-Fundament:** Zahlen, Strahl, Licht und Materie (K00 bis K03).\n3. **UKP-Physik:** Pulserzeugung, Zeitskalen, nichtlineare Absorption (K04 bis K06). Warum kurz anders ist.\n4. **Abtrag und Werkstoffe:** Schwelle, Mechanismen, Werkstoffe und Schichtverbund (K07, K08, K17).\n5. **Laser im Packaging:** Microvias, Glaskern und TGV, Trennen und Lösen, Sonderverfahren (K18, K19, K10).\n6. **Ins Labor:** Prozessparameter, Handgriffe, Messtechnik, Versuche und ihre Auswertung (K09, K14, K11, K22 bis K24).\n7. **Forschung:** Qualität, Forschungslandkarte, wissenschaftliches Arbeiten (K20, K12).",
+            "**Englisch** (K13) läuft nebenher. Wozu ein Kapitel gut ist, steht oben unter *Wofür du das brauchst*."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "Sieben Etappen"
         },
         {
           "id": "k21.l02.fig1",
@@ -153,12 +157,10 @@
         {
           "id": "k21.l02.b02",
           "typ": "text",
-          "inhalt": [
-            "So holst du am meisten heraus:",
-            "- **Reihenfolge einhalten, aber nicht sklavisch.** Die App empfiehlt die Reihenfolge und sperrt nie hart. Was du schon kannst, schaltest du frei.\n- **Täglich kurz wiederholen.** Die Wiederholung (SM-2) bringt Fragen dann zurück, wenn du sie fast vergessen hast.\n- **Rechnen statt lesen.** Jede Rechentraining-Lektion übt die Größen, die du später an der Anlage brauchst.\n- **Labor-Tab nutzen.** Die Simulationen zeigen, wie Schwelle, Inkubation oder Überlapp auf Parameter reagieren."
-          ],
+          "inhalt": "- **Nachschlagen:** Die Suche findet Begriffe, Formeln, Textstellen und Animationen. Die Themenseiten bündeln zu einem Stichwort Erklärung, Formel, Bild und Animation.\n- **Lesen oder mit Fragen:** Jede Lektion ist ein durchgehender Text mit der Kurzantwort oben. Mit dem Umschalter arbeitest du sie Schritt für Schritt mit Fragen durch.\n- **Üben:** Die Wiederholung (SM-2) bringt Fragen zurück, kurz bevor du sie vergisst. Wenige Minuten am Tag reichen.\n- **Labor:** In den Animationen siehst du, wie Schwelle, Inkubation oder Überlapp auf deine Parameter reagieren.",
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "So nutzt du die App"
         },
         {
           "id": "k21.q04",
@@ -233,18 +235,20 @@
     {
       "id": "k21.l03",
       "titel": "Vom Thema zur Forschungsfrage",
+      "kurz": "Ein Thema wird zur Frage, wenn Anwendung, Prozessschritt, Problem, Werkstoff, Zielgröße, Stellgrößen und Lücke feststehen. Dazu gehört immer der Mechanismus, nicht nur das Prozessfenster.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k21.l03.b01",
           "typ": "text",
           "inhalt": [
-            "„UKP-Ablation im Semiconductor Packaging“ ist ein **Thema**, noch keine **Frage**. Eine Dissertation braucht eine Frage, die man mit Versuchen und Modellen beantworten kann. Der Weg dahin ist eine Kette:",
+            "„UKP-Ablation im Semiconductor Packaging“ ist ein **Thema**, noch keine **Frage**. Eine Dissertation braucht eine Frage, die du mit Versuchen und Modellen beantworten kannst:",
             "1. **Anwendung:** Wo im Package? (z. B. Glaskern-Substrat)\n2. **Prozessschritt:** Was muss der Laser tun? (z. B. Through-Glass Via direkt bohren)\n3. **Problem:** Was geht heute schief? (z. B. Ausbrüche an der Austrittsseite)\n4. **Werkstoff:** Welche Werkstoffe, welcher Verbund? (z. B. ein bestimmtes Borosilikatglas)\n5. **Zielgröße:** Woran misst du Erfolg? (z. B. Breite der Ausbruchzone, Konizität, Bohrzeit)\n6. **Stellgrößen:** Was variierst du? (z. B. Pulsdauer, Burst, Bohrstrategie)\n7. **Lücke:** Was weiß die Literatur noch nicht?",
             "Das Beispiel ist frei gewählt und keine Empfehlung. Es zeigt nur, wie konkret jede Stufe werden muss."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "Sieben Stufen vom Thema zur Frage"
         },
         {
           "id": "k21.l03.fig1",
@@ -256,17 +260,17 @@
           "id": "k21.l03.b02",
           "typ": "text",
           "inhalt": [
-            "Eine tragfähige Forschungsfrage ist:",
             "- **konkret:** ein Prozess, ein Werkstoffsystem, eine klare Zielgröße\n- **messbar:** mit deiner Messtechnik (Mikroskop, REM, Querschliff) auswertbar\n- **machbar:** an deiner Anlage und in der Zeit einer Promotion\n- **neu:** nicht schon beantwortet, das zeigt die Literaturrecherche\n- **relevant:** für die Industrie oder für das Verständnis des Mechanismus\n- **ergiebig:** groß genug für mehrere Veröffentlichungen",
-            "Typische schwache Fragen sind zu breit („Wie bohrt man Glas mit UKP?“), reine Parameterstudien ohne Erkenntnisziel („Wir variieren fünf Parameter und schauen, was passiert.“), nicht messbar („Ist UKP besser?“) oder schon beantwortet."
+            "**Typisch schwach** sind Fragen, die zu breit sind („Wie bohrt man Glas mit UKP?“), kein Erkenntnisziel haben („Wir variieren fünf Parameter und schauen, was passiert.“), nicht messbar sind („Ist UKP besser?“) oder schon beantwortet."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "Woran du eine gute Frage erkennst"
         },
         {
           "id": "k21.l03.b03",
           "typ": "merke",
-          "inhalt": "Ein **Prozessfenster** ist ein Ergebnis, aber noch keine Erkenntnis. Stark wird eine Arbeit, wenn sie erklärt, *warum* das Fenster dort liegt (Mechanismus), und zeigt, wie sich das auf andere Werkstoffe oder Anlagen übertragen lässt.",
+          "inhalt": "Ein **Prozessfenster** ist ein Ergebnis, aber noch keine Erkenntnis. Stark wird eine Arbeit, wenn sie erklärt, *warum* das Fenster dort liegt, und zeigt, wie sich das auf andere Werkstoffe oder Anlagen übertragen lässt.",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
         },
@@ -339,30 +343,32 @@
     },
     {
       "id": "k21.l04",
-      "titel": "Dein Fahrplan für die ersten Monate",
+      "titel": "Von Vorversuchen zur eigenen Richtung",
+      "kurz": "Erst selbst ausprobieren, dann systematisch lesen, dann entscheiden. In der Literaturmatrix siehst du, wo Lücken und Widersprüche liegen.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k21.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Der Weg zur Forschungsfrage hat vier Phasen:",
-            "1. **Grundlagen:** diese App und Gespräche, bis du Versuche planen und Ergebnisse physikalisch deuten kannst.\n2. **Vorversuche an der Anlage:** erste Bohrungen und Abtragsfelder, um ein Gefühl für den Prozess zu bekommen: zum Einstieg an Quarzglas und COC (K23), dann an Packaging-Werkstoffen (K22). Trotzdem sauber protokolliert.\n3. **Tiefe Recherche:** Literatur systematisch auswerten und mit den eigenen Vorversuchen abgleichen.\n4. **Richtung festlegen:** zwei bis drei Themenkandidaten mit Pro und Contra, Abstimmung mit dem Betreuer, Exposé.",
-            "Warum Praxis vor der tiefen Recherche? Wer selbst ein Loch gebohrt und unter dem REM angesehen hat, liest Papers anders: Du erkennst, welche Angaben fehlen, welche Bilder geschönt sind und welche Ergebnisse an deiner Anlage überhaupt erreichbar wären."
+            "1. **Grundlagen:** Du kannst Versuche planen und Ergebnisse physikalisch deuten.\n2. **Vorversuche an der Anlage:** Bohrungen und Abtragsfelder für ein Gefühl für den Prozess, an Quarzglas und COC (K23) und an Packaging-Werkstoffen (K22). Trotzdem sauber protokolliert.\n3. **Tiefe Recherche:** Literatur systematisch auswerten und mit den eigenen Versuchen abgleichen.\n4. **Richtung festlegen:** zwei bis drei Themenkandidaten mit Pro und Contra, Abstimmung mit dem Betreuer, Exposé.",
+            "**Warum Praxis vor der tiefen Recherche?** Wer selbst ein Loch gebohrt und unter dem REM angesehen hat, liest Papers anders. Du erkennst, welche Angaben fehlen, welche Bilder geschönt sind und welche Ergebnisse an deiner Anlage überhaupt erreichbar wären."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "Vier Phasen"
         },
         {
           "id": "k21.l04.b02",
           "typ": "text",
           "inhalt": [
-            "Das wichtigste Werkzeug der Recherche ist eine **Literaturmatrix**: eine Zeile pro Paper, Spalten für Werkstoff, Prozess, Laser (Wellenlänge, Pulsdauer, Repetitionsrate, Burst), Strategie, Zielgröße, Ergebnis und offene Punkte. Leere oder widersprüchliche Felder sind Kandidaten für deine Lücke.",
-            "Gewohnheiten ab dem ersten Tag:",
-            "- Ein Protokoll pro Versuch, eine **Versuchs-ID** in jedem Dateinamen\n- Fotos und Mikroskopbilder immer mit Maßstab\n- Jede Quelle sofort in die Literaturverwaltung (K12)\n- Eine kurze **Wochennotiz:** Was habe ich gelernt, was ist offen, was frage ich wen?"
+            "Das wichtigste Werkzeug der Recherche: eine Zeile pro Paper, Spalten für Werkstoff, Prozess, Laser (Wellenlänge, Pulsdauer, Repetitionsrate, Burst), Strategie, Zielgröße, Ergebnis und offene Punkte. Leere oder widersprüchliche Felder sind Kandidaten für deine Lücke.",
+            "**Gewohnheiten, die sich auszahlen:**",
+            "- ein Protokoll pro Versuch, die **Versuchs-ID** in jedem Dateinamen\n- Fotos und Mikroskopbilder immer mit Maßstab\n- jede Quelle sofort in die Literaturverwaltung (K12)\n- eine kurze **Wochennotiz:** Was habe ich gelernt, was ist offen, was frage ich wen?"
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Lernpfad), keine Fachaussage",
+          "titel": "Die Literaturmatrix"
         },
         {
           "id": "k21.l04.fig1",

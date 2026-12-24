@@ -1,6 +1,6 @@
 {
   "titel": "Scientific English for photonics",
-  "einleitung": "You have to read, write and speak scientific English. This chapter trains the tools for that: saying numbers, units and formulas aloud, describing setups and processes, putting graphs into words, reading abstracts and holding conversations at conferences. The examples are English, the explanations follow the selected language.",
+  "einleitung": "Reading, writing and speaking English in your field: saying numbers, units and formulas, describing setups and graphs, reading abstracts and having conversations. The examples are in English, the explanations follow the chosen language.",
   "ziele": [
     "Pronounce numbers, units and formulas correctly",
     "Describe setups and methods in the passive",
@@ -14,13 +14,17 @@
     "k13.l04": "Reading papers: abstracts and typical phrases",
     "k13.l05": "Conversations, questions and emails"
   },
+  "lektionen_kurz": {
+    "k13.l01": "2.5 is *two point five*, $10^{-15}$ s is *ten to the minus fifteen seconds*, J/cm² is *joules per square centimetre*. Always say which fluence you mean.",
+    "k13.l02": "What you did is in the passive and the past tense: *The beam was focused onto the sample.* General relations are in the present tense.",
+    "k13.l03": "Name the trend first, then the number: *The signal rises steeply and peaks at 20 µs.*",
+    "k13.l04": "An abstract often follows five steps: background, aim, method, result, conclusion. Word it carefully, so *suggests* instead of *proves*.",
+    "k13.l05": "A few ready-made sentences are enough for almost every conversation: introduce yourself, ask, answer, ask back, write."
+  },
   "blocks": {
     "k13.l01.b01": {
-      "inhalt": [
-        "At conferences and in meetings you have to say numbers and formulas **aloud and unambiguously**. The most important patterns:",
-        "- Decimal point: 2.5 → *two point five*; 0.3 → *zero point three*.\n- Powers of ten: $3\\cdot10^{8}$ → *three times ten to the eight*; $10^{-15}$ s → *ten to the minus fifteen seconds* or simply *one femtosecond*.\n- Units: J/cm² → *joules per square centimetre* (US: centimeter); W/cm² → *watts per square centimetre*; µm → *micrometres* (also *microns*); nm → *nanometres*.\n- Factor and order of magnitude: *by a factor of ten*, *an order of magnitude higher*.",
-        "You read formulas piece by piece: $F=E_\\mathrm{p}/(\\pi w_0^2)$ → *F equals E p over pi w zero squared*. Say which fluence you mean: *mean fluence* or *peak fluence*. Symbols: ≈ *is approximately*, ∝ *is proportional to*, ≥ *is greater than or equal to*, √ *square root of*, ln *natural log*."
-      ]
+      "inhalt": "- **Decimal point:** 2.5 → *two point five*, 0.3 → *zero point three*.\n- **Powers of ten:** $3\\cdot10^{8}$ → *three times ten to the eight*, $10^{-15}$ s → *ten to the minus fifteen seconds* or simply *one femtosecond*.\n- **Units:** J/cm² → *joules per square centimetre* (US: centimeter), W/cm² → *watts per square centimetre*, µm → *micrometres* (also *microns*), nm → *nanometres*.\n- **Comparison:** *by a factor of ten*, *an order of magnitude higher*.",
+      "titel": "Numbers and units"
     },
     "k13.q01": {
       "frage": "How do you read “2.5 J/cm²” in English?",
@@ -56,10 +60,10 @@
     },
     "k13.l02.b01": {
       "inhalt": [
-        "In the methods description you use the **passive** and the **past tense** for what you did, and the **present tense** for general relations:",
-        "- *The beam was expanded by a telescope and focused onto the sample by a lens with a focal length of 100 mm.*\n- *The sample was mounted on a motorized stage and scanned at a speed of 2 m/s.*\n- *The pulse energy was measured with a thermal power meter.*\n- *The Rayleigh length scales with the square of the beam waist.* (general statement, present tense)",
-        "Typical prepositions: *focus **onto** the sample*, *scan **across** the surface*, *irradiate **with** pulses*, *at a repetition rate **of** 100 kHz*, *with a pulse duration **of** 300 fs*, *at a wavelength **of** 1030 nm*, *energy **per** pulse*."
-      ]
+        "- *The beam was expanded by a telescope and focused onto the sample by a lens with a focal length of 100 mm.*\n- *The sample was mounted on a motorized stage and scanned at a speed of 2 m/s.*\n- *The pulse energy was measured with a thermal power meter.*",
+        "**General relations** are in the present tense: *The Rayleigh length scales with the square of the beam waist.*"
+      ],
+      "titel": "What you did: passive, past tense"
     },
     "k13.q07": {
       "frage": "Match the German verb to the fitting English one.",
@@ -132,11 +136,8 @@
       "hinten": "*eventually* = in the end (not “eventuell”); *actually* = in fact (not “aktuell”)."
     },
     "k13.l03.b01": {
-      "inhalt": [
-        "You describe results with precise **verbs for trends** and **comparisons**:",
-        "- Rise: *increase*, *rise*, *grow*; fall: *decrease*, *drop*, *decline*, *fall*; constant: *remain constant*, *stay unchanged*.\n- Saturation: *level off*, *saturate*, *approach a plateau*; maximum: *peak at*, *reach a maximum at*.\n- Shape of the trend: *scale linearly / quadratically / exponentially / logarithmically*; *is proportional to*, *is inversely proportional to*.",
-        "Comparisons: *twice as high as*, *half as large as*, *by a factor of three*, *an increase of 20 %* (or *by 20 %*), *an order of magnitude lower*. Strength: *slightly*, *noticeably*, *significantly*, *markedly*. Approximately: *approximately*, *roughly*, *about*."
-      ]
+      "inhalt": "- **Going up:** *increase*, *rise*, *grow*\n- **Going down:** *decrease*, *drop*, *decline*, *fall*\n- **Constant:** *remain constant*, *stay unchanged*\n- **Saturation:** *level off*, *saturate*, *approach a plateau*\n- **Maximum:** *peak at*, *reach a maximum at*\n- **Shape:** *scale linearly / quadratically / exponentially / logarithmically*, *is proportional to*, *is inversely proportional to*",
+      "titel": "Verbs for trends"
     },
     "k13.q13": {
       "frage": "Complete the sentences on ablation behaviour.",
@@ -185,10 +186,8 @@
       "hinten": "*by a factor of 3* means times three; *by 3* means plus three (or *by 3 %* if percent)."
     },
     "k13.l04.b01": {
-      "inhalt": [
-        "An **abstract** often follows this pattern: background, aim, method, result, conclusion. Typical phrases:",
-        "- Aim: *In this work we investigate…*, *Here we demonstrate that…*, *The aim of this study is…*\n- Result: *The results show / indicate / suggest…*, *We observe that…*\n- Cautious wording (**hedging**): *may*, *might*, *appears to*, *is likely to*, *suggests that* (instead of *proves*).\n- Linking: *however*, *whereas*, *moreover*, *therefore*, *in contrast to*, *in agreement with*, *consistent with*, *is attributed to*, *owing to*, *as a result*."
-      ]
+      "inhalt": "- **Aim:** *In this work we investigate…*, *Here we demonstrate that…*, *The aim of this study is…*\n- **Result:** *The results show / indicate / suggest…*, *We observe that…*\n- **Careful** (*hedging*): *may*, *might*, *appears to*, *is likely to*, *suggests that* (instead of *proves*)\n- **Contrast:** *however*, *whereas*, *in contrast to*\n- **Addition and agreement:** *moreover*, *in agreement with*, *consistent with*\n- **Cause and effect:** *is attributed to*, *owing to*, *therefore*, *as a result*",
+      "titel": "Phrases that keep coming back"
     },
     "k13.q18": {
       "frage": "Put the sentences of an abstract in the usual order.",
@@ -247,10 +246,8 @@
       "hinten": "*However,*, *In contrast to…*, *whereas*, *on the other hand*."
     },
     "k13.l05.b01": {
-      "inhalt": [
-        "At conferences and in the group you need fixed **conversation building blocks**:",
-        "- **Introducing yourself:** *I am a PhD student at TH Aschaffenburg. I work on ultrashort pulse laser ablation of hard materials such as ceramics, fused silica and semiconductors.*\n- **Asking a question:** *Could you say a bit more about…?*, *What was the pulse duration?*, *Did you observe heat accumulation?*\n- **Answering:** *That is a good question.*, *I would expect…, but we have not tested that yet.*, *I am not sure, but…*\n- **Clarifying:** *Sorry, could you repeat that?*, *Do you mean…?*\n- **Email:** *Dear Professor …, I am writing to ask about…* / *Thank you for your time. Best regards,*"
-      ]
+      "inhalt": "- **Introduce yourself:** *I am a PhD student at TH Aschaffenburg. I work on ultrashort pulse laser ablation of hard materials such as ceramics, fused silica and semiconductors.*\n- **Ask a question:** *Could you say a bit more about…?*, *What was the pulse duration?*, *Did you observe heat accumulation?*\n- **Answer:** *That is a good question.*, *I would expect…, but we have not tested that yet.*, *I am not sure, but…*\n- **Ask back:** *Sorry, could you repeat that?*, *Do you mean…?*\n- **E-mail:** *Dear Professor …, I am writing to ask about…* and at the end *Thank you for your time. Best regards,*",
+      "titel": "Ready-made sentences"
     },
     "k13.q23": {
       "frage": "Match the situation to the fitting phrase.",
@@ -349,6 +346,21 @@
     },
     "k13.l05.fig1": {
       "unterschrift": "Three situations, three ready-made sentences. Read the right-hand side aloud."
+    },
+    "k13.l01.b02": {
+      "titel": "Reading formulas aloud",
+      "inhalt": [
+        "Read part by part: $F=E_\\mathrm{p}/(\\pi w_0^2)$ → *F equals E p over pi w zero squared*. Say which fluence you mean: *mean fluence* or *peak fluence*.",
+        "- ≈ *is approximately*\n- ∝ *is proportional to*\n- ≥ *is greater than or equal to*\n- √ *square root of*\n- ln *natural log*"
+      ]
+    },
+    "k13.l02.b02": {
+      "titel": "The right preposition",
+      "inhalt": "- *focus **onto** the sample*\n- *scan **across** the surface*\n- *irradiate **with** pulses*\n- *at a repetition rate **of** 100 kHz*\n- *with a pulse duration **of** 300 fs*\n- *at a wavelength **of** 1030 nm*\n- *energy **per** pulse*"
+    },
+    "k13.l03.b02": {
+      "titel": "Comparing",
+      "inhalt": "- **Ratio:** *twice as high as*, *half as large as*, *by a factor of three*, *an increase of 20 %* (or *by 20 %*), *an order of magnitude lower*\n- **Strength:** *slightly*, *noticeably*, *significantly*, *markedly*\n- **Roughly:** *approximately*, *roughly*, *about*"
     }
   }
 }

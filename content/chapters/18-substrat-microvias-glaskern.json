@@ -1,7 +1,7 @@
 {
   "id": "k18",
   "titel": "IC-Substrat, Microvias und Glaskern",
-  "einleitung": "Das Kernkapitel für UKP im Packaging: Wie ein IC-Substrat Lage für Lage entsteht, warum Microvias mit CO₂-, UV- und UKP-Lasern gebohrt werden, was Burst und Top-Hat bewirken und wie Through-Glass Vias für Glaskern-Substrate entstehen. Dabei lernst du die Arbeiten der AG alp an der TH Aschaffenburg zu Microvias und TGVs kennen, dazu neue Bohrverfahren für Glas und den Weg vom Loch zum leitenden Durchgang.",
+  "einleitung": "Das Kernkapitel für UKP im Packaging: wie ein IC-Substrat Lage für Lage entsteht, welche Laser Microvias bohren, was Burst und Top-Hat bewirken und wie Löcher durch Glaskerne entstehen und gefüllt werden. Dazu die Arbeiten der AG alp zu Microvias und Through-Glass Vias.",
   "ziele": [
     "Den Lagenaufbau eines IC-Substrats und die Rolle der Microvia beschreiben",
     "CO₂-, UV-ns- und UKP-Laser für das Via-Bohren vergleichen",
@@ -28,17 +28,19 @@
     {
       "id": "k18.l01",
       "titel": "Das IC-Substrat und seine Microvias",
+      "kurz": "Ein IC-Substrat wächst Lage für Lage auf einem steifen Kern. Eine Microvia ist das gelaserte, mit Kupfer gefüllte Loch zwischen zwei benachbarten Lagen.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k18.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Ein [[ic-substrat|IC-Substrat]] wächst Lage für Lage. In der Mitte sitzt ein steifer **Kern** aus glasfaserverstärktem Epoxid mit mechanisch gebohrten, verkupferten Durchgangslöchern. Darauf werden beidseitig **Aufbaulagen** gestapelt. Wie eine Lage entsteht, zeigt das Bild.",
-            "Eine Microvia verbindet also immer nur **zwei benachbarte Lagen**. Über mehrere Lagen hinweg werden Vias versetzt (*staggered*) oder direkt übereinander gestapelt (*stacked*). Ein großes Substrat enthält eine sehr große Zahl solcher Vias, deshalb zählen beim Bohren Qualität und Durchsatz gleichermaßen."
+            "In der Mitte des [[ic-substrat|IC-Substrats]] sitzt ein steifer **Kern** aus glasfaserverstärktem Epoxid mit mechanisch gebohrten, verkupferten Durchgangslöchern. Darauf wachsen beidseitig die **Aufbaulagen**. Wie eine Lage entsteht, zeigt das Bild.",
+            "Eine Microvia verbindet immer nur **zwei benachbarte Lagen**. Über mehrere Lagen setzt man Vias versetzt (*staggered*) oder direkt übereinander (*stacked*). Ein großes Substrat enthält sehr viele davon, deshalb zählen Qualität **und** Durchsatz."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Lage für Lage"
         },
         {
           "id": "k18.l01.fig2",
@@ -65,11 +67,12 @@
           "id": "k18.l01.b03",
           "typ": "text",
           "inhalt": [
-            "Qualitätsmerkmale einer Microvia: oberer und unterer Durchmesser, daraus die **[[taper|Konizität]]** (*taper*), eine glatte Wand ohne Hohlräume, kein Unterschnitt an der Grenzfläche, ein **sauberer Boden** ohne Harzreste und ein Kupferpad, das nicht durchgebohrt oder aufgeschmolzen ist.",
-            "Achtung: Der Begriff *Taper* wird unterschiedlich definiert, als Durchmesserverhältnis $d_\\mathrm{bot}/d_\\mathrm{top}$ (dann ist 100 % ein zylindrisches Loch) oder als Wandwinkel. Prüfe in jedem Paper, welche Definition gilt."
+            "- **[[taper|Konizität]]** (*taper*): Sie ergibt sich aus dem oberen und dem unteren Durchmesser.\n- **Wand:** glatt, ohne Hohlräume und ohne Unterschnitt an der Grenzfläche.\n- **Boden:** sauber, ohne Harzreste.\n- **Kupferpad:** weder durchgebohrt noch aufgeschmolzen.",
+            "Vorsicht beim Vergleichen: *Taper* heißt mal das Durchmesserverhältnis $d_\\mathrm{bot}/d_\\mathrm{top}$ (100 % ist dann ein zylindrisches Loch), mal der Wandwinkel. Prüfe in jedem Paper, was gemeint ist."
           ],
           "verifiziert": true,
-          "quelle": "franz2023"
+          "quelle": "franz2023",
+          "titel": "Woran du eine gute Microvia erkennst"
         },
         {
           "id": "k18.l01.b04",
@@ -144,24 +147,32 @@
     {
       "id": "k18.l02",
       "titel": "Drei Laser für ein Loch: CO₂, UV-ns, UKP",
+      "kurz": "CO₂ stoppt von selbst am Kupfer, macht aber große Löcher. UV-ns öffnet auch Kupfer, stoppt aber schlecht. UKP bohrt klein und fast ohne Wärmezone, braucht dafür viele Pulse.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k18.l02.b01",
           "typ": "text",
-          "inhalt": [
-            "Microvias werden industriell seit Langem gelasert. Drei Lasertypen konkurrieren:",
-            "- **CO₂-Laser** (Wellenlänge im fernen Infrarot): Polymere absorbieren stark, **Kupfer reflektiert fast vollständig**. Der Prozess stoppt deshalb von selbst am Kupferpad. Hoher Durchsatz, aber durch die lange Wellenlänge große Fokusdurchmesser und thermische Rückstände.\n- **UV-ns-Laser** (typisch 355 nm): Kupfer und Polymer absorbieren beide. Damit lässt sich auch die obere Kupferlage öffnen, aber es fehlt der natürliche Stopp: Auf dünnem Kupfer kontrolliert anzuhalten ist schwierig.\n- **Hybrid:** Der UV-Laser öffnet das obere Kupfer, der CO₂-Laser bohrt das Dielektrikum und stoppt am Pad.",
-            "**UKP-Laser** (ps, fs) kommen hinzu, weil die Vias kleiner werden und die Anforderungen an Wand und Boden steigen: kleine Fokusdurchmesser, kaum Wärmeeinflusszone und ein Stopp über den **Schwellenkontrast** zwischen Dielektrikum und Kupfer (K17). Dafür ist die Pulsenergie kleiner, und der Durchsatz muss über hohe Repetitionsraten, Burst und Strahlformung kommen."
-          ],
+          "inhalt": "- **CO₂-Laser** (fernes Infrarot): Polymere absorbieren stark, **Kupfer reflektiert fast vollständig**. Der Prozess stoppt deshalb von selbst am Pad. Hoher Durchsatz, aber großer Fokus wegen der langen Wellenlänge und thermische Rückstände.\n- **UV-ns-Laser** (typisch 355 nm): Kupfer und Polymer absorbieren beide. So lässt sich auch die obere Kupferlage öffnen, aber der natürliche Stopp fehlt. Auf dünnem Kupfer kontrolliert anzuhalten ist schwierig.\n- **Hybrid:** Der UV-Laser öffnet das obere Kupfer, der CO₂-Laser bohrt das Dielektrikum und stoppt am Pad.",
           "verifiziert": true,
-          "quelle": "franz2022"
+          "quelle": "franz2022",
+          "titel": "Womit die Industrie bohrt"
         },
         {
           "id": "k18.l02.fig1",
           "typ": "bild",
           "figur": "drei-laser",
           "unterschrift": "Dasselbe Loch, drei Laser: Größe, Rückstände und Verhalten am Kupfer unterscheiden sich."
+        },
+        {
+          "id": "k18.l02.b03",
+          "typ": "text",
+          "titel": "Warum UKP dazukommt",
+          "inhalt": [
+            "Die Vias werden kleiner, und Wand und Boden müssen sauberer werden. **UKP-Laser** (ps, fs) bringen dafür einen kleinen Fokus, kaum Wärmeeinflusszone und einen Stopp über den **Schwellenkontrast** zwischen Dielektrikum und Kupfer (K17).",
+            "Der Haken ist die kleinere Pulsenergie. Den Durchsatz holen hohe Repetitionsraten, Burst und Strahlformung."
+          ],
+          "quelle": "franz2022"
         },
         {
           "id": "k18.l02.b02",
@@ -247,29 +258,34 @@
     {
       "id": "k18.l03",
       "titel": "UKP-Microvias: Burst, Top-Hat und Wärme",
+      "kurz": "Drei Stellhebel: Pulsdauer für Fasern und Kupferstopp, Burst und Rate fürs Tempo, Top-Hat für steilere Wände. Zu viel Wärme macht Hohlräume und löst die Lage ab.",
       "minuten": 15,
       "blocks": [
         {
           "id": "k18.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Beim **[[perkussionsbohren|Perkussionsbohren]]** treffen viele Pulse dieselbe Stelle, bis das Loch fertig ist. Die Pulszahl und die Folge der Pulse bestimmen Qualität und Zeit. Hier setzt die Forschung der AG alp an der TH Aschaffenburg an (Franz, Rung, Esen, Hellmann und Kollegen):",
-            "- **Leiterplattenmaterial (FR-4), grüne Wellenlänge:** Vergleich von ps- und fs-Pulsen bei Repetitionsraten bis 400 kHz und Fluenzen bis 11,5 J/cm². Eine Pulsdauer von 2 ps erwies sich als günstig: kleine Glasfaserüberstände und ein präziser Stopp an der inneren Kupferlage. Oberhalb von 100 kHz verbesserte Wärmeakkumulation die Qualität sogar (Franz et al. 2022).\n- **ABF mit MHz-Burst:** Wärmeakkumulation im Burst verursacht Hohlräume (*voids*) und Delamination der ABF-Lage. Bei vergleichbarem Freiraum (*clearance*) senkten zwei Pulse pro Burst den Taper gegenüber Einzelpulsen um bis zu 19,5 %, und die Bohrzeit pro Via sank um 16,7 % (Franz et al. 2023).\n- **UV-ps-Pulse, Top-Hat und Burst:** Ein [[top-hat|Top-Hat-Profil]] senkte den Taper gegenüber dem Gauß-Strahl im Mittel um bis zu 26,8 %. Top-Hat und MHz-Burst zusammen verkürzten die Bohrzeit bei ähnlichem Taper um 18,2 % (Franz et al. 2023, UV-Arbeit).",
-            "Die Zahlen gelten nur für die Versuchsbedingungen der jeweiligen Arbeit. Die ersten beiden Arbeiten sind am Volltext geprüft, die UV-Arbeit an der Kurzfassung."
+            "Beim **[[perkussionsbohren|Perkussionsbohren]]** treffen viele Pulse dieselbe Stelle, bis das Loch fertig ist. Drei Arbeiten (Franz, Rung, Esen, Hellmann und Kollegen) zeigen, worauf es ankommt:",
+            "- **Pulsdauer an FR-4** (grün, bis 400 kHz und 11,5 J/cm²): 2 ps waren günstig, mit kleinen Glasfaserüberständen und einem präzisen Stopp an der inneren Kupferlage. Oberhalb von 100 kHz verbesserte Wärmeakkumulation die Qualität sogar (Franz et al. 2022).\n- **MHz-Burst an ABF:** Zwei Pulse pro Burst senkten den Taper bei vergleichbarem Freiraum (*clearance*) um bis zu 19,5 % und die Bohrzeit pro Via um 16,7 %. Wärmeakkumulation im Burst verursacht aber Hohlräume (*voids*) und Delamination (Franz et al. 2023).\n- **Top-Hat mit UV-ps-Pulsen:** Ein [[top-hat|Top-Hat-Profil]] senkte den Taper gegenüber Gauß im Mittel um bis zu 26,8 %. Zusammen mit MHz-Burst sank die Bohrzeit bei ähnlichem Taper um 18,2 % (Franz et al. 2023, UV-Arbeit).",
+            "Die Zahlen gelten nur für die Bedingungen der jeweiligen Arbeit. Die ersten beiden sind am Volltext geprüft, die UV-Arbeit an der Kurzfassung."
           ],
           "verifiziert": true,
           "quelle": "franz2023",
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Was die AG alp gefunden hat"
         },
         {
           "id": "k18.l03.b02",
           "typ": "text",
           "inhalt": [
-            "Warum hilft ein Top-Hat-Profil gegen den Taper? Beim Gauß-Strahl fällt die Fluenz zum Rand hin stetig ab. Abgetragen wird nur, wo die lokale Fluenz über der Schwelle liegt. Der Lochdurchmesser folgt der **Schwellenkontur** $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (D²-Methode, K07). Am Rand liegt die Fluenz nur knapp über der Schwelle, dort wird pro Puls wenig abgetragen: Die Wand wird flach.",
-            "Ein Top-Hat-Profil hat eine fast konstante Fluenz und steile Flanken. Fast überall im Spot wird gleich viel abgetragen, die Wand wird steiler. Der Preis: Strahlformer (refraktiv oder diffraktiv) sind justageempfindlich, und das Profil gilt nur in einem begrenzten Bereich um die Fokusebene."
+            "**Gauß:** Die Fluenz fällt zum Rand hin stetig ab. Das Loch reicht bis zur **Schwellenkontur** $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (K07). Dort liegt die Fluenz nur knapp über der Schwelle, jeder Puls trägt wenig ab, und die Wand wird flach.",
+            "**Top-Hat:** Die Fluenz ist fast überall gleich und fällt am Rand steil ab. Überall wird etwa gleich viel abgetragen, die Wand wird steiler.",
+            "**Der Preis:** Strahlformer (refraktiv oder diffraktiv) sind empfindlich gegen Dejustage, und das Profil stimmt nur in einem begrenzten Bereich um die Fokusebene."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung (log. Gesetz, Gauß-Profil)"
+          "quelle": "Herleitung (log. Gesetz, Gauß-Profil)",
+          "titel": "Warum Top-Hat die Wand steiler macht",
+          "fluenz": "mittel"
         },
         {
           "id": "k18.l03.fig1",
@@ -278,9 +294,14 @@
           "unterschrift": "Die Fluenz am Lochrand entscheidet über die Wand: Beim Gauß liegt sie dort nur knapp über der Schwelle, beim Top-Hat ist sie fast überall gleich hoch."
         },
         {
+          "id": "k18.l03.sim1",
+          "typ": "sim",
+          "modell": "taper"
+        },
+        {
           "id": "k18.l03.b03",
           "typ": "merke",
-          "inhalt": "Drei Stellhebel für UKP-Microvias: **Pulsdauer** (Fasern, Stopp am Kupfer), **Burst und Repetitionsrate** (Tempo gegen Wärmeakkumulation), **Strahlprofil** (Gauß gegen Top-Hat, also Taper).",
+          "inhalt": "**Pulsdauer:** Fasern und Stopp am Kupfer. **Burst und Repetitionsrate:** Tempo gegen Wärmestau. **Strahlprofil:** Gauß gegen Top-Hat, also Taper.",
           "verifiziert": true,
           "quelle": "franz2023"
         },
@@ -366,15 +387,29 @@
     {
       "id": "k18.l04",
       "titel": "Glaskern-Substrate und Through-Glass Vias",
+      "kurz": "Glaskerne sind eben, formstabil und passen in der Wärmeausdehnung zu Silizium. Das Loch macht entweder ein Laserpuls mit Ätzbad oder direkt der UKP-Laser.",
       "minuten": 15,
       "blocks": [
         {
           "id": "k18.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Organische Kerne stoßen bei sehr großen Packages an Grenzen: Verzug, Formstabilität und Lochdichte. Die Antwort der Industrie ist ein **[[glaskern-substrat|Glaskern-Substrat]]**: Der Kern besteht aus einer dünnen Glasplatte, die Aufbaulagen bleiben organisch. Intel stellte 2023 Glaskern-Substrate vor und nannte als Vorteile eine an Silizium angenäherte Wärmeausdehnung, große Ebenheit und eine etwa zehnfach höhere Lochdichte als bei organischen Kernen.",
-            "Glas taucht auch als **Interposer** und als Träger auf. Schon 2014 nannten Ostholt und Kollegen die **Lochherstellung** als Haupthindernis.",
-            "**Stand Dezember 2026:** Eine Großserie läuft noch bei keinem Hersteller. Laut Fachpresse nennt Absolics (SKC) Ende 2026 bis 2027, Samsung Electro-Mechanics die zweite Hälfte 2027, LG Innotek 2027 bis 2028 und Intel das Ende des Jahrzehnts. Offen sind vor allem rissfreie Durchkontaktierungen und der Nachweis der Zuverlässigkeit. Das Thema ist also aktuell und nicht gelöst."
+            "Organische Kerne stoßen bei sehr großen Packages an Grenzen: Verzug, Formstabilität, Lochdichte. Beim **[[glaskern-substrat|Glaskern-Substrat]]** besteht der Kern aus einer dünnen Glasplatte, die Aufbaulagen bleiben organisch. Intel stellte das 2023 vor und nannte drei Vorteile:",
+            "- Wärmeausdehnung nahe an Silizium\n- große Ebenheit\n- etwa zehnfach höhere Lochdichte als bei organischen Kernen",
+            "Glas taucht auch als **Interposer** und als Träger auf. Schon 2014 nannten Ostholt und Kollegen die **Lochherstellung** als Haupthindernis."
+          ],
+          "verifiziert": false,
+          "quelle": "Fachpresse, Stand Dezember 2026",
+          "titel": "Warum ein Kern aus Glas?"
+        },
+        {
+          "id": "k18.l04.b05",
+          "typ": "text",
+          "titel": "Stand der Serie, Dezember 2026",
+          "inhalt": [
+            "Eine Großserie läuft noch bei keinem Hersteller. Laut Fachpresse nennen die Firmen diese Termine:",
+            "- **Absolics (SKC):** Ende 2026 bis 2027\n- **Samsung Electro-Mechanics:** zweite Hälfte 2027\n- **LG Innotek:** 2027 bis 2028\n- **Intel:** Ende des Jahrzehnts",
+            "Offen sind vor allem rissfreie Durchkontaktierungen und der Nachweis der Zuverlässigkeit."
           ],
           "verifiziert": false,
           "quelle": "Fachpresse, Stand Dezember 2026"
@@ -383,12 +418,12 @@
           "id": "k18.l04.b02",
           "typ": "text",
           "inhalt": [
-            "Für **[[tgv|Through-Glass Vias]]** (TGV) gibt es drei Laserwege:",
-            "1. **Laserinduziertes Ätzen** ([[lide|LIDE]], verwandt mit [[sle|SLE]] aus K10): Ein einzelner UKP-Puls verändert das Glas über die ganze Dicke. Danach wird nasschemisch geätzt, und die veränderten Bereiche lösen sich viel schneller. Ostholt et al. (2014) berichten rund 5000 TGV/s, Glasdicken von 50 bis 200 µm und Durchmesser von 10 bis 50 µm.\n2. **Direktes UKP-Bohren:** Perkussions- oder Wendelbohren mit fs- oder ps-Pulsen, ohne Nasschemie. Die Herausforderung sind **Mikrorisse, Ausbrüche an der Rückseite und Eigenspannungen**. Genau hier arbeitet die AG alp an Borofloat-33-Glas (nächster Abschnitt).\n3. **Andere Laser:** Excimer (193 nm) belastet das Glas weniger als CO₂ (9,6 bis 10,6 µm), das leicht thermische Risse erzeugt.",
-            "Laserbohren ist laut einer Übersichtsarbeit von 2025 die am weitesten verbreitete Methode für Löcher in Glas (Nimbalkar et al. 2025)."
+            "1. **Laserinduziertes Ätzen** ([[lide|LIDE]], verwandt mit [[sle|SLE]] aus K10): Ein einzelner UKP-Puls verändert das Glas über die ganze Dicke. Ein Ätzbad löst die veränderten Stellen dann viel schneller. Ostholt et al. (2014) berichten rund 5000 TGV/s bei 50 bis 200 µm Glasdicke und 10 bis 50 µm Durchmesser.\n2. **Direktes UKP-Bohren:** Perkussion oder Wendeln mit fs- oder ps-Pulsen, ohne Nasschemie. Die Gegner sind **Mikrorisse, Ausbrüche an der Rückseite und Eigenspannungen**. Hier arbeitet die AG alp (nächster Abschnitt).\n3. **Andere Laser:** Excimer (193 nm) belastet das Glas weniger als CO₂ (9,6 bis 10,6 µm), das leicht thermische Risse erzeugt.",
+            "Laserbohren ist laut einer Übersicht von 2025 die am weitesten verbreitete Methode für Löcher in Glas (Nimbalkar et al. 2025)."
           ],
           "verifiziert": true,
-          "quelle": "nimbalkar2025"
+          "quelle": "nimbalkar2025",
+          "titel": "Drei Laserwege zum TGV"
         },
         {
           "id": "k18.l04.fig1",
@@ -403,11 +438,11 @@
         {
           "id": "k18.l04.b04",
           "typ": "text",
-          "titel": "Direktes TGV-Bohren: die Arbeit der AG alp (2025)",
+          "titel": "Direkt gebohrt: die Arbeit der AG alp",
           "inhalt": [
-            "Franz et al. (2025) bohrten TGVs in **200 µm dickes Borofloat-33-Glas** mit einem UKP-Laser im **grünen** Spektralbereich. Statt Perkussion nutzten sie eine **Mehrbahn-Scanstrategie mit rotierendem Startpunkt** und variierten Pulsdauer, Pulsenergie, Zahl der Überfahrten und Lochdurchmesser.",
-            "- **Femtosekundenpulse:** kleinster Taper (bis 6 ± 0,3°), aber **Mikrorisse und Rückseitenabtrag**.\n- **5 ps, 25 µJ, 600 Überfahrten:** Löcher mit 125 µm Durchmesser und 7,3 ± 0,1° Taper, **ohne Risse**. Kleinster Lochabstand 180 µm.\n- **Thermische Tests** (Temperaturwechsel und Schock im Ofen bis 950 °C): keine Rissbildung beim kleinsten Lochabstand; die laserinduzierten Spannungen sanken im Mittel um 37,4 % auf 8,2 MPa.",
-            "Zwei Lehren für deine eigenen Versuche: Kürzer ist bei Glas nicht automatisch besser, und ein Loch ist erst gut, wenn es auch die Temperaturbelastung der späteren Fertigung übersteht."
+            "Franz et al. (2025) bohrten TGVs in **200 µm dickes Borofloat-33-Glas** mit einem UKP-Laser im **Grünen**. Statt Perkussion nutzten sie mehrere Kreisbahnen mit **rotierendem Startpunkt**.",
+            "- **Femtosekundenpulse:** kleinster Taper (bis 6 ± 0,3°), aber **Mikrorisse und Rückseitenabtrag**.\n- **5 ps, 25 µJ, 600 Überfahrten:** 125 µm Durchmesser, 7,3 ± 0,1° Taper, **ohne Risse**. Kleinster Lochabstand 180 µm.\n- **Wärmetest** (Temperaturwechsel und Schock im Ofen bis 950 °C): keine Risse beim kleinsten Lochabstand. Die laserinduzierten Spannungen sanken im Mittel um 37,4 % auf 8,2 MPa.",
+            "Zwei Lehren: Kürzer ist bei Glas nicht automatisch besser. Und ein Loch ist erst gut, wenn es auch die Temperaturen der späteren Fertigung übersteht."
           ],
           "verifiziert": true,
           "quelle": "franz2025"
@@ -515,6 +550,7 @@
     {
       "id": "k18.l06",
       "titel": "TGV: neue Bohrverfahren und das Füllen",
+      "kurz": "Im GHz-Burst bohrt die heiße Wolke mit, beim Zwei-Puls-Verfahren heizt ein langer Puls den Kanal. Ob sich das Loch füllen lässt, entscheiden Taper, Wandrauheit und Mikrorisse.",
       "minuten": 13,
       "blocks": [
         {
@@ -522,9 +558,8 @@
           "typ": "text",
           "titel": "GHz-Burst: Die heiße Wolke bohrt mit",
           "inhalt": [
-            "Beim [[perkussionsbohren|Perkussionsbohren]] mit **Einzelpulsen** wird ein Loch in Glas konisch: An der Spitze ist die Fluenz hoch, an den Wänden viel niedriger. Im **[[burst-mode|GHz-Burst]]** entsteht dagegen ein fast zylindrisches Loch. Balage et al. (2025) haben dem Bohren mit Kurzzeitaufnahmen zugesehen (500 fs, 1030 nm) und können erklären, warum.",
-            "Die abgetragene, heiße Wolke bleibt im Loch gefangen und trägt die Wand mit ab. Ist das Loch durch, entweicht sie nach unten, und der Abtrag endet: Weitere Bursts ändern nichts mehr. Deshalb bleibt der **Austritt enger** als das Loch im Inneren. Als Abhilfe nennen die Autoren eine Opferschicht unter der Probe.",
-            "Ein zweiter Befund betrifft die Schädigung: Einzelpulse schickten eine deutliche **Stoßwelle** ins Glas, MHz-Bursts nur eine sehr schwache, GHz-Bursts keine sichtbare."
+            "Mit **Einzelpulsen** wird ein Loch in Glas konisch: An der Spitze ist die Fluenz hoch, an den Wänden viel niedriger. Im **[[burst-mode|GHz-Burst]]** wird es dagegen fast zylindrisch. Balage et al. (2025) haben dabei mit Kurzzeitaufnahmen zugesehen (500 fs, 1030 nm):",
+            "- **Im Loch:** Die abgetragene, heiße Wolke bleibt gefangen und trägt die Wand mit ab.\n- **Nach dem Durchbruch:** Sie entweicht nach unten, der Abtrag endet, weitere Bursts ändern nichts mehr. Deshalb bleibt der **Austritt enger** als das Loch im Inneren. Als Abhilfe nennen die Autoren eine Opferschicht unter der Probe.\n- **Schädigung:** Einzelpulse schickten eine deutliche **Stoßwelle** ins Glas, MHz-Bursts nur eine sehr schwache, GHz-Bursts keine sichtbare."
           ],
           "verifiziert": true,
           "quelle": "balage2025"
@@ -574,9 +609,10 @@
           "typ": "text",
           "titel": "Zwei Pulse, ein Loch: 1 mm Glas in 20 µs",
           "inhalt": [
-            "Perkussion trägt Puls für Puls ab und braucht dafür oft Sekunden. Zhang et al. (2025) verteilen die Arbeit auf zwei Laser, beide als [[bessel-strahl|Bessel-Strahl]] geformt. Ein **kurzer Puls** (5 ps) erzeugt im Glas einen Kanal aus freien Elektronen (K06). Ein **langer Puls** im Mikrosekundenbereich läuft durch das übrige Glas hindurch und wird nur in diesem Kanal absorbiert. Der Kanal verdampft auf ganzer Länge.",
-            "Das Ergebnis in Quarzglas: ein rissfreies Loch durch **1 mm Dicke** mit rund **3,1 µm** Innendurchmesser in **20 µs**. Längere Pulse weiten es bis auf rund 13,5 µm. Bei 1 kHz entstanden 1000 Löcher pro Sekunde, ohne Ätzbad. Durchgangslöcher gelangen auch in Borosilikat-, Kalknatron- und alkalifreiem Glas.",
-            "Zum Einordnen: Das ist ein Laborergebnis mit zwei synchronisierten Lasern, und die Löcher sind schmaler als die 10 bis 50 µm, die mit laserinduziertem Ätzen berichtet werden. Die Idee ist trotzdem wichtig: Man verändert erst die Absorption und trägt dann ab."
+            "Perkussion braucht oft Sekunden pro Loch. Zhang et al. (2025) verteilen die Arbeit auf zwei Laser, beide als [[bessel-strahl|Bessel-Strahl]] geformt:",
+            "1. Ein **kurzer Puls** (5 ps) erzeugt im Glas einen Kanal aus freien Elektronen (K06).\n2. Ein **langer Puls** im Mikrosekundenbereich läuft durch das übrige Glas hindurch und wird nur in diesem Kanal absorbiert. Der Kanal verdampft auf ganzer Länge.",
+            "**Ergebnis in Quarzglas:** ein rissfreies Loch durch **1 mm Dicke** mit rund **3,1 µm** Innendurchmesser in **20 µs**. Längere Pulse weiten es bis auf rund 13,5 µm. Bei 1 kHz sind das 1000 Löcher pro Sekunde, ohne Ätzbad. Durchgangslöcher gelangen auch in Borosilikat-, Kalknatron- und alkalifreiem Glas.",
+            "**Einordnung:** Das ist ein Laborergebnis mit zwei synchronisierten Lasern. Die Löcher sind schmaler als die 10 bis 50 µm aus dem laserinduzierten Ätzen. Die Idee dahinter ist trotzdem wichtig: erst die Absorption verändern, dann abtragen."
           ],
           "verifiziert": true,
           "quelle": "zhang2025"
@@ -608,8 +644,9 @@
           "typ": "text",
           "titel": "Das Loch ist nur der Anfang",
           "inhalt": [
-            "Ein TGV soll Strom leiten. Nach dem Bohren folgen drei Schritte (Übersicht bei Park et al. 2026): Zuerst kommen eine **Haftschicht**, zum Beispiel aus Titan, und eine **[[keimschicht|Keimschicht]]** an die Wand, denn Kupfer haftet schlecht direkt auf Glas. Dann wird das Loch **galvanisch mit Kupfer gefüllt**. Zum Schluss macht **[[cmp|CMP]]** die Oberfläche eben für die nächste Lage.",
-            "Ob das gelingt, entscheidet sich schon beim Bohren: Aspektverhältnis, Taper, Wandrauheit und Mikrorisse bestimmen, ob die Keimschicht geschlossen ist, wie das Kupfer wächst und wo später Risse laufen. Dazu kommt die Wärmeausdehnung: Kupfer dehnt sich stärker aus als Glas. Bei Temperaturwechseln konzentriert sich die Spannung am Rand des Durchgangs."
+            "Ein TGV soll Strom leiten. Nach dem Bohren folgen drei Schritte (Übersicht bei Park et al. 2026):",
+            "1. **Haftschicht** (zum Beispiel Titan) und **[[keimschicht|Keimschicht]]** auf die Wand, denn Kupfer haftet schlecht direkt auf Glas.\n2. **Galvanisch mit Kupfer füllen.**\n3. **[[cmp|CMP]]** macht die Oberfläche eben für die nächste Lage.",
+            "Ob das gelingt, entscheidet schon das Bohren: Aspektverhältnis, Taper, Wandrauheit und Mikrorisse bestimmen, ob die Keimschicht geschlossen ist und wie das Kupfer wächst. Dazu kommt die Wärmeausdehnung: Kupfer dehnt sich stärker aus als Glas, bei Temperaturwechseln konzentriert sich die Spannung am Rand des Durchgangs."
           ],
           "verifiziert": true,
           "quelle": "park2026"
@@ -630,7 +667,7 @@
         {
           "id": "k18.l06.b04",
           "typ": "merke",
-          "inhalt": "Für deinen Bohrversuch heißt das: Notiere neben Durchmesser und Taper immer auch **Mikrorisse, Wandrauheit und die Form von Ein- und Austritt**. Diese Größen entscheiden darüber, ob sich das Loch später füllen lässt.",
+          "inhalt": "Notiere bei Bohrversuchen neben Durchmesser und Taper immer auch **Mikrorisse, Wandrauheit und die Form von Ein- und Austritt**. Sie entscheiden, ob sich das Loch später füllen lässt.",
           "verifiziert": true,
           "quelle": "park2026"
         },
@@ -702,16 +739,16 @@
     {
       "id": "k18.l05",
       "titel": "Rechentraining: Lochdurchmesser, Pulse und Durchsatz",
+      "kurz": "Rechenaufgaben zu Lochdurchmesser, Bohrzeit und Durchsatz.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k18.l05.b01",
           "typ": "text",
-          "inhalt": [
-            "Zum Abschluss verbindest du die Via-Geometrie mit den Werkzeugen aus K01, K07 und K09: Mittelfluenz, Schwellenkontur und Repetitionsrate. Alle Zahlen sind frei gewählt."
-          ],
+          "inhalt": "Du verbindest die Via-Geometrie mit Mittelfluenz (K01), Schwellenkontur (K07) und Repetitionsrate (K09). Alle Zahlen sind frei gewählt.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k18.l05.b02",

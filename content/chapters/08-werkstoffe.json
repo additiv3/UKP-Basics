@@ -1,7 +1,7 @@
 {
   "id": "k08",
   "titel": "Werkstoffe: Quarzglas, Keramik, Halbleiter",
-  "einleitung": "Warum verhält sich Quarzglas anders als Silizium und beide anders als Aluminiumoxid? Hier ordnest du die Werkstoffklassen nach Bandlücke, Absorptionsregime und Sprödigkeit und lernst, warum Risse und Eigenspannungen den Prozess begrenzen.",
+  "einleitung": "Quarzglas, Silizium und Aluminiumoxid reagieren auf denselben Puls völlig verschieden. Drei Eigenschaften erklären das: Bandlücke, Absorption und Sprödigkeit. Sie sagen dir auch, wo Risse und Eigenspannungen den Prozess begrenzen.",
   "ziele": [
     "Werkstoffklassen nach Bandlücke und Gefüge einordnen",
     "Das Absorptionsregime aus Photonenenergie und Bandlücke ableiten",
@@ -17,17 +17,19 @@
     {
       "id": "k08.l01",
       "titel": "Werkstoffklassen im Überblick",
+      "kurz": "Vergleiche Photonenenergie und Bandlücke: Reicht ein Photon, absorbiert der Werkstoff linear. Reicht es nicht, absorbiert er nur nichtlinear, also bei hoher Intensität.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k08.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Dieses Kapitel ordnet die Werkstoffe, die in deiner Promotion vorkommen, nach den Eigenschaften, die für den UKP-Abtrag entscheidend sind. Du kennst aus Kapitel 3 den Zusammenhang zwischen **Bandlücke** und Absorption und aus Kapitel 7 die Mechanismen des Abtrags. Jetzt kommt die Frage: Wie verhalten sich die Materialklassen im Prozess?",
-            "- **Quarzglas** (fused silica): amorphes SiO₂, sehr rein, von UV bis nahes Infrarot transparent, sehr kleine thermische Ausdehnung.\n- **Saphir:** einkristallines Al₂O₃, hart, transparent.\n- **Oxidkeramik** (z. B. Aluminiumoxid, Zirkonoxid): polykristallin, hart, spröde.\n- **Nichtoxidkeramik** (z. B. Siliziumnitrid, Siliziumkarbid, Aluminiumnitrid): meist sehr hart und temperaturbeständig.\n- **Halbleiter** (z. B. Silizium, Siliziumkarbid, Galliumnitrid): kleine bis mittlere Bandlücke, Grundstoff der Elektronik."
+            "Diese Werkstoffe begegnen dir in der Promotion:",
+            "- **[[quarzglas|Quarzglas]]** (fused silica): amorphes SiO₂, sehr rein, von UV bis nahes Infrarot transparent, sehr kleine thermische Ausdehnung.\n- **[[saphir|Saphir]]:** einkristallines Al₂O₃, hart, transparent.\n- **Oxidkeramik** (z. B. Aluminiumoxid, Zirkonoxid): polykristallin, hart, spröde.\n- **Nichtoxidkeramik** (z. B. Siliziumnitrid, Siliziumkarbid, Aluminiumnitrid): meist sehr hart und temperaturbeständig.\n- **[[halbleiter|Halbleiter]]** (z. B. Silizium, Siliziumkarbid, Galliumnitrid): kleine bis mittlere Bandlücke, Grundstoff der Elektronik."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Fünf Klassen im Steckbrief"
         },
         {
           "id": "k08.l01.fig1",
@@ -44,7 +46,8 @@
             "Für Quarzglas findest du je nach Messmethode Werte zwischen 8,9 und 9,9 eV. Gib in deinen Texten deshalb immer an, welchen Wert du benutzt."
           ],
           "verifiziert": true,
-          "quelle": "garcialechuga2023"
+          "quelle": "garcialechuga2023",
+          "titel": "Bandlücken zum Nachschlagen"
         },
         {
           "id": "k08.l01.fig2",
@@ -57,7 +60,10 @@
         {
           "id": "k08.l01.b03",
           "typ": "merke",
-          "inhalt": "Vergleiche immer die **Photonenenergie** (1030 nm: 1,20 eV; 515 nm: 2,41 eV; 343 nm: 3,61 eV) mit der **Bandlücke**. Daraus folgt, ob der Werkstoff linear absorbiert (Photon reicht), nur nichtlinear (mehrere Photonen) oder bei dieser Wellenlänge praktisch transparent bleibt.",
+          "inhalt": [
+            "Vergleiche immer die **Photonenenergie** mit der **Bandlücke**: 1030 nm bringen 1,20 eV, 515 nm 2,41 eV und 343 nm 3,61 eV.",
+            "- Ein Photon reicht: Der Werkstoff absorbiert **linear**.\n- Es braucht mehrere: Er absorbiert nur **nichtlinear** und ist sonst praktisch transparent."
+          ],
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -132,19 +138,22 @@
     {
       "id": "k08.l02",
       "titel": "Absorptionsregime: transparent, absorbierend, dazwischen",
+      "kurz": "Große Bandlücke: durchsichtig, Absorption nur im Fokus. Kleine Bandlücke: Absorption schon mit einem Photon. Dazwischen entscheidet die Wellenlänge.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k08.l02.b01",
           "typ": "text",
-          "inhalt": [
-            "Drei typische Fälle bei Ultrakurzpulsen:",
-            "- **Große Bandlücke (Quarzglas, Saphir):** $h\\nu\\ll E_\\mathrm{g}$. Linear transparent; Absorption erst bei hoher Intensität über [[multiphotonenabsorption]] und Lawine im Fokus. Volumenbearbeitung ist möglich.",
-            "- **Mittlere Bandlücke (4H-SiC, GaN):** bei 1030 nm drei Photonen, bei 515 nm zwei, bei 343 nm reicht eines ($h\\nu=3{,}61$ eV). Mit der Wellenlänge wechselst du also das Absorptionsregime.",
-            "- **Kleine Bandlücke (Silizium):** Bei 1030 nm ist $h\\nu=1{,}20$ eV größer als $E_\\mathrm{g}=1{,}12$ eV. Es gibt also lineare Absorption, wegen der **indirekten** Bandlücke aber nur schwach. Bei 1550 nm ($h\\nu=0{,}80$ eV) ist Silizium weitgehend transparent.",
-            "**Vorsicht mit der Faustregel „kürzere Wellenlänge, niedrigere Schwelle“:** Für Dielektrika mit großer Bandlücke fanden García-Lechuga et al. (2023) vom Sichtbaren bis 3,5 µm fast dieselbe Abtragschwelle. Erst im tiefen UV (258 nm) sank sie deutlich."
-          ],
+          "inhalt": "- **Große Bandlücke (Quarzglas, Saphir):** $h\\nu\\ll E_\\mathrm{g}$, also durchsichtig. Absorption gibt es erst bei hoher Intensität im Fokus, über [[multiphotonenabsorption]] und Lawine. Dafür kannst du im Volumen arbeiten.\n- **Mittlere Bandlücke (4H-SiC, GaN):** Bei 1030 nm braucht es drei Photonen, bei 515 nm zwei, bei 343 nm reicht eines ($h\\nu=3{,}61$ eV). Mit der Wellenlänge wechselst du das Absorptionsregime.\n- **Kleine Bandlücke (Silizium):** Bei 1030 nm ist $h\\nu=1{,}20$ eV größer als $E_\\mathrm{g}=1{,}12$ eV. Silizium absorbiert also linear, wegen der **indirekten** Bandlücke aber nur schwach. Bei 1550 nm ($h\\nu=0{,}80$ eV) ist es weitgehend transparent.",
           "verifiziert": true,
+          "quelle": "garcialechuga2023",
+          "titel": "Drei Fälle"
+        },
+        {
+          "id": "k08.l02.b03",
+          "typ": "text",
+          "titel": "Vorsicht mit der Faustregel",
+          "inhalt": "„Kürzere Wellenlänge, niedrigere Schwelle“ stimmt nicht immer. Für Dielektrika mit großer Bandlücke fanden García-Lechuga et al. (2023) vom Sichtbaren bis 3,5 µm fast dieselbe Abtragschwelle. Erst im tiefen UV (258 nm) sank sie deutlich.",
           "quelle": "garcialechuga2023"
         },
         {
@@ -156,7 +165,7 @@
         {
           "id": "k08.l02.b02",
           "typ": "merke",
-          "inhalt": "Ob Energie an der **Oberfläche** oder im **Volumen** landet, hängt von der Eindringtiefe $\\delta$ ab. Kleine $\\delta$ (stark absorbierend): Oberflächenabtrag. Große $\\delta$ (transparent): Energie verteilt sich im Volumen, bis nichtlineare Absorption im Fokus startet.",
+          "inhalt": "Die Eindringtiefe $\\delta$ entscheidet, wo die Energie landet. **Klein:** an der Oberfläche, es gibt Oberflächenabtrag. **Groß:** Das Licht läuft durch das Volumen, bis im Fokus die nichtlineare Absorption einsetzt.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -250,17 +259,19 @@
     {
       "id": "k08.l03",
       "titel": "Rissbildung und Eigenspannung",
+      "kurz": "Oft reißt es erst beim Abkühlen: Dann steht die heiße Zone unter Zug. Gefährlich wird es, wenn sich die Wärme vieler Pulse staut.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k08.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Spröde Werkstoffe versagen, wenn eine Zugspannung die Festigkeit am **Fehler** (Mikroriss, Pore, Kratzer) überschreitet. Laser erzeugen Spannungen auf drei Wegen:",
-            "- **Thermisch:** Ein erwärmter Bereich will sich ausdehnen, die kalte Umgebung verhindert das: Druckspannung im heißen, Zugspannung im kalten Bereich (und umgekehrt beim Abkühlen).\n- **Mechanisch:** Druckwellen aus dem Abtrag (siehe [[spallation]]).\n- **Strukturell:** Bei Volumenmodifikation ändert sich die Dichte lokal, es bleibt eine [[eigenspannung]] zurück."
+            "Spröde Werkstoffe versagen, wenn die Zugspannung an einem **Fehler** (Mikroriss, Pore, Kratzer) zu groß wird. Der Laser erzeugt Spannungen auf drei Wegen:",
+            "- **Thermisch:** Ein heißer Bereich will sich ausdehnen, die kalte Umgebung hält ihn fest. Er steht unter Druck, die Umgebung unter Zug. Beim Abkühlen dreht sich das um.\n- **Mechanisch:** Der Abtrag schickt Druckwellen ins Material (siehe [[spallation]]).\n- **Strukturell:** Eine Volumenmodifikation ändert lokal die Dichte. Zurück bleibt eine [[eigenspannung]]."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Drei Wege zum Riss"
         },
         {
           "id": "k08.l03.fig1",
@@ -299,7 +310,7 @@
         {
           "id": "k08.l03.b04",
           "typ": "merke",
-          "inhalt": "Entscheidend ist der **Temperaturgradient**, nicht nur $\\Delta T$: Je schneller und lokaler geheizt wird, desto weniger kann die Umgebung mitwachsen. Ein einzelner UKP-Puls erhitzt nur eine sehr dünne Schicht. Gefährlich wird es, wenn viele Pulse kurz hintereinander auf dieselbe Stelle treffen und sich die Restwärme staut (**Wärmeakkumulation**).",
+          "inhalt": "Nicht nur die Temperatur zählt, sondern der **Temperaturgradient**: Je schneller und lokaler du heizt, desto weniger kann die Umgebung mitwachsen. Ein einzelner UKP-Puls erhitzt nur eine sehr dünne Schicht. Gefährlich werden viele Pulse kurz hintereinander auf derselben Stelle (**[[waermeakkumulation|Wärmeakkumulation]]**).",
           "verifiziert": false,
           "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
@@ -389,17 +400,19 @@
     {
       "id": "k08.l04",
       "titel": "Prozessstrategie je Werkstoffklasse",
+      "kurz": "Transparent: Die Intensität entscheidet. Absorbierend: Achte auf Schmelze und Debris. Spröde: Halte die Wärme klein und trage schichtweise ab.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k08.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Aus den Eigenschaften folgt eine **Entscheidungshilfe**. Schwelle und Rissgrenze musst du für dein Material trotzdem selbst messen:",
-            "- **Transparent (große Bandlücke):** Abtrag nur dort, wo die Intensität für nichtlineare Absorption reicht. Dafür kannst du auch im Volumen arbeiten ([[sle]], [[wellenleiter]]).\n- **Absorbierend (kleine Bandlücke):** Die Energie landet direkt an der Oberfläche. Achte auf Schmelze und Ablagerungen (Debris).\n- **Spröde:** Halte Wärmestau und Gradienten klein, trage schichtweise ab und plane Abkühlzeit ein.\n- **Gute Wärmeleitung:** Wärme fließt schneller ab, höhere Raten sind eher möglich."
+            "- **Transparent (große Bandlücke):** Abtrag nur dort, wo die Intensität für nichtlineare Absorption reicht. Dafür kannst du auch im Volumen arbeiten ([[sle]], [[wellenleiter]]).\n- **Absorbierend (kleine Bandlücke):** Die Energie landet direkt an der Oberfläche. Achte auf Schmelze und Ablagerungen ([[debris]]).\n- **Spröde:** Halte Wärmestau und Gradienten klein, trage schichtweise ab und plane Abkühlzeit ein.\n- **Gute Wärmeleitung:** Die Wärme fließt schneller ab, höhere Raten sind eher möglich.",
+            "Das ist eine Entscheidungshilfe. Schwelle und Rissgrenze misst du für dein Material trotzdem selbst."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Vier Eigenschaften, vier Konsequenzen"
         },
         {
           "id": "k08.l04.fig1",

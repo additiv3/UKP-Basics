@@ -1,6 +1,6 @@
 {
   "titel": "Time scales and the two-temperature model",
-  "einleitung": "What does “non-thermal” actually mean? Here you learn the time scales on which light, electrons and lattice talk to each other, and a simple model that makes the difference between fs, ps and ns pulses tangible.",
+  "einleitung": "What does “non-thermal” actually mean? The answer lies in the time scales: light hits the electrons, the electrons heat the lattice, and only then does heat flow. A simple model shows the difference between fs, ps and ns pulses.",
   "ziele": [
     "Estimate the heat diffusion length from pulse duration and thermal diffusivity",
     "Place the sequence absorption, electron thermalization, electron–lattice coupling, heat conduction",
@@ -14,11 +14,17 @@
     "k05.l04": "Why “cold” is only relative",
     "k05.l05": "Calculation training: diffusion and time scales"
   },
+  "lektionen_kurz": {
+    "k05.l01": "During the pulse heat only gets as far as $\\sqrt{D\\tau}$. With $D=1\\,\\mathrm{cm^2/s}$ that is 3 nm in 100 fs and 316 nm in 1 ns.",
+    "k05.l02": "The light first heats only the electrons. The lattice gets hot picoseconds later. By then a shorter pulse is already over.",
+    "k05.l03": "Two energy balances, linked by the coupling $G$: the small reservoir (electrons) shoots up, the large one (lattice) follows slowly.",
+    "k05.l04": "Ultrashort-pulse ablation is colder than ns ablation, but not cold. High fluence and a high repetition rate bring the heat back.",
+    "k05.l05": "Calculation tasks on diffusion length and time scales."
+  },
   "blocks": {
     "k05.l01.b01": {
-      "inhalt": [
-        "From PBF-LB/M you know: heat spreads as soon as it has been deposited. The question for USP is **how far** it gets within the pulse duration. An estimate is given by the thermal diffusion length."
-      ]
+      "inhalt": "You know from PBF-LB/M that heat spreads at once. With ultrashort pulses the question is **how far** it gets while the pulse lasts. The [[diffusionslaenge|thermal diffusion length]] gives a good estimate.",
+      "titel": "How far does the heat get?"
     },
     "k05.l01.b02": {
       "titel": "Heat diffusion length",
@@ -36,7 +42,7 @@
       "ergebnis": "In 100 fs heat gets only about 3 nm, but in 1 ns around 316 nm. The factor $10^{4}$ in time gives the factor $10^{2}$ in length."
     },
     "k05.l01.b05": {
-      "inhalt": "Heat flows only $\\sqrt\\tau$ fast. If the diffusion length becomes smaller than the penetration depth $\\delta$, the energy stays in the absorption volume and hardly any heat-affected zone ([[haz]]) forms."
+      "inhalt": "A hundred times the time means only ten times the distance. If the diffusion length stays below the penetration depth $\\delta$, the energy is still where it was absorbed when the pulse is over. Then hardly any heat-affected zone ([[haz]]) forms."
     },
     "k05.q01": {
       "frage": "With $D=1\\,\\mathrm{cm^2/s}$: what is $L_\\mathrm{th}$ for $\\tau=10\\,\\mathrm{ps}$, in nm?",
@@ -52,23 +58,23 @@
     },
     "k05.l02.b01": {
       "inhalt": [
-        "The light does not hit the lattice but the **electrons**. They have a tiny heat capacity compared with the lattice, take up the energy within femtoseconds and become very hot while the lattice is still cold. Only afterwards do the electrons release their energy through collisions with the lattice (electron–phonon coupling).",
-        "So there are **two systems with their own temperature**: electrons ($T_\\mathrm{e}$) and lattice ($T_\\mathrm{l}$). Typical order in time (orders of magnitude, depending on the material):"
-      ]
+        "Laser light does not hit the lattice but the **electrons**. Their heat capacity is tiny, so they get very hot within femtoseconds while the lattice is still cold. Only then do they pass their energy to the lattice through collisions ([[elektron-phonon-kopplung|electron-phonon coupling]]).",
+        "For a short time there are therefore **two temperatures**: that of the electrons ($T_\\mathrm{e}$) and that of the lattice ($T_\\mathrm{l}$)."
+      ],
+      "titel": "Two temperatures in one material"
     },
     "k05.l02.b02": {
       "unterschrift": "Sequence after the pulse on a logarithmic time axis (orders of magnitude). The time windows depend strongly on material and fluence."
     },
     "k05.l02.b03": {
       "inhalt": [
-        "- **Absorption:** during the pulse (fs).",
-        "- **Electron thermalization:** the excited electrons collide with each other, share their energy and form a hot Fermi distribution (collision times of roughly 1 to 100 fs).",
-        "- **Electron–lattice coupling:** the electrons pass their energy to the lattice, which heats up (typically a few ps, up to about 10 ps).",
-        "- **Heat conduction and ablation:** heat flows, material is ejected (ps to ns)."
-      ]
+        "1. **Absorption:** during the pulse (fs).\n2. **The electrons share the energy:** they collide with each other and form a hot Fermi distribution (collision times of roughly 1 to 100 fs).\n3. **The electrons heat the lattice:** typically within a few ps, up to about 10 ps.\n4. **Heat flows, material is ejected:** ps to ns.",
+        "These are orders of magnitude. The times depend on material and fluence."
+      ],
+      "titel": "The four steps"
     },
     "k05.l02.b04": {
-      "inhalt": "If the pulse is shorter than the coupling time, the energy is “buffered” in the electrons before the lattice reacts. This is exactly what makes USP ablation so different from ns ablation, where electrons and lattice stay in equilibrium."
+      "inhalt": "If the pulse is shorter than the coupling time, the energy sits in the electrons before the lattice reacts. With ns pulses electrons and lattice stay in equilibrium. That is the core of the difference."
     },
     "k05.q03": {
       "frage": "Sort the processes by their typical time scale (fast to slow).",
@@ -97,9 +103,8 @@
       "hinten": "The electron system ($T_\\mathrm{e}$) and the lattice ($T_\\mathrm{l}$), coupled via electron–phonon interaction."
     },
     "k05.l03.b01": {
-      "inhalt": [
-        "The **two-temperature model** ([[ttm]], Anisimov et al. 1974) describes this situation with two coupled energy balances: electrons are heated by the laser and release energy to the lattice via the coupling constant $G$."
-      ]
+      "inhalt": "The **two-temperature model** ([[ttm]], Anisimov et al. 1974) sets up one energy balance for the electrons and one for the lattice. The laser heats the electrons, and through the coupling constant $G$ they pass energy to the lattice.",
+      "titel": "Two reservoirs, one valve"
     },
     "k05.l03.b02": {
       "titel": "TTM: electron system",
@@ -112,13 +117,11 @@
       "erklaerung": "Lattice: heat capacity $C_\\mathrm{l}$, energy supply only via the coupling to the electrons."
     },
     "k05.l03.b05": {
-      "inhalt": [
-        "Read the graph like this: while the pulse runs, $T_\\mathrm{e}$ rises strongly. Then electrons and lattice equalize within the coupling time. With very short pulses the lattice stays cool for a long time; with long pulses both run almost together.",
-        "The model is a tool, not a law of nature: in its simplified version it ignores the temperature dependence of the coupling, non-thermal electron distributions and phase transitions. It does not apply directly to dielectrics; there an electron plasma forms first (chapter 6)."
-      ]
+      "inhalt": "- **During the pulse** $T_\\mathrm{e}$ rises steeply.\n- **Afterwards** electrons and lattice approach each other within the coupling time.\n- **With very short pulses** the lattice stays cool for a long time. **With long pulses** both rise almost together.",
+      "titel": "How to read the curves"
     },
     "k05.l03.b06": {
-      "inhalt": "TTM = two heat baths with very different heat capacity. The small one (electrons) heats up, the large one (lattice) lags behind in time."
+      "inhalt": "TTM means two heat baths with very different heat capacities. The small one (electrons) heats up at once, the large one (lattice) lags behind."
     },
     "k05.q05": {
       "frage": "At which pulse duration do electrons and lattice stay almost in equilibrium?",
@@ -145,21 +148,15 @@
       "hinten": "The electron–lattice coupling constant: energy transfer per volume, time and temperature difference."
     },
     "k05.l04.b01": {
-      "inhalt": [
-        "USP ablation is often called “cold”. More precisely: **colder than with ns pulses**, not temperature-free. Even with femtosecond pulses the energy ends up as heat in the lattice, only with much less time for heat to flow away. The heat-affected zone is therefore small, but not zero.",
-        "When heat becomes important again:"
-      ]
+      "inhalt": "Ultrashort-pulse ablation is often called “cold”. More precisely it is **colder than with ns pulses**. Even with femtosecond pulses the energy ends up as heat in the lattice; it just has far less time to flow away. The heat-affected zone is therefore small, but not zero.",
+      "titel": "Colder, not cold"
     },
     "k05.l04.b02": {
-      "inhalt": [
-        "- **High fluence:** even with ultrashort pulses part of the pulse energy stays in the material as residual heat. The more energy, the more remains.",
-        "- **High repetition rate:** if the time between two pulses is shorter than the cooling time, heat builds up (**[[waermeakkumulation|heat accumulation]]**, chapter 7).",
-        "- **Longer pulses (ps):** if the pulse lasts as long as the transfer to the lattice, heat already flows away during the pulse.",
-        "- **Material:** how fast the heat disappears is set by the thermal conductivity. Glass and polymers cool slowly, metals quickly."
-      ]
+      "inhalt": "- **High fluence:** even with ultrashort pulses part of the pulse energy stays in the material as residual heat. The more energy, the more stays.\n- **High repetition rate:** if the next pulse arrives before the spot has cooled, heat piles up (**[[waermeakkumulation|heat accumulation]]**, K07).\n- **Longer pulses (ps):** if the pulse lasts as long as the hand-over to the lattice, heat already flows away during the pulse.\n- **Material:** glass and polymers cool slowly, metals quickly.",
+      "titel": "When heat matters again"
     },
     "k05.l04.b03": {
-      "inhalt": "“Non-thermal” is a limiting case. In practice the question is not *whether* but *how much* heat remains, and you control that through fluence, pulse duration and repetition rate."
+      "inhalt": "“Non-thermal” is a limiting case. The question is not *whether* heat stays behind but *how much*. You control that through fluence, pulse duration and repetition rate."
     },
     "k05.q07": {
       "frage": "Which statement about “cold ablation” is true?",
@@ -194,7 +191,8 @@
       "hinten": "When the time between two pulses is shorter than the time the heat needs to flow away: high repetition rate, high overlap, poor heat conductors."
     },
     "k05.l05.b01": {
-      "inhalt": "In all tasks the thermal diffusivity $D$ is **chosen freely**, not a material value. Convert $D$ to $\\mathrm{m^2/s}$: $1\\,\\mathrm{cm^2/s}=10^{-4}\\,\\mathrm{m^2/s}$."
+      "inhalt": "The thermal diffusivity $D$ is **freely chosen** in all tasks and is not a material value. Convert it first: $1\\,\\mathrm{cm^2/s}=10^{-4}\\,\\mathrm{m^2/s}$.",
+      "titel": "How the tasks work"
     },
     "k05.q09": {
       "frage": "Choose the correct formula for the heat diffusion length and calculate it for $D=0.5\\,\\mathrm{cm^2/s}$ and $\\tau=1\\,\\mathrm{ps}$. Answer in nm.",
@@ -267,6 +265,10 @@
     },
     "k05.l04.fig1": {
       "unterschrift": "Where the pulse energy goes. Only the lowest stream stays in the workpiece as residual heat, and every further pulse adds more."
+    },
+    "k05.l03.b07": {
+      "titel": "Limits of the model",
+      "inhalt": "The model is a tool, not a law of nature. The simple version leaves out three things: the temperature dependence of the coupling, non-thermal electron distributions and phase transitions. It does not apply directly to dielectrics, because an electron plasma has to form there first (K06)."
     }
   }
 }

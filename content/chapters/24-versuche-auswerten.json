@@ -1,7 +1,7 @@
 {
   "id": "k24",
   "titel": "Vom Krater zur Fläche: Versuche auswerten",
-  "einleitung": "Nach den ersten Versuchen hast du Krater, Linien und Flächen, Mikroskopbilder und Höhenkarten. Dieses Kapitel macht daraus belastbare Kennwerte: eine vollständig angegebene Fluenz, Schwelle und Strahlradius mit geprüftem Gültigkeitsbereich, Inkubation, die Vorhersage für den Flächenabtrag, Abtragseffizienz und Rauheit. Dazu kommt, wie du Versuche so baust, dass sie sich selbst prüfen. Alle Zahlen in Beispielen und Aufgaben sind frei gewählt, die Methoden tragen ihre Quelle. Deine eigenen Messwerte gehören in ein privates Inhaltspaket (Einstellungen), das nur auf deinem Gerät liegt.",
+  "einleitung": "Aus Kratern, Linien, Flächen und Höhenkarten werden belastbare Kennwerte: Fluenz eindeutig angeben, Schwelle und Strahlradius prüfen, Flächenabtrag vorhersagen, Effizienz und Rauheit bewerten. Alle Zahlen in Beispielen und Aufgaben sind frei gewählt, die Methoden tragen ihre Quelle. Deine eigenen Messwerte gehören in das private Inhaltspaket (Einstellungen), das nur auf deinem Gerät liegt.",
   "ziele": [
     "Fluenzangaben vollständig machen und zwischen Spitzen- und mittlerer Fluenz sicher umrechnen",
     "Die D²-Methode mit Gültigkeitsprüfung anwenden und Inkubation aus einer doppellogarithmischen Auftragung bestimmen",
@@ -21,6 +21,7 @@
     {
       "id": "k24.l01",
       "titel": "Fluenz richtig angeben",
+      "kurz": "Schreib zu jeder Fluenz die Definition. Hier ist es die Mittelfluenz $F=E_\\mathrm{p}/(\\pi w_0^2)$. Spitzenfluenzen aus Papers halbierst du vor dem Vergleich.",
       "minuten": 12,
       "blocks": [
         {
@@ -29,11 +30,18 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "inhalt": [
-            "Eine Fluenzangabe ohne Zusatz ist mehrdeutig. In Papers, Datenblättern und Anlagensoftware begegnen dir mindestens drei Varianten, die sich um den Faktor 2 bis 4 unterscheiden:",
-            "- **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Pulsenergie geteilt durch die Kreisfläche mit dem 1/e²-Radius $w_0$. Das ist deine Arbeitsgröße, so rechnen auch die Arbeiten der AG alp.\n- **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$: der Wert in der Strahlmitte. Viele Papers geben ihn an. Vor dem Vergleich halbieren.\n- **Radius und Durchmesser verwechselt:** Wer den 1/e²-Durchmesser $d=2w_0$ als Radius einsetzt, liegt um den Faktor 4 daneben.",
-            "Ablationsmodelle brauchen nur das Verhältnis $F/F_\\mathrm{th}$ (K07). Es ist in beiden Definitionen gleich, solange oben und unten dieselbe steht.",
-            "Dazu kommt die [[pulsenergie|Pulsenergie]] selbst. Sie ist nicht der Sollwert der Software, sondern $E_\\mathrm{p}=P/f$ aus der **am Werkstück gemessenen** mittleren Leistung $P$ und der Rate $f$, mit der die Pulse tatsächlich ankommen. Mit [[pulspicker|Pulspicker]] ist das die herabgesetzte Rate, nicht die des Oszillators."
-          ]
+            "Eine Fluenz ohne Zusatz ist mehrdeutig. In Papers, Datenblättern und Anlagensoftware begegnen dir mindestens drei Varianten:",
+            "- **[[mittelfluenz|Mittelfluenz]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: Pulsenergie geteilt durch die Kreisfläche mit dem 1/e²-Radius $w_0$. Das ist deine Arbeitsgröße, so rechnet auch die AG alp.\n- **[[spitzenfluenz|Spitzenfluenz]]** $F_0=2F$: der Wert in der Strahlmitte. Viele Papers geben ihn an. Vor dem Vergleich halbieren.\n- **Durchmesser als Radius eingesetzt:** Wer $d=2w_0$ statt $w_0$ nimmt, liegt um den Faktor 4 daneben.",
+            "Ablationsmodelle brauchen nur das Verhältnis $F/F_\\mathrm{th}$ (K07). Es ist in beiden Definitionen gleich, solange oben und unten dieselbe steht."
+          ],
+          "titel": "Ein Puls, drei Zahlen"
+        },
+        {
+          "id": "k24.l01.b03",
+          "typ": "text",
+          "titel": "Welche Pulsenergie zählt?",
+          "inhalt": "Nicht der Sollwert der Software, sondern die [[pulsenergie|Pulsenergie]] **am Werkstück**: $E_\\mathrm{p}=P/f$, mit der dort gemessenen mittleren Leistung $P$ und der Rate $f$, mit der die Pulse wirklich ankommen. Mit einem [[pulspicker|Pulspicker]] ist das die herabgesetzte Rate, nicht die des Oszillators.",
+          "quelle": "Herleitung"
         },
         {
           "id": "k24.l01.fig1",
@@ -145,6 +153,7 @@
     {
       "id": "k24.l02",
       "titel": "Schwelle und Strahlradius kritisch bestimmen",
+      "kurz": "Drei Prüfungen vor jedem Ergebnis: Liegen die Punkte auf einer Geraden? Passt der Strahlradius zu einer zweiten Messung? Ist der gemessene Rand wirklich Abtrag?",
       "minuten": 18,
       "blocks": [
         {
@@ -153,10 +162,10 @@
           "verifiziert": true,
           "quelle": "liu1982",
           "inhalt": [
-            "Die [[d2-methode|D²-Methode]] (Liu 1982) liefert aus einer Reihe von Kratern bei steigender Pulsenergie zwei Größen auf einmal: den Strahlradius $w_0$ aus der Steigung und die Schwellenergie $E_\\mathrm{th}$ aus dem Nulldurchgang. Sie setzt voraus, dass das Strahlprofil gaußförmig ist und dass der gemessene Kraterrand genau dort liegt, wo die lokale Fluenz die Schwelle erreicht.",
-            "Beides prüfst du, statt es anzunehmen. Drei Prüfungen gehören zu jeder Auswertung:",
-            "1. **Gerade oder nicht?** Trage $D^2$ über $\\ln E_\\mathrm{p}$ auf und schau dir die Abweichungen von der Geraden an. Biegen die Punkte an einem Ende weg, gehört dieser Bereich nicht in den Fit.\n2. **Passt der Strahlradius?** Der Radius $w_0$ aus der Steigung muss zu einer unabhängigen Messung passen (Kamera, Knife-Edge) und darf sich zwischen Pulszahlen nicht systematisch ändern. Ändert er sich, misst du keinen reinen Gauß-Rand mehr.\n3. **Was ist der Rand?** Bei vielen Pulsen pro Stelle kann der im Lichtmikroskop sichtbare Rand eine Modifikation des Werkstoffs sein und kein Abtrag. Ein Höhenprofil zeigt, wo tatsächlich Material fehlt."
-          ]
+            "Die [[d2-methode|D²-Methode]] (Liu 1982) liefert den Strahlradius $w_0$ aus der Steigung und die Schwellenergie $E_\\mathrm{th}$ aus dem Nulldurchgang. Sie setzt zwei Dinge voraus: Der Strahl ist gaußförmig, und der Kraterrand liegt genau dort, wo die lokale Fluenz die Schwelle erreicht. Prüfe das, statt es anzunehmen:",
+            "1. **Gerade oder nicht?** Trage $D^2$ über $\\ln E_\\mathrm{p}$ auf und sieh dir die Abweichungen von der Geraden an. Biegen die Punkte an einem Ende weg, gehört dieser Bereich nicht in den Fit.\n2. **Passt der Strahlradius?** $w_0$ aus der Steigung muss zu einer unabhängigen Messung passen (Kamera, Messerschneide) und darf sich mit der Pulszahl nicht systematisch ändern. Sonst misst du keinen reinen Gauß-Rand mehr.\n3. **Was ist der Rand?** Bei vielen Pulsen pro Stelle kann der Rand im Lichtmikroskop eine Veränderung des Werkstoffs sein und kein Abtrag. Ein Höhenprofil zeigt, wo wirklich Material fehlt."
+          ],
+          "titel": "Drei Prüfungen für jede Auswertung"
         },
         {
           "id": "k24.l02.fig1",
@@ -339,8 +348,8 @@
           "quelle": "jee1988",
           "titel": "Inkubation auswerten",
           "inhalt": [
-            "Mit der Pulszahl $N$ pro Stelle sinkt die Schwelle ([[inkubation|Inkubation]], K07). Die übliche Beschreibung ist das Potenzgesetz von Jee et al. (1988). In der doppellogarithmischen Auftragung $\\log F_\\mathrm{th}(N)$ über $\\log N$ wird es eine Gerade mit der Steigung $S-1$.",
-            "Zwei Dinge machen die Auswertung robust. Erstens: Bestimme $w_0$ einmal sauber (aus der Reihe mit einem Puls oder aus einer Strahlmessung) und halte ihn für alle Pulszahlen fest, sonst wandert ein Fehler im Radius in die Schwelle. Zweitens: Gib den Bereich von $N$ an, in dem du gefittet hast. Bei Dielektrika läuft die Schwelle nach einigen Pulsen gegen einen nahezu konstanten Wert (Rosenfeld et al. 1999, Ashkenasi et al. 1999); dann beschreibt ein einzelnes $S$ nur einen Teil der Kurve."
+            "Mit der Pulszahl $N$ pro Stelle sinkt die Schwelle ([[inkubation|Inkubation]], K07), üblicherweise beschrieben durch das Potenzgesetz von Jee et al. (1988). Trägst du $\\log F_\\mathrm{th}(N)$ über $\\log N$ auf, wird daraus eine Gerade mit der Steigung $S-1$. Zwei Dinge machen die Auswertung robust:",
+            "- **$w_0$ festhalten:** Bestimme den Radius einmal sauber (aus der Einzelpulsreihe oder einer Strahlmessung) und nimm ihn für alle Pulszahlen. Sonst wandert ein Fehler im Radius in die Schwelle.\n- **Bereich angeben:** Schreib dazu, für welche $N$ du gefittet hast. Bei Dielektrika läuft die Schwelle nach einigen Pulsen gegen einen fast konstanten Wert (Rosenfeld et al. 1999, Ashkenasi et al. 1999). Dann beschreibt ein einzelnes $S$ nur einen Teil der Kurve."
           ],
           "fluenz": "mittel"
         },
@@ -447,10 +456,11 @@
           "typ": "text",
           "verifiziert": true,
           "quelle": "benyakar2004",
-          "titel": "Die Tiefenmethode als zweiter Weg",
+          "titel": "Zweiter Weg: aus der Tiefe",
           "inhalt": [
-            "Wenn der Rand unsicher ist, hilft die Tiefe. Im Zentrum eines Kraters gilt für einen Puls $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Trägst du die Tiefe über $\\ln F$ auf, liefert die Steigung die effektive [[eindringtiefe|Eindringtiefe]] $\\delta$ und der Nulldurchgang die Schwelle, ganz ohne Durchmesser (Ben-Yakar und Byer 2004, dort heißt $\\delta$ $\\alpha_\\mathrm{eff}^{-1}$). Bei $N$ Pulsen pro Stelle teilst du die Tiefe durch $N$, solange der Abtrag pro Puls konstant bleibt; das prüfst du mit zwei Pulszahlen.",
-            "Beide Wege zusammen sind stärker als jeder allein: Stimmen die Schwelle aus D² und die aus der Tiefe überein, ist der gemessene Rand ein Abtragsrand."
+            "Ist der Rand unsicher, hilft die Tiefe. Im Zentrum eines Kraters gilt für einen Puls $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Über $\\ln F$ aufgetragen liefert die Steigung die effektive [[eindringtiefe|Eindringtiefe]] $\\delta$ und der Nulldurchgang die Schwelle, ganz ohne Durchmesser (Ben-Yakar und Byer 2004, dort heißt $\\delta$ $\\alpha_\\mathrm{eff}^{-1}$).",
+            "Bei $N$ Pulsen pro Stelle teilst du die Tiefe durch $N$. Das geht, solange der Abtrag pro Puls konstant bleibt. Prüfe es mit zwei Pulszahlen.",
+            "Stimmen die Schwelle aus $D^2$ und die aus der Tiefe überein, ist der gemessene Rand ein Abtragsrand."
           ],
           "fluenz": "mittel"
         },
@@ -502,6 +512,7 @@
     {
       "id": "k24.l03",
       "titel": "Vom Krater zur Fläche",
+      "kurz": "Tiefe pro Überfahrt ist Kratervolumen durch die Fläche, um die der Strahl pro Puls weiterrückt ($\\Delta x\\cdot h$). Die Formel gilt, solange sich Schwelle und Eindringtiefe von Lage zu Lage nicht ändern.",
       "minuten": 16,
       "blocks": [
         {
@@ -510,10 +521,12 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "inhalt": [
-            "Beim Flächenabtrag trifft jede Stelle nicht ein Puls, sondern viele, gegeneinander versetzt. Die Brücke vom Einzelkrater zur Fläche ist eine Bilanz: Jeder Puls trägt das Volumen eines Gauß-Kraters ab, und pro Puls rückt der Strahl um die Fläche $\\Delta x\\cdot h$ weiter ([[pulsabstand|Pulsabstand]] mal [[hatch|Hatch]]). Die Tiefe pro Überfahrt ist also Kratervolumen durch Fläche pro Puls.",
-            "Das Kratervolumen folgt aus dem Tiefenprofil $z(r)=\\delta\\ln(F(r)/F_\\mathrm{th})$, integriert bis zum Schwellenradius. Mit der Zahl der Pulse, die auf die Fläche $\\pi w_0^2$ fallen, $N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$, wird daraus eine kompakte Formel. Dasselbe Modell nutzen Neuenschwander et al. (2014) für Flächenabtrag mit UKP-Lasern."
+            "In der Fläche treffen jede Stelle viele, gegeneinander versetzte Pulse. Die Brücke vom Einzelkrater ist eine einfache Bilanz:",
+            "- Jeder Puls trägt das Volumen eines Gauß-Kraters ab, $V_\\mathrm{p}$.\n- Pro Puls rückt der Strahl um die Fläche $\\Delta x\\cdot h$ weiter ([[pulsabstand|Pulsabstand]] mal [[hatch|Hatch]]).\n- Tiefe pro Überfahrt = Volumen durch Fläche.",
+            "Das Volumen folgt aus dem Tiefenprofil $z(r)=\\delta\\ln(F(r)/F_\\mathrm{th})$, integriert bis zum Schwellenradius. Mit $N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$, der Zahl der Pulse auf der Fläche $\\pi w_0^2$, wird die Formel kompakt. Dasselbe Modell nutzen Neuenschwander et al. (2014)."
           ],
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Eine Bilanz pro Puls"
         },
         {
           "id": "k24.l03.b02",
@@ -523,7 +536,8 @@
           "latex": "\\begin{gathered}V_\\mathrm{p}=\\frac{\\pi}{4}\\,\\delta\\,w_0^2\\ln^2\\frac{F}{F_\\mathrm{th}},\\\\ \\Delta z=\\frac{V_\\mathrm{p}}{\\Delta x\\,h}=\\frac{N_\\mathrm{2D}\\,\\delta}{4}\\,\\ln^2\\frac{F}{F_\\mathrm{th}}\\end{gathered}",
           "titel": "Vom Krater zur Fläche",
           "erklaerung": "$V_\\mathrm{p}$: Volumen pro Puls, $\\Delta z$: Tiefe pro Überfahrt. Gilt, solange $\\Delta x$ und $h$ klein gegen $w_0$ sind und sich $\\delta$ und $F_\\mathrm{th}$ von Überfahrt zu Überfahrt nicht ändern.",
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "sammlung": "Versuche"
         },
         {
           "id": "k24.q10",
@@ -580,15 +594,20 @@
           "modell": "ueberlapp"
         },
         {
+          "id": "k24.l03.sim1",
+          "typ": "sim",
+          "modell": "flaeche"
+        },
+        {
           "id": "k24.l03.b04",
           "typ": "text",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "titel": "Wo die Vorhersage bricht",
+          "titel": "Warum die Messung abweicht",
           "inhalt": [
-            "Die Formel rechnet mit Schwelle und Eindringtiefe aus Einzelkratern. In der Fläche weicht die gemessene Tiefe trotzdem oft ab, und die Abweichung ist selbst ein Messergebnis:",
-            "- **Inkubation:** Jede Stelle sieht ungefähr $N_\\mathrm{2D}$ Pulse. Die passende Schwelle ist deshalb eine Mehrpulsschwelle, und sie hängt vom Pulsabstand ab.\n- **Gekoppelte Fitgrößen:** Fittest du $\\Delta z$ über $F$ mit $\\delta$ und $F_\\mathrm{th}$ als freien Größen, gleichen sich beide teilweise aus: Eine kleinere Schwelle lässt sich mit einer kleineren Eindringtiefe fast gleich gut anpassen. Gib deshalb Konfidenzintervalle an und vergleiche Strategien bei gleichem $N_\\mathrm{2D}$.\n- **Oberfläche und Wärme:** Die Fläche wird mit jeder Überfahrt rauer, Debris und Wärmeakkumulation ändern die Bedingungen. Wächst die Tiefe nicht mehr linear mit der Zahl der Überfahrten, gilt das Modell nicht mehr.",
-            "Deshalb nennt man die aus Flächen gefitteten Werte **effektive** Schwelle und **effektive** Eindringtiefe und gibt die Strategie ($\\Delta x$, $h$, $N_\\mathrm{2D}$) immer mit an."
+            "Die Formel rechnet mit Schwelle und Eindringtiefe aus Einzelkratern. In der Fläche weicht die Tiefe oft ab, und das ist selbst ein Messergebnis:",
+            "- **Inkubation:** Jede Stelle sieht ungefähr $N_\\mathrm{2D}$ Pulse. Es gilt also eine Mehrpulsschwelle, und sie hängt vom Pulsabstand ab.\n- **Gekoppelte Fitgrößen:** Fittest du $\\Delta z$ über $F$ mit $\\delta$ und $F_\\mathrm{th}$ als freien Größen, gleichen sich beide teilweise aus. Eine kleinere Schwelle passt mit einer kleineren Eindringtiefe fast genauso gut. Gib Konfidenzintervalle an und vergleiche Strategien bei gleichem $N_\\mathrm{2D}$.\n- **Oberfläche und Wärme:** Die Fläche wird mit jeder Überfahrt rauer, Debris und Wärmeakkumulation ändern die Bedingungen. Wächst die Tiefe nicht mehr linear mit den Überfahrten, gilt das Modell nicht mehr.",
+            "Deshalb heißen Werte aus Flächen **effektive** Schwelle und **effektive** Eindringtiefe."
           ],
           "fluenz": "mittel"
         },
@@ -627,7 +646,7 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "inhalt": "Die Tiefe pro Überfahrt bestimmst du aus der **Steigung** über mehrere Überfahrtenzahlen, nicht aus einer einzelnen Tiefe. Schwelle und Eindringtiefe aus Flächen sind **effektive** Größen, die nur zusammen mit $\\Delta x$, $h$ und $N_\\mathrm{2D}$ etwas bedeuten."
+          "inhalt": "Bestimme die Tiefe pro Überfahrt aus der **Steigung** über mehrere Überfahrtenzahlen, nicht aus einer einzelnen Tiefe. Effektive Schwelle und Eindringtiefe gibst du immer zusammen mit $\\Delta x$, $h$ und $N_\\mathrm{2D}$ an."
         },
         {
           "id": "k24.c06",
@@ -659,6 +678,7 @@
     {
       "id": "k24.l04",
       "titel": "Effizienz und Rate",
+      "kurz": "Am meisten Volumen pro Energie gibt es bei $F=e^2F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}$. Das Optimum ist flach. Mehr Rate holst du mit mehr Pulsen pro Zeit, nicht mit mehr Fluenz.",
       "minuten": 15,
       "blocks": [
         {
@@ -667,10 +687,12 @@
           "verifiziert": true,
           "quelle": "neuenschwander2014",
           "inhalt": [
-            "Die [[abtragseffizienz|Abtragseffizienz]] ist abgetragenes Volumen pro eingesetzter Energie. Aus dem Kratervolumen und der Pulsenergie $E_\\mathrm{p}=\\pi w_0^2F$ folgt sie direkt. Sie hat bei $F=e^2F_\\mathrm{th}$ ein Maximum (Neuenschwander et al. 2014, Herleitung in K07): Darunter liegt zu viel vom Strahlprofil unter der Schwelle, darüber wächst die Tiefe nur noch logarithmisch.",
-            "Für die Praxis wichtiger als die Lage ist die **Form** des Maximums: Es ist flach. Eine Fluenz doppelt so hoch wie das Optimum kostet im Modell nur rund 9 %, halb so hoch rund 15 %. Wer die [[abtragrate|Abtragrate]] steigern will, erhöht deshalb nicht die Fluenz, sondern setzt zusätzliche Leistung in mehr Pulse pro Zeit um (Račiukaitis et al. 2009)."
+            "Die [[abtragseffizienz|Abtragseffizienz]] ist abgetragenes Volumen pro eingesetzter Energie. Sie hat bei $F=e^2F_\\mathrm{th}$ ein Maximum (Neuenschwander et al. 2014, Herleitung in K07):",
+            "- **Darunter** liegt zu viel vom Strahlprofil unter der Schwelle.\n- **Darüber** wächst die Tiefe nur noch logarithmisch.",
+            "Wichtiger als die Lage ist die **Form**: Das Maximum ist flach. Doppelt so viel Fluenz kostet im Modell nur rund 9 %, halb so viel rund 15 %. Willst du die [[abtragrate|Abtragrate]] steigern, erhöhe deshalb nicht die Fluenz, sondern setze zusätzliche Leistung in mehr Pulse pro Zeit um (Račiukaitis et al. 2009)."
           ],
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Ein Optimum, aber ein flaches"
         },
         {
           "id": "k24.l04.b02",
@@ -679,7 +701,8 @@
           "quelle": "neuenschwander2014",
           "latex": "\\begin{gathered}\\frac{V}{E}=\\frac{\\delta}{4F}\\ln^2\\frac{F}{F_\\mathrm{th}},\\\\ \\Big(\\frac{V}{E}\\Big)_\\mathrm{max}=\\frac{\\delta}{e^2F_\\mathrm{th}}\\quad(F=e^2F_\\mathrm{th})\\end{gathered}",
           "titel": "Abtragseffizienz",
-          "erklaerung": "Mit der Mittelfluenz. In Papern mit Spitzenfluenz steht dasselbe als $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Umrechnung: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0{,}06\\,\\mathrm{mm^3/(W\\cdot min)}$. Die Abtragrate ist $\\dot V=(V/E)\\cdot P$."
+          "erklaerung": "Mit der Mittelfluenz. In Papern mit Spitzenfluenz steht dasselbe als $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Umrechnung: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0{,}06\\,\\mathrm{mm^3/(W\\cdot min)}$. Die Abtragrate ist $\\dot V=(V/E)\\cdot P$.",
+          "sammlung": "Versuche"
         },
         {
           "id": "k24.q14",
@@ -758,10 +781,7 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "titel": "Vergleichen, aber richtig",
-          "inhalt": [
-            "Effizienzen aus Einzelkratern, Linien und Flächen sind nicht direkt vergleichbar. Krater, Linie und Fläche unterscheiden sich in der Pulszahl pro Stelle und damit über die Inkubation in der Schwelle, dazu in der Wärmeakkumulation und darin, wie viel Debris im Strahlweg liegt. Vergleiche deshalb Effizienzen nur innerhalb einer Geometrie und gib die Geometrie mit an.",
-            "Auch zwischen Papers gilt: Erst die Definitionen abgleichen (Mittel- oder Spitzenfluenz, Leistung am Werkstück oder am Laser, Volumen aus der Höhenkarte oder aus dem Gewichtsverlust), dann die Zahlen vergleichen."
-          ]
+          "inhalt": "- **Nur gleiche Geometrie:** Krater, Linie und Fläche unterscheiden sich in der Pulszahl pro Stelle und damit in der Schwelle (Inkubation), dazu in der Wärmeakkumulation und im Debris im Strahlweg. Gib die Geometrie immer mit an.\n- **Zwischen Papers** erst die Definitionen abgleichen, dann die Zahlen: Mittel- oder Spitzenfluenz? Leistung am Werkstück oder am Laser? Volumen aus der Höhenkarte oder aus dem Gewichtsverlust?"
         },
         {
           "id": "k24.q17",
@@ -825,6 +845,7 @@
     {
       "id": "k24.l05",
       "titel": "Oberflächen lesen",
+      "kurz": "Nimm für Flächen $Sa$ und miss zuerst die Rauschgrenze an einer polierten Stelle. Der Abstand der Riffel verrät, ob die Rauheit vom Scanraster oder vom Werkstoff kommt.",
       "minuten": 15,
       "blocks": [
         {
@@ -833,9 +854,10 @@
           "verifiziert": true,
           "quelle": "iso21920",
           "inhalt": [
-            "Die Höhenkarte aus dem [[lsm|Laser-Scanning-Mikroskop]] enthält mehr als die Tiefe. Für die [[rauheit|Rauheit]] einer Abtragsfläche nimmt man den flächenhaften Kennwert $Sa$ (ISO 25178) und nicht das Profil $Ra$: Abtragsflächen haben eine Vorzugsrichtung, und ein einzelnes Profil erwischt je nach Lage eine Spur oder den Raum dazwischen.",
-            "Vergleichbar sind $Sa$-Werte nur bei gleicher Auswertung: gleiche Filter (S- und L-Filter), gleiche Messfläche, gleiches Objektiv. Notiere alle drei im Protokoll."
-          ]
+            "Für die [[rauheit|Rauheit]] einer Abtragsfläche nimmst du den flächenhaften Kennwert $Sa$ (ISO 25178) und nicht das Profil $Ra$. Abtragsflächen haben eine Vorzugsrichtung, und ein einzelnes Profil erwischt je nach Lage eine Spur oder den Raum dazwischen.",
+            "Vergleichbar sind $Sa$-Werte nur bei gleicher Auswertung am [[lsm|Laser-Scanning-Mikroskop]]: gleiche Filter (S- und L-Filter), gleiche Messfläche, gleiches Objektiv. Notiere alle drei."
+          ],
+          "titel": "Sa statt Ra"
         },
         {
           "id": "k24.l05.b02",
@@ -844,8 +866,8 @@
           "quelle": "Herleitung",
           "titel": "Erst die Rauschgrenze",
           "inhalt": [
-            "Jedes Messsystem hat einen Untergrund. Miss deshalb mit demselben Objektiv eine unbearbeitete, polierte Stelle derselben Probe. Ihr $Sa$ ist deine Rauschgrenze: Werte in dieser Größenordnung sagen nichts über den Prozess. Bei transparenten Proben stören zusätzlich Reflexe der Rückseite (K11), und steile Wände liefern wenig Signal.",
-            "Ein Objektiv mit höherer numerischer Apertur löst feiner auf und erfasst steilere Flanken, sieht aber eine kleinere Fläche. Für Kennwerte, die du vergleichen willst, bleibst du bei einem Objektiv."
+            "Miss mit demselben Objektiv eine unbearbeitete, polierte Stelle derselben Probe. Ihr $Sa$ ist deine Rauschgrenze: Werte in dieser Größenordnung sagen nichts über den Prozess. Bei transparenten Proben stören außerdem Reflexe der Rückseite (K11), und steile Wände liefern wenig Signal.",
+            "Eine höhere numerische Apertur löst feiner auf und erfasst steilere Flanken, sieht aber eine kleinere Fläche. Bleib für Kennwerte, die du vergleichen willst, bei einem Objektiv."
           ]
         },
         {
@@ -855,7 +877,8 @@
           "quelle": "Herleitung",
           "titel": "Textur lesen",
           "inhalt": [
-            "Pulsabstand und Hatch prägen der Fläche ein Raster auf. In der zweidimensionalen Fourier-Transformation der Höhenkarte erscheint es als Spitzen bei den Raumfrequenzen $1/\\Delta x$ und $1/h$. So erkennst du, ob die Rauheit aus dem Scanraster kommt oder aus dem Werkstoff (Risse, Ausbrüche, [[lipss|LIPSS]]). Liegt die Periode nahe an der lateralen Auflösung des Objektivs, verschwindet sie im Spektrum; dann misst du eher das Objektiv als die Fläche."
+            "Pulsabstand und Hatch prägen der Fläche ein Raster auf. In der zweidimensionalen Fourier-Transformation der Höhenkarte erscheint es als Spitzen bei den Raumfrequenzen $1/\\Delta x$ und $1/h$. So erkennst du, woher die Rauheit kommt: vom Scanraster oder vom Werkstoff (Risse, Ausbrüche, [[lipss|LIPSS]]).",
+            "Liegt die Periode nahe an der lateralen Auflösung des Objektivs, verschwindet sie im Spektrum. Dann misst du eher das Objektiv als die Fläche."
           ]
         },
         {
@@ -870,9 +893,7 @@
           "verifiziert": false,
           "quelle": "Erfahrungswert, an eigenen Daten prüfen",
           "titel": "Richtung und Rand",
-          "inhalt": [
-            "Auch die Schraffurrichtung hinterlässt Spuren: Wand und Boden am Anfang der Spuren sehen oft anders aus als am Ende, etwa durch die Beschleunigung des Scanners oder lokale Wärme. Dreh die Schraffurrichtung von Lage zu Lage oder halte sie bewusst fest, und dokumentiere sie in jedem Fall. Auch [[debris|Debris]] am Rand der Tasche gehört ins Protokoll, mit Bild."
-          ]
+          "inhalt": "- **Spurrichtung:** Am Anfang der Spuren sehen Wand und Boden oft anders aus als am Ende, etwa weil der Scanner beschleunigt oder sich Wärme staut. Dreh die Schraffur von Lage zu Lage oder halte sie bewusst fest, und notiere sie.\n- **Rand:** Auch [[debris|Debris]] am Rand der Tasche gehört ins Protokoll, mit Bild."
         },
         {
           "id": "k24.l05.b05",
@@ -881,8 +902,14 @@
           "quelle": "Herleitung",
           "titel": "Defokus in tiefen Taschen",
           "inhalt": [
-            "Mit jeder Überfahrt wandert der Boden aus dem Fokus. Der Strahlradius wächst nach $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ mit der [[rayleighlaenge|Rayleigh-Länge]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, die Fluenz fällt mit $1/(1+(z/z_\\mathrm{R})^2)$. Bei tiefen Taschen führst du den Fokus nach oder prüfst, dass die Tiefe klein gegen $z_\\mathrm{R}$ bleibt. Notiere die [[fokuslage|Fokuslage]] bei jedem Versuch."
+            "Mit jeder Überfahrt wandert der Boden aus dem Fokus. Der Strahlradius wächst nach $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ mit der [[rayleighlaenge|Rayleigh-Länge]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, und die Fluenz fällt mit $1/(1+(z/z_\\mathrm{R})^2)$.",
+            "Führe bei tiefen Taschen den Fokus nach oder prüfe, dass die Tiefe klein gegen $z_\\mathrm{R}$ bleibt. Notiere die [[fokuslage|Fokuslage]] bei jedem Versuch."
           ]
+        },
+        {
+          "id": "k24.l05.sim1",
+          "typ": "sim",
+          "modell": "tiefe"
         },
         {
           "id": "k24.q18",
@@ -971,6 +998,7 @@
     {
       "id": "k24.l06",
       "titel": "Versuche, die sich selbst prüfen",
+      "kurz": "Kontrollfeld am Anfang und am Ende, Wiederholungen, gemischte Reihenfolge, mehrere Überfahrtenzahlen: So zeigt dir der Versuch selbst, ob du ihm trauen kannst.",
       "minuten": 12,
       "blocks": [
         {
@@ -979,9 +1007,10 @@
           "verifiziert": true,
           "quelle": "Herleitung",
           "inhalt": [
-            "Ein Ergebnis ist erst belastbar, wenn der Versuch zeigt, dass die Anlage während der Messung stabil war und dass die Auswertung misst, was sie soll. Das kostet wenig, wenn du es von Anfang an einplanst:",
-            "- **Kontrollfeld:** ein fester Referenzparameter auf jeder Probe, am Anfang und am Ende des Jobs. Weichen beide voneinander ab, hat sich etwas verändert (Leistung, Fokus, Probenlage).\n- **Wiederholungen:** jede Einstellung mehrfach, an verschiedenen Stellen der Probe. Die Streuung ist dein Maßstab dafür, welcher Unterschied echt ist.\n- **Reihenfolge mischen:** Parameter nicht stur aufsteigend abarbeiten, sonst ist Drift nicht von Wirkung zu unterscheiden ([[versuchsplanung|Versuchsplanung]]).\n- **Linearitätstest:** mehrere Überfahrtenzahlen pro Einstellung. Die Tiefe muss linear wachsen. Ein Sprung um genau eine Überfahrt deutet auf einen Fehler im Job hin, etwa ein doppelt angelegtes Element.\n- **Messen statt annehmen:** Leistung am Werkstück vor und nach der Reihe, Fokuslage und Probenreinigung notieren."
-          ]
+            "Ein Ergebnis ist erst belastbar, wenn du weißt, dass die Anlage stabil war und die Auswertung misst, was sie soll. Das kostet wenig, wenn du es von Anfang an einplanst:",
+            "- **Kontrollfeld:** ein fester Referenzparameter auf jeder Probe, am Anfang und am Ende des Jobs. Weichen beide voneinander ab, hat sich etwas verändert (Leistung, Fokus, Probenlage).\n- **Wiederholungen:** jede Einstellung mehrfach, an verschiedenen Stellen der Probe. Die Streuung zeigt dir, welcher Unterschied echt ist.\n- **Reihenfolge mischen:** Arbeite Parameter nicht stur aufsteigend ab, sonst verwechselst du Drift mit Wirkung ([[versuchsplanung|Versuchsplanung]]).\n- **Linearitätstest:** mehrere Überfahrtenzahlen pro Einstellung. Die Tiefe muss linear wachsen. Ein Sprung um genau eine Überfahrt deutet auf einen Fehler im Job hin, etwa ein doppelt angelegtes Element.\n- **Messen statt annehmen:** Leistung am Werkstück vor und nach der Reihe, Fokuslage und Probenreinigung notieren."
+          ],
+          "titel": "Fünf eingebaute Prüfungen"
         },
         {
           "id": "k24.l06.fig1",
@@ -1050,15 +1079,13 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "Herleitung",
-          "inhalt": "Plane die Prüfung in den Versuch ein: **Kontrollfeld am Anfang und am Ende, Wiederholungen, gemischte Reihenfolge, mehrere Überfahrtenzahlen, gemessene Leistung.** Dann zeigt dir jeder Versuch selbst, ob du ihm trauen kannst."
+          "inhalt": "Plane die Prüfung in den Versuch ein: **Kontrollfeld am Anfang und am Ende, Wiederholungen, gemischte Reihenfolge, mehrere Überfahrtenzahlen, gemessene Leistung.**"
         },
         {
           "id": "k24.l06.b03",
           "typ": "text",
           "titel": "Und deine eigenen Werte?",
-          "inhalt": [
-            "Deine echten Messwerte, Anlagendaten und Erkenntnisse gehören nicht in diese öffentliche App, sondern in ein privates Inhaltspaket. Du importierst es unter Einstellungen → Privates Inhaltspaket; es liegt dann nur auf deinem Gerät. Dort übst du dieselben Methoden an deinen eigenen Zahlen."
-          ]
+          "inhalt": "Deine Messwerte, Anlagendaten und Erkenntnisse gehören nicht in diese öffentliche App, sondern in ein privates Inhaltspaket. Du importierst es unter Einstellungen → Privates Inhaltspaket, und es liegt nur auf deinem Gerät. Dort übst du dieselben Methoden an deinen eigenen Zahlen."
         },
         {
           "id": "k24.c13",

@@ -1,6 +1,6 @@
 {
   "titel": "Everyday lab work at the USP system",
-  "einleitung": "What you do on a normal lab day: work safely, align the beam, find the focal position, set the power, check the pulse duration and evaluate the threshold. Every lesson has a game that recreates the task.",
+  "einleitung": "The routines before every experiment: work safely, align the beam, find the focus position, set the power, check the pulse duration and evaluate the threshold. For each routine there is a game that recreates it.",
   "ziele": [
     "Know the sequence of a lab day and the key safety measures",
     "Align a beam with two mirrors and two irises",
@@ -17,16 +17,21 @@
     "k14.l05": "Checking the pulse duration",
     "k14.l06": "Determining the threshold (Liu method)"
   },
+  "lektionen_kurz": {
+    "k14.l01": "Safety first, then laser, beam path, sample and focus. After that comes the experiment, and every parameter goes into the lab notebook.",
+    "k14.l02": "A beam needs the right position and the right angle. So you set two mirrors on two irises, in turn, until both fit.",
+    "k14.l03": "With a lot of energy the crater is smallest in the focus, just above the threshold it is largest there. The middle between two craters of equal width hits the focus most accurately.",
+    "k14.l04": "A half-wave plate and a polarizer set the power without changing the laser. Between maximum and minimum there are 45° of plate rotation.",
+    "k14.l05": "The autocorrelator measures the pulse with itself. Divide the width of the trace by $\\sqrt2$ (Gaussian) or $1{,}543$ (sech²) and set the compressor to the strongest SHG signal.",
+    "k14.l06": "Plot $D^2$ against $\\ln E_\\mathrm{p}$: the slope is $2w_0^2$, the crossing with $D^2=0$ is the threshold energy. This also gives you the beam radius."
+  },
   "blocks": {
     "k14.l01.b01": {
-      "inhalt": [
-        "An open USP setup is not a printer you just switch on. Before a single pulse hits the sample, safety, the beam path and the state of the laser come first. A typical lab day therefore follows a fixed order.",
-        "**Safety:** Open beam paths usually fall into laser class 4 (check the risk assessment and the label). Goggles matched to the wavelength, alignment only at reduced power, no reflective watches or rings, beam height below eye level, never put your head into the beam plane. Ablation produces particles and nanoparticles: switch on the extraction.",
-        "**Laser state:** let it warm up, then check power and pulse duration. **Beam path:** check the alignment. **Sample:** mount it, find the focal position. **Experiment:** run the parameter study. **Analysis:** microscope, profilometer, SEM. **Lab notebook:** write down every parameter."
-      ]
+      "inhalt": "1. **Safety:** goggles, extraction, clear beam path.\n2. **Laser state:** let it warm up, then check power and pulse duration.\n3. **Beam path:** check the alignment.\n4. **Sample:** clamp it, find the focus position.\n5. **Experiment:** run the parameter study.\n6. **Analysis:** microscope, profilometer, SEM.\n7. **Lab notebook:** write down every parameter.",
+      "titel": "The order of a day in the lab"
     },
     "k14.l01.b02": {
-      "inhalt": "The games in this chapter recreate these steps: beam alignment, focus search, setting the power, checking the pulse duration and evaluating the threshold after Liu."
+      "inhalt": "You can practise every routine here: beam alignment, focus search, setting the power, checking the pulse duration and evaluating the threshold by Liu's method. You also find all games in the lab."
     },
     "k14.q01": {
       "frage": "Put the lab day into a sensible order.",
@@ -80,12 +85,17 @@
     },
     "k14.l02.b01": {
       "inhalt": [
-        "A beam on the optical axis needs **two** correct quantities per direction (horizontal, vertical): the **position** and the **angle**. One mirror only changes the angle. That is why you align with **two mirrors** and check at **two irises** on the target axis.",
-        "A mirror in front of a distance $L$ shifts the beam there by $L\\cdot\\Delta\\theta$. The first mirror therefore acts strongly on both irises, the second one almost only on the far one. The procedure is called **beam walking**: centre alternately until both irises fit."
-      ]
+        "For a beam to run on the optical axis, **two** quantities have to be right in each direction (horizontal, vertical): **position** and **angle**. One mirror only changes the angle. So you align with **two mirrors** and check on **two irises** on the target axis.",
+        "This is **beam walking**:",
+        "1. Use mirror 1 to put the beam on the **near** iris.\n2. Use mirror 2 to put it on the **far** iris.\n3. Repeat until both irises fit.",
+        "Why in this order? A mirror in front of a distance $L$ shifts the beam there by $L\\cdot\\Delta\\theta$. The first one affects both irises strongly, the second almost only the far one."
+      ],
+      "titel": "Two mirrors, two irises"
     },
     "k14.l02.b03": {
-      "erklaerung": "Factor by which the error shrinks per pass when mirror 1 centres on the near iris ($z_1$) and mirror 2 on the far one ($z_2$) ($L$: distance between the mirrors). For $z_1<z_2$, $g<1$: the procedure converges. The reverse assignment has the factor $1/g>1$ and runs away."
+      "erklaerung": "Factor by which the error shrinks per pass when mirror 1 centres on the near iris ($z_1$) and mirror 2 on the far one ($z_2$) ($L$: distance between the mirrors). For $z_1<z_2$, $g<1$: the procedure converges. The reverse assignment has the factor $1/g>1$ and runs away.",
+      "sammlung": "Everyday lab work",
+      "titel": "Alignment with two mirrors"
     },
     "k14.q04": {
       "frage": "Why are one mirror and one iris not enough?",
@@ -117,12 +127,17 @@
     },
     "k14.l03.b01": {
       "inhalt": [
-        "Every newly mounted sample sits slightly differently. You find the focal position with a **focus series**: you place a row of spots or short lines and move the z axis in fixed steps between them. Then you measure the diameters under the microscope.",
-        "Careful, the curve has two faces. With **a lot of energy** the crater is **smallest** in the focus; further out it first gets wider (larger beam, fluence still above the threshold) and then disappears. With energy **just above the threshold** a crater only forms in the focus. Around the focus the curve is flat: two points of equal width left and right give the centre more precisely than the one smallest point."
-      ]
+        "Every newly clamped sample sits slightly differently. So make a row of spots or short lines and move the z axis in fixed steps in between. Then measure the diameters under the microscope.",
+        "Careful, the curve has two faces:",
+        "- **A lot of energy:** the crater is **smallest** in the focus. Further out it first gets wider, because the beam gets larger while the fluence is still above the threshold. Then it disappears.\n- **Just above the threshold:** a crater only forms in the focus.",
+        "Around the focus the curve is flat. Two points of equal width on the left and right therefore give the centre more accurately than the single smallest point."
+      ],
+      "titel": "The focus series"
     },
     "k14.l03.b02": {
-      "erklaerung": "Crater diameter over the z position (Gaussian beam), $F_\\mathrm{th}$ as mean fluence: if the fluence in the focus lies above $e\\,F_\\mathrm{th}$, the crater is smallest at the focus $z_0$. Below that it is largest there."
+      "erklaerung": "Crater diameter over the z position (Gaussian beam), $F_\\mathrm{th}$ as mean fluence: if the fluence in the focus lies above $e\\,F_\\mathrm{th}$, the crater is smallest at the focus $z_0$. Below that it is largest there.",
+      "sammlung": "Everyday lab work",
+      "titel": "Crater diameter over the focus position"
     },
     "k14.q07": {
       "frage": "Focus series with plenty of energy: where is the focus $z_0$? Answer in mm.",
@@ -149,9 +164,10 @@
     },
     "k14.l04.b01": {
       "inhalt": [
-        "The power is usually not set via the pump current, because pulse properties can change as well. A common choice is an **attenuator** made of a **λ/2 plate** and a **polarizer**: the plate rotates the polarization, the polarizer only lets a fraction through.",
-        "Rotating the λ/2 plate by $\\theta$ rotates the polarization by $2\\theta$. That is why maximum and minimum are only 45° of plate rotation apart, and the curve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ repeats every 90°. You measure with a **thermal head** (slow, but for high average power) or a **photodiode** (fast, low power). Thermal heads need a few seconds until the value settles."
-      ]
+        "You usually do not set the power through the pump current, because that can also change pulse properties. Common practice is an **attenuator** made of a **half-wave plate** and a **polarizer**: the plate turns the polarization, the polarizer lets only one part through.",
+        "If you turn the plate by $\\theta$, the polarization turns by $2\\theta$. So there are only 45° between maximum and minimum, and the curve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ repeats every 90°."
+      ],
+      "titel": "Turn the plate instead of changing the pump current"
     },
     "k14.l04.b02": {
       "erklaerung": "Transmitted power behind the polarizer ($\\theta_0$: position of maximum transmission).",
@@ -187,9 +203,10 @@
     },
     "k14.l05.b01": {
       "inhalt": [
-        "No electronic detector is fast enough for femtoseconds. An **autocorrelator** measures the pulse with itself: it splits it, delays one copy by $\\Delta t$ and overlaps both in a nonlinear crystal. The frequency-doubled signal (SHG) only appears when the two pulses overlap in time.",
-        "The width of the autocorrelation trace is **larger** than the pulse. You divide by a shape factor that depends on the assumed pulse shape: Gaussian $\\sqrt2$, sech² $1.543$. A misadjusted **compressor** leaves the pulse chirped and longer. You set it to maximum SHG signal, because that grows with the peak intensity."
-      ]
+        "No electronic detector is fast enough for femtoseconds. An **autocorrelator** splits the pulse, delays one copy by $\\Delta t$ and overlaps both in a nonlinear crystal. The frequency-doubled signal (SHG) only appears if the two overlap in time.",
+        "- **Evaluate:** the trace is **wider** than the pulse. You divide by a form factor that depends on the assumed pulse shape: Gaussian $\\sqrt2$, sech² $1{,}543$.\n- **Set:** a misaligned **compressor** leaves the pulse chirped and longer. Set it to the largest SHG signal, because that grows with the peak intensity."
+      ],
+      "titel": "From the trace to the pulse duration"
     },
     "k14.l05.b02": {
       "erklaerung": "Pulse duration (FWHM) from the half-width of the intensity autocorrelation.",
@@ -221,9 +238,11 @@
     },
     "k14.l06.b01": {
       "inhalt": [
-        "The most common evaluation in the USP lab: place spots at several pulse energies, measure the diameters and plot $D^2$ over $\\ln E_\\mathrm{p}$. For a Gaussian beam the points lie on a straight line. The **slope** is $2w_0^2$, the **intercept with $D^2=0$** is the threshold energy $E_\\mathrm{th}$.",
-        "The appeal: you get the beam radius **on the sample** for free, without a beam camera. Numbers in this lesson are examples."
-      ]
+        "This is the most common evaluation in an ultrafast laser lab:",
+        "1. Make spots at several pulse energies.\n2. Measure the diameters $D$.\n3. Plot $D^2$ against $\\ln E_\\mathrm{p}$.",
+        "For a Gaussian beam the points lie on a straight line. Its **slope** is $2w_0^2$, its **crossing with $D^2=0$** is the threshold energy $E_\\mathrm{th}$. So you also get the beam radius **on the sample**, without a beam camera. The numbers in this lesson are examples."
+      ],
+      "titel": "One line, two results"
     },
     "k14.q17": {
       "frage": "Liu plot: at which pulse energy does the line cross $D^2=0$? $E_\\mathrm{th}$ in µJ.",
@@ -263,6 +282,17 @@
     },
     "k14.l04.fig1": {
       "unterschrift": "The plate rotates the polarization by twice the angle, the polarizer only lets one direction through. That is how you set the energy without touching the laser."
+    },
+    "k14.l01.b03": {
+      "titel": "Safety on an open setup",
+      "inhalt": [
+        "Open beam paths are mostly laser class 4. Check the risk assessment and the type plate.",
+        "- **Eyes:** goggles that match the wavelength, beam height below eye level, never put your head in the plane of the beam.\n- **Alignment:** only at reduced power, no watches or rings that reflect.\n- **Air:** ablation produces particles and nanoparticles, so switch the extraction on."
+      ]
+    },
+    "k14.l04.b04": {
+      "titel": "What do you measure the power with?",
+      "inhalt": "- **Thermal sensor:** slow, but suitable for high average power. Wait a few seconds until the value settles.\n- **Photodiode:** fast, but only for low power."
     }
   }
 }

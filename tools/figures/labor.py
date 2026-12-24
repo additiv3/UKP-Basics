@@ -511,20 +511,20 @@ def fehlerbilder(f):
             f.text(cx, y + h + 16, name, "s", "middle", b=True)
 
 
-@figure("wochenplan", "Zeitplan für sechs Wochen: einarbeiten, Strahl vermessen, Schwelle an Quarzglas, Flächenabtrag, COC, auswerten; das Protokoll läuft immer mit", "Schedule for six weeks: training, beam measurement, threshold of fused silica, area ablation, COC, evaluation; the log runs all the time")
-def wochenplan(f):
-    x0, per, top, dy = 118, 35.5, 30, 25
-    rows = [(L("Einweisung, Anlage", "training, machine"), 0, 1.3, "crack"), (L("Strahl vermessen", "measure the beam"), 0.7, 1.8, "laser"), (L("A: Schwelle Glas", "A: threshold, glass"), 1.5, 3, "accent"), (L("B: Fläche Glas", "B: area, glass"), 2.7, 4.3, "accent"), ("C: COC", 3.9, 5.2, "violet"), (L("Auswerten", "evaluate"), 1.8, 6, "ok"), (L("Protokoll", "log"), 0, 6, "soft")]
+@figure("ablaufplan", "Ablauf einer Versuchsreihe: vorbereiten, Strahl vermessen, Schwelle messen, Fläche abtragen, auswerten; die Schritte überlappen, das Protokoll läuft immer mit", "Course of a test series: prepare, measure the beam, measure the threshold, ablate areas, evaluate; the steps overlap, the log runs all the time")
+def ablaufplan(f):
+    x0, x1, top, dy = 122, 330, 30, 26
+    rows = [(L("Vorbereiten", "prepare"), 0, 0.2, "crack"), (L("Strahl vermessen", "measure the beam"), 0.12, 0.32, "laser"), (L("Schwelle messen", "threshold"), 0.27, 0.52, "accent"), (L("Fläche abtragen", "ablate areas"), 0.46, 0.84, "accent"), (L("Auswerten", "evaluate"), 0.32, 1, "ok"), (L("Protokoll", "log"), 0, 1, "soft")]
     f.h = top + dy * len(rows) + 8
-    for k in range(7):
-        f.line(x0 + per * k, top - 8, x0 + per * k, f.h - 8, "soft thin", o=0.5)
-        if k < 6:
-            f.text(x0 + per * (k + 0.5), 16, str(k + 1), "s", "middle", b=True)
-    f.text(10, 16, L("Woche", "week"), "s", b=True)
+    f.arrow(x0, 16, x1, 16)
+    f.text(10, 20, L("Zeit", "time"), "s", b=True)
+    for k in range(6):
+        x = x0 + (x1 - x0) * k / 5
+        f.line(x, top - 6, x, f.h - 8, "soft thin", o=0.5)
     for i, (name, a, b, c) in enumerate(rows):
         y = top + dy * i
-        f.text(10, y + 12, name, "x")
-        f.rect(x0 + per * a, y + 2, per * (b - a), 13, f"f-{c}", r=6.5)
+        f.text(10, y + 13, name, "x")
+        f.rect(x0 + (x1 - x0) * a, y + 2, (x1 - x0) * (b - a), 14, f"f-{c}", r=7)
 
 
 @figure("fluenz-drei-wege", "Derselbe Puls, drei Zahlen: Mittelfluenz F, Spitzenfluenz 2F, und ein Viertel davon, wenn der Durchmesser als Radius eingesetzt wird", "The same pulse, three numbers: mean fluence F, peak fluence 2F, and a quarter if the diameter is used as the radius")

@@ -6,7 +6,8 @@ import { rich } from '../src/core/richtext.js';
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'));
 const sources = new Map(read('content/quellen.json').quellen.map((q) => [q.id, q]));
-const chapters = readdirSync(new URL('../content/chapters/', import.meta.url)).map((f) => read(`content/chapters/${f}`));
+const files = readdirSync(new URL('../content/chapters/', import.meta.url));
+const chapters = files.map((f) => read(`content/chapters/${f}`));
 setSources(sources);
 
 const link = (ids, text) => `<a class="cite" href="#/quellen/${ids}">${text}</a>`;
@@ -32,7 +33,7 @@ test('sources of a chapter: recommended, block sources and works named in the te
   assert.ok(!k10.has('kumagai2007'));
 });
 
-test('every work named "et al." in the chapters has an entry', () => {
+test('every work named "et al." in the chapters and topics has an entry, in both languages', () => {
   const missing = [];
   const walk = (o, id) => {
     if (typeof o === 'string') {
@@ -40,6 +41,8 @@ test('every work named "et al." in the chapters has an entry', () => {
     } else if (o && typeof o === 'object') Object.values(o).forEach((v) => walk(v, id));
   };
   for (const c of chapters) walk(c.lektionen, c.id);
+  for (const f of files) walk(read(`content/en/chapters/${f}`), `en/${f}`);
+  for (const f of ['content/themen.json', 'content/en/themen.json', 'content/glossar.json', 'content/en/glossar.json']) walk(read(f), f);
   assert.deepEqual(missing, []);
 });
 

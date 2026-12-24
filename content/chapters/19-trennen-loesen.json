@@ -20,18 +20,20 @@
     {
       "id": "k19.l01",
       "titel": "Mechanisches Sägen und seine Grenzen",
+      "kurz": "Das Trennblatt zerspant den Wafer Straße für Straße und hinterlässt Mikrorisse und Ausbrüche. An Low-k-Schichten, dünnen Wafern und SiC stößt es an Grenzen.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k19.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Der Klassiker des [[dicing|Vereinzelns]] ist die **Wafersäge** (*blade dicing*): ein sehr dünnes, schnell drehendes Trennblatt mit Diamantkorn, gekühlt mit Wasser. Es fährt Straße für Straße ab. Die Schnittfuge ([[kerf]]) ist etwa so breit wie das Blatt.",
-            "Für dich ist das Zerspanung spröder Werkstoffe: Jedes Korn erzeugt Mikrorisse, an der Ober- und Unterkante brechen Muscheln aus ([[chipping]]). Mit den neuen Chipgenerationen stößt die Säge an Grenzen:",
-            "- **Low-k-Stapel** in der Straße platzen ab oder delaminieren unter den Schnittkräften (K15).\n- **Metall-Teststrukturen** in der Straße setzen das Blatt zu und erhöhen die Kräfte.\n- **Dünne Wafer** brechen leichter, Rückseitenausbrüche reichen relativ tiefer in den Chip.\n- **Harte Werkstoffe** wie SiC verschleißen das Blatt und erzwingen langsame Vorschübe.\n- **Hybrid Bonding** verlangt partikelfreie, glatte Kanten (K16)."
+            "Der Klassiker beim [[dicing|Vereinzeln]] ist die **Wafersäge** (*blade dicing*): ein sehr dünnes, schnell drehendes Trennblatt mit Diamantkorn, gekühlt mit Wasser. Es fährt Straße für Straße ab. Die Schnittfuge ([[kerf]]) ist etwa so breit wie das Blatt. Jedes Korn erzeugt Mikrorisse, an der Ober- und Unterkante brechen Muscheln aus ([[chipping]]).",
+            "**Wo die Säge an Grenzen stößt:**",
+            "- **Low-k-Stapel** in der Straße platzen ab oder delaminieren (K15).\n- **Metall-Teststrukturen** setzen das Blatt zu und erhöhen die Kräfte.\n- **Dünne Wafer** brechen leichter, Ausbrüche an der Rückseite reichen relativ tiefer in den Chip.\n- **Harte Werkstoffe** wie SiC verschleißen das Blatt und erzwingen langsame Vorschübe.\n- **Hybrid Bonding** verlangt partikelfreie, glatte Kanten (K16)."
           ],
           "verifiziert": true,
-          "quelle": "marks2022"
+          "quelle": "marks2022",
+          "titel": "Zerspanen, nur spröde"
         },
         {
           "id": "k19.l01.fig1",
@@ -90,18 +92,19 @@
     {
       "id": "k19.l02",
       "titel": "Laser-Grooving: erst öffnen, dann trennen",
+      "kurz": "Der Laser räumt zuerst Low-k und Metall aus der Straße. Danach trennt die Säge oder ein Plasma nur noch Silizium.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k19.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Beim **[[laser-grooving|Laser-Grooving]]** entfernt der Laser zuerst den empfindlichen Schichtstapel (Low-k, Metall, Passivierung) in der Straße. Erst danach trennt die Säge (oder ein Plasma) das Silizium darunter. Typisch sind **zwei äußere Rillen**, deren Außenkanten weiter auseinander liegen als das Sägeblatt breit ist, oft mit einem Abtrag dazwischen. So berührt das Blatt keine Low-k-Schicht mehr.",
-            "Mit **ns-Pulsen** ist das Verfahren seit Langem in der Fertigung. Die Wärmeeinflusszone und Schmelze an den Rillenkanten können jedoch die Chipfestigkeit senken und Ablagerungen ([[debris]]) erzeugen, an denen später das Blatt hängen bleibt. **UKP-Pulse** reduzieren den Wärmeeintrag. Ein technischer Bericht des Anlagenherstellers DISCO meldet nach UKP-Grooving plus Sägen eine höhere Chipfestigkeit als nach reinem Sägen und als nach konventionellem Laser-Grooving plus Sägen.",
-            "Für **Hybrid Bonding** wurde UV-UKP-Grooving mit anschließendem Plasma-Dicing untersucht: Laser allein liefert keine gratfreie Kante, Plasma braucht eine saubere Maskenöffnung und eine metallfreie Straße. Die Kombination erfüllt beides."
+            "Beim **[[laser-grooving|Laser-Grooving]]** entfernt der Laser zuerst den empfindlichen Schichtstapel (Low-k, Metall, Passivierung) in der Straße. Typisch sind **zwei äußere Rillen**, oft mit einem Abtrag dazwischen. Ihre Außenkanten liegen weiter auseinander, als das Sägeblatt breit ist. So berührt das Blatt keine Low-k-Schicht mehr.",
+            "- **ns-Pulse** sind seit Langem in der Fertigung. Wärmeeinflusszone und Schmelze an den Rillenkanten können aber die Chipfestigkeit senken, und an [[debris|Ablagerungen]] bleibt später das Blatt hängen.\n- **UKP-Pulse** bringen weniger Wärme ein. Der Anlagenhersteller DISCO meldet nach UKP-Grooving plus Sägen eine höhere Chipfestigkeit als nach reinem Sägen und als nach konventionellem Laser-Grooving plus Sägen.\n- **Für Hybrid Bonding** wurde UV-UKP-Grooving mit anschließendem Plasma-Dicing untersucht. Laser allein liefert keine gratfreie Kante, Plasma braucht eine saubere Maskenöffnung und eine metallfreie Straße. Zusammen klappt beides."
           ],
           "verifiziert": false,
-          "quelle": "disco2023"
+          "quelle": "disco2023",
+          "titel": "Zwei Rillen für die Säge"
         },
         {
           "id": "k19.l02.fig1",
@@ -189,20 +192,21 @@
     {
       "id": "k19.l03",
       "titel": "Stealth Dicing und Laser-Vollschnitt",
+      "kurz": "Stealth Dicing schreibt eine Rissschicht ins Innere des Siliziums. Beim Dehnen der Folie trennen sich die Chips, ohne Abtrag und fast ohne Schnittfuge.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k19.l03.b01",
           "typ": "text",
           "inhalt": [
-            "**[[stealth-dicing|Stealth Dicing]]** (Kumagai et al. 2007) dreht das Prinzip um: Ein gepulster IR-Laser, für den Silizium weitgehend **durchlässig** ist, wird **ins Innere** des Wafers fokussiert.",
-            "So kommt die Energie trotzdem ins Material: Im Fokus erwärmt sich das Silizium, und mit der Temperatur steigt seine **Absorption**. Die Zone heizt sich dadurch selbst auf, und es entsteht eine veränderte Schicht mit Rissen. Danach wird die Sägefolie gedehnt, die Risse laufen bis an die Oberflächen, und die Chips trennen sich.",
-            "**Vorteile:** trocken, keine Ablagerungen, keine Ausbrüche, kaum Schnittfuge. Gezeigt wurde das auch an 50 µm dünnen Wafern.",
-            "**Grenzen:** Metall in der Straße blockiert den Strahl, dann muss man von der Rückseite einstrahlen. Hoch dotierte Wafer absorbieren zu früh, und in Mehrlagenstapeln können die Risse abweichen (Marks et al. 2022). Bei *Stealth Dicing before Grinding* (SDBG) vollendet das anschließende Dünnen die Trennung.",
-            "Beim **Laser-Vollschnitt** (*ablation dicing*) trägt der Laser dagegen das Material über die ganze Dicke ab, meist in vielen Überfahrten. Das erzeugt eine Schnittfuge, Ablagerungen und eine Randzone, ist aber flexibel, etwa für dünne Wafer oder Verbunde."
+            "**So geht es** (Kumagai et al. 2007): Ein gepulster IR-Laser, für den Silizium weitgehend **durchlässig** ist, wird **ins Innere** des Wafers fokussiert. Im Fokus erwärmt sich das Silizium, und mit der Temperatur steigt seine **Absorption**. Die Zone heizt sich selbst auf, es entsteht eine veränderte Schicht mit Rissen. Danach wird die Sägefolie gedehnt, die Risse laufen bis an die Oberflächen, und die Chips trennen sich.",
+            "**Vorteile:** trocken, keine Ablagerungen, keine Ausbrüche, kaum Schnittfuge. Gezeigt auch an 50 µm dünnen Wafern.",
+            "**Grenzen:** Metall in der Straße blockiert den Strahl, dann muss er von der Rückseite kommen. Hoch dotierte Wafer absorbieren zu früh, und in Mehrlagenstapeln können die Risse abweichen (Marks et al. 2022).",
+            "Bei *Stealth Dicing before Grinding* (SDBG) vollendet das anschließende Dünnen die Trennung."
           ],
           "verifiziert": true,
-          "quelle": "kumagai2007"
+          "quelle": "kumagai2007",
+          "titel": "Stealth Dicing: Risse im Inneren"
         },
         {
           "id": "k19.l03.fig1",
@@ -215,9 +219,16 @@
           ]
         },
         {
+          "id": "k19.l03.b03",
+          "typ": "text",
+          "titel": "Laser-Vollschnitt",
+          "inhalt": "Beim **Vollschnitt** (*ablation dicing*) trägt der Laser das Material über die ganze Dicke ab, meist in vielen Überfahrten. Das hinterlässt eine Schnittfuge, Ablagerungen und eine Randzone. Dafür ist es flexibel, etwa für dünne Wafer oder Verbunde.",
+          "quelle": "marks2022"
+        },
+        {
           "id": "k19.l03.b02",
           "typ": "merke",
-          "inhalt": "Beide Verfahren schreiben **im Volumen**, aber der Auslöser ist verschieden. **Glas (K06, K10):** nichtlineare Absorption durch die hohe Intensität von UKP-Pulsen. **Stealth Dicing in Silizium:** ns-Pulse, deren Absorption mit der Temperatur ansteigt. Gemeinsam ist: kein Abtrag an der Oberfläche und kaum Schnittfuge.",
+          "inhalt": "Glas und Silizium lassen sich beide **im Volumen** schreiben, aber der Auslöser ist verschieden. **Glas (K06, K10):** nichtlineare Absorption durch die hohe Intensität von UKP-Pulsen. **Stealth Dicing in Silizium:** ns-Pulse, deren Absorption mit der Temperatur steigt.",
           "verifiziert": true,
           "quelle": "kumagai2007"
         },
@@ -315,18 +326,20 @@
     {
       "id": "k19.l04",
       "titel": "Plasma-Dicing und der Vergleich",
+      "kurz": "Plasma ätzt alle Straßen gleichzeitig, ohne Kräfte und mit glatten Flanken. Metall in der Straße muss vorher weg, zum Beispiel mit dem Laser.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k19.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Beim **[[plasma-dicing|Plasma-Dicing]]** wird der Wafer maskiert, nur die Straßen bleiben frei. Ein Tiefenätzprozess (reaktives Ionenätzen mit abwechselnden Ätz- und Passivierschritten) trägt dann **alle Straßen gleichzeitig** ab. Keine Kräfte, keine Wärmeeinflusszone, glatte Flanken, beliebige Chipformen und sehr schmale Straßen sind möglich. Die Chipfestigkeit ist hoch: In der Übersicht von Marks et al. (2022) liegt sie bei 1306 MPa, gesägte Chips erreichen 260 bis 1240 MPa.",
-            "Der Haken: Plasma ätzt Silizium, aber keine Metall-Teststrukturen. Die Straße muss vorher frei sein, und die Maske braucht eine saubere Öffnung. Hier kommt der Laser zurück (K19, Lektion 2).",
-            "Ein zweiter, wirtschaftlicher Unterschied: Säge und Laser arbeiten **sequenziell**, ihre Zeit wächst mit der Straßenlänge. Plasma arbeitet **parallel**, die Ätzzeit hängt von der Tiefe, nicht von der Zahl der Chips ab. Je kleiner die Chips, desto mehr lohnt sich Plasma."
+            "Beim **[[plasma-dicing|Plasma-Dicing]]** wird der Wafer maskiert, nur die Straßen bleiben frei. Ein Tiefenätzprozess (reaktives Ionenätzen mit abwechselnden Ätz- und Passivierschritten) trägt dann alle Straßen **gleichzeitig** ab.",
+            "- **Vorteile:** keine Kräfte, keine Wärmeeinflusszone, glatte Flanken, beliebige Chipformen, sehr schmale Straßen. Die Chipfestigkeit liegt bei 1306 MPa, gesägte Chips erreichen 260 bis 1240 MPa (Übersicht von Marks et al. 2022).\n- **Haken:** Plasma ätzt Silizium, aber keine Metall-Teststrukturen. Die Straße muss vorher frei sein, und die Maske braucht eine saubere Öffnung. Das übernimmt oft der Laser (Laser-Grooving).",
+            "**Zeit:** Säge und Laser arbeiten **nacheinander**, ihre Zeit wächst mit der Straßenlänge. Beim Plasma zählt nur die Tiefe, nicht die Zahl der Chips. Je kleiner die Chips, desto mehr lohnt es sich."
           ],
           "verifiziert": true,
-          "quelle": "marks2022"
+          "quelle": "marks2022",
+          "titel": "Alle Straßen gleichzeitig"
         },
         {
           "id": "k19.l04.fig1",
@@ -404,18 +417,19 @@
     {
       "id": "k19.l05",
       "titel": "Lösen, Glas trennen, Moldmasse öffnen",
+      "kurz": "Ein UV-Laser strahlt durch den Glasträger und zerstört nur die dünne Trennschicht. Danach lässt sich der Träger mit wenig Kraft abheben.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k19.l05.b01",
           "typ": "text",
           "inhalt": [
-            "**[[laser-debonding|Laser-Debonding]]:** Dünne Wafer und Fan-out-Aufbauten werden während der Bearbeitung auf einen Glasträger geklebt (temporäres Bonden). Zwischen Kleber und Glas liegt eine dünne **Trennschicht**. Zum Lösen strahlt ein UV-Laser **durch das Glas**. Die Trennschicht absorbiert, ihre Polymerbindungen werden aufgebrochen, und der Träger lässt sich mit geringer Kraft abheben. Das Verfahren hat eine Schwelle: Unter einer bestimmten Bestrahlung löst sich nichts, ungleichmäßige Schichten oder Fehlfokus können das Bauteil schädigen.",
-            "**Glas trennen:** Glasträger, Glaskerne und Glasinterposer werden in Panels gefertigt und später geschnitten. Hier kommen Filamentation und Bessel-Strahlen aus K10 zum Einsatz; die Kantenfestigkeit wird wieder nach Weibull bewertet (K17).",
-            "**Moldmasse öffnen und markieren:** Der Laser legt Kontaktflächen unter der Moldmasse frei oder bohrt Löcher durch sie hindurch, etwa für gestapelte Packages, und beschriftet Packages. Die Moldmasse ist ein Verbund aus Epoxid und Siliziumdioxid-Füllstoff (K17)."
+            "Dünne Wafer und Fan-out-Aufbauten werden während der Bearbeitung auf einen Glasträger geklebt (temporäres Bonden). Zwischen Kleber und Glas liegt eine dünne **Trennschicht**.",
+            "Zum Lösen strahlt ein UV-Laser **durch das Glas**. Die Trennschicht absorbiert, ihre Polymerbindungen brechen auf, und der Träger lässt sich leicht abheben ([[laser-debonding|Laser-Debonding]]). Das Verfahren hat eine Schwelle: Bei zu wenig Bestrahlung löst sich nichts. Ungleichmäßige Schichten oder ein falscher Fokus können das Bauteil schädigen."
           ],
           "verifiziert": false,
-          "quelle": "semidigest-debond"
+          "quelle": "semidigest-debond",
+          "titel": "Laser-Debonding"
         },
         {
           "id": "k19.l05.fig1",
@@ -425,6 +439,14 @@
             "**Belichten:** Der UV-Laser strahlt durch das Glas. Erst die dünne Trennschicht absorbiert, ihre Bindungen brechen auf.",
             "**Abheben:** Der Glasträger löst sich mit wenig Kraft. Der dünne Wafer bleibt auf der Folie."
           ]
+        },
+        {
+          "id": "k19.l05.b02",
+          "typ": "text",
+          "titel": "Glas trennen, Moldmasse öffnen",
+          "inhalt": "- **Glas trennen:** Glasträger, Glaskerne und Glasinterposer werden in Panels gefertigt und später geschnitten, mit Filamenten und Bessel-Strahlen (K10). Die Kantenfestigkeit bewertet man wieder nach Weibull (K17).\n- **Moldmasse öffnen:** Der Laser legt Kontaktflächen unter der Moldmasse frei oder bohrt hindurch, etwa für gestapelte Packages. Er arbeitet dabei in einem Verbund aus Epoxid und Siliziumdioxid-Füllstoff (K17).\n- **Markieren:** Auch die Beschriftung der Packages macht der Laser.",
+          "verifiziert": false,
+          "quelle": "semidigest-debond"
         },
         {
           "id": "k19.q16",

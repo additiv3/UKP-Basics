@@ -1,7 +1,7 @@
 {
   "id": "k17",
   "titel": "Werkstoffe und Thermomechanik im Package",
-  "einleitung": "Hier triffst du auf vertrautes Gelände: Wärmeausdehnung, Spannungen, Ermüdung, Bruchmechanik und Weibull. Neu sind die Werkstoffe (gefüllte Polymere, Glas, Low-k) und die Frage, was passiert, wenn ein Laser einen Verbund aus Metall, Polymer und Glas trifft. Gerechnet wird mit frei gewählten Zahlen.",
+  "einleitung": "Wärmeausdehnung, Spannung, Ermüdung, Bruchmechanik und Weibull kennst du. Neu sind die Werkstoffe (gefüllte Polymere, Glas, Low-k) und die Frage, was passiert, wenn ein Laser einen Verbund aus Metall, Polymer und Glas trifft. Gerechnet wird mit frei gewählten Zahlen.",
   "ziele": [
     "Die Werkstoffe eines Packages ihrer Funktion zuordnen",
     "CTE-Fehlanpassung, Spannung, Lötstellenscherung und Verzug abschätzen",
@@ -18,16 +18,31 @@
     {
       "id": "k17.l01",
       "titel": "Der Werkstoffzoo im Package",
+      "kurz": "Im Package liegen Silizium, Kupfer, Lot, Glas, Keramik und gefüllte Polymere dicht beieinander. Der Laser trifft deshalb fast nie einen reinen Werkstoff.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k17.l01.b01",
           "typ": "text",
           "inhalt": [
-            "In einem einzigen Package stecken mehr Werkstoffklassen als in den meisten Maschinen:",
-            "- **Silizium:** Chip, Interposer, Trägerwafer.\n- **Kupfer:** Leiterbahnen, Pads, Säulen, Vias.\n- **Lote:** meist bleifreie Zinn-Silber-Kupfer-Legierungen.\n- **Low-k-Dielektrika:** im Chip (K15).\n- **Polyimid und ähnliche Polymere:** Passivierung und Dielektrikum der RDL.\n- **Aufbaufolie** ([[abf]], *build-up film*): Epoxidharz mit hohem Anteil an Siliziumdioxid-Füllstoff, Dielektrikum der Substrat-Aufbaulagen.\n- **Kernmaterial:** glasfaserverstärktes Epoxid (wie FR-4 in Leiterplatten).\n- **[[moldmasse|Moldmasse]]** (*epoxy mold compound*, EMC) und **[[underfill|Underfill]]:** Epoxid mit Siliziumdioxid-Füllstoff.\n- **Glas:** Träger, Interposer, [[glaskern-substrat|Glaskern-Substrate]].\n- **Keramik:** Aluminiumoxid, Aluminiumnitrid, Siliziumnitrid in der Leistungselektronik.\n- **SiC und GaN:** Halbleiter mit großer Bandlücke für Leistungsbauteile, sehr hart.",
-            "Warum so viel Füllstoff? Polymere dehnen sich bei Erwärmung stark aus und schrumpfen beim Aushärten. Harte, kaum dehnende Siliziumdioxid-Partikel senken die Wärmeausdehnung und den Schrumpf des Verbunds und bringen ihn näher an Silizium und Kupfer."
+            "**Halbleiter**",
+            "- **Silizium:** Chip, Interposer, Trägerwafer\n- **SiC und GaN:** große Bandlücke, sehr hart, für Leistungsbauteile",
+            "**Metalle**",
+            "- **Kupfer:** Leiterbahnen, Pads, Säulen, Vias\n- **Lote:** meist bleifreie Zinn-Silber-Kupfer-Legierungen",
+            "**Polymere**",
+            "- **Aufbaufolie** ([[abf]]): Epoxidharz mit viel Siliziumdioxid-Füllstoff, das Dielektrikum der Aufbaulagen\n- **[[moldmasse|Moldmasse]]** (*epoxy mold compound*, EMC) und **[[underfill|Underfill]]:** Epoxid mit Siliziumdioxid-Füllstoff\n- **Kernmaterial:** glasfaserverstärktes Epoxid, wie FR-4 in Leiterplatten\n- **Polyimid und ähnliche:** Passivierung und Dielektrikum der RDL",
+            "**Glas, Keramik, Low-k**",
+            "- **Glas:** Träger, Interposer, [[glaskern-substrat|Glaskern-Substrate]]\n- **Keramik:** Aluminiumoxid, Aluminiumnitrid, Siliziumnitrid in der Leistungselektronik\n- **Low-k-Dielektrika:** im Chip (K15)"
           ],
+          "verifiziert": false,
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Was alles drinsteckt"
+        },
+        {
+          "id": "k17.l01.b03",
+          "typ": "text",
+          "titel": "Warum so viel Füllstoff?",
+          "inhalt": "Polymere dehnen sich beim Erwärmen stark aus und schrumpfen beim Aushärten. Harte Siliziumdioxid-Partikel dehnen sich kaum. Sie senken Ausdehnung und Schrumpf des Verbunds und bringen ihn näher an Silizium und Kupfer.",
           "verifiziert": false,
           "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
@@ -73,10 +88,12 @@
           "id": "k17.l01.b02",
           "typ": "text",
           "inhalt": [
-            "Für den Laser heißt das: Du triffst fast nie einen reinen Werkstoff, sondern einen **Verbund**. Polymer-Matrix und Siliziumdioxid-Füllstoff oder Glasfaser verhalten sich völlig verschieden: Das Polymer zersetzt sich bei niedriger Fluenz, das Siliziumdioxid ist bei 1030 nm transparent und braucht viel mehr. Ergebnis können herausstehende Glasfasern, Füllstoffreste und raue Wände sein. Untersuchungen an FR-4 zeigten zum Beispiel, dass die Pulsdauer beeinflusst, wie weit Glasfasern in die Bohrung ragen."
+            "Matrix und Füllstoff reagieren völlig verschieden: Das Polymer zersetzt sich schon bei niedriger Fluenz, das Siliziumdioxid ist bei 1030 nm transparent und braucht viel mehr. Dann bleiben Glasfasern stehen, Füllstoffreste liegen im Loch, und die Wände werden rau.",
+            "An FR-4 zeigte sich zum Beispiel, dass die Pulsdauer beeinflusst, wie weit Glasfasern in die Bohrung ragen (Franz et al. 2022)."
           ],
           "verifiziert": true,
-          "quelle": "franz2022"
+          "quelle": "franz2022",
+          "titel": "Was das für den Laser heißt"
         },
         {
           "id": "k17.q01",
@@ -142,18 +159,21 @@
     {
       "id": "k17.l02",
       "titel": "Wärmeausdehnung, Spannung und Verzug",
+      "kurz": "Fest verbundene Werkstoffe dehnen sich verschieden aus. Bei jedem Temperaturwechsel wölbt sich das Package, und die äußersten Lötstellen werden am stärksten geschert.",
       "minuten": 16,
       "blocks": [
         {
           "id": "k17.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Jeder Werkstoff dehnt sich mit seinem [[cte|Wärmeausdehnungskoeffizienten]] $\\alpha$ (*coefficient of thermal expansion*, CTE) aus. Sind zwei Werkstoffe fest verbunden und erwärmen sich gemeinsam, entsteht eine Dehnungsdifferenz $\\Delta\\alpha\\,\\Delta T$. Sie wird zu Spannung (wenn der Verbund steif ist) oder zu **Biegung** wie beim Bimetall. Im Package heißt diese Biegung [[verzug|Verzug]] (*warpage*).",
-            "Zwei Folgen kennst du aus der Betriebsfestigkeit: Bei jedem Ein- und Ausschalten und bei jedem Temperaturwechsel werden die Lötstellen geschert und **ermüden**. Und ein verzogenes Package lässt sich schlecht löten, weil nicht alle Kugeln gleichzeitig aufliegen.",
-            "Als grobe Orientierung: Silizium liegt bei wenigen ppm/K, Kupfer und organische Substrate deutlich über 10 ppm/K. Gläser lassen sich über die Zusammensetzung in einem Bereich einstellen, der Silizium nahekommt. Das ist ein Hauptargument für Glaskern-Substrate."
+            "Jeder Werkstoff dehnt sich mit seinem [[cte|Wärmeausdehnungskoeffizienten]] $\\alpha$ (*coefficient of thermal expansion*, CTE) aus. Sind zwei fest verbunden, entsteht beim Erwärmen eine Dehnungsdifferenz $\\Delta\\alpha\\,\\Delta T$. Sie wird zu **Spannung**, wenn der Verbund steif ist, oder zu **Biegung**. Im Package heißt sie [[verzug|Verzug]] (*warpage*).",
+            "Zwei Folgen:",
+            "- Jeder Temperaturwechsel schert die Lötstellen, sie **ermüden**.\n- Ein verzogenes Package lässt sich schlecht löten, weil nicht alle Kugeln gleichzeitig aufliegen.",
+            "**Größenordnung:** Silizium liegt bei wenigen ppm/K, Kupfer und organische Substrate deutlich über 10 ppm/K. Gläser lassen sich über die Zusammensetzung nahe an Silizium einstellen. Das spricht für Glaskern-Substrate."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Wie ein Bimetall"
         },
         {
           "id": "k17.l02.fig1",
@@ -270,17 +290,26 @@
     {
       "id": "k17.l03",
       "titel": "Bruchfestigkeit von Chips und Glas",
+      "kurz": "Silizium und Glas brechen am größten Fehler, und der sitzt meist an der Kante. Deshalb bestimmt das Trennverfahren, wie fest ein Chip ist.",
       "minuten": 17,
       "blocks": [
         {
           "id": "k17.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Silizium und Glas sind **spröde**: Sie fließen nicht plastisch, sondern brechen, sobald an einem Fehler die kritische Spannungsintensität erreicht ist ([[bruchzaehigkeit]]). Ihre Festigkeit ist deshalb keine Werkstoffkonstante, sondern hängt vom **größten Fehler** ab, und der sitzt meist an der Kante.",
-            "Genau diese Kante entsteht beim Vereinzeln. Ausbrüche ([[chipping]]), Mikrorisse und eine geschädigte Randzone senken die **[[die-festigkeit|Chipfestigkeit]]** (*die strength*). Das Trennverfahren macht viel aus: Marks et al. (2022) stellen für gesägte Chips je nach Studie 260 bis 1240 MPa zusammen, für Plasma-Dicing 1306 MPa und für Stealth Dicing bis 2170 MPa.",
-            "Gemessen wird meist im **Drei- oder Vierpunkt-Biegeversuch** (Dreipunkt: SEMI G86). Weil die Festigkeit spröder Körper streut, wertet man nach **[[weibull]]** aus, dem Modell des schwächsten Glieds, das du aus der Werkstoffprüfung kennst."
+            "Silizium und Glas sind **spröde**: Sie fließen nicht, sondern brechen, sobald an einem Fehler die kritische Spannungsintensität erreicht ist ([[bruchzaehigkeit]]). Ihre Festigkeit ist deshalb keine Werkstoffkonstante. Sie hängt vom **größten Fehler** ab, und der entsteht meist beim Vereinzeln an der Kante: Ausbrüche ([[chipping]]), Mikrorisse, eine geschädigte Randzone.",
+            "So unterschiedlich ist die **[[die-festigkeit|Chipfestigkeit]]** (*die strength*) laut Übersicht von Marks et al. (2022):",
+            "- **Säge:** 260 bis 1240 MPa, je nach Studie\n- **Plasma-Dicing:** 1306 MPa\n- **Stealth Dicing:** bis 2170 MPa"
           ],
           "verifiziert": true,
+          "quelle": "marks2022",
+          "titel": "Der größte Fehler entscheidet"
+        },
+        {
+          "id": "k17.l03.b05",
+          "typ": "text",
+          "titel": "So wird gemessen",
+          "inhalt": "Meist im **Drei- oder Vierpunkt-Biegeversuch** (Dreipunkt: SEMI G86). Weil die Festigkeit spröder Körper streut, wertest du nach **[[weibull]]** aus, dem Modell des schwächsten Glieds, das du aus der Werkstoffprüfung kennst.",
           "quelle": "marks2022"
         },
         {
@@ -420,18 +449,19 @@
     {
       "id": "k17.l04",
       "titel": "Laser trifft Schichtverbund",
+      "kurz": "Liegt die Fluenz zwischen den Schwellen zweier Schichten, stoppt der Abtrag an der Grenze von selbst. Inkubation und Wärme verschieben dieses Fenster.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k17.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Im Packaging arbeitet der Laser fast immer in einem **Schichtverbund**: Kupfer auf Dielektrikum auf einem Kupferpad, Glasfaser in Epoxid, Füllstoff in Moldmasse, Low-k und Kupfer im Ritzgraben, eine Trennschicht auf Glas. Daraus folgen vier Grundmuster:",
-            "1. **Schwellenkontrast nutzen:** Liegen die [[ablationsschwelle|Ablationsschwellen]] zweier Schichten weit auseinander, gibt es ein **Prozessfenster**: Fluenz über der Schwelle des Dielektrikums, aber unter der des Kupfers. Dann trägt der Laser das Polymer ab und stoppt am Kupfer. So entsteht ein sauberer Via-Boden.\n2. **Einschlüsse mit hoher Schwelle:** Fasern und Füllstoffe bleiben stehen oder werden herausgerissen.\n3. **Wärme im Polymer:** Polymere zersetzen sich thermisch. Sammelt sich Wärme an (hohe Repetitionsrate, Burst), entstehen Hohlräume, Verkohlung und Ablösungen.\n4. **Grenzflächen:** Unterschiedliche Ausdehnung und Haftung machen Grenzflächen zu Sollbruchstellen für Delamination.",
-            "Mit UKP-Pulsen wird die Wärmeeinflusszone klein ([[haz]], K05), aber Inkubation und [[waermeakkumulation|Wärmeakkumulation]] (K07) verschieben die Schwellen im Prozess. Das Fenster ist also kein fester Wert, sondern hängt von Pulszahl, Repetitionsrate und Strahlprofil ab."
+            "Im Packaging arbeitet der Laser fast immer in einem **Schichtverbund**: Kupfer auf Dielektrikum auf einem Kupferpad, Glasfaser in Epoxid, Füllstoff in Moldmasse, Low-k und Kupfer im Ritzgraben.",
+            "1. **Schwellenkontrast nutzen:** Liegen die [[ablationsschwelle|Ablationsschwellen]] zweier Schichten weit auseinander, gibt es ein **Prozessfenster**. Mit einer Fluenz über der Schwelle des Dielektrikums und unter der des Kupfers trägt der Laser das Polymer ab und stoppt am Kupfer. So entsteht ein sauberer Via-Boden.\n2. **Einschlüsse mit hoher Schwelle:** Fasern und Füllstoffe bleiben stehen oder werden herausgerissen.\n3. **Wärme im Polymer:** Sammelt sich Wärme an (hohe Repetitionsrate, Burst), entstehen Hohlräume, Verkohlung und Ablösungen.\n4. **Grenzflächen:** Verschiedene Ausdehnung und Haftung machen sie zu Sollbruchstellen für Delamination."
           ],
           "verifiziert": true,
-          "quelle": "franz2023"
+          "quelle": "franz2023",
+          "titel": "Vier Grundmuster"
         },
         {
           "id": "k17.l04.fig1",
@@ -460,6 +490,13 @@
               "text": "Unterschiedliche Ausdehnung und schwache Haftung: Hier löst sich der Verbund zuerst."
             }
           ]
+        },
+        {
+          "id": "k17.l04.b03",
+          "typ": "text",
+          "titel": "Das Fenster ist nicht fest",
+          "inhalt": "Mit UKP-Pulsen bleibt die Wärmeeinflusszone klein ([[haz]], K05). Inkubation und [[waermeakkumulation|Wärmeakkumulation]] (K07) verschieben die Schwellen aber während des Prozesses. Das Fenster hängt deshalb von Pulszahl, Repetitionsrate und Strahlprofil ab.",
+          "quelle": "franz2023"
         },
         {
           "id": "k17.l04.b02",

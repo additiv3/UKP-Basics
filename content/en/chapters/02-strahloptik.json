@@ -1,6 +1,6 @@
 {
   "titel": "Beam optics: from the laser to the focus",
-  "einleitung": "The fluence at the workpiece decides the ablation, and it depends on the focus. Here you learn how a Gaussian beam behaves in space, how large the focus gets, how sharp it is and what $M^2$ tells you about your beam source.",
+  "einleitung": "The fluence on the workpiece depends on the focus. Here you see how a Gaussian beam propagates, how small the focus gets, over what distance it stays sharp and what $M^2$ tells you about your beam source.",
   "ziele": [
     "Calculate beam radius, mean fluence and power fraction of a Gaussian beam",
     "Determine the waist $w_0$, Rayleigh length $z_\\mathrm{R}$ and divergence $\\theta$ and explain their dependence on $\\lambda$, $w_0$ and $M^2$",
@@ -16,12 +16,21 @@
     "k02.l05": "Calculation training: focus and beam quality",
     "k02.l06": "Reading plots: beam caustic"
   },
+  "lektionen_kurz": {
+    "k02.l01": "The circle with the $1/e^2$ radius holds 86.5 % of the energy. At the beam centre the fluence is twice the mean fluence.",
+    "k02.l02": "A short focal length, a large beam on the lens and a short wavelength give a small focus. But half the focus radius means only a quarter of the Rayleigh length.",
+    "k02.l03": "$M^2$ says how far the beam is from an ideal Gaussian beam with $M^2=1$. Twice the $M^2$ means twice the focus radius with the same optics.",
+    "k02.l04": "A shorter wavelength gives a smaller focus and more energy per photon. The polarization affects the shape of holes and the direction of ripples.",
+    "k02.l05": "Calculation tasks on focus radius, Rayleigh length, divergence and beam quality.",
+    "k02.l06": "From the caustic $w(z)$ you read off focus radius, Rayleigh length and divergence directly."
+  },
   "blocks": {
     "k02.l01.b01": {
       "inhalt": [
-        "A laser in its fundamental mode emits a **Gaussian** intensity profile ([[gauss-strahl]]), and most USP lasers come close to this ideal: brightest in the middle, falling off bell-shaped towards the edge. The beam radius $w$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$ of the maximum.",
-        "With the Gaussian profile a lot can be calculated exactly. All you need is the integral over the area of the bell."
-      ]
+        "Most ultrashort-pulse lasers deliver very nearly a [[gauss-strahl]]: brightest in the middle and falling off like a bell towards the outside. The bell has no edge, so the radius needs a definition: $w$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$ of the maximum.",
+        "The advantage of this profile: fluence and power fractions can be calculated exactly."
+      ],
+      "titel": "The Gaussian profile"
     },
     "k02.l01.b02": {
       "titel": "Gaussian profile",
@@ -42,12 +51,15 @@
       "erklaerung": "$F$ is the mean fluence over the circle with radius $w_0$. The beam centre receives twice that, the peak fluence $F_0$. From it follows the peak intensity $I_0$."
     },
     "k02.l01.b06": {
-      "inhalt": "Calculate with the **mean fluence** $F=E_\\mathrm{p}/(\\pi w_0^2)$ and write the word next to it. At the beam centre the fluence is **twice** as high. Anyone who mixes mean and peak fluence misses the threshold by a factor of 2."
+      "inhalt": "Calculate with the **mean fluence** $F=E_\\mathrm{p}/(\\pi w_0^2)$ and write the word next to it. At the beam centre the fluence is **twice** as high. Mixing the two puts your threshold off by a factor of 2."
     },
     "k02.l01.b07": {
       "inhalt": [
-        "The frequently quoted full width at half maximum (FWHM, [[halbwertsbreite]]) is smaller than the $1/e^2$ diameter. From $I(r)=I_0/2$ follows $r=w\\sqrt{\\ln 2/2}$, so the diameters are $d_\\mathrm{FWHM}=w\\sqrt{2\\ln 2}\\approx 1.18\\,w$ and $d_{1/e^2}=2w$. With literature values always check which definition was used."
-      ]
+        "Data sheets often give the [[halbwertsbreite|full width at half maximum]] (FWHM). It is smaller than the $1/e^2$ diameter of the same beam:",
+        "- $d_\\mathrm{FWHM}=w\\sqrt{2\\ln 2}\\approx 1.18\\,w$, because $I(r)=I_0/2$ gives $r=w\\sqrt{\\ln 2/2}$\n- $d_{1/e^2}=2w$",
+        "With literature values always check which definition is meant."
+      ],
+      "titel": "FWHM or 1/e²?"
     },
     "k02.l01.b08": {
       "titel": "Worked example",
@@ -93,8 +105,10 @@
     },
     "k02.l02.b01": {
       "inhalt": [
-        "A Gaussian beam has a narrowest point, the **beam waist** (focus) with radius $w_0$. From there it widens, first slowly, then linearly. The distance over which the beam cross-section doubles (radius $\\times\\sqrt2$) is called the **Rayleigh length** ([[rayleighlaenge]]) $z_\\mathrm{R}$."
-      ]
+        "A Gaussian beam has a narrowest point, the **[[strahltaille|beam waist]]** with radius $w_0$. That is the focus. From there the beam widens, slowly at first and then in a straight line.",
+        "After the **[[rayleighlaenge|Rayleigh length]]** $z_\\mathrm{R}$ the cross-section has doubled and the radius has grown by $\\sqrt2$. The fluence there is only half as high."
+      ],
+      "titel": "Waist and Rayleigh length"
     },
     "k02.l02.b02": {
       "titel": "Beam expansion and Rayleigh length",
@@ -107,9 +121,8 @@
       "erklaerung": "Far-field divergence half-angle. A small focus means large divergence, because the product $w_0\\theta$ is constant."
     },
     "k02.l02.b05": {
-      "inhalt": [
-        "The focus forms behind a lens of focal length $f$. If a collimated beam with radius $w_\\mathrm{in}$ hits the lens (and $f$ is much smaller than the Rayleigh length of the input beam), the following holds:"
-      ]
+      "inhalt": "A collimated beam with radius $w_\\mathrm{in}$ hits a lens with focal length $f$. As long as $f$ is much smaller than the Rayleigh length of the incoming beam, the focus radius is:",
+      "titel": "How small does the focus get?"
     },
     "k02.l02.b06": {
       "titel": "Focus radius behind a lens",
@@ -126,7 +139,7 @@
       "ergebnis": "Focus radius about 13 µm, Rayleigh length about 0.44 mm. So the sample has to be placed in the focus to within a few tenths of a millimetre."
     },
     "k02.l02.b08": {
-      "inhalt": "The Rayleigh length grows with the **square** of the focus radius. A smaller focus is not only smaller, it is also far less tolerant of distance errors. That is why the focus position is a parameter of its own in USP processes."
+      "inhalt": "The Rayleigh length grows with the **square** of the focus radius. A small focus therefore tolerates far smaller distance errors. That is why the focus position is a parameter of its own in ultrashort-pulse processes."
     },
     "k02.q04": {
       "frage": "A beam with $\\lambda=515\\,\\mathrm{nm}$, $M^2=1$ and $w_0=10\\,\\mu\\mathrm{m}$: what is the Rayleigh length in $\\mu\\mathrm{m}$?",
@@ -173,9 +186,10 @@
     },
     "k02.l03.b01": {
       "inhalt": [
-        "The focus of a real laser is never quite as small as that of a perfect Gaussian beam. The beam propagation factor $M^2$ ([[m2]]) tells you how much worse it is. An ideal Gaussian beam has $M^2=1$; the larger $M^2$, the more mode content and the worse the focusability.",
-        "More intuitive is the **beam parameter product** (BPP, [[bpp]]): waist radius times divergence half-angle. Lenses and mirrors cannot reduce it: focusing more tightly gives a larger divergence. Imperfect optics (aberrations) even make it larger."
-      ]
+        "The focus of a real laser is never quite as small as that of a perfect Gaussian beam. The beam quality factor $M^2$ ([[m2]]) says how much larger it is: $M^2=1$ is ideal, and the larger the number, the worse the beam can be focused.",
+        "The **beam parameter product** ([[bpp]]), waist radius times half-angle divergence, describes the same thing. Lenses and mirrors cannot make it smaller: focus more tightly and you get more divergence. Lens errors even make it larger."
+      ],
+      "titel": "How far from ideal?"
     },
     "k02.l03.b02": {
       "titel": "Beam parameter product",
@@ -188,12 +202,11 @@
       ]
     },
     "k02.l03.b04": {
-      "inhalt": [
-        "How $w_0$ and $M^2$ are measured is regulated by the ISO 11146 series of standards (beam radius from the **second moments** of the intensity distribution, $M^2$ from several measurements along the beam axis). Only then are figures from different manufacturers comparable. See Lab → Standards."
-      ]
+      "inhalt": "The ISO 11146 series defines it: the beam radius comes from the **second moments** of the intensity distribution, $M^2$ from several measurements along the beam axis. Only then can you compare figures from different manufacturers.",
+      "titel": "How it is measured"
     },
     "k02.l03.b05": {
-      "inhalt": "A poorer beam quality directly costs you focus size or depth of focus: with the same optics $w_0$ grows with $M^2$, and at the same $w_0$ the Rayleigh length $z_\\mathrm{R}$ shrinks with $M^2$."
+      "inhalt": "Poor beam quality costs you focus size or depth of field: with the same optics $w_0$ grows with $M^2$, and at the same $w_0$ the Rayleigh length $z_\\mathrm{R}$ shrinks with $M^2$."
     },
     "k02.q07": {
       "frage": "Which statement about $M^2$ is true?",
@@ -215,21 +228,21 @@
     },
     "k02.l04.b01": {
       "titel": "Wavelength",
-      "inhalt": [
-        "Two properties of light besides the geometry act directly on the process: the **wavelength** and the **polarization**."
-      ]
+      "inhalt": "The fundamental wavelength comes from the laser medium. Special crystals turn it into shorter wavelengths: 1030 nm becomes 515 nm by doubling the frequency ([[shg|SHG]]) and about 343 nm by tripling it ([[thg|THG]]), that is $\\lambda/2$ and $\\lambda/3$."
     },
     "k02.l04.b02": {
       "inhalt": [
-        "The fundamental wavelength depends on the laser medium. Frequency multiplication in nonlinear crystals produces shorter wavelengths: from a fundamental of 1030 nm you get 515 nm by doubling (SHG) and about 343 nm by tripling (THG). Mathematically that is $\\lambda/2$ and $\\lambda/3$.",
-        "A shorter wavelength means (a) a smaller focus ($w_0\\propto\\lambda$), (b) a higher photon energy and therefore fewer photons for the band gap of a dielectric, (c) often better absorption. The price is lower pulse energy and the effort of frequency conversion."
+        "A shorter wavelength gives you:",
+        "- a **smaller focus**, because $w_0\\propto\\lambda$\n- **more energy per photon**, so fewer photons are needed for the band gap of a dielectric\n- often **better absorption**",
+        "The price: less pulse energy and more effort for the conversion."
       ]
     },
     "k02.l04.b03": {
       "inhalt": [
-        "Polarization describes the direction in which the electric field oscillates. With **linear** polarization it oscillates in a fixed direction, with **circular** polarization it rotates.",
-        "Where you notice it: if the light hits a surface at an angle, for example the wall of a deep hole, the reflection depends on the polarization direction (Fresnel equations). When drilling with ultrashort pulses, polarization therefore clearly shapes the hole (Nolte et al. 1999). Circularly polarized light has no preferred direction; the AG alp group uses it for through holes in glass, for example (Franz et al. 2025). LIPSS ([[lipss]]) also align with the polarization."
-      ]
+        "Polarization says in which direction the electric field oscillates. With **linear** polarization the direction stays fixed, with **circular** polarization it rotates. You notice it in three places:",
+        "- **In deep holes:** light hits the wall at an angle, and there the reflection depends on the direction of polarization (Fresnel). When drilling with ultrashort pulses this clearly shapes the hole (Nolte et al. 1999).\n- **In round through-holes:** circularly polarized light has no preferred direction. The AG alp group uses it for through-holes in glass (Franz et al. 2025).\n- **In [[lipss|LIPSS]]:** the ripples line up with the polarization."
+      ],
+      "titel": "Polarization"
     },
     "k02.q09": {
       "frage": "You frequency-double a laser at 1030 nm. Which wavelength do you get?",
@@ -260,7 +273,8 @@
       "hinten": "Frequency multiplication: SHG gives 515 nm, THG about 343 nm."
     },
     "k02.l05.b01": {
-      "inhalt": "Here you apply the formulas of K02. Follow the pattern: **build the formula, insert the quantities in SI units (or µm), evaluate with the pocket calculator.** For $z_\\mathrm{R}$ and $w_0$ it is easiest to use µm for all wavelengths and radii."
+      "inhalt": "The pattern is always the same: **build the formula, put in the quantities, calculate.** The easiest way is to enter wavelengths and radii all in µm. Then $z_\\mathrm{R}$ comes out in µm as well.",
+      "titel": "How the tasks work"
     },
     "k02.q11": {
       "frage": "Build the formula for the Rayleigh length and calculate it for $\\lambda=1030\\,\\mathrm{nm}$, $w_0=15\\,\\mu\\mathrm{m}$ and $M^2=1.2$. Answer in µm.",
@@ -337,7 +351,12 @@
       "hinten": "$\\theta=\\dfrac{M^2\\lambda}{\\pi w_0}$; a small focus means large divergence ($w_0\\theta$ is constant)."
     },
     "k02.l06.b01": {
-      "inhalt": "The **caustic** $w(z)$ shows the beam radius along the axis. From it you read the focus radius, Rayleigh length and divergence. Drag in the plot to read values. The curves are model curves with freely chosen numbers."
+      "inhalt": [
+        "The **caustic** $w(z)$ shows the beam radius along the axis.",
+        "- **Lowest point:** focus radius $w_0$ and focus position.\n- **Height $\\sqrt2\\,w_0$:** the distance to the focus is the Rayleigh length there.\n- **Slope far out:** the half-angle divergence.",
+        "In the questions you drag in the diagram to read off values. The curves are model curves with freely chosen numbers."
+      ],
+      "titel": "What the caustic shows"
     },
     "k02.q19": {
       "frage": "What is the beam radius at the focus $w_0$? Answer in µm.",

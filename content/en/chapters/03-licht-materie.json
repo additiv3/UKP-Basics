@@ -1,6 +1,6 @@
 {
   "titel": "Light meets matter",
-  "einleitung": "Why can glass be illuminated through with a laser and still be processed inside, while metal absorbs right at the surface? Here you clarify the basics of absorption: bands, reflection, penetration depth and the difference between linear and nonlinear absorption.",
+  "einleitung": "Glass lets laser light through and can still be machined on the inside. Metal takes up the same light right at the surface. The reasons: bands, penetration depth and the difference between linear and nonlinear absorption.",
   "ziele": [
     "Distinguish metals, semiconductors and dielectrics using the band model",
     "Estimate absorption and reflection quantitatively with Lambert–Beer and Fresnel",
@@ -14,25 +14,30 @@
     "k03.l04": "Bridge: PBF-LB/M vs. USP ablation",
     "k03.l05": "Calculation training: absorption and photons"
   },
+  "lektionen_kurz": {
+    "k03.l01": "If a photon has less energy than the band gap, it passes through. Metals have no gap, semiconductors a small one, dielectrics a large one.",
+    "k03.l02": "First part of the light is reflected, then the rest decays exponentially in the material. At the penetration depth $\\delta=1/\\alpha$ 37 % is left.",
+    "k03.l03": "In linear absorption an electron takes up one photon, in nonlinear absorption several at once. This grows with $I^n$ and so happens practically only in the focus.",
+    "k03.l04": "In PBF-LB/M you control a melt pool through the energy per length. With ultrashort pulses you remove material and control the fluence per pulse relative to the threshold.",
+    "k03.l05": "Calculation tasks on reflection, Lambert-Beer and multiphoton absorption."
+  },
   "blocks": {
     "k03.l01.b01": {
       "inhalt": [
-        "In a solid the energy levels of the atoms merge into **bands**. Two bands are decisive for absorption: the **valence band** (low in energy, filled with electrons at low temperatures) and the **conduction band** (above it, empty in the ground state). Between them lies the **band gap** ([[bandluecke]]) $E_\\mathrm{g}$, in which there are no allowed states.",
-        "A photon can only excite an electron if the photon energy suffices to reach a free target state. That explains the difference between the three material classes."
-      ]
+        "In a solid the energy levels of the atoms merge into **bands**. Two of them matter for absorption: the **[[valenzband|valence band]]** (at the bottom, filled with electrons) and the **[[leitungsband|conduction band]]** (above it, empty in the ground state). Between them lies the **[[bandluecke|band gap]]** $E_\\mathrm{g}$. There are no allowed states in it.",
+        "A photon is only taken up if its energy lifts the electron to a free place. It is like a step: if the stride is too short, the electron stays down and the light moves on."
+      ],
+      "titel": "Bands and band gap"
     },
     "k03.l01.b02": {
       "unterschrift": "Band diagram (not to scale), the same photon everywhere: a metal always has free states. In the semiconductor the energy is enough to cross the small gap, in the dielectric it is not."
     },
     "k03.l01.b03": {
-      "inhalt": [
-        "- **Metal:** The conduction band is partly filled, there is no band gap. Free electrons take up photon energy of practically any wavelength. Absorption happens in a thin layer at the surface.",
-        "- **Semiconductor:** Small band gap. Photons with $h\\nu\\ge E_\\mathrm{g}$ are strongly absorbed; with $h\\nu<E_\\mathrm{g}$ the material is (almost) transparent.",
-        "- **Dielectric (insulator):** Large band gap. At photon energies below the gap the material stays transparent in the visible and near infrared. Fused silica and sapphire belong here."
-      ]
+      "inhalt": "- **Metal:** no band gap. Free electrons take up practically any wavelength, in a thin layer at the surface.\n- **Semiconductor:** small band gap. Photons with $h\\nu\\ge E_\\mathrm{g}$ are absorbed strongly; for $h\\nu<E_\\mathrm{g}$ the material is (almost) transparent.\n- **Dielectric (insulator):** large band gap. Visible light and near infrared pass through. Fused silica and sapphire belong here.",
+      "titel": "Three classes of materials"
     },
     "k03.l01.b04": {
-      "inhalt": "**Transparency is a question of $h\\nu$ versus $E_\\mathrm{g}$.** If a photon has less energy than the band gap, it cannot excite anything on its own and the light passes through. Ultrashort pulses change that, because at high intensity several photons act at the same time (lesson 3)."
+      "inhalt": "**Transparency is a question of $h\\nu$ against $E_\\mathrm{g}$.** A photon with too little energy excites nothing on its own, the light passes through. Ultrashort pulses change that: at high intensity several photons act at the same time (lesson 3)."
     },
     "k03.l01.b05": {
       "titel": "How many photons for the band gap?"
@@ -81,9 +86,7 @@
     },
     "k03.l02.b01": {
       "titel": "Two steps: reflection, then attenuation",
-      "inhalt": [
-        "When light hits a surface, part of it is reflected; the rest penetrates and is attenuated along its path. Both parts can be described with simple formulas."
-      ]
+      "inhalt": "When light hits a surface, part of it is **reflected**. The rest enters and gets weaker and weaker along its way. There is a simple formula for each."
     },
     "k03.l02.b02": {
       "titel": "Lambert–Beer",
@@ -105,12 +108,11 @@
       "ergebnis": "About 4 % reflection for the glass, and in the metal the light penetrates only around 20 nm."
     },
     "k03.l02.b05": {
-      "inhalt": [
-        "From PBF-LB/M you know that the absorptance depends on the material, the wavelength, the surface roughness and the powder bed. For metallic surfaces, reflection is the big loss in addition to absorption; for dielectrics the losses are reflection (small) and transmission (large)."
-      ]
+      "inhalt": "You know this from PBF-LB/M: how much a material takes up depends on material, wavelength, roughness and powder bed. With bare metals reflection is the big loss. With dielectrics it is small, but most of the light simply runs through (transmission).",
+      "titel": "Losses in metal and glass"
     },
     "k03.l02.b06": {
-      "inhalt": "The penetration depth $\\delta=1/\\alpha$ decides **how much material** the energy ends up in. A small depth means a high energy density in the absorption volume, and thus a low threshold fluence."
+      "inhalt": "The penetration depth $\\delta=1/\\alpha$ sets **how much material** the energy ends up in. A small depth means a high energy density and therefore a low threshold fluence."
     },
     "k03.q04": {
       "frage": "What is the reflectance of a glass surface with $n=1.5$ in percent (normal incidence)?",
@@ -130,12 +132,13 @@
     },
     "k03.l03.b01": {
       "inhalt": [
-        "**Linear absorption** means: one photon is taken up by one electron, and the absorption rate grows in proportion to the intensity. $\\alpha$ is then a material constant and the Lambert–Beer law holds as above.",
-        "At very high intensity, which only ultrashort pulses reach in the focus, **several photons are absorbed simultaneously** by one electron ([[multiphotonenabsorption]]). The absorption rate then grows with $I^n$, where $n$ is the number of photons involved. The effective absorption coefficient $\\alpha_n\\propto I^{\\,n-1}$ itself rises with the intensity."
-      ]
+        "**Linear:** an electron takes up one photon. Absorption grows in proportion to the intensity, $\\alpha$ is a material constant, and Lambert-Beer holds.",
+        "**Nonlinear:** at very high intensity an electron takes up **several photons at the same time** ([[multiphotonenabsorption]]). The rate grows with $I^n$, where $n$ is the number of photons. The effective absorption coefficient $\\alpha_n\\propto I^{\\,n-1}$ therefore rises with the intensity itself. Ultrashort pulses reach such intensities in the focus."
+      ],
+      "titel": "One photon or several"
     },
     "k03.l03.b03": {
-      "inhalt": "Because nonlinear absorption rises with $I^n$, it practically only happens where the intensity is high enough, i.e. in the **focus**. The material in front of and behind it stays unaffected. That makes processing *inside* a transparent material possible, and the effective focus is smaller than the beam ($w_\\mathrm{eff}=w_0/\\sqrt{n}$)."
+      "inhalt": "Nonlinear absorption happens practically only where the intensity is highest: in the **focus**. In front of it and behind it the material stays untouched. This lets you work *inside* a transparent material, and the effective spot is smaller than the beam ($w_\\mathrm{eff}=w_0/\\sqrt{n}$)."
     },
     "k03.q07": {
       "frage": "Why can a femtosecond laser be focused inside fused silica without damaging the surface?",
@@ -164,18 +167,10 @@
       "hinten": "The energy is absorbed only in the focus (high intensity); the material in front of it stays untouched and the active region is smaller than the beam."
     },
     "k03.l04.b01": {
-      "inhalt": [
-        "You know the laser–metal interaction from powder bed fusion. Here is the comparison, so that you can deliberately switch your PBF-LB/M intuition:"
-      ]
+      "inhalt": "You know laser and metal from powder bed fusion. Five things are different with ultrashort pulses:"
     },
     "k03.l04.b02": {
-      "inhalt": [
-        "- **Time scale:** In PBF-LB/M the laser acts for microseconds to milliseconds. With USP the pulse lasts picoseconds to femtoseconds. That is a factor of $10^{6}$ to $10^{12}$ shorter.",
-        "- **Goal:** PBF-LB/M wants a **melt pool** that solidifies. USP wants to **remove material** without leaving melt behind.",
-        "- **Heat:** In PBF-LB/M heat conduction is the controlling quantity. With USP the energy is gone before the heat can flow away (chapter 5).",
-        "- **Absorption:** In the metal linear via free electrons; in the dielectric only nonlinear, when the intensity is high enough.",
-        "- **Measure:** Instead of laser power and scan speed (energy density per length/volume), the **fluence** per pulse relative to the threshold counts."
-      ]
+      "inhalt": "- **Time:** in PBF-LB/M the laser acts for microseconds to milliseconds, with ultrashort pulses for picoseconds to femtoseconds. That is shorter by a factor of $10^{6}$ to $10^{12}$.\n- **Aim:** PBF-LB/M wants a **melt pool** that solidifies. Ultrashort pulses are meant to **remove material** without leaving melt behind.\n- **Heat:** in PBF-LB/M heat conduction governs the process. With ultrashort pulses the energy is gone before much heat flows away (K05).\n- **Absorption:** in metals linear through free electrons, in dielectrics only nonlinear at high intensity.\n- **Control variable:** instead of energy per length or volume, the **fluence** per pulse relative to the threshold counts."
     },
     "k03.l04.b03": {
       "inhalt": "In PBF-LB/M you ask: “How much energy per length?” With USP you ask: “Is the fluence above the threshold, and how many pulses hit the same spot?”"
@@ -211,7 +206,8 @@
       "hinten": "Fluence per pulse relative to the ablation threshold, and the number of pulses per spot."
     },
     "k03.l05.b01": {
-      "inhalt": "Calculation tasks on reflection, Lambert–Beer and multiphoton absorption. All numbers are chosen freely and are not material values. For $e^{-x}$ use **2nd → eˣ** on the pocket calculator, or the constant **e** with **xʸ**."
+      "inhalt": "All numbers are freely chosen and are not material values. For $e^{-x}$ use **2nd → eˣ** on the calculator, or the constant **e** with **xʸ**.",
+      "titel": "How the tasks work"
     },
     "k03.q12": {
       "frage": "A dielectric has $n=1.45$ ($\\kappa\\approx0$). What percentage of the normally incident light is reflected at one surface?",

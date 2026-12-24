@@ -1,6 +1,6 @@
 {
   "titel": "Special processes",
-  "einleitung": "Four processes that go beyond simple ablation: self-organized LIPSS, selective laser etching (SLE), Bessel beams and filamentation for long focal lines, and waveguides and volume modification. The calculations use freely chosen numerical examples.",
+  "einleitung": "Four techniques go beyond simple ablation: LIPSS (ripples that form by themselves), selective etching (SLE), Bessel beams and filaments for long focal lines, and waveguides in glass. The calculations use freely chosen numbers.",
   "ziele": [
     "Classify LIPSS types and their formation",
     "Explain the SLE principle and calculate the selectivity",
@@ -13,19 +13,26 @@
     "k10.l03": "Bessel beam and filamentation",
     "k10.l04": "Waveguides and volume modification"
   },
+  "lektionen_kurz": {
+    "k10.l01": "Close to the threshold fine ripples grow by themselves. On metals and semiconductors the coarse ones are mostly perpendicular to the polarization, on fused silica parallel to it.",
+    "k10.l02": "The laser changes the glass along a path, an etching bath dissolves the path. This makes channels and 3D shapes in fused silica.",
+    "k10.l03": "An axicon turns the focus into a long needle of light. With it you change glass over its full thickness in a single pass.",
+    "k10.l04": "Depending on the energy you get a smooth index change (waveguide), a nanograting (good for etching) or a void inside the glass."
+  },
   "blocks": {
     "k10.l01.b01": {
       "inhalt": [
-        "At fluences near the threshold, **periodic ripples** ([[lipss]], laser-induced periodic surface structures) form on many surfaces. They arise by themselves, without the structure being in the beam. Roughly one distinguishes:",
-        "- **LSFL** (low spatial frequency LIPSS): period of the order of the wavelength, for metals and semiconductors usually **perpendicular** to the polarization direction. On fused silica, by contrast, LSFL lie **parallel** to the polarization (Höhm et al. 2012).\n- **HSFL** (high spatial frequency LIPSS): period well below half the wavelength.",
-        "The cause discussed most is the **interference** of the incident light with scattered waves or surface plasmons (Sipe model, extended by a Drude model for excited dielectrics). Feedback over many pulses (incubation) reinforces the structure. The AG alp calculated period and orientation of LSFL on fused silica for 1030 nm fs pulses in this way and confirmed them experimentally (Schwarz et al. 2016)."
-      ]
+        "At fluences close to the threshold **periodic ripples** ([[lipss]], laser-induced periodic surface structures) grow on many surfaces. They form by themselves; the structure is not in the beam.",
+        "- **LSFL** (low spatial frequency LIPSS), the coarse ones: period of the order of the wavelength. On metals and semiconductors they are mostly **perpendicular** to the polarization, on fused silica **parallel** to it (Höhm et al. 2012).\n- **HSFL** (high spatial frequency LIPSS), the fine ones: period clearly below half the wavelength."
+      ],
+      "titel": "Two kinds of ripples"
     },
     "k10.l01.b02": {
       "inhalt": [
-        "What LIPSS are used for on purpose: structural colours and optical effects, wetting (fluidics), medical technology, and friction and wear (Bonse et al. 2017). A practical point is that they form by themselves when scanning with a suitable overlap, even on **large areas**.",
-        "When removing material, LIPSS are often **unwanted**, because they increase the roughness. Fluence, pulse number and polarization decide whether they grow."
-      ]
+        "LIPSS are **wanted** for colours and optical effects, for wetting, in medical technology and for friction and wear (Bonse et al. 2017). With a suitable overlap they form by themselves while scanning, even over **large areas**.",
+        "They are **unwanted** in ablation because they increase the roughness. Fluence, number of pulses and polarization decide whether they grow."
+      ],
+      "titel": "Wanted or unwanted?"
     },
     "k10.q01": {
       "frage": "In which direction relative to the linear polarization do LSFL typically lie for metals and semiconductors?",
@@ -61,11 +68,11 @@
     },
     "k10.l02.b01": {
       "inhalt": [
-        "[[sle]] is a **two-step process** for fused silica: (1) a fs laser writes a modification inside the volume along a 3D path. (2) In an etching bath (e.g. KOH or HF) the modified material dissolves much faster than the unmodified one. What remains are cavities and channels that you designed in 3D. An early paper on this is Marcinkevičius et al. (2001).",
-        "How well this works is described by the **selectivity** $S=r_\\mathrm{mod}/r_\\mathrm{unmod}$ (etch rate modified to unmodified). With a fs Bessel beam and KOH, Guilberteau et al. (2024) measured an etch rate of 606 µm/h and $S\\approx2100$.",
-        "Two findings you would not expect: the shortest pulse duration is not the best one, and faster writing increases the selectivity (Gottmann et al. 2017).",
-        "Limits: the etchant has to reach the channel, and long channels etch more slowly."
-      ]
+        "[[sle]] is a **two-step process** for fused silica:",
+        "1. An fs laser writes a modification inside the volume along a 3D path.\n2. In an etching bath (e.g. KOH or HF) the changed material dissolves much faster than the unchanged one.",
+        "What remains are cavities and channels that you designed in 3D. An early paper on this is Marcinkevičius et al. (2001)."
+      ],
+      "titel": "First write, then etch"
     },
     "k10.l02.b02": {
       "erklaerung": "Selectivity from the etch rates, and etch length $\\ell$ at constant etch rate after the time $t$ (idealization: the etch rate falls in long channels).",
@@ -106,9 +113,10 @@
     },
     "k10.l03.b01": {
       "inhalt": [
-        "A Gaussian focus has only a short depth of focus because $z_\\mathrm{R}\\propto w_0^2$. For glass that you want to separate over its **full thickness** (e.g. 0.5 to 2 mm) in one pass, that is too little. Two ways to a **long focal line**:",
-        "- **Bessel beam** ([[bessel-strahl]]): an [[axicon]] (conical lens) superimposes beam parts at an angle $\\theta$. The interference produces a long, narrow line with a constant core.\n- **Filamentation:** self-focusing (Kerr effect) and plasma defocusing balance each other; the pulse forms a long channel."
-      ]
+        "Because of $z_\\mathrm{R}\\propto w_0^2$ a Gaussian focus has only a short depth of field. That is not enough to separate glass over its **full thickness** (e.g. 0.5 to 2 mm) in one pass. Two ways lead to a long line:",
+        "- **[[bessel-strahl|Bessel beam]]:** an [[axicon]] (cone-shaped lens) overlaps parts of the beam at an angle $\\theta$. Their interference gives a long, narrow line with a constant core.\n- **Filamentation:** [[selbstfokussierung|self-focusing]] (Kerr effect) and defocusing by the plasma balance each other. The pulse forms a long channel."
+      ],
+      "titel": "Two ways to a long focal line"
     },
     "k10.l03.b02": {
       "erklaerung": "Radius $r_0$ of the central core (first zero of $J_0$ at 2.405) and length $L$ of the focal line for the cone angle $\\theta$ and the beam radius $w_\\mathrm{in}$ at the axicon. Geometrical approximation.",
@@ -126,7 +134,7 @@
       "titel": "Worked example"
     },
     "k10.l03.b04": {
-      "inhalt": "A Bessel beam is not a free lunch: a large part of the energy lies in the **rings** around the core, not in the core itself. That is why more pulse energy is needed than for an equally narrow Gaussian focus."
+      "inhalt": "A large part of the energy lies in the **rings** around the core, not in the core itself. A Bessel beam therefore needs more pulse energy than a Gaussian focus of the same width."
     },
     "k10.q08": {
       "frage": "Core radius $r_0=0.383\\,\\lambda/\\sin\\theta$ for $\\lambda=515\\,\\mathrm{nm}$ and $\\theta=15^{\\circ}$. Answer in µm (calculator in DEG mode).",
@@ -170,10 +178,10 @@
     },
     "k10.l04.b01": {
       "inhalt": [
-        "Inside glass, the fs focus changes the structure depending on pulse energy, pulse duration and pulse number. Three types are distinguished (overview in Lei et al. 2022):",
-        "- **Type I:** smooth, local change of the refractive index at low energy. This is how **waveguides** are made.\n- **Type II:** birefringent nanogratings at higher energy or longer pulses. Their orientation follows the polarization (Shimotsuma et al. 2003). They increase the etch rate and are the basis of [[sle]].\n- **Type III:** voids at very high intensity, from about $10^{14}\\,\\mathrm{W/cm^2}$.",
-        "You write a waveguide by moving the focus slowly through the glass (first described by Davis et al. 1996). At high repetition rates heat builds up and enlarges the modified zone; in borosilicate glasses this was observed above about 200 kHz (Eaton et al. 2005)."
-      ]
+        "Inside glass the fs focus changes the structure, depending on pulse energy, pulse duration and number of pulses. Three types are distinguished (overview in Lei et al. 2022):",
+        "- **Type I:** smooth, local change of the refractive index at low energy. This makes **[[wellenleiter|waveguides]]**.\n- **Type II:** birefringent nanogratings at higher energy or with longer pulses. Their direction follows the polarization (Shimotsuma et al. 2003). They raise the etching rate and are the basis of [[sle]].\n- **Type III:** voids at very high intensity, from about $10^{14}\\,\\mathrm{W/cm^2}$."
+      ],
+      "titel": "Three types inside glass"
     },
     "k10.l04.b02": {
       "erklaerung": "Numerical aperture $\\mathrm{NA}$ of a waveguide with core–cladding index difference $\\Delta n$ and maximum core radius $a_\\mathrm{max}$ for single-mode operation ($V=2\\pi a\\,\\mathrm{NA}/\\lambda<2.405$, step-index approximation).",
@@ -244,6 +252,25 @@
     },
     "k10.l04.fig1": {
       "unterschrift": "Three modifications inside glass and what they are used for."
+    },
+    "k10.l01.b03": {
+      "titel": "Where the ripples come from",
+      "inhalt": [
+        "The main cause is thought to be **[[interferenz|interference]]**: the incoming light overlaps with scattered waves or surface plasmons (Sipe model, extended by a Drude model for excited dielectrics). With every further pulse the pattern gets stronger.",
+        "The AG alp group calculated period and orientation of the LSFL on fused silica for fs pulses at 1030 nm in this way and confirmed them by experiment (Schwarz et al. 2016)."
+      ]
+    },
+    "k10.l02.b03": {
+      "titel": "How well it works",
+      "inhalt": [
+        "With an fs Bessel beam and KOH Guilberteau et al. (2024) measured an etching rate of 606 µm/h and a selectivity of $S\\approx2100$.",
+        "Two findings are unexpected (Gottmann et al. 2017): the shortest pulse duration is not the best one, and faster writing increases the selectivity.",
+        "The limit: the etchant has to reach the channel, and long channels etch more slowly."
+      ]
+    },
+    "k10.l04.b04": {
+      "titel": "Writing a waveguide",
+      "inhalt": "You move the focus slowly through the glass (first described by Davis et al. 1996). At high repetition rates heat piles up and enlarges the changed zone. In borosilicate glasses this was observed above about 200 kHz (Eaton et al. 2005)."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "titel": "IC substrate, microvias and glass core",
-  "einleitung": "The core chapter for ultrashort pulses in packaging: how an IC substrate is built layer by layer, why microvias are drilled with CO₂, UV and ultrashort pulse lasers, what burst and top hat do and how through-glass vias for glass core substrates are made. Along the way you get to know the work of the AG alp at TH Aschaffenburg on microvias and TGVs, as well as new drilling methods for glass and the way from the hole to the conducting via.",
+  "einleitung": "The core chapter for ultrafast lasers in packaging: how an IC substrate grows layer by layer, which lasers drill microvias, what burst and top hat do, and how holes through glass cores are made and filled. Plus the AG alp papers on microvias and through-glass vias.",
   "ziele": [
     "Describe the layer build-up of an IC substrate and the role of the microvia",
     "Compare CO₂, UV ns and ultrashort pulse lasers for via drilling",
@@ -17,21 +17,31 @@
     "k18.l06": "TGV: new drilling methods and filling",
     "k18.l05": "Calculation training: hole diameter, pulses and throughput"
   },
+  "lektionen_kurz": {
+    "k18.l01": "An IC substrate grows layer by layer on a stiff core. A microvia is the laser-drilled, copper-filled hole between two neighbouring layers.",
+    "k18.l02": "CO₂ stops at the copper by itself but makes large holes. UV-ns also opens copper but is hard to stop. Ultrafast lasers drill small holes with almost no heat-affected zone, but need many pulses.",
+    "k18.l03": "Three levers: pulse duration for fibres and the copper stop, burst and rate for speed, top hat for steeper walls. Too much heat makes voids and delaminates the layer.",
+    "k18.l04": "Glass cores are flat, keep their shape and match silicon in thermal expansion. The hole is made either by a laser pulse with an etching bath or directly by the ultrafast laser.",
+    "k18.l06": "In a GHz burst the hot plume helps to drill, in the two-pulse method a long pulse heats the channel. Taper, wall roughness and microcracks decide whether the hole can be filled.",
+    "k18.l05": "Calculation tasks on hole diameter, drilling time and throughput."
+  },
   "blocks": {
     "k18.l01.b01": {
       "inhalt": [
-        "An [[ic-substrat|IC substrate]] grows layer by layer. In the middle sits a stiff **core** of glass-fibre-reinforced epoxy with mechanically drilled, copper-plated through holes. **Build-up layers** are stacked on both sides. The figure shows how a layer is made.",
-        "A microvia therefore always connects only **two neighbouring layers**. Across several layers vias are offset (*staggered*) or stacked directly on top of each other (*stacked*). A large substrate contains a very large number of such vias, so in drilling quality and throughput count equally."
-      ]
+        "In the middle of the [[ic-substrat|IC substrate]] is a stiff **core** of glass-fibre reinforced epoxy with mechanically drilled, copper-plated through-holes. The **build-up layers** grow on both sides. The figure shows how one layer is made.",
+        "A microvia always connects only **two neighbouring layers**. Across several layers, vias are offset (*staggered*) or placed directly on top of each other (*stacked*). A large substrate contains a great many of them, so quality **and** throughput count."
+      ],
+      "titel": "Layer by layer"
     },
     "k18.l01.b02": {
       "unterschrift": "A microvia in cross-section. The taper describes how much the hole narrows towards the bottom."
     },
     "k18.l01.b03": {
       "inhalt": [
-        "Quality features of a microvia: top and bottom diameter, from these the **[[taper]]**, a smooth wall without voids, no undercut at the interface, a **clean bottom** without resin residue and a copper pad that is neither drilled through nor melted.",
-        "Caution: the term *taper* is defined differently, as diameter ratio $d_\\mathrm{bot}/d_\\mathrm{top}$ (then 100 % is a cylindrical hole) or as wall angle. Check in every paper which definition applies."
-      ]
+        "- **[[taper|Taper]]:** it follows from the top and the bottom diameter.\n- **Wall:** smooth, without voids and without undercut at the interface.\n- **Bottom:** clean, without resin residue.\n- **Copper pad:** neither drilled through nor melted.",
+        "Careful when comparing: *taper* sometimes means the diameter ratio $d_\\mathrm{bot}/d_\\mathrm{top}$ (100 % is then a cylindrical hole), sometimes the wall angle. Check in every paper what is meant."
+      ],
+      "titel": "How to recognize a good microvia"
     },
     "k18.l01.b04": {
       "erklaerung": "Taper as diameter ratio and wall angle $\\theta$ against the vertical for a truncated-cone hole of depth $h$.",
@@ -74,11 +84,8 @@
       "hinten": "Small, mostly laser-drilled blind hole through one build-up layer down to the copper pad below, then plated. Connects two neighbouring layers."
     },
     "k18.l02.b01": {
-      "inhalt": [
-        "Microvias have been laser drilled industrially for a long time. Three laser types compete:",
-        "- **CO₂ lasers** (wavelength in the far infrared): polymers absorb strongly, **copper reflects almost completely**. The process therefore stops by itself at the copper pad. High throughput, but because of the long wavelength large focus diameters and thermal residues.\n- **UV ns lasers** (typically 355 nm): copper and polymer both absorb. This also allows the top copper layer to be opened, but the natural stop is missing: stopping in a controlled way on thin copper is difficult.\n- **Hybrid:** the UV laser opens the top copper, the CO₂ laser drills the dielectric and stops at the pad.",
-        "**Ultrashort pulse lasers** (ps, fs) are being added because vias are getting smaller and the requirements on wall and bottom are rising: small focus diameters, hardly any heat-affected zone and a stop via the **threshold contrast** between dielectric and copper (K17). In return the pulse energy is smaller, and throughput must come from high repetition rates, burst and beam shaping."
-      ]
+      "inhalt": "- **CO₂ laser** (far infrared): polymers absorb strongly, **copper reflects almost completely**. So the process stops at the pad by itself. High throughput, but a large focus because of the long wavelength, and thermal residue.\n- **UV-ns laser** (typically 355 nm): copper and polymer both absorb. This also opens the top copper layer, but there is no natural stop. Stopping in a controlled way on thin copper is difficult.\n- **Hybrid:** the UV laser opens the top copper, the CO₂ laser drills the dielectric and stops at the pad.",
+      "titel": "What industry drills with"
     },
     "k18.l02.b02": {
       "erklaerung": "Focus radius for the same optics (focal length $f$, raw beam radius $w_\\mathrm{in}$, beam quality $M^2$, see K09): the smallest achievable focus scales with the wavelength.",
@@ -135,19 +142,22 @@
     },
     "k18.l03.b01": {
       "inhalt": [
-        "In **[[perkussionsbohren|percussion drilling]]** many pulses hit the same spot until the hole is finished. The number of pulses and their sequence determine quality and time. This is where the research of the AG alp at TH Aschaffenburg comes in (Franz, Rung, Esen, Hellmann and colleagues):",
-        "- **Circuit board material (FR-4), green wavelength:** comparison of ps and fs pulses at repetition rates up to 400 kHz and fluences up to 11.5 J/cm². A pulse duration of 2 ps proved favourable: small glass fibre protrusions and a precise stop at the inner copper layer. Above 100 kHz, heat accumulation even improved the quality (Franz et al. 2022).\n- **ABF with MHz burst:** heat accumulation in the burst causes voids and delamination of the ABF layer. At comparable clearance, two pulses per burst reduced the taper by up to 19.5 % compared with single pulses, and the drilling time per via fell by 16.7 % (Franz et al. 2023).\n- **UV ps pulses, top hat and burst:** a [[top-hat|top-hat profile]] reduced the taper by up to 26.8 % on average compared with the Gaussian beam. Top hat and MHz burst together shortened the drilling time by 18.2 % at similar taper (Franz et al. 2023, UV paper).",
-        "The numbers only hold for the experimental conditions of the respective paper. The first two papers were checked against the full text, the UV paper against its abstract."
-      ]
+        "In **[[perkussionsbohren|percussion drilling]]** many pulses hit the same spot until the hole is finished. Three papers (Franz, Rung, Esen, Hellmann and colleagues) show what matters:",
+        "- **Pulse duration on FR-4** (green, up to 400 kHz and 11.5 J/cm²): 2 ps worked well, with small glass fibre protrusions and a precise stop at the inner copper layer. Above 100 kHz heat accumulation even improved the quality (Franz et al. 2022).\n- **MHz burst on ABF:** two pulses per burst lowered the taper by up to 19.5 % at a comparable clearance and the drilling time per via by 16.7 %. But heat accumulation in the burst causes voids and delamination (Franz et al. 2023).\n- **Top hat with UV ps pulses:** a [[top-hat|top-hat profile]] lowered the taper by up to 26.8 % on average compared with a Gaussian beam. Together with MHz burst the drilling time dropped by 18.2 % at a similar taper (Franz et al. 2023, UV paper).",
+        "The numbers only hold for the conditions of each paper. The first two were checked against the full text, the UV paper against the abstract."
+      ],
+      "titel": "What the AG alp found"
     },
     "k18.l03.b02": {
       "inhalt": [
-        "Why does a top-hat profile help against taper? With a Gaussian beam the fluence falls steadily towards the edge. Material is removed only where the local fluence lies above the threshold. The hole diameter follows the **threshold contour** $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (D² method, K07). At the edge the fluence is only just above the threshold, little is removed per pulse there: the wall becomes shallow.",
-        "A top-hat profile has an almost constant fluence and steep flanks. Almost everywhere in the spot the same amount is removed, the wall becomes steeper. The price: beam shapers (refractive or diffractive) are sensitive to alignment, and the profile only holds in a limited range around the focal plane."
-      ]
+        "**Gaussian:** the fluence falls steadily towards the edge. The hole extends to the **threshold contour** $D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (K07). There the fluence is only just above the threshold, every pulse removes little, and the wall gets shallow.",
+        "**Top hat:** the fluence is almost the same everywhere and drops steeply at the edge. About the same amount is removed everywhere, and the wall gets steeper.",
+        "**The price:** beam shapers (refractive or diffractive) are sensitive to misalignment, and the profile is only right in a limited range around the focal plane."
+      ],
+      "titel": "Why a top hat makes the wall steeper"
     },
     "k18.l03.b03": {
-      "inhalt": "Three control knobs for USP microvias: **pulse duration** (fibres, stop at copper), **burst and repetition rate** (speed vs. heat accumulation), **beam profile** (Gaussian vs. top hat, i.e. taper)."
+      "inhalt": "**Pulse duration:** fibres and the stop at the copper. **Burst and repetition rate:** speed versus heat build-up. **Beam profile:** Gaussian versus top hat, that is taper."
     },
     "k18.q09": {
       "frage": "According to the Aschaffenburg ABF study, what caused voids and delamination in MHz burst drilling?",
@@ -206,17 +216,18 @@
     },
     "k18.l04.b01": {
       "inhalt": [
-        "Organic cores reach their limits with very large packages: warpage, dimensional stability and hole density. The industry’s answer is a **[[glaskern-substrat|glass core substrate]]**: the core is a thin glass plate, the build-up layers stay organic. Intel presented glass core substrates in 2023 and named as advantages a thermal expansion close to silicon, high flatness and about ten times the hole density of organic cores.",
-        "Glass is also used as an **interposer** and as a carrier. As early as 2014, Ostholt and colleagues named **hole fabrication** as the main obstacle.",
-        "**Status December 2026:** no manufacturer is in high-volume production yet. According to the trade press, Absolics (SKC) names the end of 2026 to 2027, Samsung Electro-Mechanics the second half of 2027, LG Innotek 2027 to 2028 and Intel the end of the decade. The main open points are crack-free vias and proof of reliability. So the topic is current and not solved."
-      ]
+        "With very large packages organic cores reach their limits: warpage, shape stability, hole density. In a **[[glaskern-substrat|glass-core substrate]]** the core is a thin glass plate, the build-up layers stay organic. Intel presented this in 2023 and named three advantages:",
+        "- thermal expansion close to silicon\n- high flatness\n- about ten times the hole density of organic cores",
+        "Glass is also used as an **interposer** and as a carrier. Back in 2014 Ostholt and colleagues already named **making the holes** as the main obstacle."
+      ],
+      "titel": "Why a core made of glass?"
     },
     "k18.l04.b02": {
       "inhalt": [
-        "There are three laser routes to **[[tgv|through-glass vias]]** (TGV):",
-        "1. **Laser-induced etching** ([[lide|LIDE]], related to [[sle|SLE]] from K10): a single ultrashort pulse modifies the glass over its full thickness. Wet-chemical etching follows, and the modified regions dissolve much faster. Ostholt et al. (2014) report about 5000 TGV/s, glass thicknesses of 50 to 200 µm and diameters of 10 to 50 µm.\n2. **Direct USP drilling:** percussion or helical drilling with fs or ps pulses, without wet chemistry. The challenges are **microcracks, break-outs at the back side and residual stress**. This is where the AG alp works on Borofloat 33 glass (next section).\n3. **Other lasers:** excimer (193 nm) stresses the glass less than CO₂ (9.6 to 10.6 µm), which easily causes thermal cracks.",
-        "According to a 2025 review, laser drilling is the most widely used method for holes in glass (Nimbalkar et al. 2025)."
-      ]
+        "1. **Laser-induced etching** ([[lide|LIDE]], related to [[sle|SLE]] from K10): a single ultrashort pulse changes the glass through its full thickness. An etching bath then dissolves the changed spots much faster. Ostholt et al. (2014) report about 5000 TGV/s for glass 50 to 200 µm thick and diameters of 10 to 50 µm.\n2. **Direct ultrafast drilling:** percussion or helical drilling with fs or ps pulses, without wet chemistry. The opponents are **microcracks, chipping on the back side and residual stress**. This is where the AG alp works (next section).\n3. **Other lasers:** excimer (193 nm) stresses the glass less than CO₂ (9.6 to 10.6 µm), which easily causes thermal cracks.",
+        "According to a 2025 review laser drilling is the most widely used method for holes in glass (Nimbalkar et al. 2025)."
+      ],
+      "titel": "Three laser routes to a TGV"
     },
     "k18.l04.b03": {
       "erklaerung": "Aspect ratio of a through hole (glass thickness $t$, diameter $d$) and pure structuring time for $N_\\mathrm{Via}$ holes at a rate $\\dot N$ (holes per second).",
@@ -277,9 +288,8 @@
       "hinten": "Thermal expansion closer to silicon, stiff and flat, higher hole density. Drawback: brittle, TGVs must be made crack-free."
     },
     "k18.l05.b01": {
-      "inhalt": [
-        "To finish, you connect the via geometry with the tools from K01, K07 and K09: mean fluence, threshold contour and repetition rate. All numbers are freely chosen."
-      ]
+      "inhalt": "You combine the via geometry with mean fluence (K01), threshold contour (K07) and repetition rate (K09). All numbers are freely chosen.",
+      "titel": "How the tasks work"
     },
     "k18.l05.b02": {
       "erklaerung": "Diameter of the threshold contour of a Gaussian beam (rearranged D² method from K07) and pure drilling time of a percussion hole with $N_\\mathrm{P}$ pulses at the repetition rate $f$.",
@@ -316,11 +326,11 @@
       "hinten": "$D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$: only logarithmic. Larger holes via more fluence get expensive quickly; better adapt the focus or the path (helical drilling)."
     },
     "k18.l04.b04": {
-      "titel": "Direct TGV drilling: the work of the AG alp (2025)",
+      "titel": "Drilled directly: the AG alp paper",
       "inhalt": [
-        "Franz et al. (2025) drilled TGVs into **200 µm thick Borofloat 33 glass** with an ultrashort pulsed laser in the **green** spectral range. Instead of percussion they used a **multi-path scanning strategy with a rotating start point** and varied pulse duration, pulse energy, number of passes and hole diameter.",
-        "- **Femtosecond pulses:** smallest taper (down to 6 ± 0.3°), but **microcracks and backside ablation**.\n- **5 ps, 25 µJ, 600 passes:** holes of 125 µm diameter with 7.3 ± 0.1° taper, **without cracks**. Smallest hole pitch 180 µm.\n- **Thermal tests** (thermal cycling and shock in a furnace up to 950 °C): no crack formation at the smallest hole pitch; the laser-induced stresses fell by 37.4 % on average to 8.2 MPa.",
-        "Two lessons for your own experiments: shorter is not automatically better for glass, and a hole is only good if it also survives the thermal load of later manufacturing."
+        "Franz et al. (2025) drilled TGVs in **Borofloat 33 glass 200 µm thick** with an ultrafast laser in the **green**. Instead of percussion they used several circular paths with a **rotating starting point**.",
+        "- **Femtosecond pulses:** smallest taper (down to 6 ± 0.3°), but **microcracks and rear-side ablation**.\n- **5 ps, 25 µJ, 600 passes:** 125 µm diameter, 7.3 ± 0.1° taper, **without cracks**. Smallest hole pitch 180 µm.\n- **Heat test** (temperature cycling and shock in a furnace up to 950 °C): no cracks at the smallest pitch. The laser-induced stress dropped by 37.4 % on average to 8.2 MPa.",
+        "Two lessons: for glass, shorter is not automatically better. And a hole is only good if it also survives the temperatures of later production steps."
       ]
     },
     "k18.l01.fig2": {
@@ -349,17 +359,17 @@
     "k18.l06.b01": {
       "titel": "GHz burst: the hot plume helps to drill",
       "inhalt": [
-        "In [[perkussionsbohren|percussion drilling]] with **single pulses** a hole in glass becomes conical: the fluence is high at the tip and much lower on the walls. In the **[[burst-mode|GHz burst]]**, however, the hole becomes nearly cylindrical. Balage et al. (2025) watched the drilling with ultrafast imaging (500 fs, 1030 nm) and can explain why.",
-        "The ablated, hot plume stays trapped in the hole and removes the wall as well. Once the hole is through, the plume escapes at the bottom and the removal ends: further bursts change nothing. That is why the **exit stays narrower** than the hole inside. As a remedy the authors name a sacrificial layer underneath the sample.",
-        "A second finding concerns the damage: single pulses sent a clear **shock wave** into the glass, MHz bursts only a very weak one, GHz bursts no visible one."
+        "With **single pulses** a hole in glass gets tapered: the fluence is high at the tip and much lower at the walls. In a **[[burst-mode|GHz burst]]** it becomes almost cylindrical. Balage et al. (2025) watched this with short-time images (500 fs, 1030 nm):",
+        "- **In the hole:** the ablated hot plume stays trapped and helps to remove the wall.\n- **After the breakthrough:** it escapes downwards, ablation ends, further bursts change nothing. So the **exit stays narrower** than the hole inside. As a remedy the authors name a sacrificial layer under the sample.\n- **Damage:** single pulses sent a clear **shock wave** into the glass, MHz bursts only a very weak one, GHz bursts none that was visible."
       ]
     },
     "k18.l06.b02": {
       "titel": "Two pulses, one hole: 1 mm of glass in 20 µs",
       "inhalt": [
-        "Percussion removes material pulse by pulse and often takes seconds. Zhang et al. (2025) share the work between two lasers, both shaped into a [[bessel-strahl|Bessel beam]]. A **short pulse** (5 ps) creates a channel of free electrons in the glass (K06). A **long pulse** in the microsecond range passes through the rest of the glass and is absorbed only in this channel. The channel evaporates over its full length.",
-        "The result in fused silica: a crack-free hole through **1 mm of glass** with an inner diameter of about **3.1 µm** in **20 µs**. Longer pulses widen it to about 13.5 µm. At 1 kHz they drilled 1000 holes per second, without an etching bath. Through-holes were also achieved in borosilicate, soda-lime and alkali-free glass.",
-        "To put it into perspective: this is a laboratory result with two synchronized lasers, and the holes are narrower than the 10 to 50 µm reported for laser-induced etching. The idea is important all the same: first change the absorption, then remove the material."
+        "Percussion often takes seconds per hole. Zhang et al. (2025) split the work between two lasers, both shaped as a [[bessel-strahl|Bessel beam]]:",
+        "1. A **short pulse** (5 ps) creates a channel of free electrons in the glass (K06).\n2. A **long pulse** in the microsecond range passes through the rest of the glass and is only absorbed in this channel. The channel vaporizes along its full length.",
+        "**Result in fused silica:** a crack-free hole through **1 mm** with an inner diameter of about **3.1 µm** in **20 µs**. Longer pulses widen it to about 13.5 µm. At 1 kHz this gives 1000 holes per second, without an etching bath. Through-holes also worked in borosilicate, soda-lime and alkali-free glass.",
+        "**Context:** this is a laboratory result with two synchronized lasers. The holes are narrower than the 10 to 50 µm from laser-induced etching. The idea behind it is still important: first change the absorption, then ablate."
       ]
     },
     "k18.q24": {
@@ -389,12 +399,13 @@
     "k18.l06.b03": {
       "titel": "The hole is only the beginning",
       "inhalt": [
-        "A TGV has to conduct current. Three steps follow after drilling (overview in Park et al. 2026): first an **adhesion layer**, for example titanium, and a **[[keimschicht|seed layer]]** are deposited on the wall, because copper adheres poorly to bare glass. Then the hole is **filled with copper by electroplating**. Finally **[[cmp|CMP]]** makes the surface flat for the next layer.",
-        "Whether this works is already decided during drilling: aspect ratio, taper, wall roughness and microcracks determine whether the seed layer is closed, how the copper grows and where cracks run later. Then there is thermal expansion: copper expands more than glass. During temperature changes the stress concentrates at the edge of the via."
+        "A TGV has to conduct current. After drilling there are three steps (overview in Park et al. 2026):",
+        "1. **Adhesion layer** (for example titanium) and **[[keimschicht|seed layer]]** on the wall, because copper sticks badly directly to glass.\n2. **Fill with copper by electroplating.**\n3. **[[cmp|CMP]]** makes the surface flat for the next layer.",
+        "Whether this works is already decided by the drilling: aspect ratio, taper, wall roughness and microcracks determine whether the seed layer is closed and how the copper grows. Then there is thermal expansion: copper expands more than glass, and with changes of temperature the stress concentrates at the edge of the via."
       ]
     },
     "k18.l06.b04": {
-      "inhalt": "For your drilling experiment this means: besides diameter and taper, always note **microcracks, wall roughness and the shape of entrance and exit**. These quantities decide whether the hole can be filled later."
+      "inhalt": "In drilling experiments always note **microcracks, wall roughness and the shape of entrance and exit** besides diameter and taper. They decide whether the hole can be filled later."
     },
     "k18.q27": {
       "frage": "From the glass to the conducting via: put the steps in the right order.",
@@ -465,6 +476,21 @@
         "**Seed layer:** it conducts the current for electroplating. The deeper and narrower the hole, the less arrives at the bottom.",
         "**Copper:** it grows inwards from the wall. If the opening closes too early, a void remains.",
         "**Polishing and temperature changes:** only now does it show whether the via holds."
+      ]
+    },
+    "k18.l02.b03": {
+      "titel": "Why ultrafast lasers come in",
+      "inhalt": [
+        "The vias are getting smaller, and wall and bottom have to be cleaner. **Ultrafast lasers** (ps, fs) offer a small focus, almost no heat-affected zone and a stop through the **threshold contrast** between dielectric and copper (K17).",
+        "The catch is the smaller pulse energy. Throughput comes from high repetition rates, burst and beam shaping."
+      ]
+    },
+    "k18.l04.b05": {
+      "titel": "State of volume production, December 2026",
+      "inhalt": [
+        "No manufacturer runs volume production yet. According to the trade press the companies name these dates:",
+        "- **Absolics (SKC):** end of 2026 to 2027\n- **Samsung Electro-Mechanics:** second half of 2027\n- **LG Innotek:** 2027 to 2028\n- **Intel:** end of the decade",
+        "Open points are above all crack-free through-vias and proof of reliability."
       ]
     }
   }

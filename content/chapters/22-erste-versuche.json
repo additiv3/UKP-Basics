@@ -1,7 +1,7 @@
 {
   "id": "k22",
-  "titel": "Erste Versuche: Bohren und Abtragen",
-  "einleitung": "Hier wird aus dem Gelernten ein Versuchsplan für deine ersten Wochen an der Anlage. Du lernst die vier Bohrstrategien kennen, planst eine Schwellenmessung am Silizium-Wafer als Kalibrierung, dann Bohrungs- und Abtragsreihen und den Vergleich typischer Packaging-Werkstoffe. Zum Schluss: wie du protokollierst, misst und auswertest, damit aus Vorversuchen verwertbare Daten werden. Alle Zahlen in den Aufgaben sind frei gewählt; die echten Werte liefert deine Anlage.",
+  "titel": "Versuche planen: Bohren und Abtragen",
+  "einleitung": "So planst du Versuche, die verwertbare Daten liefern: vier Bohrstrategien, eine Kalibrierung am Silizium-Wafer, Bohr- und Abtragsreihen, der Vergleich typischer Packaging-Werkstoffe und ein vollständiges Protokoll. Alle Zahlen in den Aufgaben sind frei gewählt, die echten Werte liefert deine Anlage.",
   "ziele": [
     "Einzelpuls-, Perkussions-, Trepanier- und Wendelbohren unterscheiden und Pulse pro Umlauf berechnen",
     "Eine Schwellenmessung (Liu-Methode) mit Pulszahlserie als Kalibrierung der Anlage planen und auswerten",
@@ -19,18 +19,20 @@
     {
       "id": "k22.l01",
       "titel": "Bohrstrategien: Perkussion, Trepanieren, Wendeln",
+      "kurz": "Perkussion für Tempo, Trepanieren für große Löcher, Wendeln für runde, gerade Wände. Je mehr sich der Strahl bewegt, desto genauer und langsamer wird es.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k22.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Loch lässt sich auf vier Arten bohren. Sie unterscheiden sich darin, ob und wie sich der Strahl bewegt:",
-            "1. **Einzelpulsbohren:** Ein Puls, ein Loch. Nur für sehr dünne Folien oder Schichten.\n2. **[[perkussionsbohren|Perkussionsbohren]]:** Viele Pulse auf dieselbe Stelle. Der Durchmesser folgt aus Fokus und Fluenz (Schwellenkontur, K07). Einfach und schnell, aber die Wand wird konisch, Partikel bleiben im Loch, und das [[aspektverhaeltnis|Aspektverhältnis]] ist begrenzt.\n3. **[[trepanieren|Trepanieren]]:** Der Strahl fährt eine Kreisbahn und schneidet die Kontur aus; der Kern fällt heraus. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Gut für größere Löcher.\n4. **[[wendelbohren|Wendelbohren]]:** Der Strahl kreist viele Male und arbeitet sich dabei Schicht für Schicht in die Tiefe, oft mit einer Drehoptik, die zusätzlich den Anstellwinkel einstellt. Rundere, präzisere Löcher, deren Konizität sich bis zum zylindrischen Loch steuern lässt. Dafür langsamer.",
-            "Die Begriffe werden nicht überall gleich verwendet; manche Arbeiten sagen *Trepanieren* auch zum Wendelbohren. Prüfe in jedem Paper, was gemeint ist."
+            "Der Unterschied liegt darin, ob und wie sich der Strahl bewegt:",
+            "1. **Einzelpulsbohren:** ein Puls, ein Loch. Nur für sehr dünne Folien oder Schichten.\n2. **[[perkussionsbohren|Perkussionsbohren]]:** viele Pulse auf dieselbe Stelle. Der Durchmesser folgt aus Fokus und Fluenz (Schwellenkontur, K07). Einfach und schnell, aber die Wand wird konisch, Partikel bleiben im Loch, und das [[aspektverhaeltnis|Aspektverhältnis]] ist begrenzt.\n3. **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet die Kontur aus, der Kern fällt heraus. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Gut für größere Löcher.\n4. **[[wendelbohren|Wendelbohren]]:** Der Strahl kreist viele Male und arbeitet sich Schicht für Schicht in die Tiefe, oft mit einer Drehoptik, die auch den Anstellwinkel einstellt. Rundere, präzisere Löcher, deren Konizität sich bis zum Zylinder steuern lässt, aber langsamer.",
+            "Die Begriffe werden nicht überall gleich verwendet: Manche Arbeiten nennen auch das Wendelbohren *Trepanieren*. Prüfe in jedem Paper, was gemeint ist."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Vier Arten, ein Loch zu bohren"
         },
         {
           "id": "k22.l01.fig1",
@@ -120,26 +122,35 @@
     {
       "id": "k22.l02",
       "titel": "Versuch 1: Schwelle und Strahlradius am Si-Wafer",
+      "kurz": "Miss zuerst Strahlradius, Schwelle und Inkubation an einem Silizium-Wafer. Ohne diese drei Zahlen ist jede Fluenzangabe nur geschätzt.",
       "minuten": 15,
       "blocks": [
         {
           "id": "k22.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Der erste Versuch ist eine **Kalibrierung**. Ohne gemessenen Strahlradius im Fokus sind alle Fluenzangaben nur geschätzt, und ohne Fluenz kannst du deine Ergebnisse nicht mit der Literatur vergleichen.",
-            "**Warum Silizium?** Polierte Wafer sind eben, sauber und gut verfügbar, Silizium ist im Packaging allgegenwärtig, und es gibt viele Vergleichswerte in der Literatur.",
-            "**Aufbau als Punktmatrix:**",
-            "- **Zeilen:** Pulsenergie in acht bis zehn Stufen, logarithmisch gestuft, von knapp über der Schwelle bis deutlich darüber\n- **Spalten:** Pulszahl pro Punkt, zum Beispiel $N=1, 10, 100, 1000$\n- **Wiederholungen:** jede Bedingung mehrmals, damit du Mittelwert und Streuung bekommst\n- **Abstand:** Punkte weit genug auseinander, dass Debris und Wärme die Nachbarn nicht beeinflussen, also mehrere Kraterdurchmesser",
-            "Vorher bestimmst du die **Fokuslage** mit einer Fokusserie und misst die **Pulsenergie am Werkstück**, nicht am Laserausgang (K14)."
+            "Ohne gemessenen Strahlradius im Fokus kennst du deine Fluenz nur ungefähr. Und ohne Fluenz kannst du deine Ergebnisse nicht mit der Literatur vergleichen.",
+            "**Warum Silizium?** Polierte Wafer sind eben, sauber und gut verfügbar. Silizium ist im Packaging allgegenwärtig, und in der Literatur gibt es viele Vergleichswerte."
           ],
           "verifiziert": true,
+          "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
+          "titel": "Warum zuerst kalibrieren?"
+        },
+        {
+          "id": "k22.l02.b05",
+          "typ": "text",
+          "titel": "Das Versuchsfeld als Matrix",
+          "inhalt": [
+            "Bestimme vorher die **Fokuslage** mit einer Fokusserie und miss die **Pulsenergie am Werkstück**, nicht am Laserausgang (K14). Dann setzt du eine Matrix aus Punkten:",
+            "- **Zeilen:** Pulsenergie in acht bis zehn Stufen, logarithmisch gestuft, von knapp über der Schwelle bis deutlich darüber\n- **Spalten:** Pulszahl pro Punkt, zum Beispiel $N=1, 10, 100, 1000$\n- **Wiederholungen:** jede Bedingung mehrmals, für Mittelwert und Streuung\n- **Abstand:** mehrere Kraterdurchmesser, damit Debris und Wärme die Nachbarn nicht stören"
+          ],
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
         },
         {
           "id": "k22.l02.fig1",
           "typ": "bild",
           "figur": "versuchsfeld",
-          "unterschrift": "So sieht das Feld nach dem Versuch aus: nach unten steigt die Energie, nach rechts die Pulszahl. Beides macht die Krater größer."
+          "unterschrift": "So sieht das Feld danach aus: nach unten steigt die Energie, nach rechts die Pulszahl. Beides macht die Krater größer."
         },
         {
           "id": "k22.l02.b02",
@@ -159,7 +170,7 @@
         {
           "id": "k22.l02.b04",
           "typ": "merke",
-          "inhalt": "Versuch 1 liefert dir drei Zahlen, die du in jedem weiteren Versuch brauchst: den **Strahlradius** $w_0$, die **Schwellfluenz** und den **Inkubationskoeffizienten** $S$. Wiederhole ihn, wenn sich Optik oder Wellenlänge ändern.",
+          "inhalt": "Versuch 1 liefert drei Zahlen, die du immer wieder brauchst: **Strahlradius** $w_0$, **Schwellfluenz** und **Inkubationskoeffizient** $S$. Wiederhole ihn, wenn sich Optik oder Wellenlänge ändern.",
           "verifiziert": true,
           "quelle": "liu1982"
         },
@@ -238,18 +249,21 @@
     {
       "id": "k22.l03",
       "titel": "Versuch 2 und 3: Bohrungen und Abtragsfelder",
+      "kurz": "Bohrreihe: feste Fluenz, Pulszahl logarithmisch gestuft. Abtragsfelder: drei Fluenzen mal drei Pulsabstände, jedes Feld mindestens doppelt.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k22.l03.b01",
           "typ": "text",
           "inhalt": [
-            "**Versuch 2: Perkussionsbohrungen.** Bei fester Fluenz bohrst du eine Reihe von Löchern mit logarithmisch gestufter Pulszahl. Du misst Eintrittsdurchmesser, Tiefe, bei Durchbohrung den Austrittsdurchmesser und daraus die Konizität (K18).",
-            "Erwartung als Hypothese: Die Tiefe wächst zuerst etwa proportional zur Pulszahl und dann immer langsamer, bis sie fast stehen bleibt. Gründe können sein, dass die Fluenz an der schrägen Wand sinkt, Partikel im Loch abschirmen und Energie an der Wand verloren geht. Wo diese Sättigung einsetzt, hängt von Werkstoff, Fluenz und Lochgeometrie ab.",
-            "Tiefe, enge Löcher kann das Mikroskop von oben oft nicht mehr auflösen. Dann hilft ein **Querschliff** (K11)."
+            "**Aufbau:** Bei fester Fluenz bohrst du eine Reihe von Löchern mit logarithmisch gestufter Pulszahl. Du misst Eintrittsdurchmesser und Tiefe, bei Durchbohrung auch den Austrittsdurchmesser, und daraus die Konizität (K18).",
+            "**Erwartung (Hypothese):** Die Tiefe wächst zuerst etwa proportional zur Pulszahl, dann immer langsamer, bis sie fast stehen bleibt. Mögliche Gründe:",
+            "- Die Fluenz sinkt an der schrägen Wand.\n- Partikel im Loch schirmen ab.\n- Energie geht an der Wand verloren.",
+            "Wo die Sättigung einsetzt, hängt von Werkstoff, Fluenz und Lochgeometrie ab. Tiefe, enge Löcher löst das Mikroskop von oben oft nicht mehr auf. Dann hilft ein **Querschliff** (K11)."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Versuch 2: Perkussionsbohrungen"
         },
         {
           "id": "k22.l03.fig1",
@@ -261,11 +275,13 @@
           "id": "k22.l03.b02",
           "typ": "text",
           "inhalt": [
-            "**Versuch 3: Abtragsfelder (Taschen).** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $h$ über eine quadratische Fläche, mehrere Lagen übereinander (K09). Gemessen werden Tiefe pro Lage, Rauheit am Boden ($Sa$, K11), Abtragrate und Effizienz.",
-            "Ein kleiner Versuchsplan (K09, DoE): drei Fluenzstufen und drei Pulsabstände, Hatch gleich Pulsabstand. Das sind neun Felder, jedes mindestens doppelt. So siehst du, ob die Effizienz ein Maximum hat und wie die Rauheit mitläuft."
+            "**Aufbau:** Du scannst Linien mit Pulsabstand $\\Delta x$ und Linienabstand ([[hatch|Hatch]]) $h$ über eine quadratische Fläche, mehrere Lagen übereinander (K09).",
+            "**Messgrößen:** Tiefe pro Lage, Rauheit am Boden ($Sa$, K11), Abtragrate und Effizienz.",
+            "**Kleiner Versuchsplan** (K09, DoE): drei Fluenzstufen und drei Pulsabstände, Hatch gleich Pulsabstand. Das sind neun Felder, jedes mindestens doppelt. So siehst du, ob die Effizienz ein Maximum hat und wie die Rauheit mitläuft."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
+          "titel": "Versuch 3: Abtragsfelder (Taschen)"
         },
         {
           "id": "k22.l03.b03",
@@ -329,27 +345,30 @@
     {
       "id": "k22.l04",
       "titel": "Werkstoffvergleich: Silizium, Glas, Kupfer, Polymer",
+      "kurz": "Ein Polymer trägst du über Kupfer nur dann sauber ab, wenn die Fluenz zwischen beiden Schwellen liegt. Mit jedem Puls wird dieses Fenster schmaler.",
       "minuten": 15,
       "blocks": [
         {
           "id": "k22.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Dieselben Versuche an mehreren Werkstoffen zeigen dir, was das Package so schwierig macht. Formuliere deine Erwartungen **vorher** als Hypothesen und prüfe sie dann:",
-            "- **Silizium** ([[halbleiter|Halbleiter]]): Bei $1030\\,\\mathrm{nm}$ liegt die Photonenenergie nur knapp über der [[bandluecke|Bandlücke]], linear absorbiert es dort schwach; bei $515\\,\\mathrm{nm}$ deutlich stärker. Achte auf Schmelzränder, [[lipss|LIPSS]] und Risse bei hoher Energie.\n- **Glas** ([[dielektrikum|Dielektrikum]]): transparent, Abtrag nur über nichtlineare Absorption (K06). Achte auf Ausbrüche ([[chipping|Chipping]]), Risse und Effekte an der Rückseite.\n- **Kupfer** (Metall): freie Elektronen, hohe Reflexion im Infraroten und hohe Wärmeleitfähigkeit. Achte auf Schmelze und Grat, besonders bei hoher Repetitionsrate.\n- **Polymer** (z. B. [[abf|ABF]] oder [[moldmasse|Moldmasse]]): niedrige Schwelle, wärmeempfindlich, oft mit Glasfüllstoff. Achte auf Verkohlung, Blasen und ungleichmäßigen Abtrag um Füllstoffpartikel."
+            "Schreibe deine Erwartungen **vorher** als Hypothesen auf und prüfe sie dann:",
+            "- **Silizium** ([[halbleiter|Halbleiter]]): Bei $1030\\,\\mathrm{nm}$ liegt die Photonenenergie nur knapp über der [[bandluecke|Bandlücke]], linear absorbiert es dort schwach, bei $515\\,\\mathrm{nm}$ deutlich stärker. Achte auf Schmelzränder, [[lipss|LIPSS]] und Risse bei hoher Energie.\n- **Glas** ([[dielektrikum|Dielektrikum]]): transparent, Abtrag nur über nichtlineare Absorption (K06). Achte auf Ausbrüche ([[chipping|Chipping]]), Risse und Schäden an der Rückseite.\n- **Kupfer** (Metall): freie Elektronen, hohe Reflexion im Infraroten, hohe Wärmeleitfähigkeit. Achte auf Schmelze und Grat, besonders bei hoher Repetitionsrate.\n- **Polymer** (z. B. [[abf|ABF]] oder [[moldmasse|Moldmasse]]): niedrige Schwelle, wärmeempfindlich, oft mit Glasfüllstoff. Achte auf Verkohlung, Blasen und ungleichmäßigen Abtrag um Füllstoffpartikel."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Was du an vier Werkstoffen erwartest"
         },
         {
           "id": "k22.l04.b02",
           "typ": "text",
           "inhalt": [
-            "Für das Packaging ist der **Schwellenkontrast** der Kern: Soll ein Polymer über einem Kupferpad entfernt werden, muss die Fluenz über der Schwelle des Polymers und unter der des Kupfers liegen. Weil die Schwellen mit der Pulszahl sinken (Inkubation), wird dieses Fenster mit jedem Puls schmaler.",
-            "Deine Schwellenmessungen aus Versuch 1, wiederholt an jedem Werkstoff, liefern genau diese Zahlen. Damit hast du nach wenigen Wochen eigene Daten zu einer Frage, die im Package wirklich zählt."
+            "Soll ein Polymer über einem Kupferpad weg, muss die Fluenz **über** der Schwelle des Polymers und **unter** der des Kupfers liegen. Dieser **Schwellenkontrast** ist im Packaging der Kern vieler Laserschritte.",
+            "Durch die Inkubation sinken beide Schwellen mit der Pulszahl, und das Fenster wird mit jedem Puls schmaler. Versuch 1, wiederholt an jedem Werkstoff, liefert genau die Zahlen dafür."
           ],
           "verifiziert": true,
-          "quelle": "jee1988"
+          "quelle": "jee1988",
+          "titel": "Das Fenster zwischen zwei Schwellen"
         },
         {
           "id": "k22.l04.b03",
@@ -437,28 +456,27 @@
     {
       "id": "k22.l05",
       "titel": "Protokoll, Messung, Auswertung",
+      "kurz": "Jeder Versuch bekommt eine ID, unter der alle Parameter und Messdateien liegen. Entscheide vor dem ersten Puls, womit du die Zielgröße misst.",
       "minuten": 13,
       "blocks": [
         {
           "id": "k22.l05.b01",
           "typ": "text",
           "inhalt": [
-            "**Pflichtfelder im Protokoll**, für jeden Versuch:",
-            "- Datum, **Versuchs-ID**, Ziel des Versuchs in einem Satz\n- Werkstoff, Charge, Dicke, Vorbehandlung\n- Wellenlänge, Pulsdauer, Pulsenergie *am Werkstück*, Repetitionsrate, Burst\n- Optik, Spotgröße, Fokuslage\n- Pulsabstand, Hatch, Pulszahl, Bohrstrategie, Lagen\n- Umgebung: Absaugung, Gas, Raumtemperatur\n- Ergebnis, Dateinamen der Messungen, Auffälligkeiten",
-            "Die Versuchs-ID steht in jedem Dateinamen, zum Beispiel `V1-Si-003_LSM`. Rohdaten werden nie überschrieben. Pro Versuchsreihe gibt es eine Tabelle (CSV) mit allen Parametern und Ergebnissen, die du direkt mit Python auswerten kannst."
+            "- Datum, **Versuchs-ID**, Ziel in einem Satz\n- Werkstoff, Charge, Dicke, Vorbehandlung\n- Wellenlänge, Pulsdauer, Pulsenergie *am Werkstück*, Repetitionsrate, Burst\n- Optik, Spotgröße, Fokuslage\n- Pulsabstand, Hatch, Pulszahl, Bohrstrategie, Lagen\n- Absaugung, Gas, Raumtemperatur\n- Ergebnis, Dateinamen der Messungen, Auffälligkeiten",
+            "Die Versuchs-ID steht in jedem Dateinamen, zum Beispiel `V1-Si-003_LSM`. Rohdaten werden nie überschrieben. Pro Versuchsreihe gibt es eine Tabelle (CSV) mit allen Parametern und Ergebnissen, die du direkt mit Python auswertest."
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
+          "titel": "Was ins Protokoll gehört"
         },
         {
           "id": "k22.l05.b02",
           "typ": "text",
-          "inhalt": [
-            "**Welches Messverfahren wofür?**",
-            "- **[[lsm|Laser-Scanning-Mikroskop]]:** 3D-Topografie, also Durchmesser, Tiefe, Profil und Rauheit von Kratern und Feldern. Grenzen: steile Wände und tiefe, enge Löcher liefern kein Signal; bei transparentem Glas können Reflexe der Rückseite stören.\n- **[[rem|Rasterelektronenmikroskop]]:** Morphologie im Detail: Risse, Debris, Schmelze, LIPSS. Nichtleitende Proben wie Glas und Polymer laden sich auf; sie werden dünn leitfähig beschichtet oder im Niedervakuum untersucht.\n- **[[querschliff|Querschliff]]:** Lochprofil, Wandwinkel und Schäden unter der Oberfläche. Hier hilft deine Erfahrung aus der Metallographie direkt.\n- **Leistungsmesskopf:** Pulsenergie am Werkstück, vor und nach jeder Serie."
-          ],
+          "inhalt": "- **[[lsm|Laser-Scanning-Mikroskop]]:** 3D-Topografie, also Durchmesser, Tiefe, Profil und Rauheit. Steile Wände und tiefe, enge Löcher liefern kein Signal. Bei Glas können Reflexe der Rückseite stören.\n- **[[rem|Rasterelektronenmikroskop]]:** Risse, Debris, Schmelze und LIPSS im Detail. Glas und Polymer laden sich auf, sie werden dünn leitfähig beschichtet oder im Niedervakuum untersucht.\n- **[[querschliff|Querschliff]]:** Lochprofil, Wandwinkel und Schäden unter der Oberfläche. Hier hilft deine Erfahrung aus der Metallographie.\n- **Leistungsmesskopf:** Pulsenergie am Werkstück, vor und nach jeder Serie.",
           "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät",
+          "titel": "Welches Messverfahren wofür?"
         },
         {
           "id": "k22.l05.fig1",
@@ -469,7 +487,7 @@
         {
           "id": "k22.l05.b03",
           "typ": "merke",
-          "inhalt": "Plane die Messung, bevor du den Laser einschaltest: Welche Zielgröße, welches Messgerät, wie viele Wiederholungen? Sonst bohrst du Löcher, die du später nicht auswerten kannst.",
+          "inhalt": "Plane die Messung, bevor du den Laser einschaltest: Welche Zielgröße, welches Messgerät, wie viele Wiederholungen? Sonst machst du Löcher, die du später nicht auswerten kannst.",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage"
         },

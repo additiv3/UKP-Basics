@@ -1,7 +1,7 @@
 {
   "id": "k02",
   "titel": "Strahloptik: vom Laser zum Fokus",
-  "einleitung": "Die Fluenz am Werkstück entscheidet über den Abtrag, und sie hängt vom Fokus ab. Hier lernst du, wie sich ein Gauß-Strahl im Raum verhält, wie groß der Fokus wird, wie scharf er ist und was $M^2$ über deine Strahlquelle verrät.",
+  "einleitung": "Die Fluenz am Werkstück hängt vom Fokus ab. Hier siehst du, wie sich ein Gauß-Strahl ausbreitet, wie klein der Fokus wird, wie weit er scharf bleibt und was $M^2$ über deine Strahlquelle verrät.",
   "ziele": [
     "Strahlradius, Mittelfluenz und Leistungsanteil eines Gauß-Strahls berechnen",
     "Taille $w_0$, Rayleighlänge $z_\\mathrm{R}$ und Divergenz $\\theta$ bestimmen und die Abhängigkeiten von $\\lambda$, $w_0$ und $M^2$ erklären",
@@ -18,17 +18,19 @@
     {
       "id": "k02.l01",
       "titel": "Gauß-Strahl und Mittelfluenz",
+      "kurz": "Im Kreis mit dem $1/e^2$-Radius stecken 86,5 % der Energie. In der Strahlmitte ist die Fluenz doppelt so hoch wie die Mittelfluenz.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k02.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Laser im Grundmodus strahlt ein **gaußsches** Intensitätsprofil ab ([[gauss-strahl]]), und die meisten UKP-Laser kommen diesem Ideal nahe: in der Mitte am hellsten, nach außen glockenförmig abfallend. Als Strahlradius $w$ gilt der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ des Maximums gefallen ist.",
-            "Beim Gauß-Profil lässt sich vieles exakt ausrechnen. Dafür brauchst du nur das Integral über die Glockenfläche."
+            "Die meisten UKP-Laser liefern nahezu einen [[gauss-strahl]]: in der Mitte am hellsten, nach außen glockenförmig abfallend. Die Glocke hat keinen Rand, deshalb braucht der Radius eine Definition: $w$ ist der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx 13{,}5\\,\\%$ des Maximums gefallen ist.",
+            "Der Vorteil dieses Profils: Fluenz und Leistungsanteile lassen sich exakt ausrechnen."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Das Gauß-Profil"
         },
         {
           "id": "k02.l01.b02",
@@ -70,7 +72,7 @@
         {
           "id": "k02.l01.b06",
           "typ": "merke",
-          "inhalt": "Rechne mit der **Mittelfluenz** $F=E_\\mathrm{p}/(\\pi w_0^2)$ und schreib das Wort dazu. In der Strahlmitte ist die Fluenz **doppelt** so hoch. Wer Mittel- und Spitzenfluenz mischt, liegt bei der Schwelle um den Faktor 2 daneben.",
+          "inhalt": "Rechne mit der **Mittelfluenz** $F=E_\\mathrm{p}/(\\pi w_0^2)$ und schreib das Wort dazu. In der Strahlmitte ist die Fluenz **doppelt** so hoch. Wer beide mischt, liegt bei der Schwelle um den Faktor 2 daneben.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -78,10 +80,13 @@
           "id": "k02.l01.b07",
           "typ": "text",
           "inhalt": [
-            "Die oft angegebene Halbwertsbreite (FWHM, [[halbwertsbreite]]) ist kleiner als der $1/e^2$-Durchmesser. Aus $I(r)=I_0/2$ folgt $r=w\\sqrt{\\ln 2/2}$, also gilt für den Durchmesser $d_\\mathrm{FWHM}=w\\sqrt{2\\ln 2}\\approx 1{,}18\\,w$ und $d_{1/e^2}=2w$. Prüfe bei Literaturwerten immer, welche Definition verwendet wurde."
+            "Datenblätter nennen oft die [[halbwertsbreite|Halbwertsbreite]] (FWHM). Sie ist kleiner als der $1/e^2$-Durchmesser desselben Strahls:",
+            "- $d_\\mathrm{FWHM}=w\\sqrt{2\\ln 2}\\approx 1{,}18\\,w$, denn aus $I(r)=I_0/2$ folgt $r=w\\sqrt{\\ln 2/2}$\n- $d_{1/e^2}=2w$",
+            "Prüfe bei Literaturwerten immer, welche Definition gemeint ist."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Halbwertsbreite oder 1/e²?"
         },
         {
           "id": "k02.l01.b08",
@@ -157,14 +162,18 @@
     {
       "id": "k02.l02",
       "titel": "Fokussierung, Rayleighlänge, Spotgröße",
+      "kurz": "Kurze Brennweite, großer Strahl auf der Linse und kurze Wellenlänge geben einen kleinen Fokus. Halber Fokusradius heißt aber nur ein Viertel der Rayleighlänge.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k02.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Gauß-Strahl hat eine engste Stelle, die **Strahltaille** (Fokus) mit Radius $w_0$. Von dort weitet er sich auf, zuerst langsam, dann linear. Die Strecke, über die sich der Strahlquerschnitt verdoppelt (Radius $\\times\\sqrt2$), heißt **Rayleighlänge** ([[rayleighlaenge]]) $z_\\mathrm{R}$."
-          ]
+            "Ein Gauß-Strahl hat eine engste Stelle, die **[[strahltaille|Strahltaille]]** mit dem Radius $w_0$. Das ist der Fokus. Von dort weitet sich der Strahl auf, zuerst langsam, dann geradlinig.",
+            "Nach der **[[rayleighlaenge|Rayleighlänge]]** $z_\\mathrm{R}$ hat sich der Querschnitt verdoppelt, der Radius ist um $\\sqrt2$ gewachsen. Die Fluenz ist dort nur noch halb so groß."
+          ],
+          "titel": "Taille und Rayleighlänge",
+          "quelle": "saleh2019"
         },
         {
           "id": "k02.l02.fig1",
@@ -200,9 +209,8 @@
         {
           "id": "k02.l02.b05",
           "typ": "text",
-          "inhalt": [
-            "Hinter einer Linse mit Brennweite $f$ entsteht der Fokus. Trifft ein kollimierter Strahl mit Radius $w_\\mathrm{in}$ auf die Linse (und ist $f$ viel kleiner als die Rayleighlänge des Eingangsstrahls), gilt:"
-          ]
+          "inhalt": "Ein kollimierter Strahl mit dem Radius $w_\\mathrm{in}$ trifft auf eine Linse mit der Brennweite $f$. Solange $f$ viel kleiner ist als die Rayleighlänge des Eingangsstrahls, gilt für den Fokusradius:",
+          "titel": "Wie klein wird der Fokus?"
         },
         {
           "id": "k02.l02.b06",
@@ -230,7 +238,7 @@
         {
           "id": "k02.l02.b08",
           "typ": "merke",
-          "inhalt": "Die Rayleighlänge wächst mit dem **Quadrat** des Fokusradius. Ein kleinerer Fokus ist nicht nur kleiner, er ist auch viel weniger tolerant gegenüber Abstandsfehlern. Das ist der Grund, warum die Fokuslage bei UKP-Prozessen ein eigener Parameter ist.",
+          "inhalt": "Die Rayleighlänge wächst mit dem **Quadrat** des Fokusradius. Ein kleiner Fokus verzeiht deshalb viel weniger Abstandsfehler. Darum ist die Fokuslage bei UKP-Prozessen ein eigener Parameter.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -304,15 +312,17 @@
     {
       "id": "k02.l03",
       "titel": "Strahlqualität M²",
+      "kurz": "$M^2$ sagt, wie weit der Strahl vom idealen Gauß-Strahl mit $M^2=1$ entfernt ist. Doppeltes $M^2$ heißt bei gleicher Optik doppelter Fokusradius.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k02.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Der Fokus eines realen Lasers ist nie ganz so klein wie der eines perfekten Gauß-Strahls. Die Beugungsmaßzahl $M^2$ ([[m2]]) sagt dir, um wie viel schlechter er ist. Ein idealer Gauß-Strahl hat $M^2=1$; je größer $M^2$, desto mehr Modenanteile und desto schlechter fokussierbar.",
-            "Anschaulicher ist das **Strahlparameterprodukt** (BPP, [[bpp]]): Taillenradius mal Divergenz-Halbwinkel. Linsen und Spiegel können es nicht verkleinern: Wer enger fokussiert, bekommt eine größere Divergenz. Fehler in der Optik (Aberrationen) machen es sogar größer."
-          ]
+            "Der Fokus eines realen Lasers ist nie ganz so klein wie der eines perfekten Gauß-Strahls. Um wie viel er größer ist, sagt die Beugungsmaßzahl $M^2$ ([[m2]]): $M^2=1$ ist ideal, und je größer die Zahl, desto schlechter lässt sich der Strahl fokussieren.",
+            "Dasselbe beschreibt das **Strahlparameterprodukt** ([[bpp]]), Taillenradius mal Divergenz-Halbwinkel. Linsen und Spiegel können es nicht verkleinern: Wer enger fokussiert, bekommt mehr Divergenz. Linsenfehler machen es sogar größer."
+          ],
+          "titel": "Wie weit weg vom Ideal?"
         },
         {
           "id": "k02.l03.fig1",
@@ -342,16 +352,15 @@
         {
           "id": "k02.l03.b04",
           "typ": "text",
-          "inhalt": [
-            "Wie $w_0$ und $M^2$ gemessen werden, regelt die Normenreihe ISO 11146 (Strahlradius aus den **zweiten Momenten** der Intensitätsverteilung, $M^2$ aus mehreren Messungen entlang der Strahlachse). Nur so sind Angaben verschiedener Hersteller vergleichbar. Siehe Labor → Normen."
-          ],
+          "inhalt": "Das legt die Normenreihe ISO 11146 fest: Der Strahlradius kommt aus den **zweiten Momenten** der Intensitätsverteilung, $M^2$ aus mehreren Messungen entlang der Strahlachse. Nur so sind Angaben verschiedener Hersteller vergleichbar.",
           "verifiziert": true,
-          "quelle": "iso11146"
+          "quelle": "iso11146",
+          "titel": "Wie man es misst"
         },
         {
           "id": "k02.l03.b05",
           "typ": "merke",
-          "inhalt": "Eine schlechtere Strahlqualität kostet dich direkt Fokusgröße oder Schärfentiefe: Bei gleicher Optik wird $w_0$ mit $M^2$ größer, bei gleichem $w_0$ wird $z_\\mathrm{R}$ mit $M^2$ kleiner."
+          "inhalt": "Schlechte Strahlqualität kostet dich Fokusgröße oder Schärfentiefe: Bei gleicher Optik wird $w_0$ mit $M^2$ größer, bei gleichem $w_0$ wird $z_\\mathrm{R}$ mit $M^2$ kleiner."
         },
         {
           "id": "k02.q07",
@@ -390,22 +399,23 @@
     {
       "id": "k02.l04",
       "titel": "Polarisation und Wellenlänge",
+      "kurz": "Eine kürzere Wellenlänge gibt einen kleineren Fokus und energiereichere Photonen. Die Polarisation beeinflusst die Lochform und die Richtung der Riffel.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k02.l04.b01",
           "typ": "text",
           "titel": "Wellenlänge",
-          "inhalt": [
-            "Zwei Eigenschaften des Lichts neben der Geometrie wirken direkt auf den Prozess: die **Wellenlänge** und die **Polarisation**."
-          ]
+          "inhalt": "Die Grundwellenlänge kommt vom Lasermedium. Spezielle Kristalle machen daraus kürzere Wellenlängen: Aus 1030 nm werden durch Verdopplung der Frequenz ([[shg|SHG]]) 515 nm und durch Verdreifachung ([[thg|THG]]) etwa 343 nm, also $\\lambda/2$ und $\\lambda/3$.",
+          "quelle": "Herleitung (λ/n), Skalierungsregeln aus den Formeln"
         },
         {
           "id": "k02.l04.b02",
           "typ": "text",
           "inhalt": [
-            "Die Grundwellenlänge hängt vom Lasermedium ab. Frequenzvervielfachung in nichtlinearen Kristallen erzeugt kürzere Wellenlängen: Aus einer Grundwelle von 1030 nm werden durch Verdopplung (SHG) 515 nm und durch Verdreifachung (THG) etwa 343 nm. Rechnerisch ist das $\\lambda/2$ bzw. $\\lambda/3$.",
-            "Kürzere Wellenlänge heißt (a) kleinerer Fokus ($w_0\\propto\\lambda$), (b) höhere Photonenenergie und damit weniger Photonen für die Bandlücke eines Dielektrikums, (c) oft bessere Absorption. Der Preis sind geringere Pulsenergie und Aufwand beim Frequenzwandeln."
+            "Eine kürzere Wellenlänge bringt dir:",
+            "- einen **kleineren Fokus**, denn $w_0\\propto\\lambda$\n- **mehr Energie pro Photon**, also weniger Photonen für die Bandlücke eines Dielektrikums\n- oft **bessere Absorption**",
+            "Der Preis: weniger Pulsenergie und mehr Aufwand bei der Umwandlung."
           ],
           "verifiziert": true,
           "quelle": "Herleitung (λ/n), Skalierungsregeln aus den Formeln"
@@ -414,11 +424,12 @@
           "id": "k02.l04.b03",
           "typ": "text",
           "inhalt": [
-            "Die Polarisation beschreibt, in welche Richtung das elektrische Feld schwingt. Bei **linearer** Polarisation schwingt es in einer festen Richtung, bei **zirkularer** dreht es sich.",
-            "Wo du sie bemerkst: Trifft das Licht schräg auf, etwa auf die Wand eines tiefen Lochs, hängt die Reflexion von der Polarisationsrichtung ab (Fresnel-Gleichungen). Beim Bohren mit ultrakurzen Pulsen prägt die Polarisation deshalb deutlich die Form des Lochs (Nolte et al. 1999). Zirkular polarisiertes Licht hat keine Vorzugsrichtung; die AG alp nutzt es zum Beispiel für Durchgangslöcher in Glas (Franz et al. 2025). Auch LIPSS ([[lipss]]) richten sich nach der Polarisation aus."
+            "Die Polarisation sagt, in welche Richtung das elektrische Feld schwingt. Bei **linearer** Polarisation bleibt die Richtung fest, bei **zirkularer** dreht sie sich. Du bemerkst sie an drei Stellen:",
+            "- **In tiefen Löchern:** Licht trifft schräg auf die Wand, und dort hängt die Reflexion von der Polarisationsrichtung ab (Fresnel). Beim Bohren mit ultrakurzen Pulsen prägt das deutlich die Form des Lochs (Nolte et al. 1999).\n- **Bei runden Durchgangslöchern:** Zirkular polarisiertes Licht hat keine Vorzugsrichtung. Die AG alp nutzt es für Durchgangslöcher in Glas (Franz et al. 2025).\n- **Bei [[lipss|LIPSS]]:** Die Riffel richten sich nach der Polarisation aus."
           ],
           "verifiziert": true,
-          "quelle": "nolte1999"
+          "quelle": "nolte1999",
+          "titel": "Polarisation"
         },
         {
           "id": "k02.l04.fig1",
@@ -477,14 +488,16 @@
     {
       "id": "k02.l05",
       "titel": "Rechentraining: Fokus und Strahlqualität",
+      "kurz": "Rechenaufgaben zu Fokusradius, Rayleighlänge, Divergenz und Strahlqualität.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k02.l05.b01",
           "typ": "text",
-          "inhalt": "Hier wendest du die Formeln aus K02 an. Rechne nach dem Muster: **Formel bauen, Größen in SI (oder µm) einsetzen, mit dem Taschenrechner auswerten.** Bei $z_\\mathrm{R}$ und $w_0$ ist es am einfachsten, Wellenlängen und Radien alle in µm zu rechnen.",
+          "inhalt": "Das Muster ist immer gleich: **Formel bauen, Größen einsetzen, ausrechnen.** Am einfachsten setzt du Wellenlängen und Radien alle in µm ein. Dann kommt auch $z_\\mathrm{R}$ in µm heraus.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k02.q11",
@@ -647,14 +660,20 @@
     {
       "id": "k02.l06",
       "titel": "Diagramme lesen: Strahlkaustik",
+      "kurz": "Aus der Kaustik $w(z)$ liest du Fokusradius, Rayleighlänge und Divergenz direkt ab.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k02.l06.b01",
           "typ": "text",
-          "inhalt": "Die **Kaustik** $w(z)$ zeigt den Strahlradius entlang der Achse. Aus ihr liest du Fokusradius, Rayleigh-Länge und Divergenz ab. Ziehe im Diagramm, um Werte abzulesen. Die Kurven sind Modellkurven mit frei gewählten Zahlen.",
+          "inhalt": [
+            "Die **Kaustik** $w(z)$ zeigt den Strahlradius entlang der Achse.",
+            "- **Tiefster Punkt:** Fokusradius $w_0$ und Fokuslage.\n- **Höhe $\\sqrt2\\,w_0$:** Der Abstand zum Fokus ist dort die Rayleighlänge.\n- **Steigung weit draußen:** der Divergenz-Halbwinkel.",
+            "In den Fragen ziehst du im Diagramm, um Werte abzulesen. Die Kurven sind Modellkurven mit frei gewählten Zahlen."
+          ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Was die Kaustik zeigt"
         },
         {
           "id": "k02.q19",

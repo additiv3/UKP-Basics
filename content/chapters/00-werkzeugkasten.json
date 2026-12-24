@@ -1,7 +1,7 @@
 {
   "id": "k00",
   "titel": "Werkzeugkasten: Zahlen, Einheiten, Rechnen",
-  "einleitung": "Alle Kapitel dieser App rechnen mit extremen Zahlen. Hier trainierst du das Handwerkszeug: Zehnerpotenzen und Vorsätze, Einheitenumrechnung, Logarithmus und Exponentialfunktion, Abschätzen von Größenordnungen und den sicheren Umgang mit dem Taschenrechner der App.",
+  "einleitung": "Alle Kapitel rechnen mit extremen Zahlen. Hier findest du das Handwerkszeug dafür: Zehnerpotenzen, Einheiten, Logarithmus, Abschätzen und den Taschenrechner der App.",
   "ziele": [
     "Zehnerpotenzen und SI-Vorsätze sicher anwenden",
     "Einheiten (besonders Flächen und Fluenz) fehlerfrei umrechnen",
@@ -16,18 +16,20 @@
     {
       "id": "k00.l01",
       "titel": "Zehnerpotenzen und SI-Vorsätze",
+      "kurz": "Jeder SI-Vorsatz ist eine Stufe von $10^3$. Zahlen schreibst du als Mantisse mal Zehnerpotenz und rechnest beide Teile getrennt.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k00.l01.b01",
           "typ": "text",
           "inhalt": [
-            "In der UKP-Physik rechnest du mit Zahlen, die über mehr als dreißig Größenordnungen reichen: Pulsdauern von $10^{-15}$ s, Intensitäten von $10^{13}$ W/cm², Elektronendichten von $10^{21}$ cm⁻³. Ohne sicheren Umgang mit **Zehnerpotenzen** und **Vorsätzen** (Prefixes) verrechnest du dich dauernd.",
-            "Die Vorsätze, die du ständig brauchst (Faktor $10^3$ zwischen den Stufen):",
-            "- f (femto) $=10^{-15}$, p (pico) $=10^{-12}$, n (nano) $=10^{-9}$, µ (micro) $=10^{-6}$, m (milli) $=10^{-3}$\n- k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
+            "In der UKP-Physik liegen die Zahlen mehr als dreißig Größenordnungen auseinander: Pulsdauern von $10^{-15}$ s, Intensitäten von $10^{13}$ W/cm², Elektronendichten von $10^{21}$ cm⁻³. Mit **Zehnerpotenzen** und **Vorsätzen** behältst du sie im Griff.",
+            "Zwischen zwei Stufen liegt immer der Faktor $10^3$:",
+            "- **kleiner:** m (milli) $=10^{-3}$, µ (mikro) $=10^{-6}$, n (nano) $=10^{-9}$, p (piko) $=10^{-12}$, f (femto) $=10^{-15}$\n- **größer:** k (kilo) $=10^{3}$, M (mega) $=10^{6}$, G (giga) $=10^{9}$, T (tera) $=10^{12}$"
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Vorsätze: Stufen von tausend"
         },
         {
           "id": "k00.l01.fig1",
@@ -38,7 +40,10 @@
         {
           "id": "k00.l01.b02",
           "typ": "merke",
-          "inhalt": "Rechenregeln: $10^a\\cdot10^b=10^{a+b}$, $10^a/10^b=10^{a-b}$, $(10^a)^n=10^{an}$. Bei Zahlen in Normalform $m\\cdot10^e$ rechnest du Mantissen und Exponenten **getrennt**: $(3\\cdot10^{8})\\cdot(4\\cdot10^{-13})=12\\cdot10^{-5}=1{,}2\\cdot10^{-4}$.",
+          "inhalt": [
+            "Malnehmen heißt Exponenten addieren: $10^a\\cdot10^b=10^{a+b}$. Teilen heißt abziehen: $10^a/10^b=10^{a-b}$. Potenzieren heißt malnehmen: $(10^a)^n=10^{an}$.",
+            "Die Mantissen rechnest du **getrennt**: $(3\\cdot10^{8})\\cdot(4\\cdot10^{-13})=12\\cdot10^{-5}=1{,}2\\cdot10^{-4}$."
+          ],
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -139,24 +144,27 @@
     {
       "id": "k00.l02",
       "titel": "Einheiten sicher umrechnen",
+      "kurz": "Bring zuerst alles in ein Einheitensystem, dann rechne. Flächen rechnest du quadratisch um: $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k00.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Die meisten Rechenfehler in der Laserphysik sind **Einheitenfehler**. Die Faustregel: Erst alle Größen in ein konsistentes System bringen (SI, oder cm für Fluenz und Intensität), dann rechnen, dann das Ergebnis in die gewünschte Einheit umrechnen.",
-            "Die wichtigsten Umrechnungen:",
-            "- 1 µm $=10^{-6}$ m $=10^{-4}$ cm, 1 nm $=10^{-7}$ cm\n- 1 cm² $=10^{-4}$ m², 1 µm² $=10^{-8}$ cm²\n- 1 J/cm² $=10^{4}$ J/m², 1 W/cm² $=10^{4}$ W/m²\n- 1 eV $=1{,}602\\cdot10^{-19}$ J"
+            "Die meisten Rechenfehler in der Laserphysik sind **Einheitenfehler**. So vermeidest du sie:",
+            "1. Alle Größen in ein System bringen: SI, oder cm für Fluenz und Intensität.\n2. Rechnen.\n3. Das Ergebnis in die gewünschte Einheit umrechnen.",
+            "Diese Umrechnungen brauchst du ständig:",
+            "- **Länge:** 1 µm $=10^{-6}$ m $=10^{-4}$ cm, 1 nm $=10^{-7}$ cm\n- **Fläche:** 1 cm² $=10^{-4}$ m², 1 µm² $=10^{-8}$ cm²\n- **Fluenz, Intensität:** 1 J/cm² $=10^{4}$ J/m², 1 W/cm² $=10^{4}$ W/m²\n- **Energie:** 1 eV $=1{,}602\\cdot10^{-19}$ J"
           ],
           "verifiziert": true,
           "quelle": "Herleitung",
-          "fluenz": "keine"
+          "fluenz": "keine",
+          "titel": "Drei Schritte gegen Einheitenfehler"
         },
         {
           "id": "k00.l02.b02",
           "typ": "merke",
-          "inhalt": "**Flächen rechnest du quadratisch um:** Aus $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$ folgt $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$. Dieser Faktor $10^{4}$ zwischen linearer und quadratischer Umrechnung ist die häufigste Fehlerquelle bei der Fluenz.",
+          "inhalt": "**Flächen rechnest du quadratisch um:** Aus $1\\,\\mu\\mathrm{m}=10^{-4}\\,\\mathrm{cm}$ folgt $1\\,\\mu\\mathrm{m}^2=10^{-8}\\,\\mathrm{cm}^2$. Wer das vergisst, liegt bei der Fluenz um den Faktor $10^{4}$ daneben. Das ist der häufigste Fehler.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -265,18 +273,20 @@
     {
       "id": "k00.l03",
       "titel": "Logarithmus, Exponentialfunktion und Wurzeln",
+      "kurz": "$e^x$, $\\ln$ und Wurzel stecken in fast jeder Formel dieser App. Ein Potenzgesetz erkennst du im Log-Log-Diagramm als Gerade.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k00.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Drei Funktionen begegnen dir im ganzen Skript: die **Exponentialfunktion** $e^x$ (Lambert-Beer, Gauß-Profil), der **natürliche Logarithmus** $\\ln$ (Abtragtiefe $z=\\delta\\ln(F/F_\\mathrm{th})$) und die **Wurzel** (Diffusionslänge $\\sqrt{D\\tau}$). Ln und $e^x$ sind Umkehrfunktionen: $\\ln(e^x)=x$.",
-            "Wichtige Regeln: $\\ln(ab)=\\ln a+\\ln b$, $\\ln(a/b)=\\ln a-\\ln b$, $\\ln(a^n)=n\\ln a$. Der Zehnerlogarithmus $\\log$ ist $\\log x=\\ln x/\\ln10$."
+            "- **Exponentialfunktion** $e^x$: So klingt Licht im Material ab (Lambert-Beer), und so sieht das Gauß-Profil aus.\n- **Natürlicher Logarithmus** $\\ln$: So wächst die Abtragtiefe, $z=\\delta\\ln(F/F_\\mathrm{th})$. Er kehrt $e^x$ um: $\\ln(e^x)=x$.\n- **Wurzel:** So breitet sich Wärme aus, $L_\\mathrm{th}\\approx\\sqrt{D\\tau}$.",
+            "Der Logarithmus macht aus Malnehmen ein Addieren. Deshalb wächst die Abtragtiefe mit der Fluenz immer langsamer."
           ],
           "verifiziert": true,
           "quelle": "Herleitung",
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Drei Funktionen, die überall vorkommen"
         },
         {
           "id": "k00.l03.fig1",
@@ -389,17 +399,20 @@
     {
       "id": "k00.l04",
       "titel": "Größenordnungen schätzen",
+      "kurz": "Runde jede Zahl auf eine Stelle und eine Zehnerpotenz und schätze, bevor du tippst. Ein falscher Exponent fällt dann sofort auf.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k00.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Bevor du den Taschenrechner benutzt, schätzt du das Ergebnis. Dazu rundest du jede Zahl auf **eine Stelle und eine Zehnerpotenz**. Beispiel: Spitzenleistung für $5{,}3\\,\\mu\\mathrm{J}$ und $480\\,\\mathrm{fs}$: $5\\cdot10^{-6}/(5\\cdot10^{-13})=10^{7}$ W, also rund 10 MW. Der Rechner zeigt 11 MW: plausibel.",
-            "Das fängt Tippfehler ab (vergessenes EE, falscher Exponent, Kehrwert). Beachte außerdem die **signifikanten Stellen**: Ein Ergebnis hat nicht mehr gültige Stellen als die ungenaueste Eingangsgröße. Aus $0{,}0450$ (3 signifikante Stellen) und $2{,}1$ (2 Stellen) folgt ein Produkt mit 2 Stellen."
+            "Runde jede Zahl auf **eine Stelle und eine Zehnerpotenz**. Beispiel: die Spitzenleistung für $5{,}3\\,\\mu\\mathrm{J}$ und $480\\,\\mathrm{fs}$. Im Kopf sind das $5\\cdot10^{-6}/(5\\cdot10^{-13})=10^{7}$ W, also rund 10 MW. Der Rechner zeigt 11 MW: plausibel.",
+            "So fängst du Tippfehler ab, etwa ein vergessenes EE oder einen Kehrwert.",
+            "Achte auch auf die **signifikanten Stellen**: Ein Ergebnis ist nie genauer als die ungenaueste Eingangsgröße. Aus $0{,}0450$ (3 Stellen) und $2{,}1$ (2 Stellen) folgt ein Produkt mit 2 Stellen."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Erst schätzen, dann tippen"
         },
         {
           "id": "k00.l04.fig1",
@@ -484,17 +497,20 @@
     {
       "id": "k00.l05",
       "titel": "Taschenrechner-Training",
+      "kurz": "Der Taschenrechner der App kennt Zehnerpotenzen, Klammern, Umkehrfunktionen, Naturkonstanten und SI-Vorsätze.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k00.l05.b01",
           "typ": "text",
           "inhalt": [
-            "In dieser Lektion übst du den **Taschenrechner** der App an typischen Ausdrücken. Du erreichst ihn jederzeit über den Rechner-Knopf (unten rechts) oder in jeder Rechenaufgabe über „Taschenrechner“.",
-            "Tasten: **EE** für Zehnerpotenzen (3 EE 8 $=3\\cdot10^{8}$), **( )** für Klammern, **xʸ** und **x²** für Potenzen, **√**, **ln**, **log**, **2nd** für eˣ, 10ˣ und die Umkehrfunktionen, **Ans** für das letzte Ergebnis. Unter „Konstanten und Vorsätze“ findest du $c$, $h$, $e_0$ und die SI-Vorsätze. Mit **DEG/RAD** wechselst du das Winkelmaß (Start: DEG). „Ergebnis übernehmen“ trägt das Resultat ins Antwortfeld ein."
+            "Du findest den Taschenrechner auf der Startseite, im Labor und in jeder Rechenaufgabe.",
+            "- **EE** setzt die Zehnerpotenz: 3 EE 8 $=3\\cdot10^{8}$.\n- **2nd** schaltet um auf eˣ, 10ˣ und die Umkehrfunktionen.\n- **Ans** holt das letzte Ergebnis zurück.\n- **Konstanten und Vorsätze** enthält $c$, $h$, $e_0$ und die SI-Vorsätze.\n- **DEG/RAD** wechselt das Winkelmaß (Start: DEG).",
+            "In einer Aufgabe trägt „Ergebnis übernehmen“ das Resultat ins Antwortfeld ein."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Die wichtigsten Tasten"
         },
         {
           "id": "k00.q22",

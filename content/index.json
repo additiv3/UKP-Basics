@@ -4,12 +4,12 @@
     {
       "id": "A",
       "titel": "Orientierung",
-      "beschreibung": "Worum es in deiner Promotion geht: das Thema, das Anwendungsfeld Halbleiter-Packaging und dein Fahrplan."
+      "beschreibung": "Worum es in deiner Promotion geht: das Thema und das Anwendungsfeld Halbleiter-Packaging."
     },
     {
       "id": "B",
       "titel": "Laser-Fundament",
-      "beschreibung": "Zahlen, Strahl und Licht-Materie: das Handwerkszeug für alles Weitere."
+      "beschreibung": "Zahlen, Strahl, Licht und Materie: das Handwerkszeug für alles Weitere."
     },
     {
       "id": "C",
@@ -29,7 +29,7 @@
     {
       "id": "F",
       "titel": "Ins Labor",
-      "beschreibung": "Anlage, Laborhandgriffe, Messtechnik und deine ersten eigenen Versuche."
+      "beschreibung": "Anlage, Handgriffe, Messtechnik, Versuche planen und auswerten."
     },
     {
       "id": "G",
@@ -48,8 +48,9 @@
       "datei": "chapters/21-forschungsthema.json",
       "stufe": "A",
       "titel": "Dein Forschungsthema: UKP im Packaging",
-      "kurz": "Das Thema, warum Packaging UKP-Laser braucht, der Lernpfad als Landkarte, vom Thema zur Frage",
-      "bezug": "Der Kompass für alles Weitere: Hier siehst du, wie jedes Kapitel zu deiner Forschungsfrage beiträgt.",
+      "kurztitel": "Forschungsthema",
+      "kurz": "Das Thema, was für UKP-Laser spricht und wo es hakt, vom Thema zur Frage",
+      "bezug": "Der Kompass: worum es geht, wo du in der App was findest und wie aus dem Thema eine Frage wird.",
       "voraussetzungen": []
     },
     {
@@ -57,8 +58,9 @@
       "datei": "chapters/15-packaging-grundlagen.json",
       "stufe": "A",
       "titel": "Halbleiter-Packaging: vom Chip zum System",
+      "kurztitel": "Packaging",
       "kurz": "Aufgaben des Packages, Front-End und Back-End, Sägestraße, Chips pro Wafer",
-      "bezug": "Ohne das Anwendungsfeld zu kennen, kannst du keine relevante Forschungsfrage stellen. Hier lernst du, was ein Package leisten muss.",
+      "bezug": "Eine relevante Forschungsfrage braucht das Anwendungsfeld: Was muss ein Package leisten, und wo arbeitet der Laser?",
       "voraussetzungen": []
     },
     {
@@ -66,6 +68,7 @@
       "datei": "chapters/16-packaging-architekturen.json",
       "stufe": "A",
       "titel": "Packaging-Architekturen: von Drahtbond bis Chiplet",
+      "kurztitel": "Architekturen",
       "kurz": "Drahtbond, Flip-Chip, BGA, Fan-out, 2.5D, 3D, Hybrid Bonding",
       "bezug": "Jede Architektur bringt eigene Laserschritte mit (Vias, Interposer, Trennen). Das bestimmt, wo deine Arbeit ansetzen kann.",
       "voraussetzungen": [
@@ -77,6 +80,7 @@
       "datei": "chapters/00-werkzeugkasten.json",
       "stufe": "B",
       "titel": "Werkzeugkasten: Zahlen, Einheiten, Rechnen",
+      "kurztitel": "Rechnen",
       "kurz": "Zehnerpotenzen, Einheiten, Logarithmus, Abschätzen, Taschenrechner",
       "bezug": "Fluenz, Schwelle und Durchsatz rechnest du ständig, im Kopf und im Laborbuch. Hier sitzt das Werkzeug dafür.",
       "voraussetzungen": []
@@ -86,6 +90,7 @@
       "datei": "chapters/01-pulsgroessen.json",
       "stufe": "B",
       "titel": "Pulsgrößen und Zahlengefühl",
+      "kurztitel": "Pulsgrößen",
       "kurz": "Zeitskalen, Pulsenergie, Spitzenleistung, Fluenz, Intensität, Photonenenergie",
       "bezug": "Jede Einstellung an der Anlage (Pulsenergie, Repetitionsrate, Leistung) übersetzt du hiermit in physikalische Größen wie die Fluenz.",
       "voraussetzungen": []
@@ -95,6 +100,7 @@
       "datei": "chapters/02-strahloptik.json",
       "stufe": "B",
       "titel": "Strahloptik: vom Laser zum Fokus",
+      "kurztitel": "Strahloptik",
       "kurz": "Gauß-Strahl, Fokussierung, Rayleighlänge, Strahlqualität M²",
       "bezug": "Spotgröße und Fokuslage bestimmen Lochdurchmesser und Konizität deiner Bohrungen.",
       "voraussetzungen": [
@@ -106,6 +112,7 @@
       "datei": "chapters/03-licht-materie.json",
       "stufe": "B",
       "titel": "Licht trifft Materie",
+      "kurztitel": "Absorption",
       "kurz": "Bänder, Absorption, Reflexion, lineare und nichtlineare Absorption",
       "bezug": "Erklärt, warum Kupfer, Silizium, Glas und Polymer im selben Package so unterschiedlich auf denselben Puls reagieren.",
       "voraussetzungen": [
@@ -117,6 +124,7 @@
       "datei": "chapters/04-ukp-erzeugen.json",
       "stufe": "C",
       "titel": "Ultrakurzpulse erzeugen",
+      "kurztitel": "Pulse erzeugen",
       "kurz": "Bandbreite, Modenkopplung, Chirp, CPA, Verstärkerarchitekturen",
       "bezug": "Pulsdauer, Burst und Repetitionsrate sind Stellhebel an deiner Anlage. Hier lernst du, woher sie kommen.",
       "voraussetzungen": [
@@ -129,6 +137,7 @@
       "datei": "chapters/05-zeitskalen-ttm.json",
       "stufe": "C",
       "titel": "Zeitskalen und Zwei-Temperatur-Modell",
+      "kurztitel": "Zeitskalen",
       "kurz": "Wärmediffusion vs. Pulsdauer, Elektronen- und Gittersystem, TTM",
       "bezug": "Wärmeakkumulation ist der Hauptgegner bei Polymeren und dünnen Schichten im Package. Hier steckt die Physik dazu.",
       "voraussetzungen": [
@@ -140,6 +149,7 @@
       "datei": "chapters/06-nichtlineare-absorption.json",
       "stufe": "C",
       "titel": "Nichtlineare Absorption in Dielektrika",
+      "kurztitel": "Nichtlineare Absorption",
       "kurz": "Mehrphotonen- und Tunnelionisation, Keldysh, Avalanche, Plasma",
       "bezug": "Glas für Interposer und Glaskern absorbiert nur nichtlinear. Ohne dieses Kapitel bleibt das Bohren von TGVs eine Blackbox.",
       "voraussetzungen": [
@@ -151,8 +161,9 @@
       "datei": "chapters/07-ablation-schwelle.json",
       "stufe": "D",
       "titel": "Ablationsmechanismen und Schwelle",
+      "kurztitel": "Schwelle und Abtrag",
       "kurz": "Schwelle, Abtragtiefe, Spallation, Phasenexplosion, Inkubation, Burst",
-      "bezug": "Schwelle und Abtragtiefe sind die Kenngrößen deiner ersten eigenen Versuchsreihe.",
+      "bezug": "Schwelle und Abtragtiefe sind die wichtigsten Kenngrößen jeder Versuchsreihe.",
       "voraussetzungen": [
         "k02",
         "k05",
@@ -164,6 +175,7 @@
       "datei": "chapters/08-werkstoffe.json",
       "stufe": "D",
       "titel": "Werkstoffe: Quarzglas, Keramik, Halbleiter",
+      "kurztitel": "Werkstoffe",
       "kurz": "Bandlücke, Absorptionsregime, Rissbildung, Eigenspannung",
       "bezug": "Werkstoffklassen und Rissbildung: die Grundlage, um Glas, Silizium und Keramik im Package gezielt zu bearbeiten.",
       "voraussetzungen": [
@@ -176,6 +188,7 @@
       "datei": "chapters/17-packaging-werkstoffe.json",
       "stufe": "D",
       "titel": "Werkstoffe und Thermomechanik im Package",
+      "kurztitel": "Thermomechanik",
       "kurz": "Gefüllte Polymere, CTE-Fehlanpassung, Chipfestigkeit, Weibull, Schichtverbund",
       "bezug": "Im Package liegen Werkstoffe mit sehr unterschiedlichen Schwellen und Wärmeausdehnungen übereinander. Selektivität und Delamination sind typische Forschungsfragen.",
       "voraussetzungen": [
@@ -188,8 +201,9 @@
       "datei": "chapters/18-substrat-microvias-glaskern.json",
       "stufe": "E",
       "titel": "IC-Substrat, Microvias und Glaskern",
+      "kurztitel": "Microvia und TGV",
       "kurz": "Aufbaulagen, CO₂/UV/UKP-Bohren, Burst, Top-Hat, TGV",
-      "bezug": "Das Kernkapitel: Microvias und Through-Glass Vias sind Prozesse, zu denen die AG alp schon veröffentlicht hat, und naheliegende Kandidaten für dein Thema.",
+      "bezug": "Microvias und Through-Glass Vias sind Prozesse, zu denen die AG alp schon veröffentlicht hat, und naheliegende Kandidaten für dein Thema.",
       "voraussetzungen": [
         "k16",
         "k17",
@@ -201,6 +215,7 @@
       "datei": "chapters/19-trennen-loesen.json",
       "stufe": "E",
       "titel": "Trennen und Lösen: Dicing und Debonding",
+      "kurztitel": "Trennen und Lösen",
       "kurz": "Säge, Laser-Grooving, Stealth Dicing, Plasma, Laser-Debonding",
       "bezug": "Dicing, Grooving und Debonding sind weitere Laserschritte im Back-End und mögliche Alternativen für dein Thema.",
       "voraussetzungen": [
@@ -213,6 +228,7 @@
       "datei": "chapters/10-sonderverfahren.json",
       "stufe": "E",
       "titel": "Sonderverfahren",
+      "kurztitel": "Sonderverfahren",
       "kurz": "LIPSS, Selective Laser Etching, Bessel-Strahl, Wellenleiter",
       "bezug": "Selective Laser Etching und Bessel-Strahl sind die Basis für laserinduziertes Ätzen von Through-Glass Vias.",
       "voraussetzungen": [
@@ -225,6 +241,7 @@
       "datei": "chapters/09-prozess-anlage.json",
       "stufe": "F",
       "titel": "Prozessparameter und Anlagentechnik",
+      "kurztitel": "Prozess und Anlage",
       "kurz": "Pulsabstand, Hatch, Scanner, Strahlführung, Pulsformung, DoE",
       "bezug": "Pulsabstand, Hatch und Scanstrategie stellst du bei jedem Versuch an der Anlage ein.",
       "voraussetzungen": [
@@ -237,6 +254,7 @@
       "datei": "chapters/14-laboralltag.json",
       "stufe": "F",
       "titel": "Laboralltag an der UKP-Anlage",
+      "kurztitel": "Laboralltag",
       "kurz": "Sicherheit, Strahljustage, Fokussuche, Leistung, Pulsdauer und Liu-Auswertung als Spiele",
       "bezug": "Die Handgriffe vor jedem Versuch: Sicherheit, Justage, Fokuslage, Leistung, Schwelle.",
       "voraussetzungen": [
@@ -248,6 +266,7 @@
       "datei": "chapters/11-messtechnik-normen.json",
       "stufe": "F",
       "titel": "Messtechnik, Normen und Diagnostik",
+      "kurztitel": "Messtechnik",
       "kurz": "Pulsdauer, Strahlprofil, Messunsicherheit, Rauheit, Normen, In-situ-Überwachung",
       "bezug": "Was du nicht sauber messen kannst, kannst du nicht publizieren: Mikroskopie, Oberflächenkennwerte und Normen für deine Ergebnisse.",
       "voraussetzungen": [
@@ -258,9 +277,10 @@
       "id": "k22",
       "datei": "chapters/22-erste-versuche.json",
       "stufe": "F",
-      "titel": "Erste Versuche: Bohren und Abtragen",
+      "titel": "Versuche planen: Bohren und Abtragen",
+      "kurztitel": "Versuche planen",
       "kurz": "Bohrstrategien, Schwelle am Si-Wafer, Bohr- und Abtragsreihen, Werkstoffvergleich, Protokoll",
-      "bezug": "Hier wird aus dem Gelernten dein erster Versuchsplan an der Anlage.",
+      "bezug": "So planst du Bohr- und Abtragsreihen, die du hinterher auch auswerten kannst.",
       "voraussetzungen": [
         "k14",
         "k18"
@@ -270,9 +290,10 @@
       "id": "k23",
       "datei": "chapters/23-quarzglas-coc.json",
       "stufe": "F",
-      "titel": "Einstieg: erste Studien an Quarzglas und COC",
-      "kurz": "Steckbrief beider Werkstoffe, Schwelle und Inkubation, Flächenabtrag, Wärme in COC, Fehlerbilder, Sechs-Wochen-Plan",
-      "bezug": "Deine ersten eigenen Studien: Quarzglas und COC, aufgebaut auf den Veröffentlichungen der AG alp zu genau diesen Werkstoffen.",
+      "titel": "Quarzglas und COC abtragen",
+      "kurztitel": "Quarzglas und COC",
+      "kurz": "Steckbriefe, Schwelle und Inkubation, Flächenabtrag, Wärme in COC, Fehlerbilder, Ablauf einer Versuchsreihe",
+      "bezug": "Quarzglas und COC aus Sicht der Veröffentlichungen der AG alp: Was trägt ab, was macht rau, was macht kaputt?",
       "voraussetzungen": [
         "k22"
       ]
@@ -282,8 +303,9 @@
       "datei": "chapters/24-versuche-auswerten.json",
       "stufe": "F",
       "titel": "Vom Krater zur Fläche: Versuche auswerten",
-      "kurz": "Fluenz eindeutig angeben, D²- und Tiefenmethode mit Gültigkeitsprüfung, Inkubation, vom Krater zur Fläche, Effizienz, Rauheit, selbstprüfende Versuche",
-      "bezug": "Hier werden aus deinen ersten Kratern und Flächen belastbare Kennwerte.",
+      "kurztitel": "Versuche auswerten",
+      "kurz": "Fluenz eindeutig angeben, D²- und Tiefenmethode, Inkubation, Effizienz, Rauheit, selbstprüfende Versuche",
+      "bezug": "Hier werden aus Kratern und Flächen belastbare Kennwerte.",
       "voraussetzungen": [
         "k07",
         "k09"
@@ -294,8 +316,9 @@
       "datei": "chapters/20-qualitaet-forschung.json",
       "stufe": "G",
       "titel": "Qualität, Zuverlässigkeit und Forschungslandschaft",
+      "kurztitel": "Qualität und Forschung",
       "kurz": "Messmethoden, Ausfallmechanismen, Ausbeute, Konferenzen, Leseliste",
-      "bezug": "Qualitätsmerkmale, Leseliste und offene Fragen: der Übergang von der Einarbeitung zur eigenen Forschungsfrage.",
+      "bezug": "Qualitätsmerkmale, Leseliste und offene Fragen: der Übergang zur eigenen Forschungsfrage.",
       "voraussetzungen": [
         "k18",
         "k19"
@@ -306,6 +329,7 @@
       "datei": "chapters/12-wissenschaftliche-praxis.json",
       "stufe": "G",
       "titel": "Wissenschaftliche Praxis in der Photonik",
+      "kurztitel": "Wissenschaftspraxis",
       "kurz": "Journals, Konferenzen, Paper lesen, Literaturverwaltung, Vortrag",
       "bezug": "Paper lesen, Literatur verwalten, eigene Ergebnisse einordnen: das Handwerk der Promotion.",
       "voraussetzungen": [
@@ -317,6 +341,7 @@
       "datei": "chapters/13-englisch.json",
       "stufe": "H",
       "titel": "Wissenschaftliches Englisch für die Photonik",
+      "kurztitel": "Englisch",
       "kurz": "Zahlen aussprechen, Aufbauten und Diagramme beschreiben, Abstracts, Gespräche",
       "bezug": "Paper, Konferenzen und Gespräche mit Partnern laufen auf Englisch. Das Kapitel begleitet alle Etappen.",
       "voraussetzungen": []

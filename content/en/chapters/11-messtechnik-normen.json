@@ -1,6 +1,6 @@
 {
   "titel": "Metrology, standards and diagnostics",
-  "einleitung": "What you do not measure you cannot reproduce. Here you learn how pulse duration, beam profile and power are measured, how measurement uncertainties propagate to the fluence, how surfaces are described according to standards, and which standards you need in everyday work.",
+  "einleitung": "What you do not measure you cannot reproduce. Here you find how to measure pulse duration, beam radius and power, how uncertainties carry over to the fluence, what roughness values tell you and which standards you need.",
   "ziele": [
     "Determine the pulse duration from an autocorrelation measurement",
     "Evaluate the beam radius with the knife-edge method and propagate the fluence uncertainty",
@@ -11,15 +11,21 @@
   "lektionen": {
     "k11.l01": "Measuring the pulse duration (autocorrelation)",
     "k11.l02": "Beam profile, power and measurement uncertainty",
-    "k11.l03": "Surface characterization (ISO 21920, ISO 25178)",
+    "k11.l03": "Measuring roughness (ISO 21920, ISO 25178)",
     "k11.l04": "Standards and in-situ monitoring",
     "k11.l05": "Calculation training: evaluating measurements"
   },
+  "lektionen_kurz": {
+    "k11.l01": "The pulse measures itself: two copies are shifted against each other. The measured width divided by 1.41 (Gaussian) or 1.54 (sech²) is the pulse duration.",
+    "k11.l02": "A fluence needs two measurements: pulse energy and beam radius. The radius counts twice: a 5 % error there is 10 % in the fluence.",
+    "k11.l03": "$Ra$ comes from a line, $Sa$ from an area. Values can only be compared if instrument, field of view and filters are stated.",
+    "k11.l04": "ISO 21254 sets how thresholds are tested: one pulse per spot (1-on-1) or many (S-on-1). During ablation a microphone can help, for example.",
+    "k11.l05": "Calculation tasks on autocorrelation, beam radius, uncertainty and roughness."
+  },
   "blocks": {
     "k11.l01.b01": {
-      "inhalt": [
-        "No detector is fast enough to measure a femtosecond pulse directly. The solution: the pulse measures itself. In **autocorrelation** ([[autokorrelation]]) the pulse is split into two parts, one is delayed against the other and they are superimposed in a nonlinear crystal. The generated second harmonic (SHG) is only strong where the two pulses overlap in time. The measured curve versus delay has the width $\\tau_\\mathrm{AC}$."
-      ]
+      "inhalt": "No detector is fast enough for a femtosecond pulse. So in **[[autokorrelation|autocorrelation]]** the pulse scans itself: it is split into two copies, one is delayed, and both meet in a nonlinear crystal. The crystal only makes much frequency-doubled light (SHG) if both arrive at the same time. Plotted against the delay this gives a curve with the width $\\tau_\\mathrm{AC}$.",
+      "titel": "The pulse measures itself"
     },
     "k11.l01.b02": {
       "titel": "Pulse duration from the autocorrelation",
@@ -36,9 +42,8 @@
       "ergebnis": "150 fs (Gaussian) or about 137 fs (sech²). The assumption about the pulse shape changes the result by just under 10 %."
     },
     "k11.l01.b04": {
-      "inhalt": [
-        "For a complete characterization (phase, chirp), methods such as **FROG** and **SPIDER** are used, which reconstruct amplitude and phase of the pulse. This is important if you want to compensate dispersion or set pulse shapes deliberately."
-      ]
+      "inhalt": "Autocorrelation does not show phase and chirp. **[[frog|FROG]]** and **[[spider|SPIDER]]** reconstruct the amplitude and phase of the pulse. You need this if you want to compensate dispersion or set pulse shapes on purpose.",
+      "titel": "When the width is not enough: FROG and SPIDER"
     },
     "k11.q01": {
       "frage": "Autocorrelation width $\\tau_\\mathrm{AC}=420\\,\\mathrm{fs}$ for a sech² pulse: how long is the pulse in fs?",
@@ -59,14 +64,12 @@
       "hinten": "$\\tau=\\tau_\\mathrm{AC}/\\kappa$ with $\\kappa=\\sqrt2$ (Gaussian) or 1.543 (sech²)."
     },
     "k11.l02.b01": {
-      "inhalt": [
-        "Two measured quantities determine every fluence figure: the **pulse energy** (from average power via $E_\\mathrm{p}=P_\\mathrm{avg}/f$, with a thermal power meter at the workpiece position) and the **beam radius** $w_0$ in the focus (with a beam profiling camera or the knife-edge method, according to ISO 11146 via the second moments)."
-      ]
+      "inhalt": "- **Pulse energy:** measure the average power with a thermal sensor **at the workpiece position**, then calculate $E_\\mathrm{p}=P_\\mathrm{avg}/f$.\n- **Beam radius** $w_0$ in the focus: with a beam profile camera or the knife-edge method, by ISO 11146 through the second moments.",
+      "titel": "Two measurements, one fluence"
     },
     "k11.l02.b02": {
-      "inhalt": [
-        "In the **knife-edge method** you push a sharp edge through the beam and measure the transmitted power. For a Gaussian beam $P(x)/P_0=\\tfrac12\\,\\mathrm{erfc}(\\sqrt2\\,x/w)$ follows. The distance between the 10 % and 90 % points is then $\\Delta x_{10\\text{–}90}=1.28\\,w$:"
-      ]
+      "inhalt": "In the **[[knife-edge|knife-edge method]]** you push a sharp edge through the beam and measure the transmitted power. For a Gaussian beam $P(x)/P_0=\\tfrac12\\,\\mathrm{erfc}(\\sqrt2\\,x/w)$. The distance between the 10 % and the 90 % point is then $\\Delta x_{10\\text{–}90}=1.28\\,w$.",
+      "titel": "Knife edge"
     },
     "k11.l02.b03": {
       "titel": "Knife edge: beam radius",
@@ -88,7 +91,7 @@
       "ergebnis": "Around 10 %. The fluence uncertainty is almost entirely determined by the beam radius."
     },
     "k11.l02.b06": {
-      "inhalt": "A threshold fluence is only as accurate as your beam radius. If you measure $w_0$ with 5 % uncertainty, you cannot state $F_\\mathrm{th}$ better than about 10 %. The D² method saves you the second measurement, not the uncertainty: the radius sits in the slope $a=2w_0^2$, and 10 % uncertainty of the slope is 10 % uncertainty of the fluence."
+      "inhalt": "A threshold fluence is only as accurate as your beam radius: 5 % uncertainty in $w_0$ is about 10 % in $F_\\mathrm{th}$. The D² method saves you the second measurement, not the uncertainty. The radius is in the slope $a=2w_0^2$, and 10 % uncertainty of the slope is 10 % uncertainty of the fluence."
     },
     "k11.q03": {
       "frage": "Knife edge: the 10–90 % distance is $\\Delta x=19.2\\,\\mu\\mathrm{m}$. What is the beam radius $w$ in µm?",
@@ -114,8 +117,10 @@
     },
     "k11.l03.b01": {
       "inhalt": [
-        "Ablated surfaces are described with **roughness parameters**. Two systems have to be distinguished: profile parameters ($R$ values, ISO 21920) from a line section and areal parameters ($S$ values, ISO 25178) from a 3D measurement."
-      ]
+        "- **Profile parameters** ($R$ values, ISO 21920) come from a line section.\n- **Areal parameters** ($S$ values, ISO 25178) come from a 3D measurement.",
+        "On a surface with laser tracks $Ra$ depends on whether you measure along or across the tracks. $Sa$ does not have this problem."
+      ],
+      "titel": "Line or area"
     },
     "k11.l03.b02": {
       "titel": "Roughness parameters",
@@ -124,8 +129,10 @@
     },
     "k11.l03.b03": {
       "inhalt": [
-        "Measurement is done with stylus instruments, confocal microscopy, white-light interferometry or the laser scanning microscope. **Filters** and **cut-off wavelengths** ($\\lambda_\\mathrm{s}$, $\\lambda_\\mathrm{c}$ or S/L filters) are important: without them roughness values are not comparable. Ablation surfaces often have roughness on several scales (LIPSS, melt droplets, waviness)."
-      ]
+        "Instruments are the stylus profiler, confocal microscope, white-light interferometer or [[lsm|laser scanning microscope]]. The data is filtered before evaluation: the **cut-off wavelengths** $\\lambda_\\mathrm{s}$ and $\\lambda_\\mathrm{c}$ (S and L filter for areas) separate noise, roughness and waviness. Without this information roughness values cannot be compared.",
+        "On ablated surfaces several scales often overlap: LIPSS, melt droplets and waviness."
+      ],
+      "titel": "No comparison without filters"
     },
     "k11.l03.b04": {
       "titel": "Worked example",
@@ -173,9 +180,7 @@
       "hinten": "$Ra$ is the profile roughness (line, ISO 21920), $Sa$ the areal one (3D, ISO 25178)."
     },
     "k11.l04.b01": {
-      "inhalt": [
-        "Standards ensure that measured values are comparable across laboratories. The most important ones for you (full list: Lab → Standards):"
-      ]
+      "inhalt": "Standards make sure that measured values can be compared across labs. You find the full list on the start page under “Standards”."
     },
     "k11.q09": {
       "frage": "Match the standard to the topic.",
@@ -205,17 +210,21 @@
     },
     "k11.l04.b02": {
       "inhalt": [
-        "**Threshold determination according to the standard:** ISO 21254 describes test methods for laser-induced damage thresholds (e.g. measurement with one pulse per site, 1-on-1, or with many pulses per site, S-on-1). With threshold fluences always state which method and which pulse number you used, otherwise values are not comparable (see incubation, chapter 7)."
-      ]
+        "ISO 21254 describes test methods for laser-induced damage thresholds ([[zerstoerschwelle|LIDT]]):",
+        "- **1-on-1:** one pulse per spot\n- **S-on-1:** many pulses per spot",
+        "State method and number of pulses with every threshold fluence, otherwise it cannot be compared (see incubation, K07)."
+      ],
+      "titel": "Testing thresholds by the standard"
     },
     "k11.l04.b03": {
       "inhalt": [
-        "**In-situ monitoring:** during the process you can already measure what happens at the sample, for example with plasma emission (spectroscopy, LIBS), a high-speed camera, reflected light or sound.",
-        "Example from the AG alp: an optical microphone listens to the ablation in the ultrasonic range. The signal shows when the laser reaches the next **layer** in a stack (Lutz et al. 2025)."
-      ]
+        "You can measure what happens on the sample while the process is running (**in-situ monitoring**): with plasma emission (spectroscopy, LIBS), a high-speed camera, reflected light or sound.",
+        "An example from the AG alp group: an optical microphone listens to the ablation in the ultrasonic range. The signal shows when the laser reaches the next **layer** in a stack (Lutz et al. 2025)."
+      ],
+      "titel": "Listening to the ablation"
     },
     "k11.l04.b04": {
-      "inhalt": "Document for every experiment: pulse energy **at the workpiece**, beam radius with method, pulse duration with method, pulse number, focus position. Without these data a result cannot be classified later."
+      "inhalt": "Every experiment needs five details: pulse energy **at the workpiece**, beam radius with method, pulse duration with method, number of pulses and focus position. Without them a result cannot be put into context later."
     },
     "k11.q10": {
       "frage": "Which standard do you use to measure $M^2$ of a laser beam?",
@@ -246,7 +255,8 @@
       "hinten": "Because of incubation the threshold falls with the pulse number: $F_\\mathrm{th}(N)$ is not constant."
     },
     "k11.l05.b01": {
-      "inhalt": "Evaluating measurements means calculating **and** carrying the uncertainties along. For propagating uncorrelated relative uncertainties you add the squares and take the root."
+      "inhalt": "Evaluating measurements means calculating **and** carrying uncertainties along. For independent relative uncertainties you add the squares and take the square root.",
+      "titel": "How the tasks work"
     },
     "k11.q12": {
       "frage": "Build the formula for the pulse duration from the autocorrelation and calculate it for $\\tau_\\mathrm{AC}=300\\,\\mathrm{fs}$ and a Gaussian pulse ($\\kappa=\\sqrt2$). Answer in fs.",

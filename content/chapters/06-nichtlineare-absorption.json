@@ -1,7 +1,7 @@
 {
   "id": "k06",
   "titel": "Nichtlineare Absorption in Dielektrika",
-  "einleitung": "Wie bringt man Energie in ein Material, das für das Laserlicht eigentlich durchsichtig ist? Mit extremer Intensität: Mehrere Photonen wirken gleichzeitig, Elektronen werden aus dem Valenzband gerissen, und eine Lawine aus freien Ladungsträgern macht aus dem Glas ein Plasma.",
+  "einleitung": "Glas ist für das Laserlicht durchsichtig. Energie bekommst du nur mit extremer Intensität hinein: Mehrere Photonen wirken gleichzeitig, Elektronen werden frei, eine Lawine setzt ein, und aus dem Glas wird für einen Moment ein Plasma.",
   "ziele": [
     "Die Mindestzahl von Photonen für eine Bandlücke berechnen und die Rate $\\propto I^n$ deuten",
     "Den Keldysh-Parameter berechnen und Mehrphotonen- von Tunnelionisation unterscheiden",
@@ -19,14 +19,14 @@
     {
       "id": "k06.l01",
       "titel": "Mehrphotonenabsorption",
+      "kurz": "Reicht ein Photon nicht, helfen $n$ zugleich. Bei einer Bandlücke von 9 eV sind das 8 Photonen bei 1030 nm, aber nur 3 bei 343 nm.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k06.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Ein Elektron im Valenzband eines Dielektrikums braucht mindestens die Energie $E_\\mathrm{g}$, um ins Leitungsband zu gelangen. Ein einzelnes Photon im nahen Infrarot hat viel weniger. Bei hoher Intensität absorbiert das Elektron **gleichzeitig $n$ Photonen**, so viele, bis die Summe die Bandlücke übersteigt ([[multiphotonenabsorption]])."
-          ]
+          "inhalt": "Um ein Elektron ins Leitungsband zu heben, braucht es mindestens die Bandlücke $E_\\mathrm{g}$. Ein Photon im nahen Infrarot hat dafür viel zu wenig Energie. Bei hoher Intensität nimmt das Elektron aber **$n$ Photonen gleichzeitig** auf, so viele, bis ihre Summe über der Bandlücke liegt ([[multiphotonenabsorption]]).",
+          "titel": "Mehrere Photonen auf einmal"
         },
         {
           "id": "k06.l01.fig1",
@@ -65,7 +65,7 @@
         {
           "id": "k06.l01.b05",
           "typ": "merke",
-          "inhalt": "Je höher die Ordnung $n$, desto steiler hängt die Absorption von der Intensität ab (Verdopplung der Intensität: Faktor $2^n$). Deshalb gibt es bei Mehrphotonenprozessen eine **scharfe Schwelle** und eine sehr lokalisierte Wirkung.",
+          "inhalt": "Doppelte Intensität heißt $2^n$-fache Absorption. Je größer $n$, desto steiler die Kurve. Deshalb haben Mehrphotonenprozesse eine **scharfe Schwelle** und wirken nur an einer sehr kleinen Stelle.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -116,16 +116,16 @@
     {
       "id": "k06.l02",
       "titel": "Tunnelionisation und Keldysh-Parameter",
+      "kurz": "$\\gamma\\gg1$: Das Elektron sammelt Photonen. $\\gamma\\ll1$: Das Feld ist so stark, dass es durch die Barriere tunnelt. Bei $\\gamma\\approx1$ geht beides ineinander über.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k06.l02.b01",
           "typ": "text",
-          "inhalt": [
-            "Bei sehr starken Feldern verformt das elektrische Feld des Lasers die Potenzialbarriere, die das Elektron im Atom bzw. Valenzband hält. Das Elektron kann dann hindurch**tunneln**. Welcher Mechanismus überwiegt, sagt der **Keldysh-Parameter** ([[keldysh-parameter]]) $\\gamma$."
-          ],
+          "inhalt": "Ein sehr starkes Laserfeld verformt die Barriere, die das Elektron festhält. Dann muss es nicht mehr darüber, es kann hindurch**tunneln**. Was überwiegt, sagt der **[[keldysh-parameter|Keldysh-Parameter]]** $\\gamma$.",
           "verifiziert": true,
-          "quelle": "schwarz2023diss"
+          "quelle": "schwarz2023diss",
+          "titel": "Sammeln oder tunneln"
         },
         {
           "id": "k06.l02.fig1",
@@ -151,11 +151,10 @@
         {
           "id": "k06.l02.b03",
           "typ": "text",
-          "inhalt": [
-            "$\\gamma\\gg1$: Mehrphotonenionisation dominiert (niedrige Intensität, hohe Frequenz). $\\gamma\\ll1$: Tunnelionisation dominiert (hohe Intensität, niedrige Frequenz). Dazwischen ist ein Übergang, in der Literatur wird der Bereich um $\\gamma\\approx1$ genannt."
-          ],
+          "inhalt": "- $\\gamma\\gg1$: **Mehrphotonenionisation** überwiegt (niedrige Intensität, hohe Frequenz).\n- $\\gamma\\ll1$: **Tunnelionisation** überwiegt (hohe Intensität, niedrige Frequenz).\n- $\\gamma\\approx1$: Übergangsbereich, beides wirkt.",
           "verifiziert": true,
-          "quelle": "schwarz2023diss"
+          "quelle": "schwarz2023diss",
+          "titel": "Was γ dir sagt"
         },
         {
           "id": "k06.l02.b04",
@@ -174,7 +173,7 @@
         {
           "id": "k06.l02.b05",
           "typ": "merke",
-          "inhalt": "Mit steigender Intensität sinkt $\\gamma\\propto I^{-1/2}$, der Prozess verschiebt sich von Mehrphotonen- zu Tunnelionisation. Mit längerer Wellenlänge sinkt $\\omega$, und damit auch $\\gamma$.",
+          "inhalt": "Mehr Intensität verschiebt den Prozess in Richtung Tunneln, denn $\\gamma\\propto I^{-1/2}$. Eine längere Wellenlänge wirkt genauso: Mit $\\omega$ sinkt auch $\\gamma$.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -221,17 +220,19 @@
     {
       "id": "k06.l03",
       "titel": "Avalanche-Ionisation",
+      "kurz": "Ein freies Elektron nimmt im Laserfeld Energie auf und schlägt ein zweites frei. Aus zwei werden vier, dann acht. Die Lawine braucht Startelektronen und Zeit.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k06.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Die Mehrphotonenionisation erzeugt zuerst nur wenige freie Elektronen. Diese **Startelektronen** (Seed-Elektronen) absorbieren nun im Leitungsband weitere Photonen (**Freie-Ladungsträger-Absorption**, inverse Bremsstrahlung). Sobald ein Elektron mehr Energie als ungefähr $E_\\mathrm{g}$ hat, kann es durch einen Stoß ein weiteres Valenzelektron ins Leitungsband befördern ([[avalanche-ionisation]], Stoßionisation). Aus einem werden zwei, aus zwei vier, und so weiter: eine Lawine.",
-            "Vereinfacht beschreibt eine Ratengleichung beide Beiträge:"
+            "Die Mehrphotonenabsorption erzeugt zuerst nur wenige freie Elektronen. Diese **Startelektronen** nehmen im Laserfeld weiter Energie auf (**Freie-Ladungsträger-Absorption**, inverse Bremsstrahlung). Hat eines mehr als ungefähr $E_\\mathrm{g}$ gesammelt, schlägt es beim Stoß ein weiteres Elektron frei: **[[avalanche-ionisation|Avalanche-Ionisation]]**. Aus einem werden zwei, vier, acht: eine Lawine.",
+            "Eine vereinfachte Ratengleichung fasst beide Beiträge zusammen:"
           ],
           "verifiziert": true,
-          "quelle": "schwarz2023diss"
+          "quelle": "schwarz2023diss",
+          "titel": "Aus einem werden zwei"
         },
         {
           "id": "k06.l03.fig1",
@@ -258,16 +259,15 @@
         {
           "id": "k06.l03.b03",
           "typ": "text",
-          "inhalt": [
-            "Die Lawine braucht Zeit (mehrere Verdopplungen, jede mit einer gewissen Stoßzeit). Bei ns-Pulsen läuft sie ausgiebig und dominiert; bei Femtosekundenpulsen ist die Zeit knapp, und die Photoionisation übernimmt einen großen Teil der Ladungsträgererzeugung. Das ist ein Grund, warum die Schwelle bei sehr kurzen Pulsen anders skaliert als bei längeren (Stuart et al. 1996)."
-          ],
+          "inhalt": "Eine Lawine braucht Zeit, denn jede Verdopplung kostet Stöße. Bei ns-Pulsen läuft sie lange und überwiegt. Bei Femtosekunden ist die Zeit knapp, und die Photoionisation erzeugt einen großen Teil der freien Elektronen. Das ist ein Grund, warum die Schwelle bei sehr kurzen Pulsen anders mit der Pulsdauer skaliert als bei längeren (Stuart et al. 1996).",
           "verifiziert": true,
-          "quelle": "stuart1996"
+          "quelle": "stuart1996",
+          "titel": "Warum die Pulsdauer zählt"
         },
         {
           "id": "k06.l03.b04",
           "typ": "merke",
-          "inhalt": "Lawine = exponentielles Wachstum $n_\\mathrm{e}\\propto\\mathrm{e}^{\\eta I t}$, sofern Startelektronen da sind. Ohne Startelektronen (aus Mehrphotonen oder Defekten) startet keine Lawine.",
+          "inhalt": "Die Lawine wächst exponentiell, $n_\\mathrm{e}\\propto\\mathrm{e}^{\\eta I t}$. Ohne **Startelektronen** aus Mehrphotonenabsorption oder Defekten beginnt sie nicht.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -312,14 +312,14 @@
     {
       "id": "k06.l04",
       "titel": "Plasma und kritische Dichte",
+      "kurz": "Mit genug freien Elektronen verhält sich Glas wie ein Metall. Über der kritischen Dichte schirmt das Plasma den Rest des Pulses ab. Bei 1030 nm liegt sie bei $1{,}05\\cdot10^{21}\\,\\mathrm{cm^{-3}}$.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k06.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Je mehr freie Elektronen, desto mehr verhält sich das Material wie ein Metall: Das Elektronengas kann dem Lichtfeld folgen und es abschirmen. Die **Plasmafrequenz** $\\omega_\\mathrm{p}$ hängt von der Elektronendichte $n_\\mathrm{e}$ ab. Erreicht sie die Laserfrequenz $\\omega$, erreicht das Plasma die **kritische Dichte** ([[kritische-dichte]]) $n_\\mathrm{c}$."
-          ]
+          "inhalt": "Je mehr freie Elektronen, desto mehr verhält sich das Material wie ein Metall: Das Elektronengas folgt dem Lichtfeld und schirmt es ab. Wie schnell es folgen kann, sagt die **[[plasmafrequenz|Plasmafrequenz]]** $\\omega_\\mathrm{p}$. Sie wächst mit der Elektronendichte $n_\\mathrm{e}$. Erreicht sie die Laserfrequenz $\\omega$, ist die **[[kritische-dichte|kritische Dichte]]** $n_\\mathrm{c}$ erreicht.",
+          "titel": "Wenn Glas zum Spiegel wird"
         },
         {
           "id": "k06.l04.b02",
@@ -358,16 +358,15 @@
         {
           "id": "k06.l04.b04",
           "typ": "text",
-          "inhalt": [
-            "Die Dichte freier Elektronen kann in Dielektrika bei UKP-Bestrahlung die Größenordnung der kritischen Dichte erreichen. In der Literatur wird das Erreichen von $n_\\mathrm{c}$ in Modellen als Schadens- bzw. Ablationskriterium verwendet (Stuart et al. 1996; Schaffer et al. 2001). Das gilt als Modellannahme, nicht als allgemeine Regel."
-          ],
+          "inhalt": "Bei UKP-Bestrahlung kann die Elektronendichte in Dielektrika die Größenordnung von $n_\\mathrm{c}$ erreichen. Viele Modelle nehmen genau das als Kriterium für Schaden oder Abtrag (Stuart et al. 1996; Schaffer et al. 2001). Das ist eine Modellannahme, keine allgemeine Regel.",
           "verifiziert": true,
-          "quelle": "schwarz2023diss"
+          "quelle": "schwarz2023diss",
+          "titel": "Kritische Dichte als Kriterium"
         },
         {
           "id": "k06.l04.b05",
           "typ": "merke",
-          "inhalt": "Das Plasma bestimmt, **wie viel Energie** tatsächlich ins Material geht: Unterhalb $n_\\mathrm{c}$ wird weiter absorbiert, oberhalb wird abgeschirmt. Das begrenzt die Eindringtiefe und prägt die Abtragtiefe pro Puls.",
+          "inhalt": "Das Plasma entscheidet, **wie viel Energie** ins Material geht: Unterhalb von $n_\\mathrm{c}$ wird weiter absorbiert, darüber abgeschirmt. Das begrenzt die Eindringtiefe und prägt die Abtragtiefe pro Puls.",
           "verifiziert": true,
           "quelle": "Folgerung aus ε(ω)"
         },
@@ -409,14 +408,16 @@
     {
       "id": "k06.l05",
       "titel": "Rechentraining: Photonen, Keldysh, Plasma",
+      "kurz": "Rechenaufgaben zu Photonenzahl, Keldysh-Parameter und kritischer Dichte.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k06.l05.b01",
           "typ": "text",
-          "inhalt": "Alle Bandlücken und Intensitäten sind **Zahlenbeispiele**, keine Materialwerte. Für die Photonenzahl rechnest du erst $h\\nu=1239{,}84\\,\\mathrm{eV\\,nm}/\\lambda$ und rundest $E_\\mathrm{g}/h\\nu$ **auf**.",
+          "inhalt": "Alle Bandlücken und Intensitäten sind **Zahlenbeispiele**, keine Materialwerte. Für die Photonenzahl rechnest du zuerst $h\\nu=1239{,}84\\,\\mathrm{eV\\,nm}/\\lambda$ und rundest dann $E_\\mathrm{g}/h\\nu$ **auf**.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k06.q10",
@@ -540,14 +541,16 @@
     {
       "id": "k06.l06",
       "titel": "Diagramme lesen: nichtlineare Absorption",
+      "kurz": "Im doppellogarithmischen Diagramm ist die Steigung die Zahl der beteiligten Photonen.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k06.l06.b01",
           "typ": "text",
-          "inhalt": "Im **doppellogarithmischen** Plot wird ein Potenzgesetz $S\\propto I^n$ zur Geraden mit der Steigung $n$. So erkennt man, wie viele Photonen gleichzeitig absorbiert werden. Modellkurven, frei gewählte Zahlen.",
+          "inhalt": "Im **doppellogarithmischen** Diagramm wird ein Potenzgesetz $S\\propto I^n$ zur Geraden mit der Steigung $n$. Daran erkennst du, wie viele Photonen gleichzeitig absorbiert werden. Die Kurven in den Fragen sind Modellkurven mit frei gewählten Zahlen.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Steigung gleich Photonenzahl"
         },
         {
           "id": "k06.q17",

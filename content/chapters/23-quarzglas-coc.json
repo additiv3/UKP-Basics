@@ -1,13 +1,13 @@
 {
   "id": "k23",
-  "titel": "Einstieg: erste Studien an Quarzglas und COC",
-  "einleitung": "Deine ersten eigenen Studien laufen an zwei transparenten Werkstoffen: Quarzglas und dem Kunststoff COC. Beide absorbieren nur nichtlinear, verhalten sich im Prozess aber gegensätzlich. Das Kapitel baut auf den Veröffentlichungen der AG alp zu genau diesen Werkstoffen auf und macht daraus drei Einstiegsversuche, typische Fehlerbilder und einen Plan für die ersten sechs Wochen. Zahlen aus der Literatur tragen ihre Quelle, Zahlen in Rechenaufgaben sind Beispiele. Wie du deine eigenen Krater und Flächen auswertest und miteinander vergleichst, zeigt danach K24.",
+  "titel": "Quarzglas und COC abtragen",
+  "einleitung": "Zwei transparente Werkstoffe, zwei Gegner: Im spröden Quarzglas sind es Risse, im Kunststoff COC ist es die Wärme. Hier stehen die Ergebnisse der AG alp zu beiden, drei passende Versuche, typische Fehlerbilder und ein Ablauf für jede neue Versuchsreihe. Zahlen aus der Literatur tragen ihre Quelle, Zahlen in Rechenaufgaben sind Beispiele. Wie du Krater und Flächen auswertest, zeigt K24.",
   "ziele": [
     "Quarzglas und COC nach Bandlücke, Wärmehaushalt und Hauptrisiko im UKP-Prozess einordnen",
     "Eine Schwellenmessung an einem transparenten Werkstoff planen und Inkubation mit Sättigung auswerten",
     "Flächenabtrag in Quarzglas aufsetzen und Abtragseffizienz und Rauheit gemeinsam bewerten",
     "Wärmeakkumulation in COC mit der kritischen Repetitionsrate abschätzen und über die Strategie begrenzen",
-    "Fehlerbilder in Glas und Polymer deuten und einen Plan für die ersten sechs Wochen aufstellen"
+    "Fehlerbilder in Glas und Polymer deuten und eine neue Versuchsreihe in der richtigen Reihenfolge starten"
   ],
   "weiterlesen": [
     "schwarz2018",
@@ -26,6 +26,7 @@
     {
       "id": "k23.l01",
       "titel": "Zwei transparente Werkstoffe, zwei Welten",
+      "kurz": "Beide lassen 1030 nm durch und absorbieren nur nichtlinear. Danach trennen sich die Wege: Quarzglas ist spröde und reißt, COC leitet Wärme schlecht und schmilzt.",
       "minuten": 14,
       "blocks": [
         {
@@ -34,10 +35,17 @@
           "verifiziert": true,
           "quelle": "bischoff2022",
           "inhalt": [
-            "Quarzglas und [[coc|COC]] sind ein guter Einstieg, weil sie dieselbe Grundfrage auf zwei Arten stellen: Wie bringt man Energie in einen Werkstoff, der das Laserlicht eigentlich durchlässt? Beide absorbieren bei 1030 nm nur nichtlinear (K06). Was danach passiert, ist gegensätzlich: Quarzglas ist hart, spröde und temperaturfest, COC weich, zäh und wärmeempfindlich.",
-            "Der zweite Grund: Die AG alp hat zu beiden Werkstoffen veröffentlicht. Du startest also nicht bei null, sondern kannst bekannte Ergebnisse an der Anlage nachvollziehen:",
-            "- **Quarzglas:** schichtweiser Abtrag mit Pulsdauern von 230 fs bis 5 ps (Schwarz et al. 2018), GHz- und MHz-Bursts (Schwarz et al. 2021, Yang et al. 2023), UV gegen Infrarot (Yang et al. 2024), [[rueckseitenabtrag|Rückseitenabtrag]] (Schwarz et al. 2021) und [[lipss|LIPSS]] (Schwarz et al. 2016).\n- **COC:** Abtrag mit UV-Femtosekundenpulsen (Bischoff et al. 2022), Schweißen (Roth et al. 2017), Wellenleiter und Bragg-Gitter im Volumen (Roth et al. 2020).\n- **Borosilikatglas (Borofloat 33):** Through-Glass Vias für das Glaskern-Packaging (Franz et al. 2025, K18)."
-          ]
+            "Wie bringt man Energie in einen Werkstoff, der das Laserlicht eigentlich durchlässt? [[quarzglas|Quarzglas]] und [[coc|COC]] absorbieren bei 1030 nm beide nur nichtlinear (K06). Was danach passiert, ist gegensätzlich:",
+            "- **Quarzglas** ist hart, spröde und temperaturfest.\n- **COC** ist weich, zäh und wärmeempfindlich."
+          ],
+          "titel": "Gleiche Frage, gegensätzliche Antwort"
+        },
+        {
+          "id": "k23.l01.b05",
+          "typ": "text",
+          "titel": "Was die AG alp dazu veröffentlicht hat",
+          "inhalt": "- **Quarzglas:** schichtweiser Abtrag mit 230 fs bis 5 ps (Schwarz et al. 2018), GHz- und MHz-Bursts (Schwarz et al. 2021, Yang et al. 2023), UV gegen Infrarot (Yang et al. 2024), [[rueckseitenabtrag|Rückseitenabtrag]] (Schwarz et al. 2021) und [[lipss|LIPSS]] (Schwarz et al. 2016).\n- **COC:** Abtrag mit UV-Femtosekundenpulsen (Bischoff et al. 2022), Schweißen (Roth et al. 2017), Wellenleiter und Bragg-Gitter im Volumen (Roth et al. 2020).\n- **Borosilikatglas (Borofloat 33):** Through-Glass Vias für das Glaskern-Packaging (Franz et al. 2025, K18).",
+          "quelle": "bischoff2022"
         },
         {
           "id": "k23.q05",
@@ -55,15 +63,17 @@
         {
           "id": "k23.l01.b02",
           "typ": "text",
-          "titel": "Steckbrief",
+          "titel": "Steckbriefe",
           "verifiziert": false,
           "quelle": "COC: Bischoff et al. 2022. Borofloat 33: Franz et al. 2025. Quarzglas: Datenblattwerte, nicht geprüft",
           "inhalt": [
             "**[[quarzglas|Quarzglas]]** (fused silica)",
-            "- amorphes, sehr reines SiO₂\n- Bandlücke etwa 9 eV (gängiger Literaturwert)\n- Erweichungstemperatur um 1600 °C, Wärmeleitfähigkeit etwa 1,38 W/(m·K) (Datenblattwerte für synthetisches Quarzglas)\n- spröde: Das Risiko sind Risse und Ausbrüche",
+            "- amorphes, sehr reines SiO₂\n- Bandlücke etwa 9 eV (gängiger Literaturwert)\n- Erweichungstemperatur um 1600 °C, Wärmeleitfähigkeit etwa 1,38 W/(m·K) (Datenblattwerte für synthetisches Quarzglas)\n- **Risiko:** Risse und Ausbrüche",
             "**[[coc|COC]]** (in der Arbeit der AG alp: TOPAS 6017S, Platten 1,5 mm dick)",
-            "- amorpher Thermoplast, glasklar\n- Bandlücke etwa 4 eV (aus Transmissionsmessung bestimmt)\n- [[glasuebergangstemperatur|Glasübergangstemperatur]] 175 °C\n- Temperaturleitfähigkeit $9\\cdot10^{-8}\\,\\mathrm{m^2/s}$, also sehr träge Wärmeabfuhr\n- zäh und schmelzbar: Das Risiko sind Schmelze, Verrundung und Verfärbung",
-            "Zum Vergleich **[[borosilikatglas|Borofloat 33]]**, das Glas der TGV-Versuche: Wärmeausdehnung $3{,}25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$ und Transformationstemperatur 525 °C laut Datenblatt. Es verträgt Wärme also deutlich schlechter als Quarzglas. Prüfe für deine Proben immer das Datenblatt der tatsächlichen Sorte."
+            "- amorpher Thermoplast, glasklar\n- Bandlücke etwa 4 eV (aus Transmissionsmessung bestimmt)\n- [[glasuebergangstemperatur|Glasübergangstemperatur]] 175 °C\n- Temperaturleitfähigkeit $9\\cdot10^{-8}\\,\\mathrm{m^2/s}$, die Wärme fließt also sehr träge ab\n- **Risiko:** Schmelze, Verrundung und Verfärbung",
+            "**[[borosilikatglas|Borofloat 33]]** zum Vergleich, das Glas der TGV-Versuche",
+            "- Wärmeausdehnung $3{,}25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$, Transformationstemperatur 525 °C (Datenblatt)\n- verträgt Wärme deutlich schlechter als Quarzglas",
+            "Prüfe für deine Proben immer das Datenblatt der tatsächlichen Sorte."
           ]
         },
         {
@@ -111,7 +121,7 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "bischoff2022",
-          "inhalt": "Beide Werkstoffe sind bei 1030 nm transparent, und beide lassen sich trotzdem abtragen. Der Unterschied liegt nicht in der Absorption, sondern in dem, was die deponierte Energie anrichtet: Im Quarzglas sind **Spannungen und Risse** der Gegner, im COC ist es die **Wärme**."
+          "inhalt": "Beide Werkstoffe sind bei 1030 nm transparent, und beide lassen sich trotzdem abtragen. Der Unterschied liegt in den Folgen: Im Quarzglas kämpfst du gegen **Spannungen und Risse**, im COC gegen die **Wärme**."
         },
         {
           "id": "k23.q01",
@@ -165,6 +175,7 @@
     {
       "id": "k23.l02",
       "titel": "Versuch A: Schwelle und Inkubation an Quarzglas",
+      "kurz": "Schon die ersten Pulse senken die Schwelle stark, danach ändert sie sich kaum noch. Stufe die Pulszahl deshalb unten fein, und gib zur Schwelle immer Pulszahl, Kriterium und Methode an.",
       "minuten": 16,
       "blocks": [
         {
@@ -173,11 +184,11 @@
           "verifiziert": false,
           "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät",
           "inhalt": [
-            "Versuch A ist die Schwellenmessung aus K22, übertragen auf einen transparenten Werkstoff. Den Strahlradius bestimmst du vorher am Silizium-Wafer (K22, Versuch 1) oder direkt am Glas: Ein Feld mit Einzelpulsen ($N=1$) über eine Energiereihe liefert mit der D²-Methode $w_0$ und $F_\\mathrm{th}(1)$ zugleich (K24). An Glas kommen vier Dinge hinzu, auf die du dich einstellen solltest:",
-            "1. **Fokuslage finden:** Die Oberfläche einer polierten, klaren Probe sieht man kaum. Bewährt ist eine Fokusserie direkt auf der Probe (K14) oder ein Antasten auf einer aufgerauten Ecke.\n2. **Flache Krater:** Einzelpulskrater sind in Glas oft nur wenige zehn bis hundert Nanometer tief und im Lichtmikroskop schwer zu erkennen. Plane das Laser-Scanning-Mikroskop oder ein Rasterkraftmikroskop ein.\n3. **Die Rückseite:** Der größte Teil der Pulsenergie geht durch die Probe hindurch. Prüfe nach jedem Versuch auch die Rückseite und die Auflage auf Schäden ([[rueckseitenabtrag|Rückseitenabtrag]]).\n4. **Sauberkeit:** Staub und Fingerabdrücke absorbieren linear und senken die Schwelle lokal. Proben reinigen und nur am Rand anfassen.",
-            "Formuliere das als Hypothesen und prüfe sie an deinen ersten Bildern."
+            "Versuch A überträgt die Schwellenmessung aus K22 auf einen transparenten Werkstoff. Den Strahlradius misst du vorher am Silizium-Wafer (K22) oder direkt am Glas: Ein Feld mit Einzelpulsen ($N=1$) über eine Energiereihe liefert $w_0$ und $F_\\mathrm{th}(1)$ zugleich (K24). Stell dich auf vier Dinge ein:",
+            "1. **Fokuslage finden:** Die polierte, klare Oberfläche sieht man kaum. Mach eine Fokusserie direkt auf der Probe (K14) oder taste eine aufgeraute Ecke an.\n2. **Flache Krater:** Einzelpulskrater sind in Glas oft nur wenige zehn bis hundert Nanometer tief und im Lichtmikroskop schwer zu erkennen. Plane das Laser-Scanning-Mikroskop oder ein Rasterkraftmikroskop ein.\n3. **Die Rückseite:** Der größte Teil der Pulsenergie geht durch die Probe hindurch. Prüfe nach jedem Versuch auch die Rückseite und die Auflage ([[rueckseitenabtrag|Rückseitenabtrag]]).\n4. **Sauberkeit:** Staub und Fingerabdrücke absorbieren linear und senken die Schwelle lokal. Reinige die Proben und fasse sie nur am Rand an."
           ],
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Was an Glas anders ist"
         },
         {
           "id": "k23.q11",
@@ -200,12 +211,13 @@
         {
           "id": "k23.l02.b02",
           "typ": "text",
-          "titel": "Was die Literatur dazu sagt",
+          "titel": "Werte zum Vergleichen",
           "verifiziert": true,
           "quelle": "garcialechuga2023",
           "inhalt": [
-            "- **Pulsdauer:** Unterhalb von etwa 10 ps weicht die Schwelle von Dielektrika von der Wurzel-Skalierung langer Pulse ab; der Schaden entsteht dann durch Ablation statt durch Schmelzen, Sieden und Bruch (Stuart et al. 1996, 1053 und 526 nm, 140 fs bis 1 ns).\n- **Einzelpuls auf Quarzglas:** Mit 160 bis 260 fs (515 und 1030 nm) liegen die Schwellen neuerer Arbeiten bei 1,2 bis 2,3 J/cm² **Mittelfluenz**; in den Papern stehen 2,4 bis 4,5 J/cm² Spitzenfluenz (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026).\n- **Wellenlänge:** Vom Sichtbaren bis 3,5 µm ändert sich die Schwelle von Dielektrika mit Femtosekundenpulsen kaum. Erst im tiefen UV bei 258 nm liegt sie nur noch bei etwa der Hälfte (García-Lechuga et al. 2023).\n- **Zwei Schwellen:** Die Schwelle für eine bleibende Veränderung (*damage*) und die für Materialabtrag (*ablation*) sind bei Quarzglas nicht dasselbe. Erst bei extrem kurzen Pulsen von 7 fs fallen sie zusammen (Chimier et al. 2011, Einzelpulse von 7 bis 300 fs).\n- **Methode:** Ben-Yakar und Byer (2004) bestimmten an Borosilikatglas (200 fs, 780 nm) die Einzelpulsschwelle aus dem Kraterdurchmesser und die Mehrpulsschwelle aus der Kratertiefe. Sie fanden eine Mehrpulsschwelle von etwa 1,7 J/cm² und eine effektive Eindringtiefe von etwa 238 nm. Welche Fluenz gemeint ist, steht nicht im Abstract; prüfe es im Volltext.\n- **Quarzglas an der Anlage der AG alp:** Beim Fräsen mit 1030-nm-Femtosekundenpulsen lag die Schwelle ohne Burst bei 0,64 J/cm² (Schwarz et al. 2021). Das ist ein Mehrpulswert auf bereits bearbeiteter Oberfläche, kein Einzelpulswert. Die AG alp rechnet sonst mit der Mittelfluenz.",
-            "Für deine Auswertung heißt das: Lege vorher fest, **welche** Schwelle du misst (sichtbare Veränderung oder messbarer Abtrag), und gib Fluenzdefinition, Kantenkriterium, Pulszahl, Pulsdauer und Wellenlänge immer mit an."
+            "- **Einzelpuls, 160 bis 260 fs** (515 und 1030 nm): 1,2 bis 2,3 J/cm² **Mittelfluenz**. In den Papern stehen 2,4 bis 4,5 J/cm² Spitzenfluenz (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026).\n- **Viele Pulse, Anlage der AG alp:** 0,64 J/cm² beim Fräsen mit 1030-nm-Femtosekundenpulsen ohne Burst (Schwarz et al. 2021). Das gilt für eine schon bearbeitete Oberfläche. Die AG alp rechnet sonst mit der Mittelfluenz.\n- **Viele Pulse, Borosilikatglas** (200 fs, 780 nm): etwa 1,7 J/cm² und eine effektive Eindringtiefe von etwa 238 nm (Ben-Yakar und Byer 2004). Welche Fluenz gemeint ist, steht nicht im Abstract; prüfe es im Volltext.",
+            "**Wovon der Wert abhängt:**",
+            "- **Wellenlänge:** Vom Sichtbaren bis 3,5 µm ändert sich die Schwelle von Dielektrika mit Femtosekundenpulsen kaum. Erst bei 258 nm liegt sie nur noch bei etwa der Hälfte (García-Lechuga et al. 2023).\n- **Pulsdauer:** Unter etwa 10 ps weicht sie von der Wurzel-Skalierung langer Pulse ab. Der Schaden entsteht dann durch Ablation statt durch Schmelzen, Sieden und Bruch (Stuart et al. 1996, 1053 und 526 nm, 140 fs bis 1 ns).\n- **Kriterium:** Bleibende Veränderung (*damage*) und Materialabtrag (*ablation*) haben bei Quarzglas verschiedene Schwellen. Erst bei extrem kurzen 7 fs fallen sie zusammen (Chimier et al. 2011, Einzelpulse von 7 bis 300 fs)."
           ]
         },
         {
@@ -257,9 +269,10 @@
           "verifiziert": true,
           "quelle": "ashkenasi1999",
           "inhalt": [
-            "**Inkubation in Dielektrika.** In K07 hast du das Potenzgesetz kennengelernt. Es wurde an Metallen aufgestellt. Für Quarzglas zeigen Messungen mit 100-fs-Pulsen bei 800 nm ein anderes Bild: Die Schwelle fällt nach den **ersten** Pulsen stark ab und erreicht dann einen **nahezu konstanten Wert** (Ashkenasi et al. 1999; Rosenfeld et al. 1999). Als Ursache werden laserinduzierte Defekte (Farbzentren) diskutiert, die die Absorption für den nächsten Puls erleichtern.",
-            "Für die Versuchsplanung folgt daraus: Stufe die Pulszahl am unteren Ende fein, zum Beispiel $N=1, 2, 5, 10, 20, 50, 100$. Dort passiert am meisten."
-          ]
+            "Das Potenzgesetz aus K07 wurde an Metallen aufgestellt. Quarzglas verhält sich mit 100-fs-Pulsen bei 800 nm anders: Die Schwelle fällt nach den **ersten** Pulsen stark ab und erreicht dann einen **nahezu konstanten Wert** (Ashkenasi et al. 1999; Rosenfeld et al. 1999). Als Ursache werden laserinduzierte Defekte (Farbzentren) diskutiert, die dem nächsten Puls die Absorption erleichtern.",
+            "Stufe die Pulszahl deshalb am unteren Ende fein, zum Beispiel $N=1, 2, 5, 10, 20, 50, 100$. Dort passiert am meisten."
+          ],
+          "titel": "Inkubation: erst steil, dann flach"
         },
         {
           "id": "k23.l02.b05",
@@ -276,7 +289,7 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "chimier2011",
-          "inhalt": "Eine Schwellfluenz ohne Angabe von **Pulszahl, Pulsdauer, Wellenlänge, Kriterium und Methode** ist nicht vergleichbar. Für Quarzglas können zwischen Einzelpuls- und Mehrpulswert leicht Faktoren liegen."
+          "inhalt": "Lege vor dem Messen fest, **welche** Schwelle du suchst: sichtbare Veränderung oder messbaren Abtrag. Zu jeder Schwellfluenz gehören dann **Fluenzdefinition, Pulszahl, Pulsdauer, Wellenlänge, Kriterium und Methode**. Zwischen Einzelpuls- und Mehrpulswert können bei Quarzglas leicht Faktoren liegen."
         },
         {
           "id": "k23.q08",
@@ -393,6 +406,7 @@
     {
       "id": "k23.l03",
       "titel": "Versuch B: Flächenabtrag in Quarzglas",
+      "kurz": "Erst aufrauen, dann mit gleichem Puls- und Linienabstand Lage für Lage abtragen, den Hatch drehen und den Fokus nachführen. Was schneller abträgt, macht die Fläche meist rauer.",
       "minuten": 20,
       "blocks": [
         {
@@ -401,9 +415,10 @@
           "verifiziert": true,
           "quelle": "schwarz2018",
           "inhalt": [
-            "Taschen, Kanäle und 3D-Formen entstehen durch **schichtweisen Abtrag**: Der Scanner rastert die Fläche Lage für Lage ab (K09). Aus den Arbeiten der AG alp lässt sich ein Grundrezept ablesen:",
-            "1. **Erst aufrauen.** Die polierte Oberfläche wird mit einer ersten Überfahrt aus parallelen Linien aufgeraut. An einer transparenten, glatten Probe würden sich die optischen Eigenschaften sonst während des Abtrags ändern; die aufgeraute Fläche hat eine niedrigere Schwelle. Bei längeren Pulsen treten in diesem Schritt Ausbrüche und Risse auf (Schwarz et al. 2018).\n2. **Gleichmäßig überlappen.** Pulsabstand und Linienabstand gleich wählen. Ab mehr als 50 % Überlapp glätten sich die Fluenzspitzen der einzelnen Gauß-Spots; in der Gruppe hat sich 65 % als Kompromiss aus Oberfläche und Prozesszeit etabliert (Bischoff et al. 2022, nach Schwarz et al.).\n3. **Hatch drehen.** Die Linienrichtung von Lage zu Lage drehen, damit keine Vorzugsrichtung entsteht.\n4. **Fokus nachführen.** Mit wachsender Tiefe wandert der Boden aus dem Fokus; die z-Achse gleicht das in festen Tiefenschritten aus (gleich mehr dazu)."
-          ]
+            "Taschen, Kanäle und 3D-Formen entstehen durch **schichtweisen Abtrag**: Der Scanner rastert die Fläche Lage für Lage ab (K09). Aus den Arbeiten der AG alp lässt sich dieses Rezept ablesen:",
+            "1. **Erst aufrauen.** Eine erste Überfahrt aus parallelen Linien raut die polierte Fläche auf. Sonst ändern sich die optischen Eigenschaften während des Abtrags. Die raue Fläche hat außerdem eine niedrigere Schwelle. Bei längeren Pulsen entstehen in diesem Schritt Ausbrüche und Risse (Schwarz et al. 2018).\n2. **Gleichmäßig überlappen.** Wähle Pulsabstand und Linienabstand gleich. Ab mehr als 50 % Überlapp glätten sich die Fluenzspitzen der einzelnen Spots. In der Gruppe hat sich 65 % als Kompromiss aus Oberfläche und Prozesszeit etabliert (Bischoff et al. 2022, nach Schwarz et al.).\n3. **Hatch drehen.** Drehe die Linienrichtung von Lage zu Lage, damit keine Vorzugsrichtung entsteht.\n4. **Fokus nachführen.** Der Boden wandert mit der Tiefe aus dem Fokus. Die z-Achse gleicht das in festen Schritten aus."
+          ],
+          "titel": "Das Grundrezept in vier Schritten"
         },
         {
           "id": "k23.l03.fig1",
@@ -433,9 +448,9 @@
           "typ": "text",
           "titel": "Tief abtragen: den Fokus nachführen",
           "inhalt": [
-            "Wie viel das Nachführen bringt, zeigt eine Arbeit der AG alp (Mücke et al. 2026): Quarzglas, 1030 nm, 191 fs, 1 MHz, Fokusdurchmesser $d=30\\,\\mu\\mathrm{m}$ ($1/e^2$). Mit etwa 1 µm je Lage trugen sie bis zu **1900 µm tief** ab und trafen die Solltiefe dabei auf rund 0,5 % genau.",
-            "- **Fokus alle 100 µm nachführen**, beginnend 50 µm unter der Oberfläche. So ist der Boden nie weiter als 50 µm vom Fokus entfernt.\n- **Ohne Nachführen** fiel die Fluenz ab etwa 600 µm Abstand unter die Abtragsschwelle. Zum Vergleich: Die Rayleighlänge lag bei rund 680 µm.\n- **Abtragsrate** 4,2 mm³/min bei 1,48 J/cm² je Puls; $Sa$ blieb bis 1 mm Tiefe bei 0,3 bis 0,4 µm.",
-            "Vorsicht mit den 1,48 J/cm²: Die Arbeit sagt nicht ausdrücklich, ob Mittel- oder Spitzenfluenz gemeint ist. In ihrer Formel steht der Wert als Höchstwert des Gauß-Profils, das spräche für die Spitzenfluenz. Bevor du ihn übernimmst, frag in der Gruppe nach."
+            "Wie viel das Nachführen bringt, zeigt eine Arbeit der AG alp (Mücke et al. 2026): Quarzglas, 1030 nm, 191 fs, 1 MHz, Fokusdurchmesser $d=30\\,\\mu\\mathrm{m}$ ($1/e^2$), etwa 1 µm Abtrag je Lage.",
+            "- **Ergebnis:** bis zu **1900 µm tief**, die Solltiefe wurde auf rund 0,5 % genau getroffen.\n- **Mit Nachführen:** Fokus alle 100 µm nachgestellt, beginnend 50 µm unter der Oberfläche. So ist der Boden nie weiter als 50 µm vom Fokus entfernt.\n- **Ohne Nachführen:** Ab etwa 600 µm Abstand fiel die Fluenz unter die Abtragsschwelle. Die Rayleighlänge lag bei rund 680 µm.\n- **Tempo und Rauheit:** 4,2 mm³/min bei 1,48 J/cm² je Puls, $Sa$ blieb bis 1 mm Tiefe bei 0,3 bis 0,4 µm.",
+            "Vorsicht mit den 1,48 J/cm²: Die Arbeit sagt nicht ausdrücklich, ob Mittel- oder Spitzenfluenz gemeint ist. In ihrer Formel steht der Wert als Höchstwert des Gauß-Profils, das spräche für die Spitzenfluenz. Frag in der Gruppe nach, bevor du ihn übernimmst."
           ],
           "verifiziert": true,
           "quelle": "muecke2026"
@@ -518,12 +533,12 @@
         {
           "id": "k23.l03.b03",
           "typ": "text",
-          "titel": "Drei Stellhebel und was die Gruppe dazu gefunden hat",
+          "titel": "Drei Stellhebel: Pulsdauer, Burst, Wellenlänge",
           "verifiziert": true,
           "quelle": "schwarz2021ghz",
           "inhalt": [
-            "- **Pulsdauer** (230 fs bis 5 ps, Schwarz et al. 2018): Für alle Pulsdauern zeigten sich zwei Abtragsregime über der Fluenz. Längere Pulse trugen effizienter ab, die Oberfläche wurde aber rauer. Die 3D-Geometrien der Arbeit (Axikon, Linsen) wurden mit 230 fs gefertigt. Bei Stahl ist es zwischen einigen 100 fs und 10 ps umgekehrt: Kürzere Pulse tragen etwas mehr ab (Lauer et al. 2014).\n- **Burst** (Schwarz et al. 2021, Yang et al. 2023): Mit GHz-Bursts (2,17 GHz) stieg die maximale Effizienz bei zehn Teilpulsen von 0,41 auf 3,05 mm³/(min·W), mit MHz-Bursts (40 MHz) um etwa das 1,6-Fache. Der Preis ist Rauheit: Bei hohen Teilpulszahlen wechselt der Prozess von einem sanften in ein grobes Regime, in dem die Oberfläche eher herausbricht als abgetragen wird. Zwei Teilpulse hielten bei MHz-Bursts und hohen Fluenzen die Rauheit auf dem Niveau ohne Burst.\n- **Wellenlänge** (Yang et al. 2024): Im UV blieb die Effizienz mit steigender Fluenz stabil, im Infraroten sank sie bei hohen Fluenzen. Die Oberfläche war im UV glatter ($Ra$ bis 0,45 µm gegenüber 0,56 µm im Infraroten).",
-            "Angaben aus den Kurzfassungen; die genauen Bedingungen stehen in den Volltexten."
+            "- **Pulsdauer** (230 fs bis 5 ps, Schwarz et al. 2018): Längere Pulse trugen effizienter ab, die Oberfläche wurde aber rauer. Für alle Pulsdauern gab es über der Fluenz zwei Abtragsregime. Die 3D-Formen der Arbeit (Axikon, Linsen) entstanden mit 230 fs. Bei Stahl ist es zwischen einigen 100 fs und 10 ps umgekehrt: Kürzere Pulse tragen etwas mehr ab (Lauer et al. 2014).\n- **Burst** (Schwarz et al. 2021, Yang et al. 2023): GHz-Bursts (2,17 GHz) mit zehn Teilpulsen hoben die maximale Effizienz von 0,41 auf 3,05 mm³/(min·W), MHz-Bursts (40 MHz) auf etwa das 1,6-Fache. Der Preis ist Rauheit: Bei vielen Teilpulsen bricht die Oberfläche eher heraus, als dass sie abgetragen wird. Mit zwei Teilpulsen im MHz-Burst blieb die Rauheit bei hohen Fluenzen auf dem Niveau ohne Burst.\n- **Wellenlänge** (Yang et al. 2024): Im UV blieb die Effizienz mit steigender Fluenz stabil, im Infraroten sank sie bei hohen Fluenzen. Die Oberfläche war im UV glatter ($Ra$ bis 0,45 µm gegenüber 0,56 µm).",
+            "Die Angaben stammen aus den Kurzfassungen. Die genauen Bedingungen stehen in den Volltexten."
           ]
         },
         {
@@ -531,7 +546,7 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "yang2023",
-          "inhalt": "Berichte **Effizienz und Rauheit immer zusammen**. Fast jeder Hebel, der den Abtrag in Quarzglas schneller macht (längere Pulse, mehr Teilpulse), macht die Oberfläche rauer. Dein Versuch B sollte deshalb für jedes Feld Tiefe **und** $Ra$ liefern."
+          "inhalt": "Berichte **Effizienz und Rauheit immer zusammen**. Fast jeder Hebel, der den Abtrag in Quarzglas schneller macht (längere Pulse, mehr Teilpulse), macht die Oberfläche rauer. Miss deshalb für jedes Feld Tiefe **und** Rauheit."
         },
         {
           "id": "k23.q15",
@@ -598,6 +613,7 @@
     {
       "id": "k23.l04",
       "titel": "Versuch C: COC abtragen, ohne es zu schmelzen",
+      "kurz": "Gib dem Kunststoff Zeit zum Abkühlen: niedrige Repetitionsrate, eine Scanrichtung, Pausen zwischen den Linien. Im UV wird die Fläche glatter als im Infraroten.",
       "minuten": 15,
       "blocks": [
         {
@@ -606,10 +622,11 @@
           "verifiziert": true,
           "quelle": "bischoff2022",
           "inhalt": [
-            "Für COC gibt es eine Arbeit der AG alp, die du fast als Versuchsanleitung lesen kannst (Bischoff et al. 2022, frei zugänglich). Der Aufbau dort:",
+            "Die Arbeit der AG alp zu COC (Bischoff et al. 2022, frei zugänglich) kannst du fast als Anleitung lesen. Der Aufbau dort:",
             "- **Laser:** Femtosekundenlaser mit 1030 nm Grundwellenlänge (kürzeste Pulsdauer 220 fs) und dritter Harmonischer bei 343 nm\n- **Optik:** Galvanometer-Scanner mit telezentrischer f-Theta-Linse (100 mm), Fokusdurchmesser rund 15 µm für beide Wellenlängen\n- **Probe:** TOPAS 6017S, Platten 20 mm × 20 mm × 1,5 mm\n- **Strategie:** Felder von 1 mm², zehn Lagen, Hatch je Lage um 100° gedreht, 65 % Puls- und Linienüberlapp, Oberfläche vorher aufgeraut, Fokus pro Lage nachgeführt\n- **Repetitionsrate:** 50 kHz",
-            "Der entscheidende Unterschied zu Quarzglas ist die Wärme. COC leitet sie so schlecht ab, dass sie sich zwischen zwei Pulsen kaum verteilt."
-          ]
+            "Der Unterschied zu Quarzglas ist die Wärme: COC leitet sie so schlecht ab, dass sie sich zwischen zwei Pulsen kaum verteilt."
+          ],
+          "titel": "Eine Arbeit als Versuchsanleitung"
         },
         {
           "id": "k23.l04.b02",
@@ -648,8 +665,8 @@
           "verifiziert": true,
           "quelle": "bischoff2022",
           "inhalt": [
-            "Alle Fluenzen in diesem Abschnitt sind **Mittelfluenzen**.",
-            "- **Abkühlzeit zählt:** Mit schnellen Sprüngen zwischen den Linien (1000 mm/s) verschmolz die Oberfläche großflächig. Mit unidirektionalem Scannen und langsamen Sprüngen (100 mm/s) blieb genug Zeit zum Abkühlen. In der Literatur werden für Polymere deshalb oft niedrige Repetitionsraten verwendet.\n- **Infrarot (1030 nm):** Abtrag ab 1,3 J/cm², größte Tiefe pro Lage 50,7 µm bei 22,4 J/cm², Effizienz 1,5 bis 2 mm³/(min·W), mehr und größere Ablagerungen.\n- **UV (343 nm):** Effizienz steigt mit der Fluenz bis 3,2 mm³/(min·W), bis rund 70 µm pro Lage, Rauheit $Ra$ ab etwa 0,6 µm (Infrarot: 0,8 µm). Mit defokussiertem Strahl (30 µm) setzte der Abtrag schon ab 0,3 J/cm² ein.\n- **Grenze nach oben:** Bei hoher Fluenz bilden sich Grate an den Kanten und Gräben am Fuß der Flanken, die auf Mehrfachreflexion an den Flanken zurückgeführt werden; die Rauheit steigt durch Schmelze sprunghaft.",
+            "Alle Fluenzen hier sind **Mittelfluenzen**.",
+            "- **Abkühlzeit zählt:** Mit schnellen Sprüngen zwischen den Linien (1000 mm/s) verschmolz die Oberfläche großflächig. Mit einer Scanrichtung und langsamen Sprüngen (100 mm/s) blieb genug Zeit. Deshalb arbeitet man bei Polymeren oft mit niedrigen Repetitionsraten.\n- **Infrarot (1030 nm):** Abtrag ab 1,3 J/cm², größte Tiefe pro Lage 50,7 µm bei 22,4 J/cm², Effizienz 1,5 bis 2 mm³/(min·W), mehr und größere Ablagerungen.\n- **UV (343 nm):** Effizienz steigt mit der Fluenz bis 3,2 mm³/(min·W), bis rund 70 µm pro Lage, $Ra$ ab etwa 0,6 µm (Infrarot: 0,8 µm). Mit defokussiertem Strahl (30 µm) begann der Abtrag schon ab 0,3 J/cm².\n- **Zu viel Fluenz:** Es bilden sich Grate an den Kanten und Gräben am Fuß der Flanken (als Ursache gilt Mehrfachreflexion), und die Rauheit springt durch Schmelze nach oben.",
             "Als Demonstrator entstand ein Tesla-Mischer für die Mikrofluidik: 200 µm tief, 15 Lagen bei 4,6 J/cm², ohne Nachfokussieren."
           ]
         },
@@ -666,7 +683,7 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "bischoff2022",
-          "inhalt": "Bei Polymeren ist die **Zeit zwischen den Energieeinträgen** ein eigener Prozessparameter: Repetitionsrate, Sprunggeschwindigkeit, Feldgröße und Pausen zwischen den Lagen. Protokolliere sie genauso sorgfältig wie die Fluenz."
+          "inhalt": "Bei Polymeren ist die **Zeit zwischen den Pulsen und Linien** ein eigener Prozessparameter. Notiere Repetitionsrate, Sprunggeschwindigkeit, Feldgröße und Pausen zwischen den Lagen genauso sorgfältig wie die Fluenz."
         },
         {
           "id": "k23.q20",
@@ -764,6 +781,7 @@
     {
       "id": "k23.l05",
       "titel": "Fehlerbilder lesen und richtig messen",
+      "kurz": "Ausbrüche, Risse, Riffel, Schmelze: Was du unter dem Mikroskop siehst, verrät, was im Prozess schiefging. Sieh dir bei Glas immer auch die Rückseite an.",
       "minuten": 15,
       "blocks": [
         {
@@ -773,9 +791,8 @@
           "verifiziert": true,
           "quelle": "franz2025",
           "inhalt": [
-            "Wenn du die ersten Glasproben unter dem Mikroskop hast, hilft eine Liste dessen, was andere schon gesehen haben:",
-            "- **Ausbrüche und Risse** beim Aufrauen und Abtragen, vor allem mit längeren Pulsen (Schwarz et al. 2018).\n- **Grobes Herausbrechen** statt Abtrag bei Bursts mit vielen Teilpulsen (Schwarz et al. 2021).\n- **Mikrorisse und [[rueckseitenabtrag|Rückseitenabtrag]]** beim Durchbohren von Borofloat 33 mit Femtosekundenpulsen; mit 5 ps gelang es rissfrei (Franz et al. 2025).\n- **[[lipss|LIPSS]]** am Boden, auf Quarzglas parallel zur Polarisation ausgerichtet (Höhm et al. 2012). Sie verraten dir die Polarisationsrichtung und dass du nahe der Schwelle arbeitest.\n- **Sinkende Effizienz** im Infraroten bei hoher Fluenz (Yang et al. 2024).",
-            "Beachte den scheinbaren Widerspruch: Beim Flächenabtrag in Quarzglas waren kurze Pulse die saubereren, beim Durchbohren von Borofloat die längeren. Werkstoff, Geometrie und Strategie entscheiden mit. Genau solche Widersprüche sind Ansatzpunkte für Forschungsfragen."
+            "- **Ausbrüche und Risse** beim Aufrauen und Abtragen, vor allem mit längeren Pulsen (Schwarz et al. 2018).\n- **Grobes Herausbrechen** statt Abtrag bei Bursts mit vielen Teilpulsen (Schwarz et al. 2021).\n- **Mikrorisse und [[rueckseitenabtrag|Rückseitenabtrag]]** beim Durchbohren von Borofloat 33 mit Femtosekundenpulsen. Mit 5 ps gelang es rissfrei (Franz et al. 2025).\n- **[[lipss|LIPSS]]** am Boden, auf Quarzglas parallel zur Polarisation (Höhm et al. 2012). Sie zeigen dir, dass du nahe der Schwelle arbeitest.\n- **Sinkende Effizienz** im Infraroten bei hoher Fluenz (Yang et al. 2024).",
+            "Das wirkt widersprüchlich: Beim Flächenabtrag in Quarzglas waren kurze Pulse die saubereren, beim Durchbohren von Borofloat die längeren. Werkstoff, Geometrie und Strategie entscheiden mit. Solche Widersprüche sind gute Ansatzpunkte für Forschungsfragen."
           ]
         },
         {
@@ -854,8 +871,10 @@
           "verifiziert": true,
           "quelle": "milam1998",
           "inhalt": [
-            "**Fokus im Glas: [[selbstfokussierung|Selbstfokussierung]].** Sobald du durch das Glas hindurch oder ins Volumen fokussierst (Rückseitenabtrag, Volumenmodifikation, TGV), läuft der Puls durch Material. Dort hängt der Brechungsindex von der Intensität ab: $n=n_0+n_2I$. Für Quarzglas wird $n_2\\approx2{,}74\\cdot10^{-16}\\,\\mathrm{cm^2/W}$ bei 1053 nm empfohlen (Milam 1998). Oberhalb einer **kritischen Leistung** $P_\\mathrm{cr}$ gewinnt die Selbstfokussierung gegen die Beugung, und der Fokus liegt nicht mehr dort, wo die Optik ihn hinrechnet."
-          ]
+            "Sobald du durch das Glas oder ins Volumen fokussierst (Rückseitenabtrag, Volumenmodifikation, TGV), hängt der Brechungsindex von der Intensität ab: $n=n_0+n_2I$. Für Quarzglas wird $n_2\\approx2{,}74\\cdot10^{-16}\\,\\mathrm{cm^2/W}$ bei 1053 nm empfohlen (Milam 1998).",
+            "Oberhalb einer **kritischen Leistung** $P_\\mathrm{cr}$ gewinnt die [[selbstfokussierung|Selbstfokussierung]] gegen die Beugung. Dann liegt der Fokus nicht mehr dort, wo die Optik ihn hinrechnet."
+          ],
+          "titel": "Fokus im Glas: Selbstfokussierung"
         },
         {
           "id": "k23.l05.b03",
@@ -894,9 +913,7 @@
           "titel": "Fehlerbilder in COC",
           "verifiziert": true,
           "quelle": "bischoff2022",
-          "inhalt": [
-            "- **Großflächiges Verschmelzen:** zu wenig Abkühlzeit zwischen Linien oder Lagen.\n- **Verrundete Strukturen und sprunghaft steigende Rauheit:** Schmelze bei hoher Fluenz.\n- **Gräben am Fuß der Flanken und Grate an den Kanten:** hohe Fluenz, auf Mehrfachreflexion an den Flanken zurückgeführt.\n- **Ablagerungen:** mit 1030 nm mehr und größer als mit 343 nm.\n- **Leichte Verfärbung** an den Kanten feiner Strukturen. Für andere Cyclo-Olefin-Polymere wird in der Literatur eine deutliche Dunkelfärbung durch Oxidation und Dehydrierung beschrieben (Suriano et al. 2011, Kurzfassung)."
-          ]
+          "inhalt": "- **Großflächig verschmolzen:** zu wenig Abkühlzeit zwischen Linien oder Lagen.\n- **Verrundete Strukturen, Rauheit springt hoch:** Schmelze bei hoher Fluenz.\n- **Gräben am Fuß der Flanken, Grate an den Kanten:** hohe Fluenz, als Ursache gilt Mehrfachreflexion an den Flanken.\n- **Ablagerungen:** mit 1030 nm mehr und größer als mit 343 nm.\n- **Leichte Verfärbung** an den Kanten feiner Strukturen. Für andere Cyclo-Olefin-Polymere ist eine deutliche Dunkelfärbung durch Oxidation und Dehydrierung beschrieben (Suriano et al. 2011, Kurzfassung)."
         },
         {
           "id": "k23.q25",
@@ -933,9 +950,7 @@
           "titel": "Messen an transparenten Proben",
           "verifiziert": false,
           "quelle": "Vorgehen aus Bischoff et al. 2022, ergänzt um gängige Praxis (ungeprüft)",
-          "inhalt": [
-            "- **Reinigen:** Vor dem Messen ins Ultraschallbad (in der COC-Arbeit etwa zehn Minuten), sonst misst du lose Partikel mit.\n- **Laser-Scanning-Mikroskop:** Tiefe über eine Fläche mitteln, Rauheit auf einer kleineren Fläche am Boden bestimmen. Bei sehr tiefen Taschen kommt das Mikroskop nicht mehr an den Boden; in der COC-Arbeit wurden die Proben dafür nach der Tiefenmessung abgeschliffen.\n- **Rasterelektronenmikroskop:** Glas und COC sind Isolatoren und werden vorher leitfähig besputtert.\n- **Spannungsoptik:** Glasproben zwischen gekreuzten Polarisatoren zeigen Eigenspannungen als Aufhellung. Ein schneller Test, bevor Risse sichtbar werden.\n- **Beide Seiten:** Bei Glas gehört die Rückseite immer zum Messprogramm."
-          ]
+          "inhalt": "- **Reinigen:** Vor dem Messen ins Ultraschallbad (in der COC-Arbeit etwa zehn Minuten), sonst misst du lose Partikel mit.\n- **Laser-Scanning-Mikroskop:** Mittle die Tiefe über eine Fläche und bestimme die Rauheit auf einem kleineren Feld am Boden. An den Boden sehr tiefer Taschen kommt es nicht mehr heran. In der COC-Arbeit wurden die Proben dafür nach der Tiefenmessung abgeschliffen.\n- **Rasterelektronenmikroskop:** Glas und COC sind Isolatoren und werden vorher leitfähig besputtert.\n- **Spannungsoptik:** Zwischen gekreuzten Polarisatoren leuchten Eigenspannungen im Glas hell auf. Ein schneller Test, bevor Risse sichtbar werden.\n- **Beide Seiten:** Bei Glas gehört die Rückseite immer dazu."
         },
         {
           "id": "k23.c09",
@@ -957,19 +972,17 @@
     },
     {
       "id": "k23.l06",
-      "titel": "Dein Plan für die ersten sechs Wochen",
+      "titel": "Eine neue Versuchsreihe starten",
+      "kurz": "Kalibrieren, Schwelle, Fläche, auswerten: Halte diese Reihenfolge ein, auch bei einem neuen Werkstoff. Stelle zuerst ein veröffentlichtes Ergebnis nach, bevor du Neues misst.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k23.l06.b01",
           "typ": "text",
-          "titel": "Fragen an jede neue Anlage",
+          "titel": "Vorher klären",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
-          "inhalt": [
-            "Die Literatur kennt dein Labor nicht. Kläre deshalb bei jeder neuen Anlage und jedem neuen Werkstoff früh, am besten mit einer vorbereiteten Liste:",
-            "- **Anlage:** Welche Laser stehen zur Verfügung? Wellenlängen (1030, 515, 343 nm), Pulsdauerbereich, Repetitionsrate, Burst-Modus?\n- **Optik:** Welche Brennweiten und Fokusdurchmesser? Gibt es eine Strahlkamera oder nutzt die Gruppe die Liu-Methode?\n- **Proben:** Welches Glas genau (Quarzglas-Sorte, Borofloat 33 oder ein anderes), welche Dicke, poliert oder nicht? Welcher COC-Typ?\n- **Rezepte:** Gibt es bewährte Parametersätze der Gruppe, etwa für das Aufrauen und den Flächenabtrag?\n- **Messtechnik:** Welche Mikroskope (LSM, REM), wer weist ein, wie werden Daten abgelegt?\n- **Sicherheit:** Unterweisung, Laserschutzbrille je Wellenlänge, Absaugung. Abtragsprodukte von Glas und Polymer sind Feinstaub."
-          ]
+          "inhalt": "- **Anlage:** Welcher Laser? Wellenlängen (1030, 515, 343 nm), Pulsdauerbereich, Repetitionsrate, Burst-Modus?\n- **Optik:** Welche Brennweiten und Fokusdurchmesser? Strahlkamera oder Liu-Methode?\n- **Proben:** Welches Glas genau (Quarzglas-Sorte, Borofloat 33, anderes), welche Dicke, poliert oder nicht? Welcher COC-Typ?\n- **Rezepte:** Gibt es bewährte Parametersätze der Gruppe, etwa für das Aufrauen und den Flächenabtrag?\n- **Messtechnik:** Welche Mikroskope (LSM, REM), wer weist ein, wie werden Daten abgelegt?\n- **Sicherheit:** Unterweisung, Schutzbrille je Wellenlänge, Absaugung. Abtragsprodukte von Glas und Polymer sind Feinstaub."
         },
         {
           "id": "k23.q29",
@@ -987,25 +1000,25 @@
         {
           "id": "k23.l06.b02",
           "typ": "text",
-          "titel": "Sechs Wochen, sechs Ergebnisse",
+          "titel": "Der Ablauf in fünf Schritten",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
           "inhalt": [
-            "1. **Woche 1:** Unterweisung, Anlage kennenlernen, Fragenliste klären, die ersten zwei Arbeiten der Leseliste lesen.\n2. **Woche 2:** Kalibrierung: Leistung am Werkstück, Fokuslage, Strahlradius (am Si-Wafer, K22, oder direkt am Glas, K24).\n3. **Woche 3:** Versuch A: Schwelle und Inkubation an Quarzglas.\n4. **Woche 4:** Versuch B: Flächenabtrag in Quarzglas, Fluenzreihe mit Tiefe, Effizienz und Rauheit.\n5. **Woche 5:** Versuch C: COC, Variation von Fluenz und Abkühlzeit.\n6. **Woche 6:** Auswerten, mit den Arbeiten der Gruppe vergleichen, in zehn Minuten vorstellen, nächste Fragen festhalten.",
-            "Der Plan ist ein Vorschlag. Wenn die Proben oder die Anlagenzeit etwas anderes vorgeben, tausche die Wochen, aber behalte die Reihenfolge Kalibrieren, Schwelle, Fläche bei."
+            "1. **Vorbereiten:** offene Fragen klären und die wichtigsten Arbeiten dazu lesen.\n2. **Kalibrieren:** Leistung am Werkstück, Fokuslage, Strahlradius (am Si-Wafer, K22, oder direkt am Glas, K24).\n3. **Schwelle messen:** Einzelpuls und Inkubation am neuen Werkstoff (Versuch A).\n4. **Fläche abtragen:** Fluenzreihe mit Tiefe, Effizienz und Rauheit (Versuch B). Bei COC kommt die Abkühlzeit dazu (Versuch C).\n5. **Auswerten:** mit den Arbeiten der Gruppe vergleichen, in zehn Minuten vorstellen, die nächsten Fragen festhalten.",
+            "Jeder Schritt liefert, was der nächste braucht. Geben Proben oder Anlagenzeit etwas anderes vor, kürze einen Schritt, aber behalte die Reihenfolge."
           ]
         },
         {
           "id": "k23.l06.fig1",
           "typ": "bild",
-          "figur": "wochenplan",
-          "unterschrift": "Die Phasen überlappen: Schon während du misst, wertest du die vorige Messung aus."
+          "figur": "ablaufplan",
+          "unterschrift": "Die Schritte überlappen: Schon während du misst, wertest du die vorige Messung aus. Das Protokoll läuft immer mit."
         },
         {
           "id": "k23.q28",
           "typ": "quiz",
           "art": "sortieren",
-          "frage": "Bringe die Bausteine der ersten Wochen in eine sinnvolle Reihenfolge.",
+          "frage": "Bringe die Schritte einer neuen Versuchsreihe in eine sinnvolle Reihenfolge.",
           "items": [
             "Unterweisung und Fragenliste",
             "Kalibrierung: Leistung, Fokus, Strahlradius",
@@ -1025,8 +1038,8 @@
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
           "inhalt": [
-            "1. Schwarz et al. 2018: Pulsdauer und schichtweiser Abtrag von Quarzglas. Kurz, erklärt das Grundrezept.\n2. Schwarz et al. 2021: GHz-Bursts in Quarzglas. Vier Seiten, klare Aussage.\n3. Yang et al. 2023 und 2024: MHz-Bursts sowie UV gegen Infrarot in Quarzglas.\n4. Bischoff et al. 2022: COC mit UV-Femtosekundenpulsen. Frei zugänglich, ausführlicher Methodenteil.\n5. Franz et al. 2025: TGVs in Borofloat 33. Die Brücke zum Packaging.\n6. Mücke et al. 2026: tiefer Abtrag in Quarzglas mit Nachfokussieren. Frei zugänglich, zeigt den Weg vom Parameterfenster zum Bauteil.\n7. Zur Methode: Ben-Yakar und Byer 2004 (Schwellen aus Durchmesser und Tiefe) und Ashkenasi et al. 1999 (Inkubation in Dielektrika).",
-            "Trage jede Arbeit in deine Literaturmatrix ein (K21): Werkstoff, Wellenlänge, Pulsdauer, Repetitionsrate, Fokus, Strategie, Zielgröße, Ergebnis, offene Punkte. Die bibliografischen Angaben stehen unter „Weiterlesen“."
+            "1. **Schwarz et al. 2018:** Pulsdauer und schichtweiser Abtrag von Quarzglas. Kurz, erklärt das Grundrezept.\n2. **Schwarz et al. 2021:** GHz-Bursts in Quarzglas. Vier Seiten, klare Aussage.\n3. **Yang et al. 2023** und **Yang et al. 2024:** MHz-Bursts sowie UV gegen Infrarot in Quarzglas.\n4. **Mücke et al. 2026:** tiefer Abtrag in Quarzglas mit Nachfokussieren. Frei zugänglich, zeigt den Weg vom Parameterfenster zum Bauteil.\n5. **Bischoff et al. 2022:** COC mit UV-Femtosekundenpulsen. Frei zugänglich, ausführlicher Methodenteil.\n6. **Franz et al. 2025:** TGVs in Borofloat 33. Die Brücke zum Packaging.\n7. **Zur Methode:** Ben-Yakar und Byer 2004 (Schwellen aus Durchmesser und Tiefe) und Ashkenasi et al. 1999 (Inkubation in Dielektrika).",
+            "Trage jede Arbeit in deine Literaturmatrix ein (K21): Werkstoff, Wellenlänge, Pulsdauer, Repetitionsrate, Fokus, Strategie, Zielgröße, Ergebnis, offene Punkte."
           ]
         },
         {
@@ -1034,14 +1047,14 @@
           "typ": "merke",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
-          "inhalt": "Das Ziel der ersten Wochen ist kein neues Ergebnis, sondern **Reproduzierbarkeit**: Du kannst ein veröffentlichtes Ergebnis der Gruppe an der Anlage nachstellen und erklären, warum deine Zahlen passen oder abweichen. Darauf baut alles Weitere auf."
+          "inhalt": "Zuerst kommt die **Reproduzierbarkeit**: Stelle ein veröffentlichtes Ergebnis der Gruppe an deiner Anlage nach und erkläre, warum deine Zahlen passen oder abweichen. Darauf baut alles Neue auf."
         },
         {
           "id": "k23.q30",
           "typ": "quiz",
           "art": "luecke",
           "frage": "Ergänze.",
-          "text": "Zuerst wird ___, dann die Schwelle gemessen, dann die Fläche abgetragen. Ein Ergebnis der Gruppe zu ___ ist das Ziel der ersten Wochen. Jede gelesene Arbeit kommt in die ___.",
+          "text": "Zuerst wird ___, dann die Schwelle gemessen, dann die Fläche abgetragen. Bevor du Neues misst, solltest du ein Ergebnis der Gruppe ___. Jede gelesene Arbeit kommt in die ___.",
           "luecken": [
             {
               "optionen": [
@@ -1065,7 +1078,7 @@
               "richtig": 0
             }
           ],
-          "erklaerung": "Kalibrieren, reproduzieren, dokumentieren: Damit hast du nach sechs Wochen eine belastbare Grundlage."
+          "erklaerung": "Kalibrieren, reproduzieren, dokumentieren: Das ist die Grundlage, auf der neue Ergebnisse belastbar werden."
         },
         {
           "id": "k23.q31",
@@ -1085,7 +1098,7 @@
           "typ": "karte",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
-          "vorne": "Welche Fragen klärst du in der ersten Woche im Labor?",
+          "vorne": "Was klärst du vor einer neuen Versuchsreihe?",
           "hinten": "Laser (Wellenlängen, Pulsdauer, Repetitionsrate, Burst), Optik und Fokus, Proben (Glassorte, Dicke, COC-Typ), Rezepte der Gruppe, Messtechnik und Datenablage, Sicherheit."
         },
         {

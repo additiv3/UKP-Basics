@@ -1,7 +1,7 @@
 {
   "id": "k15",
   "titel": "Halbleiter-Packaging: vom Chip zum System",
-  "einleitung": "Der Einstieg in die Welt nach der Chipfabrik: was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo der Laser darin vorkommt. Am Ende rechnest du aus, warum eine schmale Sägestraße bares Geld wert ist. Das Badge „ungeprüft“ markiert Überblickswissen, für das noch eine Quelle fehlt.",
+  "einleitung": "Was passiert nach der Chipfabrik? Hier siehst du, was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo dabei Laser arbeiten. Am Ende rechnest du aus, was eine schmale Sägestraße bringt. Das Badge „ungeprüft“ markiert Überblickswissen, für das noch eine Quelle fehlt.",
   "ziele": [
     "Die fünf Aufgaben eines Packages benennen",
     "Front-End, BEOL und Back-End sicher unterscheiden",
@@ -19,18 +19,20 @@
     {
       "id": "k15.l01",
       "titel": "Was ein Package leistet",
+      "kurz": "Ein Package verbindet den Chip elektrisch, weitet sein feines Anschlussraster auf, führt Wärme ab, schützt ihn und macht ihn handhabbar.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k15.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Ein fertiger Chip ([[die]]) ist allein nicht nutzbar: Seine Anschlussflächen liegen dicht an dicht, er ist spröde, empfindlich gegen Feuchte und Verunreinigung und wird im Betrieb warm. Die **Aufbau- und Verbindungstechnik** (AVT, englisch [[packaging]]) macht aus ihm ein Bauteil, das man auf eine Leiterplatte löten kann. Ein Package erfüllt dabei fünf Aufgaben:",
-            "1. **Elektrisch verbinden:** Signale und Versorgung vom Chip zur Leiterplatte führen.\n2. **Raster aufweiten:** Die engen Anschlussabstände (Pitch) des Chips auf das gröbere Raster der Leiterplatte übersetzen.\n3. **Wärme abführen:** Verlustleistung an Kühlkörper oder Leiterplatte weitergeben.\n4. **Schützen:** gegen Feuchte, Korrosion, Partikel und mechanische Last.\n5. **Handhabbar und prüfbar machen:** Bestücken, Testen, Austauschen.",
-            "Punkt 3 und 4 kennst du aus dem Maschinenbau: Wärmeleitung, Spannungen, Ermüdung. Neu sind die elektrischen Anforderungen und die Größenordnungen, in denen alles passiert."
+            "Ein fertiger Chip ([[die]]) ist allein nicht nutzbar: Seine Anschlüsse liegen dicht an dicht, er ist spröde, empfindlich gegen Feuchte und Schmutz und wird im Betrieb warm. Die **Aufbau- und Verbindungstechnik** (AVT, englisch [[packaging]]) macht daraus ein Bauteil, das man auf eine Leiterplatte löten kann:",
+            "1. **Elektrisch verbinden:** Signale und Versorgung vom Chip zur Leiterplatte führen.\n2. **Raster aufweiten:** die engen Anschlussabstände (Pitch) auf das gröbere Raster der Leiterplatte übersetzen.\n3. **Wärme abführen:** Verlustleistung an Kühlkörper oder Leiterplatte weitergeben.\n4. **Schützen:** gegen Feuchte, Korrosion, Partikel und mechanische Last.\n5. **Handhabbar und prüfbar machen:** bestücken, testen, austauschen.",
+            "Wärmeleitung, Spannungen und Ermüdung kennst du aus dem Maschinenbau. Neu sind die elektrischen Anforderungen und die Größenordnungen."
           ],
           "verifiziert": false,
-          "quelle": "tummala2001"
+          "quelle": "tummala2001",
+          "titel": "Fünf Aufgaben"
         },
         {
           "id": "k15.l01.fig1",
@@ -68,22 +70,25 @@
           "id": "k15.l01.b02",
           "typ": "text",
           "inhalt": [
-            "Die Fertigung teilt sich klassisch in zwei Welten. Im **Front-End** (der Halbleiterfabrik, Fab) entstehen auf dem [[wafer]] die Transistoren und darüber die Verdrahtung. Im **[[back-end|Back-End]]** wird der Wafer gedünnt, in Chips vereinzelt, montiert, verbunden, verkapselt und getestet. Das Back-End übernehmen oft spezialisierte Montage- und Testdienstleister ([[osat|OSAT]]).",
-            "**Achtung, Verwechslungsgefahr:** Die Verdrahtungsebenen auf dem Chip heißen [[beol]] (*back end of line*). Sie gehören trotz des Namens noch zum Front-End, also zur Fab, nicht zum Packaging.",
-            "Die Grenze verschwimmt gerade: Beim **Advanced Packaging** werden Verfahren der Waferfertigung (feine Umverdrahtungslagen, Wafer-zu-Wafer-Bonden) für das Packaging genutzt, oft von den Foundries selbst. Dafür ist auch der Begriff *Mid-End* im Umlauf."
+            "- **Front-End** (in der Halbleiterfabrik, der Fab): Auf dem [[wafer]] entstehen die Transistoren und darüber die Verdrahtung.\n- **[[back-end|Back-End]]:** Der Wafer wird gedünnt, in Chips vereinzelt, montiert, verbunden, verkapselt und getestet. Das übernehmen oft spezialisierte Dienstleister ([[osat|OSAT]]).",
+            "**Achtung, Verwechslungsgefahr:** Die Verdrahtungsebenen auf dem Chip heißen [[beol]] (*back end of line*). Trotz des Namens gehören sie zum Front-End, nicht zum Packaging.",
+            "Beim **Advanced Packaging** verschwimmt die Grenze: Verfahren der Waferfertigung (feine Umverdrahtungslagen, Wafer-zu-Wafer-Bonden) wandern ins Packaging, oft zu den Foundries selbst. Dafür hört man auch den Begriff *Mid-End*."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Front-End, Back-End und die Falle BEOL"
         },
         {
           "id": "k15.l01.b03",
           "typ": "text",
           "inhalt": [
-            "Warum ist Packaging gerade so gefragt? Transistoren immer weiter zu verkleinern wird teurer und langsamer. Leistung entsteht zunehmend durch **Integration im Package**: mehrere Chips (Chiplets) eng nebeneinander oder gestapelt, mit sehr vielen, sehr feinen Verbindungen. Treiber sind Rechenzentren und KI-Beschleuniger. Damit wächst der Bedarf an feinen Bohrungen, Trennschnitten und Strukturen in Glas, Polymeren, Silizium und Kupfer, und genau hier kommen Laser ins Spiel:",
-            "- **Trennen:** Wafer und Panels vereinzeln, empfindliche Schichten in der Sägestraße öffnen (K19).\n- **Bohren:** Microvias in Aufbaulagen von Substraten, Durchkontaktierungen in Glas (K18).\n- **Lösen:** Trägerwafer nach dem Bearbeiten abtrennen (K19).\n- **Strukturieren und Markieren:** Schichten selektiv entfernen, Packages beschriften."
+            "Transistoren immer weiter zu verkleinern wird teurer und langsamer. Leistung entsteht zunehmend durch **Integration im Package**: mehrere Chips (Chiplets) eng nebeneinander oder gestapelt, mit sehr vielen, sehr feinen Verbindungen. Treiber sind Rechenzentren und KI-Beschleuniger.",
+            "Damit wächst der Bedarf an feinen Löchern, Schnitten und Strukturen in Glas, Polymeren, Silizium und Kupfer. Hier arbeiten Laser:",
+            "- **Trennen:** Wafer und Panels vereinzeln, empfindliche Schichten in der Sägestraße öffnen (K19).\n- **Bohren:** Microvias in Aufbaulagen, Durchkontaktierungen in Glas (K18).\n- **Lösen:** Trägerwafer nach dem Bearbeiten abtrennen (K19).\n- **Strukturieren und Markieren:** Schichten selektiv entfernen, Packages beschriften."
           ],
           "verifiziert": false,
-          "quelle": "lau2022"
+          "quelle": "lau2022",
+          "titel": "Warum Packaging gerade so gefragt ist"
         },
         {
           "id": "k15.l01.b04",
@@ -191,16 +196,25 @@
     {
       "id": "k15.l02",
       "titel": "Ein Chip von oben und im Schnitt",
+      "kurz": "Unten im Silizium liegen die Transistoren, darüber viele Ebenen Kupfer in einem weichen Dielektrikum. Beim Vereinzeln schneidest du durch diesen ganzen Verbund.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k15.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Im Querschnitt hat ein Chip zwei Teile. Unten, im Silizium, liegen die Transistoren (*front end of line*, FEOL). Darüber liegt der **Metallisierungsstapel** ([[beol]]): viele Ebenen aus Kupferleitungen, die in ein Dielektrikum eingebettet und durch kleine Durchkontakte verbunden sind. Unten sind die Leitungen sehr fein, nach oben werden sie gröber.",
-            "Ganz oben liegen die **Anschlussflächen** (Pads) und eine schützende **Passivierung** (z. B. Siliziumnitrid oder Polyimid). Am Rand jedes Chips läuft ein **Sealring**, ein geschlossener Metallring durch alle Ebenen, der Risse und Feuchte vom aktiven Bereich fernhält.",
-            "Zwischen den Chips liegt der **[[ritzgraben]]** (Sägestraße, *dicing street* oder *scribe line*). Er ist nicht leer: Oft sitzen dort **Teststrukturen** (*test element groups*, TEG) mit Metall und Dielektrikum, mit denen die Fab den Prozess überwacht. Wer vereinzelt, schneidet also durch einen Schichtverbund, nicht nur durch Silizium."
+            "- **Silizium** mit den Transistoren (*front end of line*, FEOL).\n- **Metallisierungsstapel** ([[beol]]): viele Ebenen aus Kupferleitungen in einem Dielektrikum, verbunden durch kleine Durchkontakte. Unten sind die Leitungen sehr fein, nach oben werden sie gröber.\n- **Anschlussflächen** (Pads) und darüber eine schützende **Passivierung**, z. B. aus Siliziumnitrid oder Polyimid.",
+            "Am Rand jedes Chips läuft ein **Sealring**, ein geschlossener Metallring durch alle Ebenen. Er hält Risse und Feuchte vom aktiven Bereich fern."
           ],
+          "verifiziert": false,
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Von unten nach oben"
+        },
+        {
+          "id": "k15.l02.b05",
+          "typ": "text",
+          "titel": "Die Straße zwischen den Chips",
+          "inhalt": "Zwischen den Chips liegt der **[[ritzgraben]]** (Sägestraße, *dicing street* oder *scribe line*). Er ist nicht leer: Oft sitzen dort **Teststrukturen** (*test element groups*, TEG) aus Metall und Dielektrikum, mit denen die Fab den Prozess überwacht. Wer vereinzelt, schneidet also durch einen Schichtverbund, nicht nur durch Silizium.",
           "verifiziert": false,
           "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
         },
@@ -256,11 +270,12 @@
           "id": "k15.l02.b02",
           "typ": "text",
           "inhalt": [
-            "Warum nicht einfach Siliziumdioxid als Dielektrikum? Zwei benachbarte Leitungen bilden einen Kondensator. Je größer seine Kapazität $C$, desto länger braucht ein Signal (Verzögerung $\\tau\\propto RC$) und desto mehr Energie kostet jedes Umladen. Deshalb nutzt man **[[low-k]]-Dielektrika** mit kleinerer relativer Permittivität $k$ (in der Mikroelektronik schreibt man $k$ statt $\\varepsilon_\\mathrm{r}$) als Siliziumdioxid ($k\\approx3{,}9$).",
-            "Der Preis: Viele Low-k-Materialien sind **porös**, haben einen niedrigen E-Modul und haften schlecht. Beim mechanischen Sägen platzen sie ab oder delaminieren. Das ist einer der Hauptgründe, warum man die Sägestraße zuerst mit dem Laser öffnet (*laser grooving*, K19)."
+            "Zwei benachbarte Leitungen bilden einen Kondensator. Je größer seine Kapazität $C$, desto länger braucht ein Signal (Verzögerung $\\tau\\propto RC$) und desto mehr Energie kostet jedes Umladen. Deshalb nimmt man **[[low-k]]-Dielektrika** mit kleinerer relativer Permittivität $k$ als Siliziumdioxid ($k\\approx3{,}9$). In der Mikroelektronik schreibt man $k$ statt $\\varepsilon_\\mathrm{r}$.",
+            "**Der Preis:** Viele Low-k-Materialien sind **porös**, weich und haften schlecht. Beim Sägen platzen sie ab oder delaminieren. Vor allem deshalb öffnet man die Straße oft zuerst mit dem Laser (*laser grooving*, K19)."
           ],
           "verifiziert": true,
-          "quelle": "hsu2014"
+          "quelle": "hsu2014",
+          "titel": "Warum Low-k?"
         },
         {
           "id": "k15.l02.b03",
@@ -275,7 +290,7 @@
         {
           "id": "k15.l02.b04",
           "typ": "merke",
-          "inhalt": "Die Sägestraße ist ein **Schichtverbund** aus Silizium, Kupfer, Low-k und Passivierung. Low-k ist elektrisch gut und mechanisch schwach: Das macht das Vereinzeln schwierig."
+          "inhalt": "Die Sägestraße ist ein **Schichtverbund** aus Silizium, Kupfer, Low-k und Passivierung. Low-k ist elektrisch gut und mechanisch schwach. Das macht das Vereinzeln schwierig."
         },
         {
           "id": "k15.q05",
@@ -352,14 +367,14 @@
     {
       "id": "k15.l03",
       "titel": "Die Prozesskette im Back-End",
+      "kurz": "Testen, dünnen, aufziehen, vereinzeln, aufsetzen, verbinden, verkapseln, Endtest: acht Schritte vom Wafer zum fertigen Bauteil.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k15.l03.b01",
           "typ": "text",
-          "inhalt": [
-            "Vom fertigen Wafer zum geprüften Bauteil sind es in einem klassischen Package acht Schritte. Tippe dich einmal durch:"
-          ]
+          "inhalt": "Vom fertigen Wafer zum geprüften Bauteil sind es in einem klassischen Package acht Schritte. Tippe dich im Bild einmal durch.",
+          "titel": "Acht Schritte vom Wafer zum Bauteil"
         },
         {
           "id": "k15.l03.fig1",
@@ -381,17 +396,15 @@
         {
           "id": "k15.l03.b03",
           "typ": "text",
-          "inhalt": [
-            "**In einer Zeile:** testen → dünnen → aufziehen → vereinzeln → aufsetzen → verbinden → verkapseln → Kugeln setzen und Endtest.",
-            "Es gibt viele Varianten. Beim Flip-Chip werden die Lothöcker schon auf dem Wafer aufgebracht. Bei *dicing before grinding* ([[dbg]]) wird erst angeritzt und dann gedünnt, bis die Chips von selbst getrennt sind."
-          ],
+          "inhalt": "- **Flip-Chip:** Die Lothöcker kommen schon auf dem Wafer auf den Chip.\n- **[[dbg|Dicing before Grinding]]:** Der Wafer wird erst angeritzt und dann gedünnt, bis die Chips von selbst getrennt sind.",
           "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-          "verifiziert": false
+          "verifiziert": false,
+          "titel": "Varianten"
         },
         {
           "id": "k15.l03.b02",
           "typ": "merke",
-          "inhalt": "Laser tauchen an mehreren Stellen auf: beim Vereinzeln (Grooving, Stealth Dicing, Vollschnitt), beim Bohren von Microvias im Substrat, beim Lösen von Trägern und beim Markieren. Drahtbonden und Molden sind dagegen keine Laserprozesse."
+          "inhalt": "Laser arbeiten an mehreren Stellen: beim Vereinzeln (Grooving, Stealth Dicing, Vollschnitt), beim Bohren von Microvias im Substrat, beim Lösen von Trägern und beim Markieren. Drahtbonden und Molden sind keine Laserprozesse."
         },
         {
           "id": "k15.q09",
@@ -478,17 +491,19 @@
     {
       "id": "k15.l04",
       "titel": "Rechentraining: Chips pro Wafer und Sägestraße",
+      "kurz": "Chips pro Wafer ≈ Waferfläche durch Zellfläche $(a+s)^2$. Bei kleinen Chips bringt eine schmalere Sägestraße spürbar mehr.",
       "minuten": 16,
       "blocks": [
         {
           "id": "k15.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Wie viele Chips passen auf einen Wafer? Ein Chip mit Kantenlänge $a$ belegt zusammen mit der Sägestraße der Breite $s$ eine Zelle mit dem Rastermaß $p=a+s$. Teilt man die Waferfläche durch die Zellfläche, erhält man eine **Obergrenze**. Am Rand fallen angeschnittene Chips weg, die echte Zahl ist also kleiner.",
-            "Für das Verständnis reicht die Obergrenze, denn sie zeigt den entscheidenden Zusammenhang: $N\\propto1/p^2$. Eine schmalere Straße bringt bei kleinen Chips spürbar mehr Chips pro Wafer. Das ist ein wirtschaftliches Argument für Trennverfahren mit schmaler Schnittfuge ([[kerf]])."
+            "Ein Chip mit der Kantenlänge $a$ belegt zusammen mit der Sägestraße der Breite $s$ eine Zelle mit dem Rastermaß $p=a+s$. Waferfläche durch Zellfläche gibt eine **Obergrenze**. Am Rand fallen angeschnittene Chips weg, die echte Zahl ist also kleiner.",
+            "Die Obergrenze reicht, um das Wichtigste zu sehen: $N\\propto1/p^2$. Eine schmalere Straße bringt bei kleinen Chips spürbar mehr Chips pro Wafer. Das spricht für Trennverfahren mit schmaler Schnittfuge ([[kerf]])."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung (Geometrie)"
+          "quelle": "Herleitung (Geometrie)",
+          "titel": "Chips pro Wafer abschätzen"
         },
         {
           "id": "k15.l04.b02",

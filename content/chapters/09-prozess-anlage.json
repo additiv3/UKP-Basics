@@ -1,7 +1,7 @@
 {
   "id": "k09",
   "titel": "Prozessparameter und Anlagentechnik",
-  "einleitung": "Vom Einzelpuls zum Bauteil: Wie verteilst du Pulse auf der Fläche, wie schnell darfst du scannen, wie bleibt der Fokus an der richtigen Stelle, und wie planst du Versuche so, dass du aus wenigen Messungen viel lernst? Dieses Kapitel baut die Brücke zu deiner DoE-Erfahrung aus der Masterarbeit.",
+  "einleitung": "Vom einzelnen Puls zur Fläche: Wie dicht setzt du die Pulse, wie schnell darfst du scannen, wie bleibt der Fokus an der richtigen Stelle, und wie lernst du aus wenigen Versuchen viel? Hier hilft dir deine DoE-Erfahrung aus der Masterarbeit.",
   "ziele": [
     "Pulsabstand, Überlapp und Pulszahl aus Scangeschwindigkeit, Rate und Fokus berechnen",
     "Hatch, kumulierte Fluenz und Flächenrate für den Flächenabtrag bestimmen",
@@ -17,14 +17,14 @@
     {
       "id": "k09.l01",
       "titel": "Pulsabstand und Überlapp",
+      "kurz": "Pulsabstand ist Geschwindigkeit durch Rate: $\\Delta x=v/f$. Daraus folgen Überlapp und Pulse pro Stelle, beide bezogen auf den Strahldurchmesser $2w_0$.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k09.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Beim Linienabtrag bewegt sich der Fokus mit der Geschwindigkeit $v$, während der Laser mit der Rate $f$ pulst. Der **Pulsabstand** ([[pulsabstand]]) ist $\\Delta x=v/f$. Verglichen mit dem Spotdurchmesser $2w_0$ ergibt sich der **Überlapp** und die Zahl der Pulse, die jede Stelle der Spur trifft."
-          ]
+          "inhalt": "Der Fokus fährt mit der Geschwindigkeit $v$ über die Probe, der Laser pulst mit der Rate $f$. Der **[[pulsabstand|Pulsabstand]]** ist deshalb $\\Delta x=v/f$. Verglichen mit dem Spotdurchmesser $2w_0$ ergeben sich der **[[ueberlapp|Überlapp]]** und die Zahl der Pulse, die jede Stelle der Spur trifft.",
+          "titel": "Wie dicht die Pulse liegen"
         },
         {
           "id": "k09.l01.b02",
@@ -58,7 +58,7 @@
         {
           "id": "k09.l01.b05",
           "typ": "merke",
-          "inhalt": "Bei gleichem $v$ **halbiert** eine doppelte Rate den Pulsabstand und verdoppelt die Pulszahl pro Stelle. Pulsenergie, Rate und Geschwindigkeit sind deshalb gekoppelt: Willst du schneller scannen, ohne den Überlapp zu verändern, musst du die Rate erhöhen, und dafür sinkt (bei fester mittlerer Leistung) die Pulsenergie.",
+          "inhalt": "Doppelte Rate bei gleichem $v$ **halbiert** den Pulsabstand und verdoppelt die Pulse pro Stelle. Willst du schneller scannen und den Überlapp halten, musst du die Rate erhöhen. Bei fester mittlerer Leistung sinkt dafür die Pulsenergie.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -110,14 +110,14 @@
     {
       "id": "k09.l02",
       "titel": "Hatch, Spurabstand und kumulierte Fluenz",
+      "kurz": "Der Hatch ist der Abstand der Spuren. Zusammen mit dem Pulsabstand legt er fest, wie viel Energie insgesamt auf die Fläche kommt: $\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)$.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k09.l02.b01",
           "typ": "text",
-          "inhalt": [
-            "Flächen werden aus nebeneinanderliegenden Spuren aufgebaut. Der Abstand der Spuren ist der **Hatch** ([[hatch]]) $h$. Zusammen mit dem Pulsabstand legt er fest, wie viele Pulse jeden Punkt der Fläche treffen und wie viel Energie pro Fläche eingebracht wird."
-          ]
+          "inhalt": "Eine Fläche entsteht aus vielen Spuren nebeneinander. Ihr Abstand heißt **[[hatch|Hatch]]** $h$. Zusammen mit dem Pulsabstand legt er fest, wie viele Pulse jeden Punkt treffen und wie viel Energie insgesamt auf die Fläche kommt.",
+          "titel": "Spuren nebeneinander"
         },
         {
           "id": "k09.l02.fig1",
@@ -152,7 +152,7 @@
         {
           "id": "k09.l02.b04",
           "typ": "merke",
-          "inhalt": "Die kumulierte Fluenz $\\Phi$ ist **keine** Prozessfluenz im Sinne der Schwelle. Ob und wie tief ein Puls abträgt, entscheidet seine eigene Mittelfluenz $F$. $\\Phi$ sagt nur, wie viel Energie insgesamt pro Fläche eingeht, und ist ein guter Vergleichswert für den Wärmeeintrag.",
+          "inhalt": "Vergleiche die kumulierte Fluenz $\\Phi$ **nicht** mit der Schwelle. Ob und wie tief ein Puls abträgt, entscheidet seine eigene Mittelfluenz $F$. $\\Phi$ sagt nur, wie viel Energie insgesamt pro Fläche ankommt. Damit vergleichst du den Wärmeeintrag.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -194,17 +194,20 @@
     {
       "id": "k09.l03",
       "titel": "Scanner, f-Theta und Fokuslage",
+      "kurz": "Zwei Spiegel lenken den Strahl ab, die f-Theta-Linse hält den Fokus auf einer Ebene. Am Linienanfang und in der Tiefe musst du nachhelfen.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k09.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Schnelles Bewegen des Fokus übernimmt meist ein **Galvanometer-Scanner**: Zwei drehbare Spiegel lenken den Strahl in x und y ab. Die [[f-theta|F-Theta-Linse]] dahinter sorgt für zwei Dinge: Der Fokus bleibt auf einer **Ebene**, und seine Position wächst **proportional** zum Ablenkwinkel, $x=f\\cdot\\theta$. Das erlaubt Geschwindigkeiten im m/s-Bereich.",
-            "Die Brennweite bestimmt zugleich Fokusgröße ($w_0\\propto f$) und Arbeitsfeld: Eine längere Brennweite ergibt ein größeres Feld, aber auch einen größeren Fokus."
+            "Den Fokus bewegt meist ein **[[galvo-scanner|Galvanometer-Scanner]]**: Zwei drehbare Spiegel lenken den Strahl in x und y ab, mit Geschwindigkeiten im m/s-Bereich. Die [[f-theta|f-Theta-Linse]] dahinter leistet zwei Dinge:",
+            "- Der Fokus bleibt auf einer **Ebene**.\n- Seine Position wächst **proportional** zum Ablenkwinkel, $x=f\\cdot\\theta$.",
+            "Die Brennweite bestimmt Fokusgröße ($w_0\\propto f$) und Arbeitsfeld: Mehr Brennweite gibt ein größeres Feld, aber auch einen größeren Fokus."
           ],
           "verifiziert": true,
-          "quelle": "rung2022"
+          "quelle": "rung2022",
+          "titel": "Zwei Spiegel und eine Linse"
         },
         {
           "id": "k09.l03.fig1",
@@ -228,13 +231,33 @@
           "modell": "scanner"
         },
         {
-          "id": "k09.l03.b03",
+          "id": "k09.l03.b06",
           "typ": "text",
+          "titel": "Der Linienanfang",
           "inhalt": [
-            "**Fokuslage:** Wegen der kleinen Rayleighlänge (Kapitel 2) ändern sich Fluenz und Abtrag schon bei kleinen Abstandsfehlern merklich. Beim Abtragen tiefer Strukturen wandert die Oberfläche aus dem Fokus. Deshalb wird die Fokuslage nachgeführt (z-Achse) oder schichtweise abgetragen und der Fokus nach jeder Schicht nachgestellt."
+            "Ein Spiegel hat Masse und muss erst beschleunigen. Feuert der Laser dabei mit fester Rate weiter, liegen die Pulse am Anfang und am Ende der Spur dichter: Dort entsteht ein **Einbrand**, der sich mit jeder Überfahrt vertieft.",
+            "Drei Wege dagegen:\n- **Verzögert einschalten:** Der Laser wartet, bis der Spiegel in Fahrt ist. Die Spur wird dadurch kürzer.\n- **Skywriting:** Der Scanner nimmt vor der Spur Anlauf und bremst erst dahinter. Gleichmäßig, kostet aber Zeit pro Spur.\n- **Pulse nach Weg:** Die Steuerung löst nach zurückgelegter Strecke aus. Der Abstand bleibt gleich, die Rate schwankt."
           ],
           "verifiziert": true,
-          "quelle": "Folgerung aus der Rayleighlänge (K02)"
+          "quelle": "Herleitung (Kinematik)"
+        },
+        {
+          "id": "k09.l03.sim2",
+          "typ": "sim",
+          "modell": "linienanfang"
+        },
+        {
+          "id": "k09.l03.b03",
+          "typ": "text",
+          "inhalt": "Wegen der kurzen Rayleighlänge (K02) ändern schon kleine Abstandsfehler die Fluenz und den Abtrag merklich. Trägst du tief ab, wandert der Boden aus dem Fokus. Deshalb stellt man den Fokus nach, laufend mit der z-Achse oder nach jeder Schicht.",
+          "verifiziert": true,
+          "quelle": "Folgerung aus der Rayleighlänge (K02)",
+          "titel": "Fokuslage in der Tiefe"
+        },
+        {
+          "id": "k09.l03.sim1",
+          "typ": "sim",
+          "modell": "tiefe"
         },
         {
           "id": "k09.l03.b04",
@@ -286,29 +309,16 @@
     {
       "id": "k09.l04",
       "titel": "Strahlführung und Pulsformung",
+      "kurz": "Zwischen Laser und Probe ändert jedes Bauteil etwas: Energie, Strahldurchmesser, Pulsdauer oder Profil. Miss deshalb immer an der Probe.",
       "minuten": 9,
       "blocks": [
         {
-          "id": "k09.l04.b01",
-          "typ": "text",
-          "inhalt": [
-            "Zwischen Laser und Werkstück liegt ein **Strahlengang** mit mehreren Aufgaben. Typische Bausteine:"
-          ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
-        },
-        {
           "id": "k09.l04.b02",
           "typ": "text",
-          "inhalt": [
-            "- **Abschwächer** (z. B. Lambda-Halbe-Platte mit Polarisator): stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern.",
-            "- **Strahlaufweiter** (Teleskop): vergrößert den Strahlradius vor der Fokussierung und legt damit $w_\\mathrm{in}$ und den Fokus fest.",
-            "- **Pulspicker oder akustooptischer Modulator:** wählt einzelne Pulse oder Bursts aus (Repetitionsrate, Pulse on Demand).",
-            "- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (Kapitel 4). Ihre Beschichtungen müssen die Spitzenintensität aushalten.",
-            "- **Strahlformung:** diffraktive optische Elemente, Axicon (Bessel-Strahl, Kapitel 10), räumliche Lichtmodulatoren (SLM) für Top-Hat- oder Mehrfachstrahlen."
-          ],
+          "inhalt": "- **[[abschwaecher|Abschwächer]]** (z. B. Lambda-Halbe-Platte mit Polarisator): stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern.\n- **[[strahlaufweiter|Strahlaufweiter]]** (Teleskop): vergrößert den Strahl vor der Fokussierung. Er legt $w_\\mathrm{in}$ und damit den Fokus fest.\n- **[[pulspicker|Pulspicker]]** oder akustooptischer Modulator: wählt einzelne Pulse oder Bursts aus (Repetitionsrate, Pulse on Demand).\n- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (K04). Ihre Beschichtungen müssen die Spitzenintensität aushalten.\n- **Strahlformung:** diffraktive optische Elemente, [[axicon]] (Bessel-Strahl, K10) und räumliche Lichtmodulatoren ([[slm|SLM]]) für Top-Hat- oder Mehrfachstrahlen.",
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Die Bausteine im Strahlengang"
         },
         {
           "id": "k09.l04.fig1",
@@ -356,16 +366,15 @@
         {
           "id": "k09.l04.b03",
           "typ": "text",
-          "inhalt": [
-            "**Zeitliche Pulsformung** ändert, wie die Energie über die Zeit ankommt: Doppelpulse, [[burst-mode|Bursts]] (Kapitel 7) oder ein eingestellter Chirp. So steuerst du, wie die Energie einkoppelt. Beispiel: Beim Bohren von Microvias in ABF verringerten Bursts aus zwei Pulsen den Taper und die Bohrzeit (Franz et al. 2023)."
-          ],
+          "inhalt": "**Zeitliche Pulsformung** ändert, wie die Energie über die Zeit ankommt: Doppelpulse, [[burst-mode|Bursts]] (K07) oder ein eingestellter Chirp. So steuerst du, wie die Energie einkoppelt. Beispiel: Beim Bohren von Microvias in ABF verringerten Bursts aus zwei Pulsen den Taper und die Bohrzeit (Franz et al. 2023).",
           "verifiziert": true,
-          "quelle": "franz2023"
+          "quelle": "franz2023",
+          "titel": "Pulse zeitlich formen"
         },
         {
           "id": "k09.l04.b04",
           "typ": "merke",
-          "inhalt": "Jede Komponente im Strahlengang kann Fluenz, Pulsdauer und Fokus verändern. Wenn ein Ergebnis nicht reproduzierbar ist, prüfe zuerst **Pulsenergie am Werkstück** (nicht am Laser!), Strahlprofil und Fokuslage.",
+          "inhalt": "Ist ein Ergebnis nicht reproduzierbar, prüfe zuerst drei Dinge: **Pulsenergie am Werkstück** (nicht am Laser!), Strahlprofil und Fokuslage. Jedes Bauteil im Strahlengang kann sie verändern.",
           "verifiziert": true,
           "quelle": "Praxisregel aus F ∝ E/w²"
         },
@@ -421,24 +430,27 @@
     {
       "id": "k09.l05",
       "titel": "DoE für UKP-Prozesse",
+      "kurz": "Variiere physikalische Kenngrößen wie $F/F_\\mathrm{th}$ und Überlapp statt Maschinenwerte. So bleiben die Effekte trennbar und die Ergebnisse übertragbar.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k09.l05.b01",
           "typ": "text",
-          "inhalt": [
-            "Du kennst Versuchsplanung (DoE) aus der Masterarbeit. Für UKP-Prozesse lohnt sich ein physikalischer Zugang: statt Maschineneinstellgrößen sollten die Faktoren **dimensionslose Kenngrößen** sein, sonst wächst die Zahl der Versuche unnötig und die Ergebnisse sind nicht übertragbar."
-          ]
+          "inhalt": "Versuchsplanung kennst du aus der Masterarbeit. Bei UKP-Prozessen lohnt es sich, **dimensionslose Kenngrößen** als Faktoren zu nehmen statt der Einstellwerte der Maschine. Sonst brauchst du unnötig viele Versuche, und die Ergebnisse lassen sich nicht übertragen.",
+          "titel": "Kenngrößen statt Maschinenwerte"
         },
         {
           "id": "k09.l05.b02",
           "typ": "text",
           "inhalt": [
-            "**Faktoren (Einstellgrößen):** Pulsenergie $E_\\mathrm{p}$ oder Mittelfluenz $F$ (besser: $F/F_\\mathrm{th}$), Pulsüberlapp $O$ bzw. $\\Delta x$, Hatch $h$, Rate $f$, Fokuslage $z$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter.",
-            "**Antworten:** Abtragtiefe, Abtragrate (mm³/min), Rauheit $Sa$ (ISO 25178), Wärmeeinflusszone, Rissdichte (bei Keramik und Glas), Kantenqualität, Prozesszeit."
+            "**Das stellst du ein (Faktoren):**",
+            "- Mittelfluenz $F$, besser $F/F_\\mathrm{th}$\n- Pulsüberlapp $O$ oder Pulsabstand $\\Delta x$, dazu der Hatch $h$\n- Rate $f$, Pulsdauer $\\tau$, Wellenlänge, Burst-Parameter\n- Fokuslage $z$",
+            "**Das misst du (Antworten):**",
+            "- Abtragtiefe und Abtragrate (mm³/min)\n- Rauheit $Sa$ (ISO 25178)\n- Wärmeeinflusszone, Risse (bei Keramik und Glas), Kantenqualität\n- Prozesszeit"
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage",
+          "titel": "Faktoren und Antworten"
         },
         {
           "id": "k09.l05.b03",
@@ -455,12 +467,13 @@
           "id": "k09.l05.b04",
           "typ": "text",
           "inhalt": [
-            "Plan-Skizze für den Einstieg: Ein **Faktorstufenplan** ($2^k$) mit den Faktoren $F/F_\\mathrm{th}$, $O$ und $h/(2w_0)$ erkennt Haupteffekte und Wechselwirkungen mit wenigen Versuchen. Ein zusammengesetzter Plan (CCD) oder Box-Behnken ergänzt später quadratische Terme, wie sie wegen des Logarithmus und der Optimumsstelle bei $F_\\mathrm{opt}$ zu erwarten sind.",
-            "Wie bei deinen Gitterstrukturen zahlt sich Wiederholung aus: **Mehrfachmessung** je Parametersatz (Streuung), Randomisierung der Reihenfolge (Drift des Lasers) und ein Mittelpunktsversuch zur Kontrolle von Krümmung und Reproduzierbarkeit."
+            "1. **Faktorstufenplan ($2^k$)** mit $F/F_\\mathrm{th}$, $O$ und $h/(2w_0)$: zeigt Haupteffekte und Wechselwirkungen mit wenigen Versuchen.\n2. **Zusammengesetzter Plan (CCD) oder Box-Behnken:** ergänzt später quadratische Terme. Sie sind zu erwarten, weil der Abtrag logarithmisch wächst und bei $F_\\mathrm{opt}$ ein Optimum hat.",
+            "Wie bei deinen Gitterstrukturen zahlen sich drei Dinge aus: jede Einstellung **mehrfach** messen (Streuung), die Reihenfolge **mischen** (Drift des Lasers) und einen **Mittelpunkt** wiederholen (Krümmung und Reproduzierbarkeit)."
           ],
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden, keine Fachaussage",
-          "fluenz": "mittel"
+          "fluenz": "mittel",
+          "titel": "Ein Plan für den Einstieg"
         },
         {
           "id": "k09.l05.fig1",
@@ -476,7 +489,7 @@
         {
           "id": "k09.l05.b05",
           "typ": "merke",
-          "inhalt": "Wähle Faktoren so, dass sie **entkoppelt** sind: Fluenzverhältnis $F/F_\\mathrm{th}$, Überlapp $O$, Hatchüberlapp. Wenn du stattdessen $v$, $f$ und $E_\\mathrm{p}$ variierst, verändern sich mehrere physikalische Größen gleichzeitig, und die Effekte lassen sich nicht trennen.",
+          "inhalt": "Wähle Faktoren, die du **unabhängig** voneinander einstellen kannst: Fluenzverhältnis $F/F_\\mathrm{th}$, Überlapp $O$, Hatchüberlapp. Wer $v$, $f$ und $E_\\mathrm{p}$ variiert, ändert mehrere physikalische Größen zugleich und kann die Effekte nicht trennen.",
           "verifiziert": true,
           "quelle": "Folgerung aus Δx = v/f und F ∝ E_p",
           "fluenz": "mittel"
@@ -535,14 +548,16 @@
     {
       "id": "k09.l06",
       "titel": "Rechentraining: Scannen und Flächenabtrag",
+      "kurz": "Rechenaufgaben zu Pulsabstand, Überlapp, Dosis, Flächenrate und Bearbeitungszeit.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k09.l06.b01",
           "typ": "text",
-          "inhalt": "Prozessrechnungen bestehen aus vielen Einheitenumrechnungen. Rechne am besten alles in m und s, nur die **Dosis** in J/cm² (dann Längen in cm). Der Taschenrechner kennt die Vorsätze unter „Konstanten und Vorsätze“.",
+          "inhalt": "Prozessrechnungen bestehen vor allem aus Einheiten. Rechne am besten alles in m und s, nur die **Dosis** in J/cm² (dann Längen in cm). Der Taschenrechner kennt die Vorsätze unter „Konstanten und Vorsätze“.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k09.q13",

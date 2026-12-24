@@ -1,6 +1,6 @@
 {
   "titel": "From crater to area: evaluating experiments",
-  "einleitung": "After the first experiments you have craters, lines and areas, microscope images and height maps. This chapter turns them into reliable figures: a completely specified fluence, threshold and beam radius with a checked range of validity, incubation, the prediction for area ablation, ablation efficiency and roughness. On top comes how to build experiments that check themselves. All numbers in examples and exercises are freely chosen; the methods carry their source. Your own measured values belong in a private content pack (Settings) that stays on your device only.",
+  "einleitung": "Craters, lines, areas and height maps become reliable figures: state the fluence unambiguously, check threshold and beam radius, predict area ablation, judge efficiency and roughness. All numbers in examples and tasks are freely chosen, the methods carry their source. Your own measured values belong in the private content pack (Settings), which stays on your device only.",
   "ziele": [
     "State fluences completely and convert reliably between peak and mean fluence",
     "Apply the D² method with a validity check and determine incubation from a log-log plot",
@@ -16,14 +16,22 @@
     "k24.l05": "Reading surfaces",
     "k24.l06": "Experiments that check themselves"
   },
+  "lektionen_kurz": {
+    "k24.l01": "Write the definition next to every fluence. Here it is the mean fluence $F=E_\\mathrm{p}/(\\pi w_0^2)$. Halve peak fluences from papers before you compare.",
+    "k24.l02": "Three checks before every result: do the points lie on a straight line? Does the beam radius match a second measurement? Is the measured rim really ablation?",
+    "k24.l03": "Depth per pass is crater volume divided by the area the beam moves on per pulse ($\\Delta x\\cdot h$). The formula holds as long as threshold and penetration depth do not change from layer to layer.",
+    "k24.l04": "You get the most volume per energy at $F=e^2F_\\mathrm{th}\\approx7.4\\,F_\\mathrm{th}$. The optimum is flat. You gain rate with more pulses per time, not with more fluence.",
+    "k24.l05": "Use $Sa$ for areas and first measure the noise floor on a polished spot. The spacing of the ripples tells you whether the roughness comes from the scan grid or from the material.",
+    "k24.l06": "Control field at the start and at the end, repeats, mixed order, several numbers of passes: this way the experiment itself shows you whether you can trust it."
+  },
   "blocks": {
     "k24.l01.b01": {
       "inhalt": [
-        "A fluence value without further information is ambiguous. In papers, data sheets and machine software you meet at least three variants that differ by a factor of 2 to 4:",
-        "- **[[mittelfluenz|Mean fluence]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: pulse energy divided by the area of the circle with the 1/e² radius $w_0$. This is your working quantity; the papers of the AG alp calculate this way too.\n- **[[spitzenfluenz|Peak fluence]]** $F_0=2F$: the value at the beam centre. Many papers state this one. Halve it before you compare.\n- **Radius and diameter mixed up:** if you insert the 1/e² diameter $d=2w_0$ as the radius, you are off by a factor of 4.",
-        "Ablation models only need the ratio $F/F_\\mathrm{th}$ (K07). It is the same in both definitions as long as numerator and denominator use the same one.",
-        "Then there is the [[pulsenergie|pulse energy]] itself. It is not the set value of the software but $E_\\mathrm{p}=P/f$ from the average power $P$ **measured at the workpiece** and the rate $f$ at which the pulses actually arrive. With a [[pulspicker|pulse picker]] this is the reduced rate, not that of the oscillator."
-      ]
+        "A fluence without a definition is ambiguous. In papers, data sheets and machine software you meet at least three versions:",
+        "- **[[mittelfluenz|Mean fluence]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: pulse energy divided by the circular area with the 1/e² radius $w_0$. This is your working quantity, the AG alp uses it too.\n- **[[spitzenfluenz|Peak fluence]]** $F_0=2F$: the value at the beam centre. Many papers state it. Halve it before you compare.\n- **Diameter used as radius:** if you take $d=2w_0$ instead of $w_0$, you are off by a factor of 4.",
+        "Ablation models only need the ratio $F/F_\\mathrm{th}$ (K07). It is the same in both definitions as long as the same one is used above and below."
+      ],
+      "titel": "One pulse, three numbers"
     },
     "k24.l01.b02": {
       "titel": "Fluence without ambiguity",
@@ -94,10 +102,10 @@
     },
     "k24.l02.b01": {
       "inhalt": [
-        "The [[d2-methode|D² method]] (Liu 1982) gives two quantities at once from a series of craters at increasing pulse energy: the beam radius $w_0$ from the slope and the threshold energy $E_\\mathrm{th}$ from the zero crossing. It assumes that the beam profile is Gaussian and that the measured crater rim lies exactly where the local fluence reaches the threshold.",
-        "You check both instead of assuming them. Three checks belong to every evaluation:",
-        "1. **Straight or not?** Plot $D^2$ against $\\ln E_\\mathrm{p}$ and look at the deviations from the line. If the points bend away at one end, that range does not belong in the fit.\n2. **Does the beam radius fit?** The radius $w_0$ from the slope must agree with an independent measurement (camera, knife edge) and must not change systematically between pulse numbers. If it does, you are no longer measuring a pure Gaussian rim.\n3. **What is the rim?** With many pulses per spot, the rim visible in the light microscope can be a modification of the material rather than ablation. A height profile shows where material is actually missing."
-      ]
+        "The [[d2-methode|D² method]] (Liu 1982) gives the beam radius $w_0$ from the slope and the threshold energy $E_\\mathrm{th}$ from the zero crossing. It assumes two things: the beam is Gaussian, and the crater rim lies exactly where the local fluence reaches the threshold. Check this instead of assuming it:",
+        "1. **Straight or not?** Plot $D^2$ against $\\ln E_\\mathrm{p}$ and look at the deviations from the line. If the points bend away at one end, this range does not belong in the fit.\n2. **Does the beam radius fit?** $w_0$ from the slope must match an independent measurement (camera, knife edge) and must not change systematically with the number of pulses. Otherwise you are no longer measuring a pure Gaussian rim.\n3. **What is the rim?** With many pulses per spot, the rim in the optical microscope can be a change of the material and not ablation. A height profile shows where material is really missing."
+      ],
+      "titel": "Three checks for every evaluation"
     },
     "k24.l02.b02": {
       "titel": "D² method",
@@ -125,8 +133,8 @@
     "k24.l02.b04": {
       "titel": "Evaluating incubation",
       "inhalt": [
-        "The threshold decreases with the number of pulses $N$ per spot ([[inkubation|incubation]], K07). The usual description is the power law of Jee et al. (1988). In the log-log plot of $\\log F_\\mathrm{th}(N)$ against $\\log N$ it becomes a straight line with slope $S-1$.",
-        "Two things make the evaluation robust. First: determine $w_0$ once and carefully (from the single-pulse series or from a beam measurement) and keep it fixed for all pulse numbers; otherwise an error in the radius moves into the threshold. Second: state the range of $N$ you fitted. In dielectrics the threshold approaches an almost constant value after a few pulses (Rosenfeld et al. 1999, Ashkenasi et al. 1999); a single $S$ then describes only part of the curve."
+        "With the number of pulses $N$ per spot the threshold drops ([[inkubation|incubation]], K07), usually described by the power law of Jee et al. (1988). If you plot $\\log F_\\mathrm{th}(N)$ against $\\log N$, you get a straight line with the slope $S-1$. Two things make the evaluation robust:",
+        "- **Keep $w_0$ fixed:** determine the radius properly once (from the single-pulse series or a beam measurement) and use it for all pulse numbers. Otherwise an error in the radius moves into the threshold.\n- **State the range:** write down for which $N$ you fitted. In dielectrics the threshold approaches an almost constant value after some pulses (Rosenfeld et al. 1999, Ashkenasi et al. 1999). Then a single $S$ only describes part of the curve."
       ]
     },
     "k24.l02.b05": {
@@ -161,10 +169,11 @@
       "erklaerung": "Each pattern is a hint, not a proof. The check is always the same: bring in a second, independent quantity (height profile, beam measurement, depth method)."
     },
     "k24.l02.b06": {
-      "titel": "The depth method as a second route",
+      "titel": "Second way: from the depth",
       "inhalt": [
-        "When the rim is uncertain, the depth helps. In the centre of a crater, one pulse gives $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Plotting the depth against $\\ln F$, the slope gives the effective [[eindringtiefe|penetration depth]] $\\delta$ and the zero crossing the threshold, without any diameter (Ben-Yakar and Byer 2004, where $\\delta$ is called $\\alpha_\\mathrm{eff}^{-1}$). With $N$ pulses per spot you divide the depth by $N$ as long as the removal per pulse stays constant; you check that with two pulse numbers.",
-        "Both routes together are stronger than either alone: if the threshold from D² and the one from the depth agree, the measured rim is an ablation rim."
+        "If the rim is uncertain, the depth helps. At the centre of a crater one pulse gives $z_0=\\delta\\ln(F/F_\\mathrm{th})$ (K07). Plotted against $\\ln F$, the slope gives the effective [[eindringtiefe|penetration depth]] $\\delta$ and the zero crossing the threshold, without any diameter (Ben-Yakar and Byer 2004, who call $\\delta$ $\\alpha_\\mathrm{eff}^{-1}$).",
+        "With $N$ pulses per spot you divide the depth by $N$. This works as long as the ablation per pulse stays constant. Check it with two pulse numbers.",
+        "If the threshold from $D^2$ and the one from the depth agree, the measured rim is an ablation rim."
       ]
     },
     "k24.c03": {
@@ -187,13 +196,16 @@
     },
     "k24.l03.b01": {
       "inhalt": [
-        "In area ablation each spot is hit not by one pulse but by many, offset against each other. The bridge from the single crater to the area is a balance: each pulse removes the volume of a Gaussian crater, and per pulse the beam moves on by the area $\\Delta x\\cdot h$ ([[pulsabstand|pulse spacing]] times [[hatch|hatch]]). The depth per pass is therefore crater volume divided by area per pulse.",
-        "The crater volume follows from the depth profile $z(r)=\\delta\\ln(F(r)/F_\\mathrm{th})$, integrated up to the threshold radius. With the number of pulses that fall on the area $\\pi w_0^2$, $N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$, this becomes a compact formula. Neuenschwander et al. (2014) use the same model for area ablation with ultrashort pulse lasers."
-      ]
+        "In an area many pulses, shifted against each other, hit every spot. The bridge from the single crater is a simple balance:",
+        "- Every pulse removes the volume of one Gaussian crater, $V_\\mathrm{p}$.\n- Per pulse the beam moves on by the area $\\Delta x\\cdot h$ ([[pulsabstand|pulse spacing]] times [[hatch|hatch]]).\n- Depth per pass = volume divided by area.",
+        "The volume follows from the depth profile $z(r)=\\delta\\ln(F(r)/F_\\mathrm{th})$, integrated up to the threshold radius. With $N_\\mathrm{2D}=\\pi w_0^2/(\\Delta x\\,h)$, the number of pulses on the area $\\pi w_0^2$, the formula becomes compact. Neuenschwander et al. (2014) use the same model."
+      ],
+      "titel": "A balance per pulse"
     },
     "k24.l03.b02": {
       "titel": "From crater to area",
-      "erklaerung": "$V_\\mathrm{p}$: volume per pulse, $\\Delta z$: depth per pass. Valid as long as $\\Delta x$ and $h$ are small compared with $w_0$ and $\\delta$ and $F_\\mathrm{th}$ do not change from pass to pass."
+      "erklaerung": "$V_\\mathrm{p}$: volume per pulse, $\\Delta z$: depth per pass. Valid as long as $\\Delta x$ and $h$ are small compared with $w_0$ and $\\delta$ and $F_\\mathrm{th}$ do not change from pass to pass.",
+      "sammlung": "Experiments"
     },
     "k24.q10": {
       "frage": "Build the number of pulses per beam area $N_\\mathrm{2D}$ and calculate it for the given, freely chosen values.",
@@ -205,11 +217,11 @@
       "tipp": "$\\ln(e^2)=2$."
     },
     "k24.l03.b04": {
-      "titel": "Where the prediction breaks down",
+      "titel": "Why the measurement differs",
       "inhalt": [
-        "The formula uses threshold and penetration depth from single craters. On the area the measured depth nevertheless often deviates, and the deviation is a result in itself:",
-        "- **Incubation:** every spot sees roughly $N_\\mathrm{2D}$ pulses. The appropriate threshold is therefore a multi-pulse threshold, and it depends on the pulse spacing.\n- **Coupled fit parameters:** if you fit $\\Delta z$ against $F$ with $\\delta$ and $F_\\mathrm{th}$ as free parameters, they partly compensate each other: a lower threshold can be fitted almost equally well with a smaller penetration depth. So state confidence intervals and compare strategies at equal $N_\\mathrm{2D}$.\n- **Surface and heat:** the area becomes rougher with every pass; debris and heat accumulation change the conditions. If the depth no longer grows linearly with the number of passes, the model no longer applies.",
-        "That is why values fitted from areas are called **effective** threshold and **effective** penetration depth, always given together with the strategy ($\\Delta x$, $h$, $N_\\mathrm{2D}$)."
+        "The formula uses threshold and penetration depth from single craters. In an area the depth often differs, and that is a result in itself:",
+        "- **Incubation:** every spot sees roughly $N_\\mathrm{2D}$ pulses. So a multi-pulse threshold applies, and it depends on the pulse spacing.\n- **Coupled fit parameters:** if you fit $\\Delta z$ over $F$ with $\\delta$ and $F_\\mathrm{th}$ as free parameters, the two partly compensate each other. A smaller threshold fits almost as well with a smaller penetration depth. State confidence intervals and compare strategies at the same $N_\\mathrm{2D}$.\n- **Surface and heat:** the surface gets rougher with every pass, debris and heat accumulation change the conditions. If the depth no longer grows linearly with the passes, the model no longer holds.",
+        "That is why values from areas are called **effective** threshold and **effective** penetration depth."
       ]
     },
     "k24.q12": {
@@ -236,7 +248,7 @@
       "erklaerung": "The slope over several numbers of passes is more robust than a single depth: an offset from the first layer or from the measurement drops out, and a kink shows where the model ends."
     },
     "k24.l03.b05": {
-      "inhalt": "You determine the depth per pass from the **slope** over several numbers of passes, not from a single depth. Threshold and penetration depth from areas are **effective** quantities that only mean something together with $\\Delta x$, $h$ and $N_\\mathrm{2D}$."
+      "inhalt": "Determine the depth per pass from the **slope** over several numbers of passes, not from a single depth. Always state effective threshold and penetration depth together with $\\Delta x$, $h$ and $N_\\mathrm{2D}$."
     },
     "k24.c06": {
       "vorne": "Explain how single craters lead to a prediction of the depth per pass and where it breaks down.",
@@ -255,13 +267,16 @@
     },
     "k24.l04.b01": {
       "inhalt": [
-        "The [[abtragseffizienz|ablation efficiency]] is the removed volume per energy used. It follows directly from the crater volume and the pulse energy $E_\\mathrm{p}=\\pi w_0^2F$. It has a maximum at $F=e^2F_\\mathrm{th}$ (Neuenschwander et al. 2014, derivation in K07): below it, too much of the beam profile lies under the threshold; above it, the depth grows only logarithmically.",
-        "For practice the **shape** of the maximum matters more than its position: it is flat. In the model a fluence twice the optimum costs only about 9 %, half the optimum about 15 %. If you want to raise the [[abtragrate|removal rate]], you therefore do not increase the fluence but turn additional power into more pulses per time (Račiukaitis et al. 2009)."
-      ]
+        "The [[abtragseffizienz|ablation efficiency]] is the removed volume per energy used. It has a maximum at $F=e^2F_\\mathrm{th}$ (Neuenschwander et al. 2014, derivation in K07):",
+        "- **Below it** too much of the beam profile lies under the threshold.\n- **Above it** the depth only grows logarithmically.",
+        "More important than the position is the **shape**: the maximum is flat. In the model, twice the fluence costs only about 9 %, half of it about 15 %. So if you want to raise the [[abtragrate|removal rate]], do not raise the fluence but turn extra power into more pulses per time (Račiukaitis et al. 2009)."
+      ],
+      "titel": "An optimum, but a flat one"
     },
     "k24.l04.b02": {
       "titel": "Ablation efficiency",
-      "erklaerung": "With the mean fluence. Papers using the peak fluence write the same as $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Conversion: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0.06\\,\\mathrm{mm^3/(W\\cdot min)}$. The removal rate is $\\dot V=(V/E)\\cdot P$."
+      "erklaerung": "With the mean fluence. Papers using the peak fluence write the same as $\\frac{\\delta}{2F_0}\\ln^2(\\dots)$. Conversion: $1\\,\\mathrm{µm^3/µJ}=10^{-3}\\,\\mathrm{mm^3/J}=0.06\\,\\mathrm{mm^3/(W\\cdot min)}$. The removal rate is $\\dot V=(V/E)\\cdot P$.",
+      "sammlung": "Experiments"
     },
     "k24.q14": {
       "frage": "Freely chosen: $\\delta=0.25\\,\\mathrm{µm}$, $F_\\mathrm{th}=0.75\\,\\mathrm{J/cm^2}$ (mean fluence). What is the maximum ablation efficiency in µm³/µJ?",
@@ -283,11 +298,8 @@
       "erklaerung": "At $11\\,\\mathrm{J/cm^2}$ you read about $4.1\\,\\mathrm{µm^3/µJ}$, about 9 % below the maximum of $4.5$. The flat maximum is why the position of the optimum can only be roughly determined from measurements: small errors in $F_\\mathrm{th}$ shift the optimum markedly but hardly change the efficiency."
     },
     "k24.l04.b04": {
-      "titel": "Comparing, but correctly",
-      "inhalt": [
-        "Efficiencies from single craters, lines and areas are not directly comparable. Crater, line and area differ in the number of pulses per spot and hence, through incubation, in the threshold, as well as in heat accumulation and in how much debris lies in the beam path. So compare efficiencies only within one geometry and state the geometry.",
-        "Between papers too: first align the definitions (mean or peak fluence, power at the workpiece or at the laser, volume from the height map or from weight loss), then compare the numbers."
-      ]
+      "titel": "Compare, but properly",
+      "inhalt": "- **Same geometry only:** crater, line and area differ in the number of pulses per spot and therefore in the threshold (incubation), and also in heat accumulation and in the debris in the beam path. Always state the geometry.\n- **Between papers** first compare the definitions, then the numbers: mean or peak fluence? Power at the workpiece or at the laser? Volume from the height map or from the weight loss?"
     },
     "k24.q17": {
       "frage": "Which unit belongs to which quantity?",
@@ -328,33 +340,34 @@
     },
     "k24.l05.b01": {
       "inhalt": [
-        "The height map from the [[lsm|laser scanning microscope]] contains more than the depth. For the [[rauheit|roughness]] of an ablated area you use the areal parameter $Sa$ (ISO 25178), not the profile parameter $Ra$: ablated areas have a preferred direction, and a single profile catches a track or the space between tracks, depending on where it lies.",
-        "$Sa$ values are only comparable with the same evaluation: same filters (S and L filter), same measuring area, same objective. Note all three in the record."
-      ]
+        "For the [[rauheit|roughness]] of an ablated area you take the areal value $Sa$ (ISO 25178) and not the profile value $Ra$. Ablated areas have a preferred direction, and a single profile hits a track or the space in between, depending on its position.",
+        "$Sa$ values are only comparable if they are evaluated in the same way on the [[lsm|laser scanning microscope]]: same filters (S and L filter), same field, same objective. Write down all three."
+      ],
+      "titel": "Sa instead of Ra"
     },
     "k24.l05.b02": {
-      "titel": "Noise floor first",
+      "titel": "First the noise floor",
       "inhalt": [
-        "Every measuring system has a background. So measure an unprocessed, polished spot of the same sample with the same objective. Its $Sa$ is your noise floor: values of this order of magnitude say nothing about the process. With transparent samples, reflections from the rear side interfere in addition (K11), and steep walls give little signal.",
-        "An objective with a higher numerical aperture resolves finer detail and captures steeper flanks but sees a smaller area. For figures you want to compare, stick to one objective."
+        "Use the same objective to measure an unprocessed, polished spot on the same sample. Its $Sa$ is your noise floor: values of this order say nothing about the process. On transparent samples reflections from the back side also interfere (K11), and steep walls give little signal.",
+        "A higher numerical aperture resolves finer detail and captures steeper walls but sees a smaller area. For values you want to compare, stay with one objective."
       ]
     },
     "k24.l05.b03": {
       "titel": "Reading the texture",
       "inhalt": [
-        "Pulse spacing and hatch imprint a grid on the area. In the two-dimensional Fourier transform of the height map it appears as peaks at the spatial frequencies $1/\\Delta x$ and $1/h$. This tells you whether the roughness comes from the scan grid or from the material (cracks, chipping, [[lipss|LIPSS]]). If the period is close to the lateral resolution of the objective, it disappears from the spectrum; you are then measuring the objective rather than the area."
+        "Pulse spacing and hatch print a grid onto the area. In the two-dimensional Fourier transform of the height map it shows up as peaks at the spatial frequencies $1/\\Delta x$ and $1/h$. This tells you where the roughness comes from: from the scan grid or from the material (cracks, chipping, [[lipss|LIPSS]]).",
+        "If the period is close to the lateral resolution of the objective, it disappears in the spectrum. Then you are measuring the objective rather than the area."
       ]
     },
     "k24.l05.b04": {
       "titel": "Direction and edge",
-      "inhalt": [
-        "The hatch direction leaves traces too: wall and floor at the start of the tracks often look different from those at the end, for example because of scanner acceleration or local heat. Rotate the hatch direction from layer to layer or keep it fixed on purpose, and document it either way. [[debris|Debris]] at the edge of the pocket also belongs in the record, with a picture."
-      ]
+      "inhalt": "- **Track direction:** at the start of the tracks, wall and floor often look different from the end, for example because the scanner accelerates or heat builds up. Turn the hatch from layer to layer or keep it fixed on purpose, and write it down.\n- **Edge:** [[debris|debris]] at the edge of the pocket also belongs in the log, with a picture."
     },
     "k24.l05.b05": {
       "titel": "Defocus in deep pockets",
       "inhalt": [
-        "With every pass the floor moves out of focus. The beam radius grows as $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ with the [[rayleighlaenge|Rayleigh length]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, and the fluence falls as $1/(1+(z/z_\\mathrm{R})^2)$. For deep pockets you track the focus or check that the depth stays small compared with $z_\\mathrm{R}$. Note the [[fokuslage|focus position]] for every experiment."
+        "With every pass the floor moves out of focus. The beam radius grows as $w(z)=w_0\\sqrt{1+(z/z_\\mathrm{R})^2}$ with the [[rayleighlaenge|Rayleigh length]] $z_\\mathrm{R}=\\pi w_0^2/(M^2\\lambda)$, and the fluence drops with $1/(1+(z/z_\\mathrm{R})^2)$.",
+        "For deep pockets let the focus follow, or check that the depth stays small compared with $z_\\mathrm{R}$. Write down the [[fokuslage|focus position]] for every experiment."
       ]
     },
     "k24.q18": {
@@ -415,9 +428,10 @@
     },
     "k24.l06.b01": {
       "inhalt": [
-        "A result is only reliable if the experiment shows that the machine was stable during the measurement and that the evaluation measures what it should. This costs little if you plan it from the start:",
-        "- **Control field:** a fixed reference parameter on every sample, at the start and at the end of the job. If the two differ, something has changed (power, focus, sample position).\n- **Repetitions:** every setting several times, at different places on the sample. The scatter is your yardstick for which difference is real.\n- **Mix the order:** do not work through parameters in strictly ascending order, otherwise drift cannot be told apart from effect ([[versuchsplanung|design of experiments]]).\n- **Linearity test:** several numbers of passes per setting. The depth must grow linearly. A jump by exactly one pass points to an error in the job, such as an element created twice.\n- **Measure instead of assuming:** power at the workpiece before and after the series; note focus position and sample cleaning."
-      ]
+        "A result is only reliable once you know that the machine was stable and that the evaluation measures what it should. This costs little if you plan it from the start:",
+        "- **Control field:** a fixed reference parameter on every sample, at the start and at the end of the job. If the two differ, something has changed (power, focus, sample position).\n- **Repeats:** every setting several times, at different places on the sample. The scatter shows you which difference is real.\n- **Mix the order:** do not simply work through parameters in rising order, otherwise you confuse drift with effect ([[versuchsplanung|design of experiments]]).\n- **Linearity test:** several numbers of passes per setting. The depth must grow linearly. A jump by exactly one pass points to a mistake in the job, such as a duplicated element.\n- **Measure instead of assuming:** write down the power at the workpiece before and after the series, focus position and sample cleaning."
+      ],
+      "titel": "Five built-in checks"
     },
     "k24.q21": {
       "frage": "Put a lab day into a sensible order.",
@@ -466,13 +480,11 @@
       "erklaerung": "$3.3/3.1=1.065$: about 6 % difference with about 6 % scatter per value. For a conclusion you need more repetitions or a confidence interval of the difference."
     },
     "k24.l06.b02": {
-      "inhalt": "Build the check into the experiment: **control field at the start and at the end, repetitions, mixed order, several numbers of passes, measured power.** Then every experiment shows you itself whether you can trust it."
+      "inhalt": "Build the checks into the experiment: **control field at the start and at the end, repeats, mixed order, several numbers of passes, measured power.**"
     },
     "k24.l06.b03": {
       "titel": "And your own values?",
-      "inhalt": [
-        "Your real measured values, machine data and findings do not belong in this public app but in a private content pack. You import it under Settings → Private content pack; it then stays on your device only. There you practise the same methods on your own numbers."
-      ]
+      "inhalt": "Your measured values, machine data and findings do not belong in this public app but in a private content pack. You import it under Settings → Private content pack, and it stays on your device only. There you practise the same methods on your own numbers."
     },
     "k24.c13": {
       "vorne": "Explain how you set up an experiment so that it checks itself.",
@@ -523,6 +535,10 @@
           "text": "The modification ends on the outside, the ablation on the inside. Equal slope means the same beam; the thresholds differ."
         }
       ]
+    },
+    "k24.l01.b03": {
+      "titel": "Which pulse energy counts?",
+      "inhalt": "Not the set value of the software but the [[pulsenergie|pulse energy]] **at the workpiece**: $E_\\mathrm{p}=P/f$, with the average power $P$ measured there and the rate $f$ at which the pulses really arrive. With a [[pulspicker|pulse picker]] that is the reduced rate, not the one of the oscillator."
     }
   }
 }

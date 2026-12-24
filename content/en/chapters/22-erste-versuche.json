@@ -1,6 +1,6 @@
 {
-  "titel": "First experiments: drilling and ablation",
-  "einleitung": "Here, what you have learned becomes a test plan for your first weeks on the machine. You get to know the four drilling strategies, plan a threshold measurement on a silicon wafer as calibration, then drilling and ablation series and a comparison of typical packaging materials. Finally: how to document, measure and evaluate so that pilot experiments turn into usable data. All numbers in the exercises are freely chosen; your machine supplies the real values.",
+  "titel": "Planning experiments: drilling and ablation",
+  "einleitung": "How to plan experiments that give usable data: four drilling strategies, a calibration on a silicon wafer, drilling and ablation series, the comparison of typical packaging materials and a complete protocol. All numbers in the tasks are freely chosen, the real values come from your machine.",
   "ziele": [
     "Distinguish single-pulse, percussion, trepanning and helical drilling and calculate pulses per revolution",
     "Plan and evaluate a threshold measurement (Liu method) with a pulse-number series as calibration of the machine",
@@ -15,13 +15,21 @@
     "k22.l04": "Material comparison: silicon, glass, copper, polymer",
     "k22.l05": "Protocol, measurement, evaluation"
   },
+  "lektionen_kurz": {
+    "k22.l01": "Percussion for speed, trepanning for large holes, helical drilling for round, straight walls. The more the beam moves, the more accurate and the slower it gets.",
+    "k22.l02": "First measure beam radius, threshold and incubation on a silicon wafer. Without these three numbers every fluence is only an estimate.",
+    "k22.l03": "Drilling series: fixed fluence, number of pulses in logarithmic steps. Ablation fields: three fluences times three pulse spacings, each field at least twice.",
+    "k22.l04": "You only remove a polymer cleanly from copper if the fluence lies between the two thresholds. With every pulse this window gets narrower.",
+    "k22.l05": "Every experiment gets an ID under which all parameters and measurement files are stored. Decide before the first pulse how you will measure the target quantity."
+  },
   "blocks": {
     "k22.l01.b01": {
       "inhalt": [
-        "A hole can be drilled in four ways. They differ in whether and how the beam moves:",
-        "1. **Single-pulse drilling:** one pulse, one hole. Only for very thin foils or layers.\n2. **[[perkussionsbohren|Percussion drilling]]:** many pulses on the same spot. The diameter follows from focus and fluence (threshold contour, K07). Simple and fast, but the wall becomes tapered, particles stay in the hole and the [[aspektverhaeltnis|aspect ratio]] is limited.\n3. **[[trepanieren|Trepanning]]:** the beam follows a circular path and cuts out the contour; the core drops out. The diameter follows from the path, not the focus. Good for larger holes.\n4. **[[wendelbohren|Helical drilling]]:** the beam circles many times and works its way down layer by layer, often with a rotating optic that also sets the angle of incidence. Rounder, more precise holes whose taper can be steered down to a cylindrical hole. Slower in return.",
-        "The terms are not used the same way everywhere; some papers also call helical drilling *trepanning*. Check in each paper what is meant."
-      ]
+        "The difference is whether and how the beam moves:",
+        "1. **Single-pulse drilling:** one pulse, one hole. Only for very thin foils or layers.\n2. **[[perkussionsbohren|Percussion drilling]]:** many pulses on the same spot. The diameter follows from focus and fluence (threshold contour, K07). Simple and fast, but the wall gets tapered, particles stay in the hole, and the [[aspektverhaeltnis|aspect ratio]] is limited.\n3. **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the contour, the core falls out. The diameter follows from the path, not from the focus. Good for larger holes.\n4. **[[wendelbohren|Helical drilling]]:** the beam circles many times and works its way down layer by layer, often with rotating optics that also set the angle of incidence. Rounder, more precise holes whose taper can be controlled down to a cylinder, but slower.",
+        "The terms are not used the same way everywhere: some papers also call helical drilling *trepanning*. Check in every paper what is meant."
+      ],
+      "titel": "Four ways to drill a hole"
     },
     "k22.l01.b02": {
       "titel": "Circular path: pulse distance, pulses and time per revolution",
@@ -73,12 +81,10 @@
     },
     "k22.l02.b01": {
       "inhalt": [
-        "The first experiment is a **calibration**. Without a measured beam radius in the focus all fluence values are only estimates, and without fluence you cannot compare your results with the literature.",
-        "**Why silicon?** Polished wafers are flat, clean and readily available, silicon is everywhere in packaging and there are many reference values in the literature.",
-        "**Layout as a spot matrix:**",
-        "- **Rows:** pulse energy in eight to ten steps, logarithmically spaced, from just above the threshold to well above it\n- **Columns:** number of pulses per spot, for example $N=1, 10, 100, 1000$\n- **Repetitions:** each condition several times so that you get mean and scatter\n- **Spacing:** spots far enough apart that debris and heat do not affect the neighbours, i.e. several crater diameters",
-        "Beforehand you determine the **focal position** with a focus series and measure the **pulse energy at the workpiece**, not at the laser output (K14)."
-      ]
+        "Without a measured beam radius in the focus you only know your fluence roughly. And without the fluence you cannot compare your results with the literature.",
+        "**Why silicon?** Polished wafers are flat, clean and easy to get. Silicon is everywhere in packaging, and the literature has many values to compare with."
+      ],
+      "titel": "Why calibrate first?"
     },
     "k22.l02.b02": {
       "titel": "Evaluation of experiment 1",
@@ -86,7 +92,7 @@
       "sammlung": "Experiments"
     },
     "k22.l02.b04": {
-      "inhalt": "Experiment 1 gives you three numbers you need in every further experiment: the **beam radius** $w_0$, the **threshold fluence** and the **incubation coefficient** $S$. Repeat it whenever the optics or the wavelength change."
+      "inhalt": "Experiment 1 gives three numbers you need again and again: **beam radius** $w_0$, **threshold fluence** and **incubation coefficient** $S$. Repeat it when optics or wavelength change."
     },
     "k22.q05": {
       "frage": "Put the steps of experiment 1 in the right order.",
@@ -129,16 +135,20 @@
     },
     "k22.l03.b01": {
       "inhalt": [
-        "**Experiment 2: percussion holes.** At fixed fluence you drill a series of holes with logarithmically spaced pulse numbers. You measure entrance diameter, depth, the exit diameter if drilled through, and from these the taper (K18).",
-        "Expectation as a hypothesis: depth first grows roughly in proportion to the pulse number and then more and more slowly until it almost stops. Possible reasons are that fluence drops on the inclined wall, particles in the hole shield the beam and energy is lost at the wall. Where this saturation sets in depends on material, fluence and hole geometry.",
-        "The microscope often cannot resolve deep, narrow holes from above. A **cross-section** helps then (K11)."
-      ]
+        "**Setup:** at a fixed fluence you drill a row of holes with the number of pulses in logarithmic steps. You measure entrance diameter and depth, for through-holes also the exit diameter, and from that the taper (K18).",
+        "**Expectation (hypothesis):** the depth first grows roughly in proportion to the number of pulses, then more and more slowly until it almost stops. Possible reasons:",
+        "- The fluence drops on the sloped wall.\n- Particles in the hole shield the light.\n- Energy is lost at the wall.",
+        "Where the saturation sets in depends on material, fluence and hole geometry. A microscope often cannot resolve deep, narrow holes from above. Then a **cross-section** helps (K11)."
+      ],
+      "titel": "Experiment 2: percussion holes"
     },
     "k22.l03.b02": {
       "inhalt": [
-        "**Experiment 3: ablation fields (pockets).** You scan lines with pulse distance $\\Delta x$ and line distance ([[hatch|hatch]]) $h$ over a square area, several layers on top of each other (K09). You measure depth per layer, roughness at the bottom ($Sa$, K11), removal rate and efficiency.",
-        "A small design (K09, DoE): three fluence levels and three pulse distances, hatch equal to pulse distance. That is nine fields, each at least twice. This shows whether efficiency has a maximum and how roughness follows."
-      ]
+        "**Setup:** you scan lines with pulse spacing $\\Delta x$ and line spacing ([[hatch|hatch]]) $h$ over a square area, several layers on top of each other (K09).",
+        "**Measured quantities:** depth per layer, roughness of the floor ($Sa$, K11), removal rate and efficiency.",
+        "**Small test plan** (K09, DoE): three fluence levels and three pulse spacings, hatch equal to pulse spacing. That is nine fields, each at least twice. This shows whether the efficiency has a maximum and how the roughness follows."
+      ],
+      "titel": "Experiment 3: ablation fields (pockets)"
     },
     "k22.l03.b03": {
       "titel": "Removal rate and efficiency",
@@ -170,15 +180,17 @@
     },
     "k22.l04.b01": {
       "inhalt": [
-        "The same experiments on several materials show you what makes a package so difficult. Formulate your expectations **beforehand** as hypotheses and then test them:",
-        "- **Silicon** ([[halbleiter|semiconductor]]): at $1030\\,\\mathrm{nm}$ the photon energy is only just above the [[bandluecke|band gap]], so linear absorption is weak there; at $515\\,\\mathrm{nm}$ it is much stronger. Watch for melt rims, [[lipss|LIPSS]] and cracks at high energy.\n- **Glass** ([[dielektrikum|dielectric]]): transparent, ablation only via nonlinear absorption (K06). Watch for [[chipping|chipping]], cracks and effects at the rear side.\n- **Copper** (metal): free electrons, high reflectance in the infrared and high thermal conductivity. Watch for melt and burrs, especially at high repetition rates.\n- **Polymer** (e.g. [[abf|ABF]] or [[moldmasse|mould compound]]): low threshold, sensitive to heat, often with glass filler. Watch for charring, bubbles and uneven removal around filler particles."
-      ]
+        "Write down your expectations as hypotheses **beforehand** and then test them:",
+        "- **Silicon** ([[halbleiter|semiconductor]]): at $1030\\,\\mathrm{nm}$ the photon energy is only just above the [[bandluecke|band gap]], so linear absorption is weak there and much stronger at $515\\,\\mathrm{nm}$. Watch out for melt rims, [[lipss|LIPSS]] and cracks at high energy.\n- **Glass** ([[dielektrikum|dielectric]]): transparent, ablation only through nonlinear absorption (K06). Watch out for [[chipping|chipping]], cracks and damage on the back side.\n- **Copper** (metal): free electrons, high reflection in the infrared, high thermal conductivity. Watch out for melt and burr, especially at a high repetition rate.\n- **Polymer** (e.g. [[abf|ABF]] or [[moldmasse|mold compound]]): low threshold, sensitive to heat, often with glass filler. Watch out for charring, bubbles and uneven ablation around filler particles."
+      ],
+      "titel": "What to expect from four materials"
     },
     "k22.l04.b02": {
       "inhalt": [
-        "For packaging the core is the **threshold contrast**: if a polymer is to be removed above a copper pad, the fluence must lie above the threshold of the polymer and below that of the copper. Because thresholds drop with the number of pulses (incubation), this window narrows with every pulse.",
-        "Your threshold measurements from experiment 1, repeated on every material, deliver exactly these numbers. After a few weeks you will have your own data on a question that really matters in a package."
-      ]
+        "If a polymer on top of a copper pad has to go, the fluence must be **above** the threshold of the polymer and **below** that of the copper. This **threshold contrast** is at the heart of many laser steps in packaging.",
+        "Because of incubation both thresholds drop with the number of pulses, and the window gets narrower with every pulse. Experiment 1, repeated on every material, gives exactly the numbers for this."
+      ],
+      "titel": "The window between two thresholds"
     },
     "k22.l04.b03": {
       "titel": "Selective window in a layer stack",
@@ -230,19 +242,17 @@
     },
     "k22.l05.b01": {
       "inhalt": [
-        "**Mandatory fields in the protocol**, for every experiment:",
-        "- Date, **experiment ID**, aim of the experiment in one sentence\n- Material, batch, thickness, pre-treatment\n- Wavelength, pulse duration, pulse energy *at the workpiece*, repetition rate, burst\n- Optics, spot size, focal position\n- Pulse distance, hatch, number of pulses, drilling strategy, layers\n- Environment: extraction, gas, room temperature\n- Result, file names of the measurements, observations",
-        "The experiment ID is in every file name, for example `V1-Si-003_LSM`. Raw data are never overwritten. Each series has one table (CSV) with all parameters and results that you can evaluate directly in Python."
-      ]
+        "- date, **experiment ID**, goal in one sentence\n- material, batch, thickness, pre-treatment\n- wavelength, pulse duration, pulse energy *at the workpiece*, repetition rate, burst\n- optics, spot size, focus position\n- pulse spacing, hatch, number of pulses, drilling strategy, layers\n- extraction, gas, room temperature\n- result, file names of the measurements, anything unusual",
+        "The experiment ID is part of every file name, for example `V1-Si-003_LSM`. Raw data is never overwritten. For each test series there is one table (CSV) with all parameters and results that you evaluate directly in Python."
+      ],
+      "titel": "What belongs in the protocol"
     },
     "k22.l05.b02": {
-      "inhalt": [
-        "**Which measurement for what?**",
-        "- **[[lsm|Laser scanning microscope]]:** 3D topography, i.e. diameter, depth, profile and roughness of craters and fields. Limits: steep walls and deep, narrow holes give no signal; with transparent glass, reflections from the rear side can interfere.\n- **[[rem|Scanning electron microscope]]:** morphology in detail: cracks, debris, melt, LIPSS. Non-conductive samples such as glass and polymer charge up; they are coated with a thin conductive layer or examined in low vacuum.\n- **[[querschliff|Cross-section]]:** hole profile, wall angle and damage below the surface. Your experience from metallography helps directly here.\n- **Power meter:** pulse energy at the workpiece, before and after every series."
-      ]
+      "inhalt": "- **[[lsm|Laser scanning microscope]]:** 3D topography, that is diameter, depth, profile and roughness. Steep walls and deep, narrow holes give no signal. On glass, reflections from the back side can interfere.\n- **[[rem|Scanning electron microscope]]:** cracks, debris, melt and LIPSS in detail. Glass and polymer charge up, so they get a thin conductive coating or are examined in low vacuum.\n- **[[querschliff|Cross-section]]:** hole profile, wall angle and damage below the surface. Your experience from metallography helps here.\n- **Power meter head:** pulse energy at the workpiece, before and after every series.",
+      "titel": "Which method for what?"
     },
     "k22.l05.b03": {
-      "inhalt": "Plan the measurement before you switch on the laser: which target quantity, which instrument, how many repetitions? Otherwise you drill holes that you cannot evaluate later."
+      "inhalt": "Plan the measurement before you switch on the laser: which target quantity, which instrument, how many repeats? Otherwise you make holes that you cannot evaluate later."
     },
     "k22.q17": {
       "frage": "Which measurement fits the question?",
@@ -322,16 +332,23 @@
       "hinten": "**LSM:** diameter, depth, profile, roughness. **SEM:** cracks, debris, melt, LIPSS (make glass and polymer conductive). **Cross-section:** hole profile and damage below the surface."
     },
     "k22.l01.fig1": {
-      "unterschrift": "Top: seen from above, bottom: cross-section. More movement takes time and makes the wall steeper."
+      "unterschrift": "Top: seen from above, bottom: in cross-section. More movement costs time and makes the wall steeper."
     },
     "k22.l02.fig1": {
-      "unterschrift": "This is what the field looks like after the experiment: energy increases downwards, the number of pulses to the right. Both make the craters larger."
+      "unterschrift": "This is what the field looks like afterwards: energy rises downwards, the number of pulses to the right. Both make the craters larger."
     },
     "k22.l03.fig1": {
       "unterschrift": "The curve is an expectation, not a measurement. That is exactly what you check in experiment 2."
     },
     "k22.l05.fig1": {
       "unterschrift": "The same hole, three views. Choose the method by target value, not by habit."
+    },
+    "k22.l02.b05": {
+      "titel": "The test field as a matrix",
+      "inhalt": [
+        "First find the **focus position** with a focus series and measure the **pulse energy at the workpiece**, not at the laser output (K14). Then you make a matrix of spots:",
+        "- **Rows:** pulse energy in eight to ten steps, spaced logarithmically, from just above the threshold to clearly above it\n- **Columns:** number of pulses per spot, for example $N=1, 10, 100, 1000$\n- **Repeats:** every condition several times, for mean and scatter\n- **Spacing:** several crater diameters, so that debris and heat do not disturb the neighbours"
+      ]
     }
   }
 }

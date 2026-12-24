@@ -1,6 +1,6 @@
 {
   "titel": "Process parameters and equipment",
-  "einleitung": "From the single pulse to the component: how do you distribute pulses over the area, how fast may you scan, how does the focus stay in the right place, and how do you plan experiments so that you learn a lot from few measurements? This chapter builds the bridge to your DoE experience from the master's thesis.",
+  "einleitung": "From the single pulse to the area: how closely do you place the pulses, how fast can you scan, how does the focus stay in the right place, and how do you learn a lot from few experiments? Your DoE experience from the master's thesis helps here.",
   "ziele": [
     "Calculate pulse spacing, overlap and pulse number from scan speed, rate and focus",
     "Determine hatch, accumulated fluence and area rate for area ablation",
@@ -16,11 +16,18 @@
     "k09.l05": "DoE for USP processes",
     "k09.l06": "Calculation training: scanning and area ablation"
   },
+  "lektionen_kurz": {
+    "k09.l01": "Pulse spacing is speed divided by rate: $\\Delta x=v/f$. Overlap and pulses per spot follow from it, both relative to the beam diameter $2w_0$.",
+    "k09.l02": "The hatch is the distance between tracks. Together with the pulse spacing it sets how much energy the area receives in total: $\\Phi=E_\\mathrm{p}/(\\Delta x\\,h)$.",
+    "k09.l03": "Two mirrors deflect the beam, the f-theta lens keeps the focus on a plane. At the start of a line and at depth you have to help out.",
+    "k09.l04": "Between laser and sample every component changes something: energy, beam diameter, pulse duration or profile. So always measure at the sample.",
+    "k09.l05": "Vary physical quantities such as $F/F_\\mathrm{th}$ and overlap instead of machine settings. Then the effects stay separable and the results transferable.",
+    "k09.l06": "Calculation tasks on pulse spacing, overlap, dose, area rate and processing time."
+  },
   "blocks": {
     "k09.l01.b01": {
-      "inhalt": [
-        "In line ablation the focus moves at the speed $v$ while the laser pulses at the rate $f$. The **pulse spacing** ([[pulsabstand]]) is $\\Delta x=v/f$. Compared with the spot diameter $2w_0$ it gives the **overlap** and the number of pulses that hit each spot of the track."
-      ]
+      "inhalt": "The focus moves across the sample at speed $v$ while the laser pulses at rate $f$. The **[[pulsabstand|pulse spacing]]** is therefore $\\Delta x=v/f$. Compared with the spot diameter $2w_0$ this gives the **[[ueberlapp|overlap]]** and the number of pulses that hit each point of the track.",
+      "titel": "How closely the pulses sit"
     },
     "k09.l01.b02": {
       "titel": "Pulse spacing, overlap, pulse number",
@@ -38,7 +45,7 @@
       "ergebnis": "4 µm pulse spacing, 80 % overlap, about 5 pulses per spot in the track."
     },
     "k09.l01.b05": {
-      "inhalt": "At the same $v$, doubling the rate **halves** the pulse spacing and doubles the number of pulses per spot. Pulse energy, rate and speed are therefore coupled: if you want to scan faster without changing the overlap, you have to raise the rate, and for that the pulse energy falls (at fixed average power)."
+      "inhalt": "Twice the rate at the same $v$ **halves** the pulse spacing and doubles the pulses per spot. If you want to scan faster and keep the overlap, you have to raise the rate. At a fixed average power the pulse energy then drops."
     },
     "k09.q01": {
       "frage": "$v=1\\,\\mathrm{m/s}$, $f=250\\,\\mathrm{kHz}$: what is the pulse spacing in µm?",
@@ -63,9 +70,8 @@
       "hinten": "$\\Delta x=v/f$ and $O=1-\\Delta x/(2w_0)$; pulse number in the track $N\\approx2w_0/\\Delta x$."
     },
     "k09.l02.b01": {
-      "inhalt": [
-        "Areas are built up from adjacent tracks. The spacing of the tracks is the **hatch** ([[hatch]]) $h$. Together with the pulse spacing it determines how many pulses hit each point of the area and how much energy per area is delivered."
-      ]
+      "inhalt": "An area is made of many tracks side by side. Their distance is called the **[[hatch|hatch]]** $h$. Together with the pulse spacing it sets how many pulses hit each point and how much energy the area receives in total.",
+      "titel": "Tracks side by side"
     },
     "k09.l02.b02": {
       "titel": "Area ablation: pulse number, dose, area rate",
@@ -82,7 +88,7 @@
       "ergebnis": "Around 20 J/cm² total dose and 10 mm²/s area rate. Note: that is a multiple of the fluence of a single pulse, because of the overlap."
     },
     "k09.l02.b04": {
-      "inhalt": "The accumulated fluence $\\Phi$ is **not** a process fluence in the sense of the threshold. Whether and how deep a pulse ablates is decided by its own mean fluence $F$. $\\Phi$ only says how much energy in total goes in per area and is a good comparison value for the heat input."
+      "inhalt": "Do **not** compare the accumulated fluence $\\Phi$ with the threshold. Whether and how deep a pulse ablates is decided by its own mean fluence $F$. $\\Phi$ only says how much energy arrives per area in total. Use it to compare the heat input."
     },
     "k09.q04": {
       "frage": "How does the area rate $\\dot A=v\\,h$ change if you double the hatch (at the same $v$)?",
@@ -104,9 +110,11 @@
     },
     "k09.l03.b01": {
       "inhalt": [
-        "Fast movement of the focus is usually done by a **galvanometer scanner**: two rotating mirrors deflect the beam in x and y. The [[f-theta|f-theta lens]] behind them does two things: the focus stays in one **plane**, and its position grows **in proportion** to the deflection angle, $x=f\\cdot\\theta$. This allows speeds in the m/s range.",
-        "The focal length sets both the focus size ($w_0\\propto f$) and the working field: a longer focal length gives a larger field, but also a larger focus."
-      ]
+        "The focus is usually moved by a **[[galvo-scanner|galvanometer scanner]]**: two rotating mirrors deflect the beam in x and y at speeds in the m/s range. The [[f-theta|f-theta lens]] behind them does two things:",
+        "- The focus stays on a **plane**.\n- Its position grows **in proportion** to the deflection angle, $x=f\\cdot\\theta$.",
+        "The focal length sets focus size ($w_0\\propto f$) and working field: more focal length gives a larger field but also a larger focus."
+      ],
+      "titel": "Two mirrors and a lens"
     },
     "k09.l03.b02": {
       "titel": "f-theta: position and focus",
@@ -114,9 +122,8 @@
       "erklaerung": "Position in the working plane at optical deflection angle $\\theta$ (radians) and focus radius, both $\\propto f$."
     },
     "k09.l03.b03": {
-      "inhalt": [
-        "**Focus position:** Because of the small Rayleigh length (chapter 2), fluence and ablation change noticeably even with small distance errors. When ablating deep structures the surface moves out of the focus. That is why the focus position is tracked (z axis) or material is removed layer by layer and the focus is readjusted after each layer."
-      ]
+      "inhalt": "Because the Rayleigh length is short (K02), even small distance errors change fluence and ablation noticeably. If you ablate deeply, the floor moves out of focus. So the focus is adjusted, continuously with the z axis or after each layer.",
+      "titel": "Focus position at depth"
     },
     "k09.l03.b04": {
       "titel": "Worked example",
@@ -145,27 +152,16 @@
       "vorne": "What does an f-theta lens do?",
       "hinten": "It focuses so that the position in the working plane is proportional to the deflection angle ($x=f\\theta$) and the focus lies on a plane."
     },
-    "k09.l04.b01": {
-      "inhalt": [
-        "Between laser and workpiece lies a **beam path** with several tasks. Typical building blocks:"
-      ]
-    },
     "k09.l04.b02": {
-      "inhalt": [
-        "- **Attenuator** (e.g. half-wave plate with polarizer): sets the pulse energy continuously without changing the laser.",
-        "- **Beam expander** (telescope): enlarges the beam radius before focusing and thereby fixes $w_\\mathrm{in}$ and the focus.",
-        "- **Pulse picker or acousto-optic modulator:** selects single pulses or bursts (repetition rate, pulse on demand).",
-        "- **Mirrors, windows, optics:** add dispersion and lengthen short pulses (chapter 4). Coatings must be designed for the peak intensity.",
-        "- **Beam shaping:** diffractive optical elements, axicon (Bessel beam, chapter 10), spatial light modulators (SLM) for top-hat or multiple beams."
-      ]
+      "inhalt": "- **[[abschwaecher|Attenuator]]** (e.g. half-wave plate with polarizer): sets the pulse energy continuously without changing the laser.\n- **[[strahlaufweiter|Beam expander]]** (telescope): enlarges the beam before focusing. It sets $w_\\mathrm{in}$ and with it the focus.\n- **[[pulspicker|Pulse picker]]** or acousto-optic modulator: selects single pulses or bursts (repetition rate, pulse on demand).\n- **Mirrors, windows, optics:** add dispersion and lengthen short pulses (K04). Their coatings have to withstand the peak intensity.\n- **Beam shaping:** diffractive optical elements, [[axicon]] (Bessel beam, K10) and spatial light modulators ([[slm|SLM]]) for top-hat or multiple beams.",
+      "titel": "The parts of the beam path"
     },
     "k09.l04.b03": {
-      "inhalt": [
-        "**Temporal pulse shaping** changes how the energy arrives over time: double pulses, [[burst-mode|bursts]] (chapter 7) or an adjusted chirp. This lets you control how the energy couples in. Example: when drilling microvias in ABF, bursts of two pulses reduced both taper and drilling time (Franz et al. 2023)."
-      ]
+      "inhalt": "**Temporal pulse shaping** changes how the energy arrives over time: double pulses, [[burst-mode|bursts]] (K07) or a set chirp. This lets you control how the energy is coupled in. Example: when drilling microvias in ABF, bursts of two pulses reduced taper and drilling time (Franz et al. 2023).",
+      "titel": "Shaping pulses in time"
     },
     "k09.l04.b04": {
-      "inhalt": "Every component in the beam path can change fluence, pulse duration and focus. If a result is not reproducible, first check the **pulse energy at the workpiece** (not at the laser!), the beam profile and the focus position."
+      "inhalt": "If a result is not reproducible, check three things first: **pulse energy at the workpiece** (not at the laser!), beam profile and focus position. Every component in the beam path can change them."
     },
     "k09.q08": {
       "frage": "Match the component to its task.",
@@ -204,15 +200,17 @@
       "hinten": "With an attenuator made of a rotatable half-wave plate and a polarizer."
     },
     "k09.l05.b01": {
-      "inhalt": [
-        "You know design of experiments (DoE) from the master's thesis. For USP processes a physical approach pays off: instead of machine settings the factors should be **dimensionless characteristic quantities**, otherwise the number of experiments grows unnecessarily and the results are not transferable."
-      ]
+      "inhalt": "You know design of experiments from your master's thesis. For ultrashort-pulse processes it pays to use **dimensionless numbers** as factors instead of the machine settings. Otherwise you need more experiments than necessary, and the results cannot be transferred.",
+      "titel": "Characteristic numbers instead of settings"
     },
     "k09.l05.b02": {
       "inhalt": [
-        "**Factors (settings):** pulse energy $E_\\mathrm{p}$ or mean fluence $F$ (better: $F/F_\\mathrm{th}$), pulse overlap $O$ or $\\Delta x$, hatch $h$, rate $f$, focus position $z$, pulse duration $\\tau$, wavelength, burst parameters.",
-        "**Responses:** ablation depth, removal rate (mm³/min), roughness $Sa$ (ISO 25178), heat-affected zone, crack density (for ceramics and glass), edge quality, process time."
-      ]
+        "**What you set (factors):**",
+        "- mean fluence $F$, better $F/F_\\mathrm{th}$\n- pulse overlap $O$ or pulse spacing $\\Delta x$, plus the hatch $h$\n- rate $f$, pulse duration $\\tau$, wavelength, burst parameters\n- focus position $z$",
+        "**What you measure (responses):**",
+        "- ablation depth and removal rate (mm³/min)\n- roughness $Sa$ (ISO 25178)\n- heat-affected zone, cracks (in ceramics and glass), edge quality\n- process time"
+      ],
+      "titel": "Factors and responses"
     },
     "k09.l05.b03": {
       "titel": "Removal rate (model)",
@@ -221,12 +219,13 @@
     },
     "k09.l05.b04": {
       "inhalt": [
-        "Sketch of a plan to start with: a **factorial design** ($2^k$) with the factors $F/F_\\mathrm{th}$, $O$ and $h/(2w_0)$ detects main effects and interactions with few experiments. A central composite design (CCD) or Box–Behnken design later adds quadratic terms, as are to be expected because of the logarithm and the optimum at $F_\\mathrm{opt}$.",
-        "As with your lattice structures, repetition pays off: **replicate measurements** per parameter set (scatter), randomization of the run order (laser drift) and a centre-point experiment to check curvature and reproducibility."
-      ]
+        "1. **Factorial design ($2^k$)** with $F/F_\\mathrm{th}$, $O$ and $h/(2w_0)$: shows main effects and interactions with few experiments.\n2. **Central composite design (CCD) or Box-Behnken:** adds quadratic terms later. They are to be expected because ablation grows logarithmically and has an optimum at $F_\\mathrm{opt}$.",
+        "As with your lattice structures, three things pay off: measure every setting **several times** (scatter), **randomize** the order (laser drift) and repeat a **centre point** (curvature and reproducibility)."
+      ],
+      "titel": "A plan to start with"
     },
     "k09.l05.b05": {
-      "inhalt": "Choose factors so that they are **decoupled**: fluence ratio $F/F_\\mathrm{th}$, overlap $O$, hatch overlap. If you vary $v$, $f$ and $E_\\mathrm{p}$ instead, several physical quantities change at the same time and the effects cannot be separated."
+      "inhalt": "Choose factors you can set **independently** of each other: fluence ratio $F/F_\\mathrm{th}$, overlap $O$, hatch overlap. If you vary $v$, $f$ and $E_\\mathrm{p}$, you change several physical quantities at once and cannot separate the effects."
     },
     "k09.q10": {
       "frage": "Why are $v$, $f$ and $E_\\mathrm{p}$ unfavourable as DoE factors?",
@@ -251,7 +250,8 @@
       "hinten": "Dimensionless characteristic quantities: $F/F_\\mathrm{th}$, overlap $O$, hatch relative to $2w_0$, focus position relative to $z_\\mathrm{R}$."
     },
     "k09.l06.b01": {
-      "inhalt": "Process calculations consist of many unit conversions. It is best to calculate everything in m and s, only the **dose** in J/cm² (then lengths in cm). The pocket calculator knows the prefixes under “Constants and prefixes”."
+      "inhalt": "Process calculations are mostly about units. It is best to calculate everything in m and s, and only the **dose** in J/cm² (then lengths in cm). The calculator has the prefixes under “Constants and prefixes”.",
+      "titel": "How the tasks work"
     },
     "k09.q13": {
       "frage": "Build the formula for the pulse spacing and calculate it for $v=3\\,\\mathrm{m/s}$ and $f=300\\,\\mathrm{kHz}$. Answer in µm.",
@@ -352,6 +352,13 @@
         "**Corners ($2^3=8$ experiments):** each factor has two levels. This shows main effects and interactions.",
         "**Centre point:** repeated several times, it shows the scatter and whether the response is curved between the levels.",
         "**Star points:** six more settings turn it into a central composite design (CCD). Now quadratic terms and an optimum can be calculated."
+      ]
+    },
+    "k09.l03.b06": {
+      "titel": "The start of a line",
+      "inhalt": [
+        "A mirror has mass and has to accelerate first. If the laser keeps firing at a fixed rate meanwhile, the pulses lie closer together at the start and at the end of the track: a **burn-in** forms there and gets deeper with every pass.",
+        "Three ways to avoid it:\n- **Switch on later:** The laser waits until the mirror is moving. This makes the track shorter.\n- **Skywriting:** The scanner takes a run-up before the track and brakes only behind it. Uniform, but it costs time on every track.\n- **Pulses by distance:** The controller fires after a set distance. The spacing stays constant, the rate varies."
       ]
     }
   }

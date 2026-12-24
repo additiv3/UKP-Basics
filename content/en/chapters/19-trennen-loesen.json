@@ -1,6 +1,6 @@
 {
   "titel": "Separating and releasing: dicing and debonding",
-  "einleitung": "How a wafer becomes individual chips and how thin components are released again from their carrier: saw, laser grooving, stealth dicing, laser full cut and plasma compared, plus laser debonding, glass cutting and opening mould compound. Results from manufacturer reports and trade press are marked as unchecked.",
+  "einleitung": "How a wafer becomes single chips and how thin components are released from their carrier: saw, laser grooving, stealth dicing, full laser cut and plasma compared, plus laser debonding, glass cutting and opening mold compound. Results from manufacturer reports and the trade press are marked as unverified.",
   "ziele": [
     "Name the limits of the wafer saw",
     "Distinguish laser grooving, stealth dicing, laser full cut and plasma dicing",
@@ -14,13 +14,21 @@
     "k19.l04": "Plasma dicing and the comparison",
     "k19.l05": "Releasing, cutting glass, opening mould compound"
   },
+  "lektionen_kurz": {
+    "k19.l01": "The blade machines the wafer street by street and leaves microcracks and chipping. With low-k layers, thin wafers and SiC it reaches its limits.",
+    "k19.l02": "The laser first clears low-k and metal out of the street. After that the saw or a plasma only has to cut silicon.",
+    "k19.l03": "Stealth dicing writes a layer of cracks inside the silicon. When the tape is stretched the chips separate, without ablation and almost without a kerf.",
+    "k19.l04": "Plasma etches all streets at the same time, without forces and with smooth walls. Metal in the street has to go first, for example with the laser.",
+    "k19.l05": "A UV laser shines through the glass carrier and destroys only the thin release layer. After that the carrier can be lifted off with little force."
+  },
   "blocks": {
     "k19.l01.b01": {
       "inhalt": [
-        "The classic of [[dicing]] is the **wafer saw** (*blade dicing*): a very thin, fast-rotating blade with diamond grit, cooled with water. It traces street after street. The [[kerf]] is about as wide as the blade.",
-        "For you this is machining of brittle materials: each grain creates microcracks, shell-shaped pieces break out at the top and bottom edges ([[chipping]]). With new chip generations the saw reaches its limits:",
-        "- **Low-k stacks** in the street chip off or delaminate under the cutting forces (K15).\n- **Metal test structures** in the street load the blade and raise the forces.\n- **Thin wafers** break more easily, back-side chips reach relatively deeper into the chip.\n- **Hard materials** like SiC wear the blade and force slow feed rates.\n- **Hybrid bonding** requires particle-free, smooth edges (K16)."
-      ]
+        "The classic for [[dicing|dicing]] is the **wafer saw** (*blade dicing*): a very thin, fast-spinning blade with diamond grit, cooled with water. It runs along street by street. The [[kerf]] is about as wide as the blade. Every grain makes microcracks, and shells break out at the upper and lower edges ([[chipping]]).",
+        "**Where the saw reaches its limits:**",
+        "- **Low-k stacks** in the street chip off or delaminate (K15).\n- **Metal test structures** clog the blade and raise the forces.\n- **Thin wafers** break more easily, chipping on the back side reaches relatively deeper into the chip.\n- **Hard materials** such as SiC wear the blade and force slow feed rates.\n- **Hybrid bonding** needs particle-free, smooth edges (K16)."
+      ],
+      "titel": "Machining, but brittle"
     },
     "k19.q01": {
       "frage": "Match the sawing problem to its cause.",
@@ -59,10 +67,10 @@
     },
     "k19.l02.b01": {
       "inhalt": [
-        "In **[[laser-grooving]]** the laser first removes the sensitive layer stack (low-k, metal, passivation) in the street. Only afterwards does the saw (or a plasma) separate the silicon underneath. Typical are **two outer grooves** whose outer edges are further apart than the blade is wide, often with material removed in between. That way the blade no longer touches any low-k layer.",
-        "With **ns pulses** the process has long been in production. The heat-affected zone and melt at the groove edges can, however, lower the die strength and create [[debris]] on which the blade later catches. **Ultrashort pulses** reduce the heat input. A technical report by the equipment maker DISCO reports higher die strength after USP grooving plus sawing than after sawing alone and than after conventional laser grooving plus sawing.",
-        "For **hybrid bonding**, UV USP grooving followed by plasma dicing has been studied: laser alone does not give a burr-free edge, plasma needs a clean mask opening and a metal-free street. The combination fulfils both."
-      ]
+        "In **[[laser-grooving|laser grooving]]** the laser first removes the sensitive layer stack (low-k, metal, passivation) in the street. Typical are **two outer grooves**, often with ablation in between. Their outer edges are further apart than the saw blade is wide. So the blade no longer touches any low-k layer.",
+        "- **ns pulses** have long been used in production. But heat-affected zone and melt at the groove edges can lower the die strength, and the blade later gets caught on [[debris|debris]].\n- **Ultrashort pulses** bring in less heat. The equipment manufacturer DISCO reports a higher die strength after ultrafast grooving plus sawing than after sawing alone and than after conventional laser grooving plus sawing.\n- **For hybrid bonding** UV ultrafast grooving followed by plasma dicing was studied. The laser alone gives no burr-free edge, plasma needs a clean mask opening and a metal-free street. Together both work."
+      ],
+      "titel": "Two grooves for the saw"
     },
     "k19.q03": {
       "frage": "Put grooving plus sawing in the right order.",
@@ -105,15 +113,15 @@
     },
     "k19.l03.b01": {
       "inhalt": [
-        "**[[stealth-dicing|Stealth dicing]]** (Kumagai et al. 2007) turns the principle around: a pulsed IR laser that largely **passes through** silicon is focused **inside** the wafer.",
-        "This is how the energy still gets into the material: in the focus the silicon heats up, and its **absorption** rises with temperature. The zone therefore heats itself up further, and a modified layer with cracks forms. Then the dicing tape is expanded, the cracks run to the surfaces, and the dies separate.",
-        "**Advantages:** dry, no deposits, no chipping, hardly any kerf. This has also been shown on wafers only 50 µm thick.",
-        "**Limits:** metal in the street blocks the beam, so you have to irradiate from the back side. Highly doped wafers absorb too early, and in multilayer stacks the cracks can deviate (Marks et al. 2022). In *stealth dicing before grinding* (SDBG), the subsequent thinning completes the separation.",
-        "In a **full laser cut** (*ablation dicing*), by contrast, the laser removes the material over the full thickness, usually in many passes. This creates a kerf, deposits and a damaged rim, but it is flexible, for example for thin wafers or composites."
-      ]
+        "**How it works** (Kumagai et al. 2007): a pulsed IR laser for which silicon is largely **transparent** is focused **inside** the wafer. In the focus the silicon warms up, and its **absorption** rises with temperature. The zone heats itself up, and a changed layer with cracks forms. Then the dicing tape is stretched, the cracks run to the surfaces and the chips separate.",
+        "**Advantages:** dry, no debris, no chipping, hardly any kerf. Also shown on wafers only 50 µm thick.",
+        "**Limits:** metal in the street blocks the beam, then it has to come from the back side. Highly doped wafers absorb too early, and in multilayer stacks the cracks can deviate (Marks et al. 2022).",
+        "In *stealth dicing before grinding* (SDBG) the thinning that follows completes the separation."
+      ],
+      "titel": "Stealth dicing: cracks inside"
     },
     "k19.l03.b02": {
-      "inhalt": "Both methods write **inside the volume**, but the trigger differs. **Glass (K06, K10):** nonlinear absorption caused by the high intensity of ultrashort pulses. **Stealth dicing in silicon:** ns pulses whose absorption rises with temperature. What they share: no removal at the surface and hardly any kerf."
+      "inhalt": "Glass and silicon can both be written **inside the volume**, but the trigger is different. **Glass (K06, K10):** nonlinear absorption through the high intensity of ultrashort pulses. **Stealth dicing in silicon:** ns pulses whose absorption rises with temperature."
     },
     "k19.q07": {
       "frage": "Silicon has a band gap of about $1.12\\,\\mathrm{eV}$. From what wavelength on is the photon energy smaller than the band gap? Answer in nm.",
@@ -178,10 +186,11 @@
     },
     "k19.l04.b01": {
       "inhalt": [
-        "In **[[plasma-dicing]]** the wafer is masked so that only the streets stay open. A deep etching process (reactive ion etching with alternating etch and passivation steps) then removes **all streets at the same time**. No forces, no heat-affected zone, smooth flanks, arbitrary chip shapes and very narrow streets are possible. The die strength is high: in the review by Marks et al. (2022) it is 1306 MPa, while sawn dies reach 260 to 1240 MPa.",
-        "The catch: plasma etches silicon but not metal test structures. The street must be cleared beforehand, and the mask needs a clean opening. This is where the laser comes back (K19, lesson 2).",
-        "A second, economic difference: saw and laser work **sequentially**, their time grows with the street length. Plasma works **in parallel**, the etching time depends on the depth, not on the number of chips. The smaller the chips, the more plasma pays off."
-      ]
+        "In **[[plasma-dicing|plasma dicing]]** the wafer is masked, only the streets stay open. A deep etching process (reactive ion etching with alternating etching and passivation steps) then removes all streets **at the same time**.",
+        "- **Advantages:** no forces, no heat-affected zone, smooth walls, any chip shape, very narrow streets. The die strength is 1306 MPa, sawn chips reach 260 to 1240 MPa (review by Marks et al. 2022).\n- **Catch:** plasma etches silicon but no metal test structures. The street has to be clear beforehand, and the mask needs a clean opening. This is often done by the laser (laser grooving).",
+        "**Time:** saw and laser work **one after the other**, their time grows with the street length. For plasma only the depth counts, not the number of chips. The smaller the chips, the more it pays off."
+      ],
+      "titel": "All streets at once"
     },
     "k19.l04.b02": {
       "erklaerung": "Sequential processing time for $n$ passes at feed rate $v$ over all streets ($L_\\mathrm{Str}\\approx2A/p$, K15). Below the pitch $p^{*}$ a plasma process with fixed time $t_\\mathrm{Plasma}$ is faster. Idle times are neglected.",
@@ -221,10 +230,10 @@
     },
     "k19.l05.b01": {
       "inhalt": [
-        "**[[laser-debonding|Laser debonding]]:** thin wafers and fan-out builds are glued onto a glass carrier during processing (temporary bonding). Between adhesive and glass lies a thin **release layer**. To release, a UV laser irradiates **through the glass**. The release layer absorbs, its polymer bonds are broken and the carrier can be lifted off with low force. The process has a threshold: below a certain exposure nothing releases; nonuniform layers or misfocus can damage the component.",
-        "**Cutting glass:** glass carriers, glass cores and glass interposers are made in panels and cut later. Here filamentation and Bessel beams from K10 are used; edge strength is again assessed according to Weibull (K17).",
-        "**Opening and marking mould compound:** the laser exposes contact pads under the mould compound or drills holes through it, e.g. for stacked packages, and labels packages. The mould compound is a composite of epoxy and silicon dioxide filler (K17)."
-      ]
+        "Thin wafers and fan-out builds are glued to a glass carrier during processing (temporary bonding). Between adhesive and glass lies a thin **release layer**.",
+        "To release them, a UV laser shines **through the glass**. The release layer absorbs, its polymer bonds break, and the carrier can be lifted off easily ([[laser-debonding|laser debonding]]). The process has a threshold: with too little exposure nothing comes off. Uneven layers or a wrong focus can damage the component."
+      ],
+      "titel": "Laser debonding"
     },
     "k19.q16": {
       "frage": "How does laser debonding work?",
@@ -313,6 +322,14 @@
         "**Exposure:** the UV laser shines through the glass. Only the thin release layer absorbs, its bonds break.",
         "**Lifting:** the glass carrier comes off with little force. The thin wafer stays on the tape."
       ]
+    },
+    "k19.l03.b03": {
+      "titel": "Full laser cut",
+      "inhalt": "In a **full cut** (*ablation dicing*) the laser removes the material over the full thickness, usually in many passes. This leaves a kerf, debris and an edge zone. In return it is flexible, for example for thin wafers or composites."
+    },
+    "k19.l05.b02": {
+      "titel": "Cutting glass, opening mold compound",
+      "inhalt": "- **Cutting glass:** glass carriers, glass cores and glass interposers are made in panels and cut later, with filaments and Bessel beams (K10). The edge strength is again evaluated with Weibull (K17).\n- **Opening mold compound:** the laser exposes contact pads under the mold compound or drills through it, for example for stacked packages. It works in a composite of epoxy and silica filler (K17).\n- **Marking:** the laser also marks the packages."
     }
   }
 }

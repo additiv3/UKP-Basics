@@ -1,7 +1,7 @@
 {
   "id": "k14",
   "titel": "Laboralltag an der UKP-Anlage",
-  "einleitung": "Was du an einem normalen Labortag tust: sicher arbeiten, den Strahl justieren, die Fokuslage finden, die Leistung einstellen, die Pulsdauer prüfen und die Schwelle auswerten. Jede Lektion hat ein Spiel, das den Handgriff nachbildet.",
+  "einleitung": "Die Handgriffe vor jedem Versuch: sicher arbeiten, den Strahl justieren, die Fokuslage finden, die Leistung einstellen, die Pulsdauer prüfen und die Schwelle auswerten. Zu jedem Handgriff gibt es ein Spiel, das ihn nachbildet.",
   "ziele": [
     "Den Ablauf eines Labortags und die wichtigsten Schutzmaßnahmen kennen",
     "Einen Strahl mit zwei Spiegeln und zwei Blenden justieren",
@@ -19,18 +19,16 @@
     {
       "id": "k14.l01",
       "titel": "Sicherheit und Tagesablauf",
+      "kurz": "Erst Sicherheit, dann Laser, Strahlweg, Probe und Fokus. Danach kommt der Versuch, und jeder Parameter landet im Laborbuch.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k14.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Ein offener UKP-Aufbau ist kein Drucker, den man einschaltet. Bevor überhaupt ein Puls die Probe trifft, gehen Sicherheit, Strahlweg und Laserzustand vor. Der typische Labortag hat deshalb eine feste Reihenfolge.",
-            "**Sicherheit:** Offene Strahlengänge fallen meist in Laserklasse 4 (Gefährdungsbeurteilung und Typenschild prüfen). Schutzbrille passend zur Wellenlänge, Justage nur mit reduzierter Leistung, keine reflektierenden Uhren oder Ringe, Strahlhöhe unter Augenhöhe, Kopf nie in die Strahlebene. Beim Abtrag entstehen Partikel und Nanopartikel: Absaugung an.",
-            "**Laserzustand:** Aufwärmen lassen, dann Leistung und Pulsdauer prüfen. **Strahlweg:** Justage kontrollieren. **Probe:** einspannen, Fokuslage suchen. **Versuch:** Parameterstudie fahren. **Analyse:** Mikroskop, Profilometer, REM. **Laborbuch:** jeden Parameter notieren."
-          ],
+          "inhalt": "1. **Sicherheit:** Brille, Absaugung, Strahlweg frei.\n2. **Laserzustand:** aufwärmen lassen, dann Leistung und Pulsdauer prüfen.\n3. **Strahlweg:** Justage kontrollieren.\n4. **Probe:** einspannen, Fokuslage suchen.\n5. **Versuch:** Parameterstudie fahren.\n6. **Analyse:** Mikroskop, Profilometer, REM.\n7. **Laborbuch:** jeden Parameter notieren.",
           "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät",
+          "titel": "Die Reihenfolge am Labortag"
         },
         {
           "id": "k14.l01.fig1",
@@ -39,9 +37,20 @@
           "unterschrift": "Die Reihenfolge hat einen Grund: Wer den Fokus sucht, bevor der Laser stabil läuft, sucht ihn zweimal."
         },
         {
+          "id": "k14.l01.b03",
+          "typ": "text",
+          "titel": "Sicherheit am offenen Aufbau",
+          "inhalt": [
+            "Offene Strahlengänge fallen meist in Laserklasse 4. Prüfe Gefährdungsbeurteilung und Typenschild.",
+            "- **Augen:** Schutzbrille passend zur Wellenlänge, Strahlhöhe unter Augenhöhe, Kopf nie in die Strahlebene.\n- **Justage:** nur mit reduzierter Leistung, keine Uhren oder Ringe, die spiegeln.\n- **Luft:** Beim Abtrag entstehen Partikel und Nanopartikel, also Absaugung an."
+          ],
+          "verifiziert": false,
+          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+        },
+        {
           "id": "k14.l01.b02",
           "typ": "merke",
-          "inhalt": "Die Spiele in diesem Kapitel bilden diese Schritte nach: Strahljustage, Fokussuche, Leistung einstellen, Pulsdauer prüfen und die Schwelle nach Liu auswerten.",
+          "inhalt": "Jeden Handgriff kannst du hier üben: Strahljustage, Fokussuche, Leistung einstellen, Pulsdauer prüfen und die Schwelle nach Liu auswerten. Alle Spiele findest du auch im Labor.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -114,17 +123,21 @@
     {
       "id": "k14.l02",
       "titel": "Strahljustage mit zwei Spiegeln",
+      "kurz": "Ein Strahl braucht die richtige Position und den richtigen Winkel. Deshalb stellst du zwei Spiegel an zwei Blenden ein, abwechselnd, bis beide passen.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k14.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Strahl auf der optischen Achse braucht pro Richtung (horizontal, vertikal) **zwei** richtige Größen: die **Position** und den **Winkel**. Ein Spiegel ändert nur den Winkel. Deshalb justiert man mit **zwei Spiegeln** und kontrolliert an **zwei Irisblenden** auf der Sollachse.",
-            "Ein Spiegel vor einer Strecke $L$ verschiebt den Strahl dort um $L\\cdot\\Delta\\theta$. Der erste Spiegel wirkt also auf beide Blenden stark, der zweite fast nur auf die ferne. Das Verfahren heißt **Beam Walking**: abwechselnd zentrieren, bis beide Blenden passen."
+            "Damit ein Strahl auf der optischen Achse läuft, müssen pro Richtung (horizontal, vertikal) **zwei** Größen stimmen: **Position** und **Winkel**. Ein Spiegel ändert nur den Winkel. Deshalb justierst du mit **zwei Spiegeln** und kontrollierst an **zwei Irisblenden** auf der Sollachse.",
+            "So geht **Beam Walking**:",
+            "1. Mit Spiegel 1 den Strahl auf die **nahe** Blende stellen.\n2. Mit Spiegel 2 auf die **ferne** Blende stellen.\n3. Wiederholen, bis beide Blenden passen.",
+            "Warum in dieser Zuordnung? Ein Spiegel vor einer Strecke $L$ verschiebt den Strahl dort um $L\\cdot\\Delta\\theta$. Der erste wirkt auf beide Blenden stark, der zweite fast nur auf die ferne."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Zwei Spiegel, zwei Blenden"
         },
         {
           "id": "k14.l02.fig1",
@@ -143,7 +156,9 @@
           "latex": "g=\\dfrac{z_1}{z_2}\\cdot\\dfrac{L+z_2}{L+z_1}",
           "erklaerung": "Faktor, um den der Fehler pro Durchgang schrumpft, wenn Spiegel 1 auf die nahe Blende ($z_1$) und Spiegel 2 auf die ferne ($z_2$) zentriert ($L$: Abstand der Spiegel). Für $z_1<z_2$ ist $g<1$: Das Verfahren konvergiert. Die umgekehrte Zuordnung hat den Faktor $1/g>1$ und läuft weg.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "sammlung": "Laboralltag",
+          "titel": "Justieren mit zwei Spiegeln"
         },
         {
           "id": "k14.q04",
@@ -196,17 +211,21 @@
     {
       "id": "k14.l03",
       "titel": "Fokuslage finden",
+      "kurz": "Mit viel Energie ist der Krater im Fokus am kleinsten, knapp über der Schwelle am größten. Die Mitte zwischen zwei gleich breiten Kratern trifft den Fokus am genauesten.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k14.l03.b01",
           "typ": "text",
           "inhalt": [
-            "Jede neu eingespannte Probe liegt ein wenig anders. Die Fokuslage findest du mit einer **Fokusserie**: Du setzt eine Reihe von Spots oder kurzen Linien und verfährst zwischen ihnen die z-Achse in festen Schritten. Danach misst du die Durchmesser unter dem Mikroskop.",
-            "Achtung, die Kurve hat zwei Gesichter. Mit **viel Energie** ist der Krater im Fokus am **kleinsten**, weiter außen wird er erst breiter (größerer Strahl, Fluenz noch über der Schwelle) und verschwindet dann. Mit Energie **knapp über der Schwelle** entsteht nur noch im Fokus ein Krater. Um den Fokus ist die Kurve flach: Zwei Punkte gleicher Breite links und rechts liefern die Mitte genauer als der eine kleinste Punkt."
+            "Jede neu eingespannte Probe liegt ein wenig anders. Setze deshalb eine Reihe von Spots oder kurzen Linien und verfahre dazwischen die z-Achse in festen Schritten. Danach misst du die Durchmesser unter dem Mikroskop.",
+            "Achtung, die Kurve hat zwei Gesichter:",
+            "- **Viel Energie:** Der Krater ist im Fokus am **kleinsten**. Weiter außen wird er erst breiter, weil der Strahl größer wird und die Fluenz noch über der Schwelle liegt. Dann verschwindet er.\n- **Knapp über der Schwelle:** Nur noch im Fokus entsteht ein Krater.",
+            "Um den Fokus herum ist die Kurve flach. Zwei Punkte gleicher Breite links und rechts liefern die Mitte deshalb genauer als der eine kleinste Punkt."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Die Fokusserie"
         },
         {
           "id": "k14.l03.fig1",
@@ -220,7 +239,9 @@
           "latex": "\\begin{gathered}D^2(z)=2w^2(z)\\,\\ln\\dfrac{E_\\mathrm{p}}{\\pi w^2(z)F_\\mathrm{th}},\\\\ w(z)=w_0\\sqrt{1+(z-z_0)^2/z_\\mathrm{R}^2}\\end{gathered}",
           "erklaerung": "Kraterdurchmesser über der z-Position (Gauß-Strahl), $F_\\mathrm{th}$ als Mittelfluenz: Liegt die Fluenz im Fokus über $e\\,F_\\mathrm{th}$, ist der Krater im Fokus $z_0$ am kleinsten. Darunter ist er dort am größten.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "sammlung": "Laboralltag",
+          "titel": "Kraterdurchmesser über der Fokuslage"
         },
         {
           "id": "k14.l03.b03",
@@ -340,17 +361,19 @@
     {
       "id": "k14.l04",
       "titel": "Leistung einstellen und messen",
+      "kurz": "λ/2-Platte und Polarisator stellen die Leistung ein, ohne den Laser zu verändern. Zwischen Maximum und Minimum liegen 45° Plattendrehung.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k14.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Die Leistung stellt man meist nicht über den Pumpstrom ein, weil sich dabei auch Pulseigenschaften ändern können. Üblich ist ein **Abschwächer** aus **λ/2-Platte** und **Polarisator**: Die Platte dreht die Polarisation, der Polarisator lässt nur einen Anteil durch.",
-            "Eine Drehung der λ/2-Platte um $\\theta$ dreht die Polarisation um $2\\theta$. Deshalb liegen zwischen Maximum und Minimum nur 45° Plattendrehung, und die Kurve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ wiederholt sich alle 90°. Gemessen wird mit einem **thermischen Messkopf** (träge, aber für hohe mittlere Leistung) oder einer **Photodiode** (schnell, kleine Leistung). Thermische Köpfe brauchen einige Sekunden, bis der Wert steht."
+            "Über den Pumpstrom stellt man die Leistung meist nicht ein, weil sich dabei auch Pulseigenschaften ändern können. Üblich ist ein **Abschwächer** aus **λ/2-Platte** und **Polarisator**: Die Platte dreht die Polarisation, der Polarisator lässt nur einen Anteil durch.",
+            "Drehst du die Platte um $\\theta$, dreht sich die Polarisation um $2\\theta$. Deshalb liegen zwischen Maximum und Minimum nur 45°, und die Kurve $P=P_\\mathrm{max}\\cos^2(2(\\theta-\\theta_0))$ wiederholt sich alle 90°."
           ],
           "verifiziert": true,
-          "quelle": "rung2022"
+          "quelle": "rung2022",
+          "titel": "Platte drehen statt Pumpstrom ändern"
         },
         {
           "id": "k14.l04.fig1",
@@ -367,6 +390,13 @@
           "quelle": "Herleitung",
           "titel": "Abschwächer (λ/2 + Polarisator)",
           "sammlung": "Laboralltag"
+        },
+        {
+          "id": "k14.l04.b04",
+          "typ": "text",
+          "titel": "Womit misst du die Leistung?",
+          "inhalt": "- **Thermischer Messkopf:** träge, aber für hohe mittlere Leistung geeignet. Warte einige Sekunden, bis der Wert steht.\n- **Photodiode:** schnell, aber nur für kleine Leistungen.",
+          "quelle": "rung2022"
         },
         {
           "id": "k14.l04.b03",
@@ -494,17 +524,19 @@
     {
       "id": "k14.l05",
       "titel": "Pulsdauer prüfen",
+      "kurz": "Der Autokorrelator misst den Puls mit sich selbst. Teile die Breite der Spur durch $\\sqrt2$ (Gauß) oder $1{,}543$ (sech²) und stelle den Kompressor auf das stärkste SHG-Signal.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k14.l05.b01",
           "typ": "text",
           "inhalt": [
-            "Kein Elektronik-Detektor ist schnell genug für Femtosekunden. Ein **Autokorrelator** misst den Puls mit sich selbst: Er teilt ihn, verzögert eine Kopie um $\\Delta t$ und überlagert beide in einem nichtlinearen Kristall. Das frequenzverdoppelte Signal (SHG) entsteht nur, wenn beide Pulse sich zeitlich überlappen.",
-            "Die Breite der Autokorrelationsspur ist **größer** als der Puls. Du teilst durch einen Formfaktor, der von der angenommenen Pulsform abhängt: Gauß $\\sqrt2$, sech² $1{,}543$. Ein verstellter **Kompressor** lässt den Puls gechirpt und länger. Man stellt ihn auf maximales SHG-Signal, denn das wächst mit der Spitzenintensität."
+            "Kein elektronischer Detektor ist schnell genug für Femtosekunden. Ein **Autokorrelator** teilt den Puls, verzögert eine Kopie um $\\Delta t$ und überlagert beide in einem nichtlinearen Kristall. Das frequenzverdoppelte Signal (SHG) entsteht nur, wenn sich beide zeitlich überlappen.",
+            "- **Auswerten:** Die Spur ist **breiter** als der Puls. Du teilst durch einen Formfaktor, der von der angenommenen Pulsform abhängt: Gauß $\\sqrt2$, sech² $1{,}543$.\n- **Einstellen:** Ein verstellter **Kompressor** lässt den Puls gechirpt und länger. Stelle ihn auf das größte SHG-Signal, denn das wächst mit der Spitzenintensität."
           ],
           "verifiziert": true,
-          "quelle": "diels"
+          "quelle": "diels",
+          "titel": "Von der Spur zur Pulsdauer"
         },
         {
           "id": "k14.l05.b02",
@@ -597,17 +629,20 @@
     {
       "id": "k14.l06",
       "titel": "Schwelle bestimmen (Liu-Methode)",
+      "kurz": "Trage $D^2$ über $\\ln E_\\mathrm{p}$ auf: Die Steigung ist $2w_0^2$, der Schnitt mit $D^2=0$ die Schwellenenergie. So bekommst du auch den Strahlradius.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k14.l06.b01",
           "typ": "text",
           "inhalt": [
-            "Die häufigste Auswertung im UKP-Labor: Spots bei mehreren Pulsenergien setzen, Durchmesser messen und $D^2$ über $\\ln E_\\mathrm{p}$ auftragen. Für einen Gauß-Strahl liegen die Punkte auf einer Geraden. Die **Steigung** ist $2w_0^2$, der **Schnitt mit $D^2=0$** ist die Schwellenenergie $E_\\mathrm{th}$.",
-            "Der Charme: Du bekommst den Strahlradius **auf der Probe** gleich mit, ohne Strahlkamera. Zahlen in dieser Lektion sind Beispiele."
+            "Das ist die häufigste Auswertung im UKP-Labor:",
+            "1. Spots bei mehreren Pulsenergien setzen.\n2. Durchmesser $D$ messen.\n3. $D^2$ über $\\ln E_\\mathrm{p}$ auftragen.",
+            "Für einen Gauß-Strahl liegen die Punkte auf einer Geraden. Ihre **Steigung** ist $2w_0^2$, ihr **Schnitt mit $D^2=0$** die Schwellenenergie $E_\\mathrm{th}$. Den Strahlradius **auf der Probe** bekommst du so gleich mit, ohne Strahlkamera. Die Zahlen in dieser Lektion sind Beispiele."
           ],
           "verifiziert": true,
-          "quelle": "liu1982"
+          "quelle": "liu1982",
+          "titel": "Eine Gerade, zwei Ergebnisse"
         },
         {
           "id": "k14.l06.b02",

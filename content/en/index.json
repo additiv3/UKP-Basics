@@ -2,11 +2,11 @@
   "stufen": {
     "A": {
       "titel": "Orientation",
-      "beschreibung": "What your doctorate is about: the topic, the application field of semiconductor packaging and your roadmap."
+      "beschreibung": "What your doctorate is about: the topic and the application field of semiconductor packaging."
     },
     "B": {
       "titel": "Laser foundation",
-      "beschreibung": "Numbers, beam and light–matter interaction: the toolkit for everything that follows."
+      "beschreibung": "Numbers, beam, light and matter: the toolkit for everything that follows."
     },
     "C": {
       "titel": "Ultrafast physics",
@@ -22,7 +22,7 @@
     },
     "F": {
       "titel": "Into the lab",
-      "beschreibung": "Equipment, lab routines, metrology and your first own experiments."
+      "beschreibung": "Machine, routines, metrology, planning and evaluating experiments."
     },
     "G": {
       "titel": "Research",
@@ -36,128 +36,153 @@
   "kapitel": {
     "k21": {
       "titel": "Your research topic: ultrafast lasers in packaging",
-      "kurz": "The topic, why packaging needs ultrafast lasers, the learning path as a map, from topic to question",
-      "bezug": "The compass for everything else: here you see how each chapter feeds into your research question."
+      "kurztitel": "Research topic",
+      "kurz": "The topic, what speaks for ultrafast lasers and where it gets difficult, from topic to question",
+      "bezug": "The compass: what it is about, where to find what in the app and how the topic becomes a question."
     },
     "k15": {
       "titel": "Semiconductor packaging: from chip to system",
+      "kurztitel": "Packaging",
       "kurz": "Tasks of the package, front end and back end, dicing street, dies per wafer",
-      "bezug": "Without knowing the application field you cannot ask a relevant research question. Here you learn what a package has to do."
+      "bezug": "A relevant research question needs the field of application: what does a package have to do, and where does the laser work?"
     },
     "k16": {
       "titel": "Packaging architectures: from wire bond to chiplet",
+      "kurztitel": "Architectures",
       "kurz": "Wire bond, flip chip, BGA, fan-out, 2.5D, 3D, hybrid bonding",
       "bezug": "Every architecture brings its own laser steps (vias, interposers, singulation). That decides where your work can start."
     },
     "k00": {
       "titel": "Toolkit: numbers, units, calculating",
+      "kurztitel": "Calculating",
       "kurz": "Powers of ten, units, logarithm, estimation, pocket calculator",
       "bezug": "You will calculate fluence, threshold and throughput all the time, in your head and in the lab notebook. This is the toolkit."
     },
     "k01": {
       "titel": "Pulse quantities and a feel for numbers",
+      "kurztitel": "Pulse quantities",
       "kurz": "Time scales, pulse energy, peak power, fluence, intensity, photon energy",
       "bezug": "With this you translate every machine setting (pulse energy, repetition rate, power) into physical quantities such as fluence."
     },
     "k02": {
       "titel": "Beam optics: from the laser to the focus",
+      "kurztitel": "Beam optics",
       "kurz": "Gaussian beam, focusing, Rayleigh length, beam quality M²",
       "bezug": "Spot size and focal position set the diameter and taper of your holes."
     },
     "k03": {
       "titel": "Light meets matter",
+      "kurztitel": "Absorption",
       "kurz": "Bands, absorption, reflection, linear and nonlinear absorption",
       "bezug": "Explains why copper, silicon, glass and polymer in the same package react so differently to the same pulse."
     },
     "k04": {
       "titel": "Generating ultrashort pulses",
+      "kurztitel": "Making pulses",
       "kurz": "Bandwidth, mode locking, chirp, CPA, amplifier architectures",
       "bezug": "Pulse duration, burst and repetition rate are the levers on your machine. Here you learn where they come from."
     },
     "k05": {
       "titel": "Time scales and the two-temperature model",
+      "kurztitel": "Time scales",
       "kurz": "Heat diffusion vs. pulse duration, electron and lattice systems, TTM",
       "bezug": "Heat accumulation is the main enemy for polymers and thin layers in a package. This is the physics behind it."
     },
     "k06": {
       "titel": "Nonlinear absorption in dielectrics",
+      "kurztitel": "Nonlinear absorption",
       "kurz": "Multiphoton and tunnel ionization, Keldysh, avalanche, plasma",
       "bezug": "Glass for interposers and glass cores absorbs only nonlinearly. Without this chapter, drilling TGVs stays a black box."
     },
     "k07": {
       "titel": "Ablation mechanisms and threshold",
+      "kurztitel": "Threshold and ablation",
       "kurz": "Threshold, ablation depth, spallation, phase explosion, incubation, burst",
-      "bezug": "Threshold and ablation depth are the key quantities of your first own test series."
+      "bezug": "Threshold and ablation depth are the key quantities of every test series."
     },
     "k08": {
       "titel": "Materials: fused silica, ceramics, semiconductors",
+      "kurztitel": "Materials",
       "kurz": "Band gap, absorption regimes, cracking, residual stress",
       "bezug": "Material classes and cracking: the basis for processing glass, silicon and ceramics in a package in a controlled way."
     },
     "k17": {
       "titel": "Materials and thermomechanics in the package",
+      "kurztitel": "Thermomechanics",
       "kurz": "Filled polymers, CTE mismatch, die strength, Weibull, layer stack",
       "bezug": "A package stacks materials with very different thresholds and thermal expansion. Selectivity and delamination are typical research questions."
     },
     "k18": {
       "titel": "IC substrate, microvias and glass core",
+      "kurztitel": "Microvia and TGV",
       "kurz": "Build-up layers, CO₂/UV/USP drilling, burst, top hat, TGV",
-      "bezug": "The core chapter: microvias and through-glass vias are processes the AG alp has already published on, and obvious candidates for your topic."
+      "bezug": "Microvias and through-glass vias are processes the AG alp has already published on, and obvious candidates for your topic."
     },
     "k19": {
       "titel": "Separating and releasing: dicing and debonding",
+      "kurztitel": "Dicing and debonding",
       "kurz": "Saw, laser grooving, stealth dicing, plasma, laser debonding",
-      "bezug": "Dicing, grooving and debonding are further laser steps in the back-end and possible alternatives for your topic."
+      "bezug": "Dicing, grooving and debonding are further laser steps in the back end and possible alternatives for your topic."
     },
     "k10": {
       "titel": "Special processes",
+      "kurztitel": "Special processes",
       "kurz": "LIPSS, selective laser etching, Bessel beam, waveguides",
       "bezug": "Selective laser etching and Bessel beams are the basis of laser-induced etching of through-glass vias."
     },
     "k09": {
       "titel": "Process parameters and equipment",
+      "kurztitel": "Process and machine",
       "kurz": "Pulse spacing, hatch, scanner, beam delivery, pulse shaping, DoE",
       "bezug": "You set pulse distance, hatch and scan strategy for every experiment on the machine."
     },
     "k14": {
       "titel": "Everyday lab work at the USP system",
+      "kurztitel": "Lab routine",
       "kurz": "Safety, beam alignment, focus search, power, pulse duration and Liu evaluation as games",
       "bezug": "The routines before every experiment: safety, alignment, focal position, power, threshold."
     },
     "k11": {
       "titel": "Metrology, standards and diagnostics",
+      "kurztitel": "Metrology",
       "kurz": "Pulse duration, beam profile, uncertainty, roughness, standards, in-situ monitoring",
       "bezug": "What you cannot measure properly you cannot publish: microscopy, surface parameters and standards for your results."
     },
     "k22": {
-      "titel": "First experiments: drilling and ablation",
+      "titel": "Planning experiments: drilling and ablation",
+      "kurztitel": "Planning experiments",
       "kurz": "Drilling strategies, threshold on a Si wafer, drilling and ablation series, material comparison, protocol",
-      "bezug": "Here, what you have learned becomes your first test plan on the machine."
+      "bezug": "How to plan drilling and ablation series that you can also evaluate afterwards."
     },
     "k20": {
       "titel": "Quality, reliability and research landscape",
+      "kurztitel": "Quality and research",
       "kurz": "Measurement methods, failure mechanisms, yield, conferences, reading list",
-      "bezug": "Quality criteria, reading list and open questions: the transition from getting started to your own research question."
+      "bezug": "Quality features, reading list and open questions: the transition to your own research question."
     },
     "k12": {
       "titel": "Scientific practice in photonics",
+      "kurztitel": "Scientific practice",
       "kurz": "Journals, conferences, reading papers, reference management, presenting",
       "bezug": "Reading papers, managing literature, positioning your results: the craft of a doctorate."
     },
     "k13": {
       "titel": "Scientific English for photonics",
+      "kurztitel": "English",
       "kurz": "Numbers aloud, describing setups and graphs, abstracts, conversations",
       "bezug": "Papers, conferences and talks with partners are in English. This chapter runs alongside all stages."
     },
     "k23": {
-      "titel": "Getting started: first studies on fused silica and COC",
-      "kurz": "Profile of both materials, threshold and incubation, area ablation, heat in COC, defect patterns, six-week plan",
-      "bezug": "Your first own studies: fused silica and COC, built on the publications of the AG alp on exactly these materials."
+      "titel": "Ablating fused silica and COC",
+      "kurztitel": "Fused silica and COC",
+      "kurz": "Profiles, threshold and incubation, area ablation, heat in COC, defect patterns, procedure of a test series",
+      "bezug": "Fused silica and COC as seen in the publications of the AG alp: what ablates, what roughens, what breaks?"
     },
     "k24": {
       "titel": "From crater to area: evaluating experiments",
-      "kurz": "Stating fluence unambiguously, D² and depth method with validity check, incubation, from crater to area, efficiency, roughness, self-checking experiments",
-      "bezug": "This is where your first craters and areas become reliable figures."
+      "kurztitel": "Evaluating experiments",
+      "kurz": "Stating fluence clearly, D² and depth method, incubation, efficiency, roughness, self-checking experiments",
+      "bezug": "This is where craters and areas become reliable figures."
     }
   }
 }

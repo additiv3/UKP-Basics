@@ -1,7 +1,7 @@
 {
   "id": "k04",
   "titel": "Ultrakurzpulse erzeugen",
-  "einleitung": "Ein Femtosekundenpuls ist kein Zufallsprodukt: Er entsteht, wenn viele Lichtfrequenzen phasenrichtig überlagert werden. Hier lernst du, warum kurze Pulse breite Spektren brauchen, wie ein Laser dazu gebracht wird, und wie man Pulse verstärkt, ohne den Verstärker zu zerstören.",
+  "einleitung": "Ein Femtosekundenpuls entsteht, wenn viele Lichtfrequenzen im Takt schwingen. Hier siehst du, warum kurze Pulse breite Spektren brauchen, wie ein Laser dazu gebracht wird und wie man Pulse verstärkt, ohne den Verstärker zu zerstören.",
   "ziele": [
     "Zeit-Bandbreite-Produkt anwenden: aus Pulsdauer Spektralbreite berechnen und umgekehrt",
     "Modenkopplung und Repetitionsrate über die Resonatorlänge erklären",
@@ -18,14 +18,14 @@
     {
       "id": "k04.l01",
       "titel": "Bandbreite und Pulsdauer",
+      "kurz": "Ein kurzer Puls braucht ein breites Spektrum: Für Gauß-Pulse gilt $\\tau\\cdot\\Delta\\nu\\ge0{,}441$. Bei 100 fs und 1030 nm sind das mindestens 16 nm.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k04.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Ein Lichtpuls ist eine Überlagerung von Wellen verschiedener Frequenzen. Je kürzer der Puls, desto mehr Frequenzen müssen beteiligt sein: Zeit und Frequenz sind über die Fourier-Transformation gekoppelt ([[zeit-bandbreite-produkt]])."
-          ]
+          "inhalt": "Ein Lichtpuls ist die Summe vieler Wellen mit verschiedenen Frequenzen. Nur wenn viele mitmachen, löschen sie sich außerhalb des Pulses gegenseitig aus. Je kürzer der Puls, desto breiter muss deshalb sein Spektrum sein ([[zeit-bandbreite-produkt]]).",
+          "titel": "Zeit und Farbe hängen zusammen"
         },
         {
           "id": "k04.l01.b02",
@@ -68,7 +68,7 @@
         {
           "id": "k04.l01.b06",
           "typ": "merke",
-          "inhalt": "Halbe Pulsdauer bedeutet doppelte Bandbreite. Ein Laser, dessen Verstärkungsmedium nur schmale Bandbreite liefert, kann physikalisch keine sehr kurzen Pulse erzeugen.",
+          "inhalt": "Halbe Pulsdauer braucht doppelte Bandbreite. Ein [[verstaerkungsmedium|Verstärkungsmedium]] mit schmaler Bandbreite kann deshalb keine sehr kurzen Pulse liefern.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -120,17 +120,19 @@
     {
       "id": "k04.l02",
       "titel": "Modenkopplung",
+      "kurz": "Schwingen alle Moden eines Resonators im gleichen Takt, entsteht ein Puls, der umläuft. Die Resonatorlänge legt die Repetitionsrate fest: $f_\\mathrm{rep}=c/(2L)$.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k04.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Laserresonator der Länge $L$ lässt nur bestimmte Frequenzen zu, die **longitudinalen Moden**. Ihr Abstand beträgt $\\Delta\\nu_\\mathrm{FSR}=c/(2L)$ (linearer Resonator). Normalerweise schwingen sie mit zufälligen Phasen: Das Ergebnis ist Dauerstrich oder Rauschen.",
-            "Bei der **Modenkopplung** ([[modenkopplung]]) werden alle Phasen aneinander gekoppelt. Dann überlagern sich die Moden konstruktiv nur zu bestimmten Zeitpunkten, und es entsteht ein Puls, der im Resonator umläuft. Pro Umlauf koppelt ein Teil aus: Das ist der Pulszug."
+            "Ein Laserresonator der Länge $L$ lässt nur bestimmte Frequenzen zu, die **longitudinalen Moden**. Ihr Abstand ist $\\Delta\\nu_\\mathrm{FSR}=c/(2L)$ (linearer Resonator). Schwingt jede für sich, kommt Dauerstrich oder Rauschen heraus.",
+            "Bei der **[[modenkopplung|Modenkopplung]]** schwingen alle im gleichen Takt. Dann verstärken sie sich nur in kurzen Momenten, und ein Puls läuft im Resonator um. Bei jedem Umlauf koppelt ein Teil aus: Das ist der [[pulszug|Pulszug]]."
           ],
           "verifiziert": true,
-          "quelle": "diels"
+          "quelle": "diels",
+          "titel": "Viele Moden im Takt"
         },
         {
           "id": "k04.l02.b02",
@@ -152,10 +154,13 @@
           "id": "k04.l02.b03",
           "typ": "text",
           "inhalt": [
-            "Je mehr Moden gekoppelt sind (also je größer die Bandbreite), desto kürzer wird der Puls, das ist wieder das Zeit-Bandbreite-Produkt. Als Koppelmechanismen werden verbreitet **Kerr-Linsen-Modenkopplung** (z. B. in Titan-Saphir-Oszillatoren, Spence et al. 1991) und sättigbare Halbleiter-Absorberspiegel (**SESAM**) eingesetzt."
+            "Zwei Verfahren sind verbreitet:",
+            "- **Kerr-Linsen-Modenkopplung**, z. B. in Titan-Saphir-Oszillatoren (Spence et al. 1991)\n- **SESAM**, ein sättigbarer Halbleiter-Absorberspiegel",
+            "Je mehr Moden mitmachen, desto kürzer wird der Puls. Das ist wieder das Zeit-Bandbreite-Produkt."
           ],
           "verifiziert": true,
-          "quelle": "keller1996"
+          "quelle": "keller1996",
+          "titel": "Was die Moden koppelt"
         },
         {
           "id": "k04.l02.b04",
@@ -220,15 +225,17 @@
     {
       "id": "k04.l03",
       "titel": "Dispersion und Chirp",
+      "kurz": "Glas bremst blaues Licht stärker als rotes. Der Puls wird länger, seine Energie bleibt gleich, die Spitze sinkt.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k04.l03.b01",
           "typ": "text",
           "inhalt": [
-            "In jedem Material ist der Brechungsindex wellenlängenabhängig (**Dispersion**, [[dispersion]]). Die Frequenzanteile eines Pulses laufen unterschiedlich schnell, der Puls wird zeitlich auseinandergezogen und die Frequenz ändert sich entlang des Pulses: Er ist **gechirpt** ([[chirp]]).",
-            "Die Dispersion zweiter Ordnung beschreibt man als **Gruppenverzögerungsdispersion** (GDD, $\\varphi_2$, Einheit fs²). Für einen Gauß-Puls gilt:"
-          ]
+            "In jedem Material hängt der Brechungsindex von der Wellenlänge ab (**[[dispersion|Dispersion]]**). Die Farben eines Pulses laufen deshalb unterschiedlich schnell. Der Puls zieht sich auseinander, und seine Frequenz ändert sich im Verlauf: Er ist **[[chirp|gechirpt]]**.",
+            "Wie stark ein Bauteil das tut, sagt seine **Gruppenverzögerungsdispersion** ([[gdd|GDD]], $\\varphi_2$, Einheit fs²). Für einen Gauß-Puls gilt:"
+          ],
+          "titel": "Warum Glas Pulse verlängert"
         },
         {
           "id": "k04.l03.b02",
@@ -256,11 +263,10 @@
         {
           "id": "k04.l03.b04",
           "typ": "text",
-          "inhalt": [
-            "Positive GDD (normale Dispersion in den meisten transparenten Materialien) lässt rote Anteile früher und blaue später laufen (positiver Chirp). Um einen Puls wieder zu verkürzen, braucht man **negative GDD**, etwa von Gitter- oder Prismenpaaren und speziellen Spiegeln (chirped mirrors). Das ist die Grundlage von Strecker und Kompressor im CPA-System."
-          ],
+          "inhalt": "In den meisten durchsichtigen Materialien läuft Rot voraus und Blau hinterher (positiver Chirp). Zum Verkürzen braucht man **negative GDD**: Gitterpaare, Prismenpaare oder spezielle Spiegel (*chirped mirrors*). Darauf beruhen Strecker und Kompressor im CPA-System.",
           "verifiziert": false,
-          "quelle": "diels"
+          "quelle": "diels",
+          "titel": "Wieder kurz machen"
         },
         {
           "id": "k04.l03.fig1",
@@ -271,7 +277,7 @@
         {
           "id": "k04.l03.b05",
           "typ": "merke",
-          "inhalt": "Ein Puls kann nur so kurz bleiben, wie die Dispersion auf dem Weg zum Werkstück kompensiert ist. Jede Linse, jedes Fenster und jede Luftstrecke fügt GDD hinzu, und das ist bei sehr kurzen Pulsen kritisch.",
+          "inhalt": "Jede Linse, jedes Fenster und jede Luftstrecke fügt GDD hinzu. An der Probe ist der Puls nur so kurz, wie die Dispersion auf dem Weg dorthin kompensiert ist. Bei sehr kurzen Pulsen ist das kritisch.",
           "verifiziert": true,
           "quelle": "Folgerung aus der GDD-Formel"
         },
@@ -312,17 +318,20 @@
     {
       "id": "k04.l04",
       "titel": "CPA und Verstärkerarchitekturen",
+      "kurz": "Strecken, verstärken, zusammenschieben: So sieht der Verstärker nie die hohe Spitzenleistung, die ihn zerstören würde.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k04.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Oszillator liefert Pulse im Nanojoule-Bereich. Zum Abtragen braucht man Mikro- bis Millijoule. Direktes Verstärken eines Femtosekundenpulses würde das Verstärkermedium wegen der hohen Spitzenleistung und Nichtlinearitäten (Selbstfokussierung) zerstören.",
-            "Die Lösung heißt **Chirped Pulse Amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobelpreis 2018). Drei Schritte: Der Puls wird zeitlich **gestreckt** (bis etwa auf das Zehntausendfache), im Verstärker bei niedriger Spitzenleistung **verstärkt** und danach wieder **komprimiert**."
+            "Ein Oszillator liefert Nanojoule, zum Abtragen braucht man Mikro- bis Millijoule. Direkt verstärkt würde ein Femtosekundenpuls das Verstärkermedium zerstören, denn seine Spitzenleistung wäre zu hoch (Selbstfokussierung).",
+            "Die Lösung heißt **Chirped Pulse Amplification** ([[cpa]]; Strickland & Mourou 1985, Nobelpreis 2018):",
+            "1. Der Puls wird zeitlich **gestreckt**, bis etwa auf das Zehntausendfache.\n2. Er wird bei niedriger Spitzenleistung **verstärkt**.\n3. Danach wird er wieder **komprimiert**."
           ],
           "verifiziert": true,
-          "quelle": "strickland1985"
+          "quelle": "strickland1985",
+          "titel": "Strecken, verstärken, komprimieren"
         },
         {
           "id": "k04.l04.fig1",
@@ -344,7 +353,7 @@
         {
           "id": "k04.l04.b03",
           "typ": "merke",
-          "inhalt": "CPA entkoppelt Energie und Spitzenleistung: Der Verstärker sieht eine lange, leistungsarme Version des Pulses, erst der Kompressor stellt die kurze, leistungsstarke wieder her.",
+          "inhalt": "CPA trennt Energie und Spitzenleistung: Der Verstärker sieht nur die lange, flache Version des Pulses. Die hohe Spitze entsteht erst im Kompressor.",
           "verifiziert": true,
           "quelle": "Herleitung (P ≈ E/τ)"
         },
@@ -352,10 +361,12 @@
           "id": "k04.l04.b04",
           "typ": "text",
           "inhalt": [
-            "**Verstärkerarchitekturen** (Überblick): regenerative Verstärker (der Puls läuft viele Male durch das Medium), Multipass-Verstärker, Faserverstärker (hohe Verstärkung, kompakt) und Scheibenlaser (Thin Disk, hohe mittlere Leistung). Welche Architektur gewählt wird, hängt von gewünschter Pulsenergie, Repetitionsrate und mittlerer Leistung ab."
+            "- **Regenerativer Verstärker:** Der Puls läuft viele Male durch das Medium.\n- **Multipass-Verstärker:** einige Durchläufe auf getrennten Wegen.\n- **Faserverstärker:** hohe Verstärkung, kompakt.\n- **Scheibenlaser (Thin Disk):** hohe mittlere Leistung.",
+            "Welcher passt, hängt von Pulsenergie, Repetitionsrate und mittlerer Leistung ab."
           ],
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Verstärker im Überblick"
         },
         {
           "id": "k04.q09",
@@ -408,17 +419,19 @@
     {
       "id": "k04.l05",
       "titel": "Repetitionsrate, Pulsenergie, Leistung",
+      "kurz": "Die mittlere Leistung ist begrenzt. Du teilst sie auf: viele kleine Pulse oder wenige große. Die Schwelle gibt die kleinste brauchbare Pulsenergie vor.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k04.l05.b01",
           "typ": "text",
           "inhalt": [
-            "Drei Größen hängen zusammen: $P_\\mathrm{avg}=E_\\mathrm{p}\\cdot f$. Bei begrenzter mittlerer Leistung $P_\\mathrm{avg}$ (Kühlung, Pumpleistung) bedeutet eine hohe Repetitionsrate niedrige Pulsenergie, und umgekehrt.",
-            "Der Prozess verlangt meist eine **Mindestfluenz** (Schwelle, Kapitel 7) pro Puls. Daraus ergibt sich die minimale Pulsenergie für einen gegebenen Fokus; die maximal nutzbare Repetitionsrate folgt aus $f_\\mathrm{max}=P_\\mathrm{avg}/E_\\mathrm{p}$."
+            "Es gilt $P_\\mathrm{avg}=E_\\mathrm{p}\\cdot f$. Kühlung und Pumpleistung begrenzen $P_\\mathrm{avg}$. Mehr Pulse pro Sekunde heißt deshalb weniger Energie pro Puls, und umgekehrt.",
+            "Der Prozess verlangt pro Puls eine **Mindestfluenz** (Schwelle, K07). Zusammen mit dem Fokus ergibt das die kleinste brauchbare Pulsenergie. Die höchste nutzbare Repetitionsrate ist dann $f_\\mathrm{max}=P_\\mathrm{avg}/E_\\mathrm{p}$."
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Leistung aufteilen"
         },
         {
           "id": "k04.l05.b02",
@@ -477,14 +490,16 @@
     {
       "id": "k04.l06",
       "titel": "Rechentraining: Pulse, Spektrum, Verstärker",
+      "kurz": "Rechenaufgaben zu Spektrum, Repetitionsrate, Dispersion und Spitzenleistung.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k04.l06.b01",
           "typ": "text",
-          "inhalt": "Rechne die Größen aus K04 selbst. Bei Gauß-Pulsen gilt $K=0{,}441$; Zeiten rechnest du in Sekunden (1 fs $=10^{-15}$ s), Frequenzen in Hz (1 THz $=10^{12}$ Hz).",
+          "inhalt": "Für Gauß-Pulse gilt $K=0{,}441$. Rechne Zeiten in Sekunden (1 fs $=10^{-15}$ s) und Frequenzen in Hertz (1 THz $=10^{12}$ Hz).",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k04.q14",

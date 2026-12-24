@@ -1,6 +1,6 @@
 {
   "titel": "Ablation mechanisms and threshold",
-  "einleitung": "The heart of the topic: above which fluence does a pulse remove material, how deep, and by which mechanism? Here you learn the threshold, the logarithmic ablation depth, the D² method, the most important mechanisms and two effects that shift everything in practice: incubation and heat accumulation.",
+  "einleitung": "From what fluence does a pulse ablate, how deep and in what way? Here you find threshold, ablation depth, D² method and mechanisms. Two effects that shift everything in practice come on top: incubation and heat accumulation.",
   "ziele": [
     "Define the ablation threshold and interpret ablation depth and efficiency versus fluence",
     "Determine threshold and beam radius from crater diameters with the D² method",
@@ -9,7 +9,7 @@
     "Place heat accumulation and burst mode"
   ],
   "lektionen": {
-    "k07.l01": "Ablation threshold and ablation depth",
+    "k07.l01": "Threshold, ablation depth and efficiency",
     "k07.l02": "Determining the threshold (D² method)",
     "k07.l03": "Mechanisms: spallation, phase explosion, Coulomb explosion",
     "k07.l04": "Incubation",
@@ -17,12 +17,22 @@
     "k07.l06": "Calculation training: threshold, craters, incubation",
     "k07.l07": "Reading plots: ablation and threshold"
   },
+  "lektionen_kurz": {
+    "k07.l01": "Below the threshold nothing happens. Above it the depth grows only logarithmically: $z=\\delta\\ln(F/F_\\mathrm{th})$. In the model the most volume per energy comes at $7.4\\,F_\\mathrm{th}$.",
+    "k07.l02": "Measure craters at several pulse energies and plot $D^2$ against $\\ln E_\\mathrm{p}$. The slope gives the beam radius, the zero crossing the threshold.",
+    "k07.l03": "Close to the threshold a pressure wave tears off a thin layer (spallation). At higher fluence the overheated melt breaks up abruptly (phase explosion).",
+    "k07.l04": "Every pulse changes the material, so the threshold drops with the number of pulses: $F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}$. In glass it becomes nearly constant after many pulses.",
+    "k07.l05": "If the next pulse arrives before the heat has flowed away, the spot heats up. A burst splits the energy into many small pulses: often more efficient, often rougher.",
+    "k07.l06": "Calculation tasks on threshold, crater diameter, ablation depth and incubation.",
+    "k07.l07": "Ablation curves are almost always plotted logarithmically. Intercept, slope and maximum give you threshold, penetration depth and best fluence."
+  },
   "blocks": {
     "k07.l01.b01": {
       "inhalt": [
-        "The [[ablationsschwelle|ablation threshold]] $F_\\mathrm{th}$ is the fluence below which a pulse does not permanently remove material. As everywhere in this app it is given as **mean fluence**. Above it, the pulse removes a layer whose depth $z$ grows with fluence, but **not linearly**.",
-        "A common approximation for a single pulse in the medium fluence range is a logarithmic law with the **effective penetration depth** $\\delta$ (order of magnitude of the energy penetration depth, depending on material, wavelength and number of pulses):"
-      ]
+        "The [[ablationsschwelle]] $F_\\mathrm{th}$ is the fluence below which a pulse removes no material permanently. As everywhere in this app it is a **mean fluence**. Above it the pulse removes a layer. Its depth $z$ grows with the fluence, but **more and more slowly**.",
+        "For a single pulse at medium fluence a logarithmic law often fits. It contains the **effective penetration depth** $\\delta$. This is of the order of the depth the energy reaches, and it depends on material, wavelength and number of pulses:"
+      ],
+      "titel": "When a pulse starts to ablate"
     },
     "k07.l01.b02": {
       "titel": "Logarithmic ablation law",
@@ -31,9 +41,10 @@
     },
     "k07.l01.b03": {
       "inhalt": [
-        "For a Gaussian beam the local fluence falls off from the centre outwards: $F(r)=2F\\,e^{-2r^2/w_0^2}$. Material is only removed where it exceeds the local threshold. Because $F_\\mathrm{th}$ itself is a mean fluence, this local threshold is $2F_\\mathrm{th}$. The two factors of 2 cancel, and what remains is a circle of radius $r_\\mathrm{abl}=w_0\\sqrt{\\tfrac12\\ln(F/F_\\mathrm{th})}$.",
-        "Just above the threshold only the centre is ablated. At $F=e^2F_\\mathrm{th}$ (about 7.4 times the threshold) the crater is exactly as wide as the beam ($2w_0$), above that even wider. It grows only slowly with rising energy."
-      ]
+        "With a Gaussian beam the local fluence falls from the centre outwards: $F(r)=2F\\,e^{-2r^2/w_0^2}$. Material is removed only where it exceeds the local threshold $2F_\\mathrm{th}$. The 2 stands on both sides because $F$ and $F_\\mathrm{th}$ are mean fluences. What is left is a circle with radius $r_\\mathrm{abl}=w_0\\sqrt{\\tfrac12\\ln(F/F_\\mathrm{th})}$.",
+        "- **Just above the threshold** only the centre ablates.\n- **At $F=e^2F_\\mathrm{th}\\approx7.4\\,F_\\mathrm{th}$** the crater is exactly as wide as the beam ($2w_0$).\n- **Above that** it gets wider than the beam, but only slowly."
+      ],
+      "titel": "How wide the crater gets"
     },
     "k07.l01.b05": {
       "titel": "Most energy-efficient fluence",
@@ -41,7 +52,7 @@
       "erklaerung": "Removed volume per pulse energy for a Gaussian beam with the logarithmic law: the maximum is at $F=e^2F_\\mathrm{th}$. Derivation: $V=\\tfrac{\\pi}{4}\\delta w_0^2\\ln^2(F/F_\\mathrm{th})$, $E_\\mathrm{p}=\\pi w_0^2F$."
     },
     "k07.l01.b06": {
-      "inhalt": "More energy per pulse is not automatically more efficient. In the model the most energy-efficient fluence is about $7.4\\,F_\\mathrm{th}$. Above it the depth only increases logarithmically while the energy increases linearly, and quality often suffers (more melt, plasma shielding). The statement holds for this model; real processes deviate."
+      "inhalt": "More energy per pulse is not automatically more efficient. In the model the optimum is at about $7.4\\,F_\\mathrm{th}$. Above it the depth grows only logarithmically while the energy grows linearly, and quality often suffers (more melt, shielding by the plasma). Real processes deviate from this."
     },
     "k07.q01": {
       "frage": "At $F=3\\,F_\\mathrm{th}$ the depth is $\\delta\\ln3$. At what fluence (in multiples of $F_\\mathrm{th}$) do you reach **double** the depth?",
@@ -67,9 +78,10 @@
     },
     "k07.l02.b01": {
       "inhalt": [
-        "The threshold is not measured directly but via **crater diameters** at different pulse energies. The method ([[d2-methode]]) goes back to Liu (1982) and is standard today when the beam is Gaussian.",
-        "Idea: the crater rim lies where the local fluence has dropped to the local threshold, i.e. $2F\\,e^{-2r^2/w_0^2}=2F_\\mathrm{th}$. With $D=2r$:"
-      ]
+        "You do not measure the threshold directly. You make craters with different pulse energies and measure their **diameters**. The [[d2-methode]] goes back to Liu (1982) and is the standard today if the beam is Gaussian.",
+        "The idea: at the crater rim the local fluence has dropped exactly to the local threshold, so $2F\\,e^{-2r^2/w_0^2}=2F_\\mathrm{th}$. With $D=2r$ this gives:"
+      ],
+      "titel": "Measure craters, calculate the threshold"
     },
     "k07.l02.b02": {
       "titel": "D² method",
@@ -91,7 +103,10 @@
       "ergebnis": "$w_0=15\\,\\mu\\mathrm{m}$ and $F_\\mathrm{th}\\approx0.17\\,\\mathrm{J/cm^2}$ as mean fluence (numerical example)."
     },
     "k07.l02.b06": {
-      "inhalt": "Evaluation in three steps: (1) measure craters at several $E_\\mathrm{p}$, (2) plot $D^2$ against $\\ln E_\\mathrm{p}$ and fit a straight line, (3) determine $w_0$ from the slope and $E_\\mathrm{th}$ from the zero crossing. Every threshold needs **three details**: the fluence definition (here mean fluence), the pulse number $N$ (incubation, the lesson after next) and the edge at which you measure the crater."
+      "inhalt": [
+        "1. Measure craters at several $E_\\mathrm{p}$.\n2. Plot $D^2$ against $\\ln E_\\mathrm{p}$ and fit a straight line.\n3. Get $w_0$ from the slope and $E_\\mathrm{th}$ from the zero crossing.",
+        "Every threshold needs **three details**: the fluence definition (here mean fluence), the number of pulses $N$ and the edge at which you measure the crater."
+      ]
     },
     "k07.q03": {
       "frage": "The slope of the line in the $D^2$–$\\ln E_\\mathrm{p}$ diagram is $a=288\\,\\mu\\mathrm{m}^2$. What is $w_0$ in µm?",
@@ -112,20 +127,14 @@
       "hinten": "$D^2=2w_0^2\\ln(E_\\mathrm{p}/E_\\mathrm{th})$: the slope gives $w_0$, the zero crossing gives $E_\\mathrm{th}$."
     },
     "k07.l03.b01": {
-      "inhalt": [
-        "How exactly material leaves the solid depends on material, fluence, pulse duration and pulse number. These are the main mechanisms:"
-      ]
+      "inhalt": "How the material leaves the solid depends on material, fluence, pulse duration and number of pulses. The three best-known ways in a picture:"
     },
     "k07.l03.b02": {
-      "inhalt": [
-        "- **Spallation** ([[spallation]]): The pulse heats a thin layer faster than it can expand. High pressure builds up. When it relaxes at the free surface, a tensile wave forms and tears off a thin layer. Preferred near the threshold (Zhigilei et al. 2009, simulations of metals).",
-        "- **Phase explosion** ([[phasenexplosion|phase explosion]], explosive boiling): The melt is superheated to temperatures near the critical temperature and suddenly decays into vapour and droplets. Typical at higher fluence.",
-        "- **Coulomb explosion** ([[coulomb-explosion|Coulomb explosion]]): The surface charges up positively through emitted electrons, the ions repel each other and are ejected. Measured on dielectrics. In metals and semiconductors, electrons flowing back balance the charge too quickly (Stoian et al. 2002, Bulgakova et al. 2004).",
-        "- **Non-thermal melting:** Strong electronic excitation weakens the bonds so that the lattice melts in under a picosecond without classical heat transfer (mainly in semiconductors)."
-      ]
+      "inhalt": "- **[[spallation|Spallation]]**, mostly close to the threshold: the pulse heats a thin layer faster than it can expand. The pressure is released at the free surface, a tensile wave forms and tears the layer off (Zhigilei et al. 2009, simulations on metals).\n- **[[phasenexplosion|Phase explosion]]** (explosive boiling), typical at higher fluence: the melt is overheated close to the critical temperature and breaks up abruptly into vapour and droplets.\n- **[[coulomb-explosion|Coulomb explosion]]**, measured on dielectrics: electrons leave, the surface becomes positively charged and the ions repel each other. In metals and semiconductors electrons flow back too quickly (Stoian et al. 2002, Bulgakova et al. 2004).\n- **Non-thermal melting**, mainly in semiconductors: strong excitation weakens the bonds so much that the lattice melts in less than a picosecond, without classical heat transfer.",
+      "titel": "The mechanisms compared"
     },
     "k07.l03.b03": {
-      "inhalt": "There is **no** single USP mechanism. With rising fluence the picture often changes: from gentle, layer-by-layer detachment near the threshold to more violent ejection (phase explosion). The pulse number matters too: on steel, spallation only shapes the first pulse; after three to four pulses at the same spot the removal resembles a phase explosion (Redka et al. 2026, preprint)."
+      "inhalt": "There is **no single** ultrashort-pulse mechanism. The picture often changes with rising fluence: first the material comes off layer by layer, then it is ejected violently. The number of pulses matters too: on steel, spallation shapes only the first pulse; after three to four pulses on the same spot the ablation resembles a phase explosion (Redka et al. 2026, preprint)."
     },
     "k07.q05": {
       "frage": "Match the description to the mechanism.",
@@ -165,9 +174,10 @@
     },
     "k07.l04.b01": {
       "inhalt": [
-        "The second pulse at the same spot hits a modified material: defects, colour centres, roughness and stresses have formed. The threshold falls with the number of pulses. This phenomenon is called **incubation** ([[inkubation]]) and is often described with a power law. It goes back to Jee et al. (1988), who established it on metal single crystals with nanosecond pulses (10 ns, 1064 nm). For ultrashort pulses it is adopted as an empirical description:",
-        "For dielectrics such as fused silica the power law only fits over a limited range of pulse numbers. Measurements with 100 fs pulses show that the threshold drops strongly after the first pulses and then reaches an almost constant value (Ashkenasi et al. 1999). On quartz this saturation is reached at 1030 nm after about 100 pulses (De Palo et al. 2022). More on this in K23."
-      ]
+        "The second pulse no longer hits the same material: the first one has left defects, colour centres, roughness and stress behind. So less fluence is enough now. This is called **[[inkubation|incubation]]**.",
+        "It is often described by a power law. Jee et al. (1988) set it up on metal single crystals with nanosecond pulses (10 ns, 1064 nm). For ultrashort pulses it is used as an empirical description:"
+      ],
+      "titel": "Why the threshold drops"
     },
     "k07.l04.b02": {
       "titel": "Incubation (power law)",
@@ -184,7 +194,7 @@
       "ergebnis": "After 100 pulses the threshold has dropped to about half; at $0.6\\,F_\\mathrm{th}(1)$ ablation starts after around 30 pulses."
     },
     "k07.l04.b05": {
-      "inhalt": "In area ablation with high pulse overlap every spot is hit by many pulses. Then it is not the single-pulse threshold that counts but $F_\\mathrm{th}(N)$, which can be considerably lower. If you planned the process with the single-pulse threshold, the effective fluence relative to the threshold is therefore often higher than expected."
+      "inhalt": "In area ablation every spot is hit by many pulses. Then $F_\\mathrm{th}(N)$ counts, not the single-pulse threshold. If you plan with the single-pulse threshold, you often work further above the true threshold than you think."
     },
     "k07.q07": {
       "frage": "What does $S=1$ mean in the incubation law?",
@@ -206,9 +216,10 @@
     },
     "k07.l05.b01": {
       "inhalt": [
-        "At high repetition rates the next pulse arrives before the heat of the previous one has flowed away: the temperature of the zone rises from pulse to pulse. This is **[[waermeakkumulation|heat accumulation]]**.",
-        "A simple estimate compares two lengths: how far does the heat get before the next pulse, and how large is the beam? If it does not get out of the beam region, it builds up."
-      ]
+        "At a high repetition rate the next pulse arrives before the heat of the previous one has flowed away. The spot gets hotter from pulse to pulse. This is **[[waermeakkumulation|heat accumulation]]**.",
+        "To estimate it, compare two lengths: how far does the heat get before the next pulse, and how large is the beam? If it does not leave the beam area, it piles up."
+      ],
+      "titel": "When heat piles up"
     },
     "k07.l05.b02": {
       "titel": "When does heat build up?",
@@ -226,13 +237,13 @@
     },
     "k07.l05.b04": {
       "inhalt": [
-        "In **burst mode** ([[burst-mode]]) the pulse energy is split over a group of sub-pulses. Their spacing depends on the laser: at 40 MHz it is 25 ns (**MHz burst**), at about 2 GHz less than half a nanosecond (**GHz burst**). The burst group itself is repeated at the normal repetition rate.",
-        "Kerse et al. (2016) explain the gain at very high rates by **ablation cooling**: the next sub-pulse removes the material before the residual heat of the previous one has diffused into the depth. They report an efficiency higher by about an order of magnitude at lower pulse energies.",
-        "Two papers of the AG alp show this for fused silica (1030 nm, femtosecond pulses, milling of cavities). With GHz bursts (2.17 GHz) the maximum ablation efficiency for ten sub-pulses rose to 3.05 mm³/(min·W) compared with 0.41 mm³/(min·W) without burst, and the threshold per sub-pulse fell from 0.64 to 0.15 J/cm² (Schwarz et al. 2021). With MHz bursts (40 MHz) the gain for ten sub-pulses was about a factor of 1.6 (Yang et al. 2023). In both papers the surface became rougher as the number of sub-pulses increased."
-      ]
+        "In **[[burst-mode|burst mode]]** the pulse energy is spread over a group of sub-pulses. Their spacing depends on the laser: 25 ns at 40 MHz (**MHz burst**), less than half a nanosecond at about 2 GHz (**GHz burst**). The group itself repeats at the normal repetition rate.",
+        "Kerse et al. (2016) explain the gain at very high rates by **ablation cooling**: the next sub-pulse removes the material before the residual heat of the previous one flows into the depth. They report an efficiency higher by about one order of magnitude at smaller pulse energies."
+      ],
+      "titel": "Burst: one energy, many sub-pulses"
     },
     "k07.l05.b05": {
-      "inhalt": "Burst is not a cure-all: it changes the **energy per sub-pulse**, the time spacing and the heat balance at once. More efficiency is often paid for with a rougher surface, and heat-sensitive materials are at risk of heat accumulation (K18: voids in ABF). Only an experiment on your own material shows whether it helps."
+      "inhalt": "A burst changes **three things at once**: the energy per sub-pulse, the time between pulses and the heat balance. More efficiency often costs roughness, and in heat-sensitive materials heat may pile up (K18: voids in ABF). Only a test on your own material shows whether it helps."
     },
     "k07.q09": {
       "frage": "A laser has $f=100\\,\\mathrm{kHz}$ and $D=0.1\\,\\mathrm{cm^2/s}$ (numerical example). What is the diffusion length $\\sqrt{D/f}$ within the pulse spacing, in µm?",
@@ -253,7 +264,8 @@
       "hinten": "Splitting the pulse energy over a group of sub-pulses. Spacing: a few tens of nanoseconds (MHz burst) down to less than a nanosecond (GHz burst). The group is repeated at the normal repetition rate."
     },
     "k07.l06.b01": {
-      "inhalt": "The numbers in this lesson are **numerical examples**, not material values. You find the natural logarithm on the calculator as **ln**, the power with **xʸ**."
+      "inhalt": "All numbers are **numerical examples**, not material values. On the calculator the natural logarithm is **ln**, and powers are under **xʸ**.",
+      "titel": "How the tasks work"
     },
     "k07.q11": {
       "frage": "Build the D² equation and use it to calculate the crater diameter $D$ for $w_0=12\\,\\mu\\mathrm{m}$ and $F/F_\\mathrm{th}=5$. Answer in µm (do not forget the root).",
@@ -312,7 +324,12 @@
       "hinten": "$D=w_0\\sqrt{2\\ln(F/F_\\mathrm{th})}$ (Gaussian beam): no ablation for $F\\le F_\\mathrm{th}$."
     },
     "k07.l07.b01": {
-      "inhalt": "Ablation curves are almost always plotted semi-log or log-log. Reading the axes means reading the physics: threshold, penetration depth, incubation, efficiency maximum. Model curves, freely chosen numbers."
+      "inhalt": [
+        "Ablation curves are almost always plotted semi- or double-logarithmically:",
+        "- **Depth against $\\ln F$:** the slope is the penetration depth $\\delta$, the zero crossing is the threshold.\n- **$D^2$ against $\\ln E_\\mathrm{p}$:** the slope is $2w_0^2$.\n- **$F_\\mathrm{th}(N)$ against $N$, both logarithmic:** the slope is $S-1$.\n- **Volume per energy against $F$:** the maximum is the best fluence.",
+        "The curves in the questions are model curves with freely chosen numbers."
+      ],
+      "titel": "Read the axis, read the physics"
     },
     "k07.q19": {
       "frage": "Ablation depth per pulse over fluence (x logarithmic). Where is the threshold fluence? Answer in J/cm².",
@@ -381,6 +398,26 @@
     },
     "k07.l05.fig1": {
       "unterschrift": "The same energy in two portions: in a burst the sub-pulses follow so closely that the residual heat of the previous one is still there."
+    },
+    "k07.l02.b07": {
+      "titel": "Where exactly is the rim?",
+      "inhalt": [
+        "In a height image the crater rim is rarely a sharp line. The diameter is often read a little below the surface, at the depth $z_\\mathrm{k}$. Then every diameter is slightly too small. With the logarithmic ablation law this gives:",
+        "$D^2=2w_0^2\\left(\\ln\\frac{F}{F_\\mathrm{th}}-\\frac{z_\\mathrm{k}}{\\delta}\\right)$",
+        "The whole line slides down, its slope stays. So the beam radius is still correct, but the threshold comes out **too high** by the factor $e^{z_\\mathrm{k}/\\delta}$. Use the same criterion for all craters and state it with the result."
+      ]
+    },
+    "k07.l04.b06": {
+      "titel": "In glass: saturation",
+      "inhalt": "For dielectrics such as fused silica the power law fits only over a limited range of pulse numbers. With 100 fs pulses the threshold drops strongly after the first pulses and then stays nearly constant (Ashkenasi et al. 1999). On quartz this saturation is reached at 1030 nm from about 100 pulses (De Palo et al. 2022). More on this in K23."
+    },
+    "k07.l05.b07": {
+      "titel": "Burst on fused silica: two papers from AG alp",
+      "inhalt": [
+        "Both papers mill pockets with femtosecond pulses at 1030 nm and ten sub-pulses:",
+        "- **GHz burst (2.17 GHz):** the ablation efficiency rose to 3.05 mm³/(min·W); without a burst it was 0.41 mm³/(min·W). The threshold per sub-pulse fell from 0.64 to 0.15 J/cm² (Schwarz et al. 2021).\n- **MHz burst (40 MHz):** the efficiency rose to about 1.6 times its value (Yang et al. 2023).",
+        "In both cases the surface got rougher as the number of sub-pulses increased."
+      ]
     }
   }
 }

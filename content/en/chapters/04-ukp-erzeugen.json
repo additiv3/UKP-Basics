@@ -1,6 +1,6 @@
 {
   "titel": "Generating ultrashort pulses",
-  "einleitung": "A femtosecond pulse is not a coincidence: it arises when many light frequencies are superimposed with the right phase. Here you learn why short pulses need broad spectra, how a laser is made to do it, and how pulses are amplified without destroying the amplifier.",
+  "einleitung": "A femtosecond pulse forms when many light frequencies oscillate in step. Here you see why short pulses need broad spectra, how a laser is made to do this and how pulses are amplified without destroying the amplifier.",
   "ziele": [
     "Apply the time–bandwidth product: calculate spectral width from pulse duration and vice versa",
     "Explain mode locking and repetition rate via the cavity length",
@@ -16,11 +16,18 @@
     "k04.l05": "Repetition rate, pulse energy, power",
     "k04.l06": "Calculation training: pulses, spectra, amplifiers"
   },
+  "lektionen_kurz": {
+    "k04.l01": "A short pulse needs a broad spectrum: for Gaussian pulses $\\tau\\cdot\\Delta\\nu\\ge0.441$. At 100 fs and 1030 nm that is at least 16 nm.",
+    "k04.l02": "When all modes of a resonator oscillate in step, a pulse forms that runs back and forth. The resonator length sets the repetition rate: $f_\\mathrm{rep}=c/(2L)$.",
+    "k04.l03": "Glass slows blue light more than red light. The pulse gets longer, its energy stays the same, the peak drops.",
+    "k04.l04": "Stretch, amplify, compress: this way the amplifier never sees the high peak power that would destroy it.",
+    "k04.l05": "The average power is limited. You split it up: many small pulses or a few large ones. The threshold sets the smallest useful pulse energy.",
+    "k04.l06": "Calculation tasks on spectrum, repetition rate, dispersion and peak power."
+  },
   "blocks": {
     "k04.l01.b01": {
-      "inhalt": [
-        "A light pulse is a superposition of waves of different frequencies. The shorter the pulse, the more frequencies must be involved: time and frequency are coupled through the Fourier transform ([[zeit-bandbreite-produkt]])."
-      ]
+      "inhalt": "A light pulse is the sum of many waves with different frequencies. Only if many take part do they cancel each other outside the pulse. So the shorter the pulse, the broader its spectrum has to be ([[zeit-bandbreite-produkt]]).",
+      "titel": "Time and colour are linked"
     },
     "k04.l01.b02": {
       "titel": "Time–bandwidth product",
@@ -42,7 +49,7 @@
       "ergebnis": "At least about 4.4 THz, corresponding to roughly 16 nm of wavelength width. For 10 fs it would already be 160 nm."
     },
     "k04.l01.b06": {
-      "inhalt": "Half the pulse duration means double the bandwidth. A laser whose gain medium provides only a narrow bandwidth cannot physically produce very short pulses."
+      "inhalt": "Half the pulse duration needs twice the bandwidth. A [[verstaerkungsmedium|gain medium]] with a narrow bandwidth therefore cannot deliver very short pulses."
     },
     "k04.q01": {
       "frage": "What is the minimum frequency width of a Gaussian pulse with $\\tau=30\\,\\mathrm{fs}$, in THz?",
@@ -68,9 +75,10 @@
     },
     "k04.l02.b01": {
       "inhalt": [
-        "A laser cavity of length $L$ only allows certain frequencies, the **longitudinal modes**. Their spacing is $\\Delta\\nu_\\mathrm{FSR}=c/(2L)$ (linear cavity). Normally they oscillate with random phases: the result is continuous wave or noise.",
-        "In **mode locking** ([[modenkopplung]]) all phases are tied together. The modes then add up constructively only at certain moments, and a pulse forms that circulates in the cavity. Part of it couples out on every round trip: that is the pulse train."
-      ]
+        "A laser resonator of length $L$ only allows certain frequencies, the **longitudinal modes**. Their spacing is $\\Delta\\nu_\\mathrm{FSR}=c/(2L)$ (linear resonator). If each oscillates on its own, the result is continuous light or noise.",
+        "With **[[modenkopplung|mode locking]]** they all oscillate in step. Then they reinforce each other only for brief moments, and a pulse runs back and forth in the resonator. On every round trip part of it is coupled out: this is the [[pulszug|pulse train]]."
+      ],
+      "titel": "Many modes in step"
     },
     "k04.l02.b02": {
       "titel": "Repetition rate of the oscillator",
@@ -79,8 +87,11 @@
     },
     "k04.l02.b03": {
       "inhalt": [
-        "The more modes are locked (i.e. the larger the bandwidth), the shorter the pulse becomes, which is the time–bandwidth product again. Widely used coupling mechanisms are **Kerr-lens mode locking** (e.g. in titanium–sapphire oscillators, Spence et al. 1991) and saturable semiconductor absorber mirrors (**SESAM**)."
-      ]
+        "Two methods are common:",
+        "- **Kerr-lens mode locking**, e.g. in titanium-sapphire oscillators (Spence et al. 1991)\n- **SESAM**, a semiconductor saturable absorber mirror",
+        "The more modes take part, the shorter the pulse gets. This is the time-bandwidth product again."
+      ],
+      "titel": "What locks the modes"
     },
     "k04.l02.b04": {
       "titel": "Worked example",
@@ -120,9 +131,10 @@
     },
     "k04.l03.b01": {
       "inhalt": [
-        "In every material the refractive index depends on the wavelength (**dispersion**, [[dispersion]]). The frequency components of a pulse travel at different speeds, the pulse is stretched in time and the frequency changes along the pulse: it is **chirped** ([[chirp]]).",
-        "Second-order dispersion is described as **group delay dispersion** (GDD, $\\varphi_2$, unit fs²). For a Gaussian pulse:"
-      ]
+        "In every material the refractive index depends on the wavelength (**[[dispersion|dispersion]]**). The colours of a pulse therefore travel at different speeds. The pulse is pulled apart and its frequency changes along the way: it is **[[chirp|chirped]]**.",
+        "How strongly a component does this is given by its **group delay dispersion** ([[gdd|GDD]], $\\varphi_2$, unit fs²). For a Gaussian pulse:"
+      ],
+      "titel": "Why glass stretches pulses"
     },
     "k04.l03.b02": {
       "titel": "Pulse broadening by GDD",
@@ -139,12 +151,11 @@
       "ergebnis": "100 fs become about 2.8 ps; the peak power falls to about 3.6 %."
     },
     "k04.l03.b04": {
-      "inhalt": [
-        "Positive GDD (normal dispersion in most transparent materials) lets the red components travel earlier and the blue ones later (positive chirp). To shorten a pulse again you need **negative GDD**, e.g. from grating or prism pairs and special mirrors (chirped mirrors). That is the basis of the stretcher and compressor in a CPA system."
-      ]
+      "inhalt": "In most transparent materials red runs ahead and blue lags behind (positive chirp). To shorten the pulse you need **negative GDD**: grating pairs, prism pairs or special mirrors (*chirped mirrors*). The stretcher and compressor in a CPA system are based on this.",
+      "titel": "Making it short again"
     },
     "k04.l03.b05": {
-      "inhalt": "A pulse can only stay as short as the dispersion on the way to the workpiece is compensated. Every lens, every window and every stretch of air adds GDD, which is critical for very short pulses."
+      "inhalt": "Every lens, every window and every stretch of air adds GDD. At the sample the pulse is only as short as the dispersion on the way there is compensated. For very short pulses this is critical."
     },
     "k04.q07": {
       "frage": "How long is a Gaussian pulse of $\\tau_0=50\\,\\mathrm{fs}$ after $\\varphi_2=2.5\\cdot10^{4}\\,\\mathrm{fs^2}$, in fs? (Rule of thumb: for strong broadening $\\tau_\\mathrm{out}\\approx4\\ln2\\,\\varphi_2/\\tau_0$)",
@@ -166,17 +177,21 @@
     },
     "k04.l04.b01": {
       "inhalt": [
-        "An oscillator delivers pulses in the nanojoule range. For ablation you need micro- to millijoules. Directly amplifying a femtosecond pulse would destroy the amplifier medium because of the high peak power and nonlinearities (self-focusing).",
-        "The solution is **chirped pulse amplification** (CPA, [[cpa]]; Strickland & Mourou 1985, Nobel Prize 2018). Three steps: the pulse is **stretched** in time (up to about ten thousand times its length), **amplified** in the amplifier at low peak power and afterwards **compressed** again."
-      ]
+        "An oscillator delivers nanojoules; ablation needs microjoules to millijoules. Amplified directly, a femtosecond pulse would destroy the amplifier medium because its peak power would be too high (self-focusing).",
+        "The solution is **chirped pulse amplification** ([[cpa]]; Strickland & Mourou 1985, Nobel Prize 2018):",
+        "1. The pulse is **stretched** in time, by up to about ten thousand times.\n2. It is **amplified** at low peak power.\n3. Then it is **compressed** again."
+      ],
+      "titel": "Stretch, amplify, compress"
     },
     "k04.l04.b03": {
-      "inhalt": "CPA decouples energy and peak power: the amplifier sees a long, low-power version of the pulse; only the compressor restores the short, high-power one."
+      "inhalt": "CPA separates energy and peak power: the amplifier only sees the long, flat version of the pulse. The high peak forms only in the compressor."
     },
     "k04.l04.b04": {
       "inhalt": [
-        "**Amplifier architectures** (overview): regenerative amplifiers (the pulse passes many times through the medium), multipass amplifiers, fibre amplifiers (high gain, compact) and thin-disk lasers (high average power). Which architecture is chosen depends on the desired pulse energy, repetition rate and average power."
-      ]
+        "- **Regenerative amplifier:** the pulse passes through the medium many times.\n- **Multipass amplifier:** a few passes on separate paths.\n- **Fibre amplifier:** high gain, compact.\n- **Thin-disk laser:** high average power.",
+        "Which one fits depends on pulse energy, repetition rate and average power."
+      ],
+      "titel": "Amplifiers at a glance"
     },
     "k04.q09": {
       "frage": "Put the stations of a CPA system in the right order.",
@@ -208,9 +223,10 @@
     },
     "k04.l05.b01": {
       "inhalt": [
-        "Three quantities are connected: $P_\\mathrm{avg}=E_\\mathrm{p}\\cdot f$. With limited average power $P_\\mathrm{avg}$ (cooling, pump power), a high repetition rate means low pulse energy, and vice versa.",
-        "The process usually demands a **minimum fluence** (threshold, chapter 7) per pulse. This gives the minimum pulse energy for a given focus; the maximum usable repetition rate follows from $f_\\mathrm{max}=P_\\mathrm{avg}/E_\\mathrm{p}$."
-      ]
+        "The rule is $P_\\mathrm{avg}=E_\\mathrm{p}\\cdot f$. Cooling and pump power limit $P_\\mathrm{avg}$. More pulses per second therefore mean less energy per pulse, and the other way round.",
+        "The process needs a **minimum fluence** per pulse (threshold, K07). Together with the focus this gives the smallest useful pulse energy. The highest usable repetition rate is then $f_\\mathrm{max}=P_\\mathrm{avg}/E_\\mathrm{p}$."
+      ],
+      "titel": "Splitting up the power"
     },
     "k04.l05.b02": {
       "titel": "Fast scanning demands a high rate"
@@ -243,7 +259,8 @@
       "hinten": "$P_\\mathrm{avg}=E_\\mathrm{p}\\cdot f$; at fixed average power a high rate means low pulse energy."
     },
     "k04.l06.b01": {
-      "inhalt": "Calculate the quantities of K04 yourself. For Gaussian pulses $K=0.441$; use seconds for times (1 fs $=10^{-15}$ s) and Hz for frequencies (1 THz $=10^{12}$ Hz)."
+      "inhalt": "For Gaussian pulses $K=0.441$. Calculate times in seconds (1 fs $=10^{-15}$ s) and frequencies in hertz (1 THz $=10^{12}$ Hz).",
+      "titel": "How the tasks work"
     },
     "k04.q14": {
       "frage": "Build the formula for the minimum frequency width of a Fourier-limited Gaussian pulse ($K=0.441$) and calculate it for $\\tau=25\\,\\mathrm{fs}$. Answer in THz.",

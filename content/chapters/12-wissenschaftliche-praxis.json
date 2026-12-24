@@ -1,7 +1,7 @@
 {
   "id": "k12",
   "titel": "Wissenschaftliche Praxis in der Photonik",
-  "einleitung": "Wie findest du die relevante Literatur, wie liest du ein Paper kritisch, wie verwaltest du Quellen und wie stellst du eigene Ergebnisse vor? Dieses Kapitel gibt dir Arbeitsmethoden für die Promotion, mit Rechenaufgaben, die typische Vergleichsfehler beim Lesen von Papern aufdecken.",
+  "einleitung": "Literatur finden, Paper kritisch lesen, Quellen verwalten und eigene Ergebnisse vorstellen. Dazu Rechenaufgaben, die typische Vergleichsfehler beim Lesen von Papern aufdecken.",
   "ziele": [
     "Relevante Zeitschriften und Konferenzen kennen",
     "Paper strukturiert lesen und Definitionen vergleichen",
@@ -16,18 +16,19 @@
     {
       "id": "k12.l01",
       "titel": "Journals und Konferenzen",
+      "kurz": "UKP-Arbeiten verteilen sich auf Laserphysik, Werkstoffe und Fertigung. Such deshalb nach deiner Frage, nicht nach dem Namen der Zeitschrift.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k12.l01.b01",
           "typ": "text",
           "inhalt": [
-            "Die UKP-Bearbeitung liegt zwischen **Laserphysik**, **Werkstoffwissenschaft** und **Fertigungstechnik**. Entsprechend verteilen sich die wichtigen Veröffentlichungen. Eine Orientierung ohne Rangfolge:",
-            "- *Applied Physics A: Materials Science & Processing* (Springer) und *Applied Surface Science* (Elsevier): Wechselwirkung und Oberflächen.\n- *Optics Express* und *Optics Letters* (Optica): Laser, Optik, Strahlformung; Letters sind kurze Eilmitteilungen.\n- *Optics & Laser Technology*, *Optics and Lasers in Engineering* und *Journal of Laser Applications*: Anwendung und Prozesse.\n- *Light: Science & Applications* (Open Access) und *Physical Review B*: Grundlagen und Materialphysik.",
-            "Wichtige Konferenzen (ebenfalls ohne Rangfolge): **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, München), **ICALEO** und die **LPM** (Laser Precision Microfabrication)."
+            "Eine Orientierung ohne Rangfolge:",
+            "- **Wechselwirkung und Oberflächen:** *Applied Physics A: Materials Science & Processing* (Springer), *Applied Surface Science* (Elsevier)\n- **Laser, Optik, Strahlformung:** *Optics Express* und *Optics Letters* (Optica). Letters sind kurze Eilmitteilungen.\n- **Anwendung und Prozesse:** *Optics & Laser Technology*, *Optics and Lasers in Engineering*, *Journal of Laser Applications*\n- **Grundlagen und Materialphysik:** *Light: Science & Applications* (Open Access), *Physical Review B*"
           ],
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage",
+          "titel": "Wichtige Zeitschriften"
         },
         {
           "id": "k12.l01.fig1",
@@ -36,9 +37,16 @@
           "unterschrift": "Such nach deiner Frage, nicht nach dem Namen. Die Einordnung ist grob, viele Zeitschriften decken mehrere Felder ab."
         },
         {
+          "id": "k12.l01.b03",
+          "typ": "text",
+          "titel": "Wichtige Konferenzen",
+          "inhalt": "Ebenfalls ohne Rangfolge: **CLEO**, **SPIE Photonics West (LASE)**, **LiM** (Lasers in Manufacturing, München), **ICALEO** und die **LPM** (Laser Precision Microfabrication). Die Konferenzen zum Packaging stehen in K20.",
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+        },
+        {
           "id": "k12.l01.b02",
           "typ": "merke",
-          "inhalt": "Für den Einstieg lohnt sich eine **Mischung**: ein Review (Übersicht) für das Gesamtbild, ein paar Grundlagenarbeiten (Chichkov, Stuart, Schaffer) und die jüngsten Arbeiten zu deinem Werkstoff. Starte mit dem Review und gehe von dort in dessen Literaturliste.",
+          "inhalt": "In ein neues Thema liest du dich mit einer **Mischung** ein: ein Review für das Gesamtbild, ein paar Grundlagenarbeiten (Chichkov, Stuart, Schaffer) und die jüngsten Arbeiten zu deinem Werkstoff. Starte mit dem Review und folge seiner Literaturliste.",
           "verifiziert": true,
           "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         },
@@ -94,18 +102,19 @@
     {
       "id": "k12.l02",
       "titel": "Paper lesen und einordnen",
+      "kurz": "Drei Durchgänge: überfliegen, verstehen, prüfen. Vergleiche Zahlen erst, wenn die Definitionen passen: Strahlradius, Fluenz, Pulszahl.",
       "minuten": 14,
       "blocks": [
         {
           "id": "k12.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Ein Fachartikel folgt meist dem Schema **IMRaD**: Introduction, Methods, Results, and Discussion. Lies in **drei Durchgängen**:",
-            "1. **Überfliegen** (5 Minuten): Titel, Abstract, Abbildungen, Schlussfolgerung. Frage: Ist das relevant?\n2. **Verstehen** (30 Minuten): Methoden und Ergebnisse, Abbildungen im Detail. Frage: Was wurde gemessen und wie?\n3. **Prüfen:** Stimmen Definitionen, Zahlen und Schlüsse? Was fehlt?",
-            "Notiere dir für jedes Paper eine **Parametertabelle**: Wellenlänge, Pulsdauer, Rate, Pulsenergie, Strahlradius (welche Definition?), Pulszahl, Werkstoff, Schwellfluenz (Spitze oder Mittel? Pulszahl $N$?). Rechne Spitzenfluenzen gleich in **Mittelfluenzen** um (halbieren) und trage beide Werte ein."
+            "Ein Fachartikel folgt meist dem Schema **IMRaD**: Introduction, Methods, Results, and Discussion.",
+            "1. **Überfliegen** (5 Minuten): Titel, Abstract, Abbildungen, Schlussfolgerung. Ist das relevant?\n2. **Verstehen** (30 Minuten): Methoden und Ergebnisse, Abbildungen im Detail. Was wurde gemessen und wie?\n3. **Prüfen:** Stimmen Definitionen, Zahlen und Schlüsse? Was fehlt?"
           ],
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "Drei Durchgänge"
         },
         {
           "id": "k12.l02.fig1",
@@ -114,9 +123,16 @@
           "unterschrift": "In jedem Durchgang bleiben weniger Paper übrig: viele anlesen, wenige ganz lesen."
         },
         {
+          "id": "k12.l02.b03",
+          "typ": "text",
+          "titel": "Eine Parametertabelle pro Paper",
+          "inhalt": "Notiere Wellenlänge, Pulsdauer, Rate, Pulsenergie, Strahlradius (welche Definition?), Pulszahl, Werkstoff und Schwellfluenz (Spitze oder Mittel? Welche Pulszahl $N$?). Rechne Spitzenfluenzen gleich in **Mittelfluenzen** um (halbieren) und trage beide Werte ein.",
+          "quelle": "Herleitung"
+        },
+        {
           "id": "k12.l02.b02",
           "typ": "merke",
-          "inhalt": "**Vergleiche Zahlen aus verschiedenen Papern nur, wenn die Definitionen passen:** $1/e^2$-Radius oder FWHM, Spitzen- oder Mittelfluenz, Einzelpuls oder $N$ Pulse, Intensität oder Fluenz. Ein Faktor 2 (Spitze/Mittel) oder 1,18 (FWHM/$1/e^2$) wird sonst zum scheinbaren Widerspruch.",
+          "inhalt": "**Vergleiche Zahlen aus verschiedenen Papern nur, wenn die Definitionen passen:** $1/e^2$-Radius oder FWHM, Spitzen- oder Mittelfluenz, Einzelpuls oder $N$ Pulse, Intensität oder Fluenz. Ein Faktor 2 (Spitze/Mittel) oder 1,18 (FWHM/$1/e^2$) sieht sonst wie ein Widerspruch aus.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -190,17 +206,16 @@
     {
       "id": "k12.l03",
       "titel": "Literaturverwaltung und Notizen",
+      "kurz": "Importiere jede Quelle sofort, vergib einen festen Zitierschlüssel und schreib zu jedem Paper zwei Sätze Fazit.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k12.l03.b01",
           "typ": "text",
-          "inhalt": [
-            "Mit einem Literaturverwaltungsprogramm wie **Zotero** (du nutzt es bereits) hältst du alles zusammen: Quellen, PDFs, Anmerkungen und Zitate. Bewährte Gewohnheiten:",
-            "- **Sofort importieren:** Mit dem Browser-Connector oder per DOI. Metadaten (Titel, Autoren, DOI) danach prüfen.\n- **Sammlungen und Tags:** Eine Sammlung pro Kapitel der Arbeit, Tags für Werkstoff, Methode, Wellenlänge.\n- **Zitierschlüssel (Citekey):** einheitliches Schema, z. B. `autor2024kurz`; so passen BibLaTeX-Einträge zu `\\parencite{}`.\n- **Anmerkungen direkt am PDF**, dazu eine Notiz mit Parametertabelle und eigenem Fazit in zwei Sätzen.\n- **Duplikate regelmäßig zusammenführen**, Backups des Verzeichnisses anlegen."
-          ],
+          "inhalt": "- **Sofort importieren:** mit dem Browser-Connector oder per DOI. Danach Titel, Autoren und DOI prüfen.\n- **Sammlungen und Tags:** eine Sammlung pro Kapitel der Arbeit, Tags für Werkstoff, Methode, Wellenlänge.\n- **Zitierschlüssel (Citekey):** einheitliches Schema, z. B. `autor2024kurz`. So passen BibLaTeX-Einträge zu `\\parencite{}`.\n- **Anmerkungen direkt am PDF**, dazu eine Notiz mit Parametertabelle und eigenem Fazit in zwei Sätzen.\n- **Aufräumen:** Duplikate regelmäßig zusammenführen und Backups anlegen.",
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage",
+          "titel": "Fünf Gewohnheiten mit Zotero"
         },
         {
           "id": "k12.l03.fig1",
@@ -256,24 +271,34 @@
     {
       "id": "k12.l04",
       "titel": "Eigene Arbeit einordnen und vorstellen",
+      "kurz": "Lücke, Frage, Methode, Nutzen: Eine gute Forschungsfrage passt in zwei Sätze. Im Vortrag gilt grob eine Folie pro Minute.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k12.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Eine gute Forschungsfrage hat vier Teile: **Lücke** (was ist nicht bekannt?), **Frage**, **Methode**, **erwarteter Nutzen**. Formuliere sie in zwei Sätzen und prüfe sie an jedem neuen Paper: Wird die Lücke schon geschlossen?",
-            "Für einen **10-Minuten-Vortrag** gilt grob eine Folie pro Minute: Motivation (1), Stand der Technik und Lücke (1 bis 2), Methode und Aufbau (2), Ergebnisse (3 bis 4), Schluss und Ausblick (1). Jede Abbildung braucht **Achsenbeschriftung mit Einheiten** und eine Kernaussage als Überschrift.",
-            "**Reproduzierbarkeit:** Dokumentiere Pulsenergie am Werkstück, Strahlradius mit Methode, Pulsdauer mit Methode, Pulszahl und Fokuslage (Kapitel 11)."
-          ],
+          "inhalt": "**Lücke** (was ist nicht bekannt?), **Frage**, **Methode**, **erwarteter Nutzen**. Formuliere sie in zwei Sätzen und prüfe sie an jedem neuen Paper: Ist die Lücke schon geschlossen?",
           "verifiziert": true,
-          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage",
+          "titel": "Die Forschungsfrage in vier Teilen"
         },
         {
           "id": "k12.l04.fig1",
           "typ": "bild",
           "figur": "forschungsfrage",
           "unterschrift": "Vier Bausteine einer Forschungsfrage, in dieser Reihenfolge."
+        },
+        {
+          "id": "k12.l04.b02",
+          "typ": "text",
+          "titel": "Zehn Minuten Vortrag",
+          "inhalt": [
+            "Grob gilt eine Folie pro Minute:",
+            "- Motivation (1)\n- Stand der Technik und Lücke (1 bis 2)\n- Methode und Aufbau (2)\n- Ergebnisse (3 bis 4)\n- Schluss und Ausblick (1)",
+            "Jede Abbildung braucht **Achsenbeschriftung mit Einheiten** und eine Kernaussage als Überschrift.",
+            "**Reproduzierbar** wird deine Arbeit, wenn Pulsenergie am Werkstück, Strahlradius und Pulsdauer (jeweils mit Methode), Pulszahl und Fokuslage dabeistehen (K11)."
+          ],
+          "quelle": "Didaktischer Leitfaden, keine Fachaussage"
         },
         {
           "id": "k12.q10",

@@ -1,6 +1,6 @@
 {
   "titel": "Pulse quantities and a feel for numbers",
-  "einleitung": "Before we get to mechanisms you need a reliable feel for the quantities that describe every ultrashort-pulse process: time, energy, power, fluence and intensity.",
+  "einleitung": "Time, energy, power, fluence and intensity describe every ultrashort-pulse process. Here you get a feeling for these quantities and for converting them.",
   "ziele": [
     "Place pulse durations from ns to fs and convert them into lengths",
     "Calculate pulse energy, average power and peak power reliably",
@@ -14,20 +14,29 @@
     "k01.l04": "Photons and wavelength",
     "k01.l05": "Calculation training: getting the quantities right"
   },
+  "lektionen_kurz": {
+    "k01.l01": "A picosecond is a thousandth of a nanosecond, a femtosecond a thousandth of that. A 300 fs pulse is only about $90\\,\\mu\\mathrm{m}$ long in vacuum.",
+    "k01.l02": "Average power is pulse energy times pulses per second, peak power is pulse energy divided by pulse duration. 1 W on average can mean 33 MW during the pulse.",
+    "k01.l03": "Fluence is pulse energy per area. In this app $F$ is always the mean fluence $E_\\mathrm{p}/(\\pi w_0^2)$. At the beam centre the value is twice as high.",
+    "k01.l04": "The shorter the wavelength, the more energy per photon: $h\\nu\\approx1240/\\lambda$ in eV, with $\\lambda$ in nm. At 1030 nm it is 1.2 eV.",
+    "k01.l05": "Calculation tasks on pulse length, power, fluence and photon energy, with calculator and formula tiles."
+  },
   "blocks": {
     "k01.l01.b01": {
       "inhalt": [
-        "An ultrashort pulse ([[ukp]]) lasts picoseconds to femtoseconds. That is not just “shorter”: it is so short that material and light meet in completely different time windows than in PBF-LB/M, where the melt pool has time to form, flow and solidify.",
-        "First you need a feel for the numbers:",
+        "An ultrashort pulse ([[ukp]]) lasts picoseconds to femtoseconds. That is more than just “shorter”: in PBF-LB/M the melt pool has time to form, flow and solidify. An ultrashort pulse is over before melt can flow.",
         "- 1 ns $=10^{-9}$ s\n- 1 ps $=10^{-12}$ s\n- 1 fs $=10^{-15}$ s",
-        "Each step is a factor of $10^3$."
-      ]
+        "There is a factor of $10^3$ between two steps."
+      ],
+      "titel": "From nano through pico to femto"
     },
     "k01.l01.b02": {
       "unterschrift": "Time ladder: each step is a factor of $10^3$. On the right: how far light travels in vacuum in that time."
     },
     "k01.l01.b03": {
-      "erklaerung": "Distance $\\Delta s$ that light (vacuum speed of light $c\\approx 3\\cdot 10^{8}$ m/s) travels in the time $\\tau$. So 1 fs corresponds to about 0.3 µm, 1 ps to about 0.3 mm and 1 ns to about 30 cm."
+      "erklaerung": "Distance $\\Delta s$ that light (vacuum speed of light $c\\approx 3\\cdot 10^{8}$ m/s) travels in the time $\\tau$. So 1 fs corresponds to about 0.3 µm, 1 ps to about 0.3 mm and 1 ns to about 30 cm.",
+      "sammlung": "Pulse quantities",
+      "titel": "Path of light during the pulse"
     },
     "k01.l01.b04": {
       "inhalt": "A 300 fs pulse is only about $90\\,\\mu\\mathrm{m}$ long in vacuum. A 5 ns pulse, by contrast, is about 1.5 m long."
@@ -62,15 +71,21 @@
     },
     "k01.l02.b01": {
       "inhalt": [
-        "A pulsed laser is described by three quantities: the [[pulsenergie]] $E_\\mathrm{p}$ (joules), the [[pulsdauer]] $\\tau$ (seconds) and the [[repetitionsrate]] $f$ (hertz, pulses per second).",
-        "Two very different powers follow from them. The **average power** tells you how much energy arrives per second (heat load, throughput). The **peak power** tells you how intense it really gets during the pulse. In PBF-LB/M practically only the average power counts; for USP the peak power decides."
-      ]
+        "Three quantities describe a pulsed laser: the [[pulsenergie]] $E_\\mathrm{p}$ in joules, the [[pulsdauer]] $\\tau$ in seconds and the [[repetitionsrate]] $f$ in hertz (pulses per second). They give two very different powers:",
+        "- The **average power** says how much energy arrives per second. It sets heat load and throughput.\n- The **peak power** says how strong the beam is during the pulse.",
+        "In PBF-LB/M practically only the average power counts. With ultrashort pulses the peak power decides."
+      ],
+      "titel": "Two powers, two messages"
     },
     "k01.l02.b02": {
-      "erklaerung": "Average power: energy per pulse times pulses per second."
+      "erklaerung": "Average power: energy per pulse times pulses per second.",
+      "sammlung": "Pulse quantities",
+      "titel": "Average power"
     },
     "k01.l02.b03": {
-      "erklaerung": "Peak power as an approximation. A pulse-shape factor of order 1 (e.g. ≈ 0.94 for a sech² pulse) is neglected here."
+      "erklaerung": "Peak power as an approximation. A pulse-shape factor of order 1 (e.g. ≈ 0.94 for a sech² pulse) is neglected here.",
+      "sammlung": "Pulse quantities",
+      "titel": "Peak power"
     },
     "k01.l02.b04": {
       "unterschrift": "The energy of a whole period sits in one narrow, very high peak. Both coloured areas are equal."
@@ -86,7 +101,7 @@
       "ergebnis": "1 W average power, but about 33 MW peak power, because the energy flows during only $3\\cdot10^{-8}$ of the time."
     },
     "k01.l02.b06": {
-      "inhalt": "At constant pulse energy the peak power is inversely proportional to the pulse duration. Half the pulse duration means twice the peak power at unchanged average power."
+      "inhalt": "Half the pulse duration at the same pulse energy means **twice the peak power**. The average power does not change."
     },
     "k01.q04": {
       "frage": "A laser delivers 20 µJ pulse energy at 400 fs. What is the peak power (approximation $E_\\mathrm{p}/\\tau$) in megawatts?",
@@ -155,22 +170,22 @@
     },
     "k01.l03.b01": {
       "inhalt": [
-        "Power and energy alone say little as long as the area they hit is missing. Two quantities relate them to the area:",
-        "- The [[fluenz]] $F=E_\\mathrm{p}/A$ in J/cm² is the energy delivered per area. It decides whether [[ablationsschwelle|ablation]] sets in.\n- The [[intensitaet]] $I$ in W/cm² is the power per area; for a pulse $I\\approx F/\\tau$ holds. It decides whether nonlinear absorption becomes possible (chapter K06)."
-      ]
+        "The pulse energy alone says little: on a large spot nothing happens, on a small one material is removed. Only the area makes the number useful.",
+        "- The [[fluenz]] $F=E_\\mathrm{p}/A$ in J/cm² is the energy per area. It decides whether [[ablationsschwelle|ablation]] sets in.\n- The [[intensitaet]] $I\\approx F/\\tau$ in W/cm² is the power per area. It decides whether nonlinear absorption becomes possible (K06)."
+      ],
+      "titel": "Energy and power per area"
     },
     "k01.l03.b02": {
       "titel": "The Gaussian beam",
-      "inhalt": [
-        "Real laser beams are not cylinders with a constant profile. Ideally the beam has a Gaussian profile ([[gauss-strahl]]): strongest in the middle, falling off exponentially outwards. The beam radius $w_0$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$ ([[strahlradius]])."
-      ]
+      "inhalt": "A real laser beam is not a cylinder with a sharp edge. Ideally it is a [[gauss-strahl]]: strongest in the middle and weaker and weaker towards the outside. The [[strahlradius]] $w_0$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx 13.5\\,\\%$."
     },
     "k01.l03.b03": {
       "unterschrift": "The blue box is the mean fluence $F$. It holds the same energy as the whole beam, just spread evenly over the circle with radius $w_0$. In the centre the beam reaches twice that value. Material is removed where the profile lies above the local threshold."
     },
     "k01.l03.b04": {
       "erklaerung": "Mean fluence with the $1/e^2$ radius $w_0$ or the $1/e^2$ diameter $d=2w_0$. Memory aid: $E_\\mathrm{p}$ in µJ divided by $w_0^2$ in µm², times 31.8, gives J/cm².",
-      "titel": "Mean fluence"
+      "titel": "Mean fluence",
+      "sammlung": "Pulse quantities"
     },
     "k01.l03.b05": {
       "inhalt": "**In this app $F$ is always the mean fluence**, including every threshold $F_\\mathrm{th}$. The papers of the AG alp calculate this way too (e.g. Franz et al. 2022). Many other papers give the peak fluence $F_0=2F$. A number in J/cm² without its definition is therefore uncertain by a factor of 2."
@@ -191,7 +206,7 @@
     },
     "k01.l03.b08": {
       "inhalt": "For fused silica, recent papers with pulses of 160 to 260 fs (515 and 1030 nm) report single-pulse thresholds of 2.4 to 4.5 J/cm² **as peak fluence** (García-Lechuga et al. 2023 and 2026, Metzner et al. 2026). As **mean fluence** that is 1.2 to 2.3 J/cm². The peak intensity is then about 1 to $2\\cdot10^{13}\\,\\mathrm{W/cm^2}$. More than $10^{14}\\,\\mathrm{W/cm^2}$ just below the damage threshold is only reached with pulses below 10 fs (Lenzner et al. 1998).",
-      "titel": "For orientation"
+      "titel": "For orientation: fused silica"
     },
     "k01.q08": {
       "frage": "A pulse with $E_\\mathrm{p}=5\\,\\mu\\mathrm{J}$ hits a Gaussian spot with $w_0=10\\,\\mu\\mathrm{m}$. What is the mean fluence in J/cm²?",
@@ -256,12 +271,13 @@
       "hinten": "$I\\approx F/\\tau$ (fluence divided by pulse duration). Peak intensity at the beam centre: $I_0\\approx 2F/\\tau$, because twice the mean fluence arrives there."
     },
     "k01.l04.b01": {
-      "inhalt": [
-        "Light consists of photons. Each carries the energy $h\\nu=hc/\\lambda$ ([[photonenenergie]]). That sounds like school physics, but later it decides how a material takes up laser light: is the energy of a single photon enough to lift an electron across the band gap, or do several photons have to act together?"
-      ]
+      "inhalt": "Each photon carries the energy $h\\nu=hc/\\lambda$ ([[photonenenergie]]). How a material takes up laser light depends on it: is a single photon enough to lift an electron across the band gap? Or do several have to act at the same time?",
+      "titel": "Light comes in portions"
     },
     "k01.l04.b02": {
-      "erklaerung": "With the wavelength in nanometres you get the photon energy directly in electronvolts."
+      "erklaerung": "With the wavelength in nanometres you get the photon energy directly in electronvolts.",
+      "sammlung": "Pulse quantities",
+      "titel": "Photon energy"
     },
     "k01.l04.b03": {
       "titel": "Worked example",
@@ -277,7 +293,8 @@
       "titel": "Try it yourself: how many photons are needed?"
     },
     "k01.l04.b05": {
-      "inhalt": "A preview of chapter K06: fused silica has a band gap of about 9 eV. A photon at 1030 nm brings only about 1.2 eV. So at least 8 photons would have to be absorbed at the same time. That this happens at all is due to the high intensity of USP pulses. This is why they can also process transparent materials."
+      "inhalt": "Fused silica has a band gap of about 9 eV, and a photon at 1030 nm brings only about 1.2 eV. So at least 8 photons would have to act at the same time. At the high intensity of ultrashort pulses exactly this happens. That is why they can machine transparent materials too (K06).",
+      "titel": "Outlook: why glass absorbs after all"
     },
     "k01.q12": {
       "frage": "What photon energy does light of wavelength 515 nm have? Give it in eV.",
@@ -303,9 +320,10 @@
     },
     "k01.l05.b01": {
       "inhalt": [
-        "Here you calculate the quantities from lessons 1 to 4 yourself. You do not have to calculate in your head: every task has the **pocket calculator** (button under the answer field). It knows powers of ten (EE key), brackets, roots and the constants.",
-        "In the **formula-builder tasks** you first assemble the formula from tiles: tap them or drag them into the slots. Then you insert the numbers and calculate. Tip: convert all quantities to SI units (or J/cm² and cm) before typing, otherwise powers of ten slip."
-      ]
+        "In the questions of this lesson you work out the quantities from lessons 1 to 4 yourself. The **calculator** is always at hand.",
+        "In the **solution-path tasks** you first build the formula from tiles and then put in the numbers. Convert all quantities to SI units (or to J/cm² and cm) first, otherwise the powers of ten slip."
+      ],
+      "titel": "How the tasks work"
     },
     "k01.q15": {
       "frage": "Build the formula for the peak power (approximation) and calculate it for $E_\\mathrm{p}=12\\,\\mu\\mathrm{J}$ and $\\tau=250\\,\\mathrm{fs}$. Answer in MW.",
@@ -368,13 +386,14 @@
     "k01.l03.b09": {
       "titel": "One fluence, two definitions",
       "inhalt": [
-        "A Gaussian beam has no edge. So which area $A$ belongs in $F=E_\\mathrm{p}/A$? The usual choice is the circle with radius $w_0$. The result is the **[[mittelfluenz|mean fluence]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: you imagine the whole pulse energy spread evenly over this circle.",
-        "In reality the energy concentrates in the middle. There the fluence is exactly **twice as high**. This value is called the **[[spitzenfluenz|peak fluence]]** $F_0=2F$."
+        "A Gaussian beam has no edge. So which area $A$ belongs in $F=E_\\mathrm{p}/A$?",
+        "- **[[mittelfluenz|Mean fluence]]** $F=E_\\mathrm{p}/(\\pi w_0^2)$: you imagine the whole pulse energy spread evenly over the circle with radius $w_0$. This is the number you calculate with.\n- **[[spitzenfluenz|Peak fluence]]** $F_0=2F$: in reality the energy crowds in the middle. There the fluence is exactly **twice as high**."
       ]
     },
     "k01.l03.b10": {
       "titel": "Values at the beam centre",
-      "erklaerung": "Local fluence at the distance $r$ from the axis, peak fluence $F_0$ and peak intensity $I_0$. The 2 follows from the integration: $E_\\mathrm{p}=\\int 2F\\,e^{-2r^2/w_0^2}\\,2\\pi r\\,\\mathrm{d}r=F\\,\\pi w_0^2$. For a Gaussian pulse $I_0$ is exactly $0.94\\cdot2F/\\tau$."
+      "erklaerung": "Local fluence at the distance $r$ from the axis, peak fluence $F_0$ and peak intensity $I_0$. The 2 follows from the integration: $E_\\mathrm{p}=\\int 2F\\,e^{-2r^2/w_0^2}\\,2\\pi r\\,\\mathrm{d}r=F\\,\\pi w_0^2$. For a Gaussian pulse $I_0$ is exactly $0.94\\cdot2F/\\tau$.",
+      "sammlung": "Pulse quantities"
     },
     "k01.l03.b12": {
       "titel": "Converting literature values",

@@ -1,7 +1,7 @@
 {
   "id": "k05",
   "titel": "Zeitskalen und Zwei-Temperatur-Modell",
-  "einleitung": "Was heißt „nichtthermisch“ eigentlich? Hier lernst du die Zeitskalen, auf denen Licht, Elektronen und Gitter miteinander reden, und ein einfaches Modell, das den Unterschied zwischen fs-, ps- und ns-Pulsen anschaulich macht.",
+  "einleitung": "Was heißt „nichtthermisch“ eigentlich? Die Antwort steckt in den Zeitskalen: Licht trifft die Elektronen, die Elektronen heizen das Gitter, und erst dann fließt Wärme. Ein einfaches Modell macht den Unterschied zwischen fs-, ps- und ns-Pulsen sichtbar.",
   "ziele": [
     "Wärmediffusionslänge aus Pulsdauer und Temperaturleitfähigkeit abschätzen",
     "Die Abfolge Absorption, Elektronenthermalisierung, Elektron-Gitter-Kopplung, Wärmeleitung einordnen",
@@ -17,14 +17,14 @@
     {
       "id": "k05.l01",
       "titel": "Wärmediffusion vs. Pulsdauer",
+      "kurz": "Während des Pulses kommt die Wärme nur $\\sqrt{D\\tau}$ weit. Mit $D=1\\,\\mathrm{cm^2/s}$ sind das 3 nm in 100 fs und 316 nm in 1 ns.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k05.l01.b01",
           "typ": "text",
-          "inhalt": [
-            "Aus dem PBF-LB/M weißt du: Wärme breitet sich aus, sobald sie eingebracht ist. Die Frage bei UKP lautet, **wie weit** sie in der Pulsdauer kommt. Eine Abschätzung liefert die thermische Diffusionslänge."
-          ]
+          "inhalt": "Aus dem PBF-LB/M weißt du: Wärme breitet sich sofort aus. Bei UKP lautet die Frage, **wie weit** sie kommt, solange der Puls dauert. Die [[diffusionslaenge|thermische Diffusionslänge]] gibt darauf eine gute Abschätzung.",
+          "titel": "Wie weit kommt die Wärme?"
         },
         {
           "id": "k05.l01.b02",
@@ -59,7 +59,7 @@
         {
           "id": "k05.l01.b05",
           "typ": "merke",
-          "inhalt": "Wärme fließt nur $\\sqrt\\tau$-schnell. Wird die Diffusionslänge kleiner als die Eindringtiefe $\\delta$, bleibt die Energie im Absorptionsvolumen, und es bildet sich kaum eine Wärmeeinflusszone ([[haz]]).",
+          "inhalt": "Hundertfache Zeit heißt nur zehnfache Strecke. Bleibt die Diffusionslänge kleiner als die Eindringtiefe $\\delta$, steckt die Energie noch dort, wo sie absorbiert wurde, wenn der Puls vorbei ist. Dann entsteht kaum eine Wärmeeinflusszone ([[haz]]).",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -101,15 +101,17 @@
     {
       "id": "k05.l02",
       "titel": "Elektronen- und Gittersystem",
+      "kurz": "Das Licht heizt zuerst nur die Elektronen. Das Gitter wird erst Pikosekunden später warm. Ein kürzerer Puls ist dann schon vorbei.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k05.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Das Licht trifft nicht das Gitter, sondern die **Elektronen**. Sie haben eine winzige Wärmekapazität im Vergleich zum Gitter, nehmen die Energie in Femtosekunden auf und werden sehr heiß, während das Gitter noch kalt ist. Erst danach geben die Elektronen ihre Energie über Stöße mit dem Gitter (Elektron-Phonon-Kopplung) ab.",
-            "Es gibt also **zwei Systeme mit eigener Temperatur**: Elektronen ($T_\\mathrm{e}$) und Gitter ($T_\\mathrm{l}$). Typische zeitliche Reihenfolge (Größenordnungen, abhängig vom Material):"
-          ]
+            "Laserlicht trifft nicht das Gitter, sondern die **Elektronen**. Ihre Wärmekapazität ist winzig, deshalb werden sie in Femtosekunden sehr heiß, während das Gitter noch kalt ist. Erst danach geben sie ihre Energie durch Stöße an das Gitter ab ([[elektron-phonon-kopplung|Elektron-Phonon-Kopplung]]).",
+            "Für kurze Zeit gibt es also **zwei Temperaturen**: die der Elektronen ($T_\\mathrm{e}$) und die des Gitters ($T_\\mathrm{l}$)."
+          ],
+          "titel": "Zwei Temperaturen in einem Material"
         },
         {
           "id": "k05.l02.b02",
@@ -120,21 +122,25 @@
           "verifiziert": true
         },
         {
+          "id": "k05.l02.sim1",
+          "typ": "sim",
+          "modell": "zeitreise"
+        },
+        {
           "id": "k05.l02.b03",
           "typ": "text",
           "inhalt": [
-            "- **Absorption:** während des Pulses (fs).",
-            "- **Elektronenthermalisierung:** Die angeregten Elektronen stoßen miteinander, verteilen ihre Energie und bilden eine heiße Fermi-Verteilung (Stoßzeiten von rund 1 bis 100 fs).",
-            "- **Elektron-Gitter-Kopplung:** Die Elektronen geben ihre Energie an das Gitter ab, es erwärmt sich (typisch einige ps, bis etwa 10 ps).",
-            "- **Wärmeleitung und Abtrag:** Wärme fließt, Material wird ausgeworfen (ps bis ns)."
+            "1. **Absorption:** während des Pulses (fs).\n2. **Die Elektronen verteilen die Energie:** Sie stoßen miteinander und bilden eine heiße Fermi-Verteilung (Stoßzeiten von rund 1 bis 100 fs).\n3. **Die Elektronen heizen das Gitter:** typisch in einigen ps, bis etwa 10 ps.\n4. **Wärme fließt, Material wird ausgeworfen:** ps bis ns.",
+            "Das sind Größenordnungen. Die Zeiten hängen von Material und Fluenz ab."
           ],
           "verifiziert": true,
-          "quelle": "marks2022"
+          "quelle": "marks2022",
+          "titel": "Die vier Schritte"
         },
         {
           "id": "k05.l02.b04",
           "typ": "merke",
-          "inhalt": "Ist der Puls kürzer als die Kopplungszeit, ist die Energie in den Elektronen „zwischengespeichert“, bevor das Gitter reagiert. Genau das macht UKP-Abtrag so anders als ns-Abtrag, bei dem Elektronen und Gitter im Gleichgewicht bleiben.",
+          "inhalt": "Ist der Puls kürzer als die Kopplungszeit, steckt die Energie in den Elektronen, bevor das Gitter reagiert. Bei ns-Pulsen bleiben Elektronen und Gitter im Gleichgewicht. Das ist der Kern des Unterschieds.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -180,14 +186,14 @@
     {
       "id": "k05.l03",
       "titel": "Das Zwei-Temperatur-Modell",
+      "kurz": "Zwei Energiebilanzen, verbunden durch die Kopplung $G$: Der kleine Speicher (Elektronen) schießt hoch, der große (Gitter) zieht langsam nach.",
       "minuten": 11,
       "blocks": [
         {
           "id": "k05.l03.b01",
           "typ": "text",
-          "inhalt": [
-            "Das **Zwei-Temperatur-Modell** ([[ttm]], Anisimov et al. 1974) beschreibt diese Situation mit zwei gekoppelten Energiebilanzen: Elektronen werden vom Laser aufgeheizt und geben Energie über die Kopplungskonstante $G$ an das Gitter ab."
-          ]
+          "inhalt": "Das **Zwei-Temperatur-Modell** ([[ttm]], Anisimov et al. 1974) stellt für Elektronen und Gitter je eine Energiebilanz auf. Der Laser heizt die Elektronen, und über die Kopplungskonstante $G$ geben sie Energie an das Gitter ab.",
+          "titel": "Zwei Speicher, ein Ventil"
         },
         {
           "id": "k05.l03.fig1",
@@ -228,15 +234,19 @@
         {
           "id": "k05.l03.b05",
           "typ": "text",
-          "inhalt": [
-            "Lies den Graphen so: Während der Puls läuft, steigt $T_\\mathrm{e}$ stark an. Dann gleichen sich Elektronen und Gitter in der Kopplungszeit an. Bei sehr kurzen Pulsen bleibt das Gitter lange kühl; bei langen Pulsen laufen beide nahezu gemeinsam.",
-            "Das Modell ist ein Werkzeug, kein Naturgesetz: Es ignoriert (in der vereinfachten Version) die Temperaturabhängigkeit der Kopplung, nichtthermische Elektronenverteilungen und Phasenübergänge. Für Dielektrika gilt es nicht direkt; dort entsteht erst ein Elektronenplasma (Kapitel 6)."
-          ]
+          "inhalt": "- **Während des Pulses** steigt $T_\\mathrm{e}$ steil an.\n- **Danach** laufen Elektronen und Gitter in der Kopplungszeit aufeinander zu.\n- **Bei sehr kurzen Pulsen** bleibt das Gitter lange kühl. **Bei langen Pulsen** steigen beide fast gemeinsam.",
+          "titel": "So liest du die Kurven"
+        },
+        {
+          "id": "k05.l03.b07",
+          "typ": "text",
+          "titel": "Grenzen des Modells",
+          "inhalt": "Das Modell ist ein Werkzeug, kein Naturgesetz. Die einfache Version lässt drei Dinge weg: die Temperaturabhängigkeit der Kopplung, nichtthermische Elektronenverteilungen und Phasenübergänge. Für Dielektrika gilt es nicht direkt, denn dort entsteht erst ein Elektronenplasma (K06)."
         },
         {
           "id": "k05.l03.b06",
           "typ": "merke",
-          "inhalt": "TTM = zwei Wärmebäder mit sehr verschiedener Wärmekapazität. Das kleine (Elektronen) heizt sich auf, das große (Gitter) hinkt zeitlich hinterher.",
+          "inhalt": "TTM heißt: zwei Wärmebäder mit sehr verschiedener Wärmekapazität. Das kleine (Elektronen) heizt sich sofort auf, das große (Gitter) hinkt hinterher.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -282,15 +292,14 @@
     {
       "id": "k05.l04",
       "titel": "Warum „kalt“ nur relativ ist",
+      "kurz": "UKP-Abtrag ist kälter als ns-Abtrag, aber nicht kalt. Hohe Fluenz und hohe Repetitionsrate bringen die Wärme zurück.",
       "minuten": 8,
       "blocks": [
         {
           "id": "k05.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Oft wird UKP-Abtrag „kalt“ genannt. Genauer: **kälter als bei ns-Pulsen**, nicht temperaturlos. Auch bei Femtosekundenpulsen wird die Energie am Ende zu Wärme im Gitter, nur mit viel weniger Zeit zum Wärmeabfluss. Die Wärmeeinflusszone ist deshalb klein, aber nicht Null.",
-            "Wann Wärme wieder wichtig wird:"
-          ]
+          "inhalt": "UKP-Abtrag heißt oft „kalt“. Genauer ist **kälter als bei ns-Pulsen**. Auch bei Femtosekundenpulsen wird die Energie am Ende zu Wärme im Gitter, sie hat nur viel weniger Zeit abzufließen. Die Wärmeeinflusszone ist deshalb klein, aber nicht null.",
+          "titel": "Kälter, nicht kalt"
         },
         {
           "id": "k05.l04.fig1",
@@ -301,19 +310,15 @@
         {
           "id": "k05.l04.b02",
           "typ": "text",
-          "inhalt": [
-            "- **Hohe Fluenz:** Auch bei Ultrakurzpulsen bleibt ein Teil der Pulsenergie als Restwärme im Material. Je mehr Energie, desto mehr bleibt.",
-            "- **Hohe Repetitionsrate:** Ist die Zeit zwischen zwei Pulsen kürzer als die Abkühlzeit, staut sich die Wärme (**[[waermeakkumulation|Wärmeakkumulation]]**, Kapitel 7).",
-            "- **Längere Pulse (ps):** Dauert der Puls so lange wie die Übergabe an das Gitter, fließt schon während des Pulses Wärme ab.",
-            "- **Material:** Wie schnell die Wärme verschwindet, bestimmt die Wärmeleitfähigkeit. Glas und Polymere kühlen langsam, Metalle schnell."
-          ],
+          "inhalt": "- **Hohe Fluenz:** Auch bei Ultrakurzpulsen bleibt ein Teil der Pulsenergie als Restwärme im Material. Je mehr Energie, desto mehr bleibt.\n- **Hohe Repetitionsrate:** Kommt der nächste Puls vor dem Abkühlen, staut sich die Wärme (**[[waermeakkumulation|Wärmeakkumulation]]**, K07).\n- **Längere Pulse (ps):** Dauert der Puls so lange wie die Übergabe an das Gitter, fließt schon währenddessen Wärme ab.\n- **Material:** Glas und Polymere kühlen langsam, Metalle schnell.",
           "verifiziert": true,
-          "quelle": "franz2023"
+          "quelle": "franz2023",
+          "titel": "Wann Wärme wieder wichtig wird"
         },
         {
           "id": "k05.l04.b03",
           "typ": "merke",
-          "inhalt": "„Nichtthermisch“ ist ein Grenzfall. In der Praxis ist die Frage nicht *ob*, sondern *wie viel* Wärme zurückbleibt, und das steuerst du über Fluenz, Pulsdauer und Repetitionsrate."
+          "inhalt": "„Nichtthermisch“ ist ein Grenzfall. Die Frage ist nicht, *ob* Wärme zurückbleibt, sondern *wie viel*. Das steuerst du über Fluenz, Pulsdauer und Repetitionsrate."
         },
         {
           "id": "k05.q07",
@@ -363,14 +368,16 @@
     {
       "id": "k05.l05",
       "titel": "Rechentraining: Diffusion und Zeitskalen",
+      "kurz": "Rechenaufgaben zu Diffusionslänge und Zeitskalen.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k05.l05.b01",
           "typ": "text",
-          "inhalt": "Die Temperaturleitfähigkeit $D$ ist hier in allen Aufgaben **frei gewählt**, keine Materialangabe. Rechne $D$ in $\\mathrm{m^2/s}$ um: $1\\,\\mathrm{cm^2/s}=10^{-4}\\,\\mathrm{m^2/s}$.",
+          "inhalt": "Die Temperaturleitfähigkeit $D$ ist in allen Aufgaben **frei gewählt**, keine Materialangabe. Rechne sie zuerst um: $1\\,\\mathrm{cm^2/s}=10^{-4}\\,\\mathrm{m^2/s}$.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k05.q09",

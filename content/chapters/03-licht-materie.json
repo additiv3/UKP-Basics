@@ -1,7 +1,7 @@
 {
   "id": "k03",
   "titel": "Licht trifft Materie",
-  "einleitung": "Warum lässt sich Glas mit einem Laser durchleuchten und trotzdem im Inneren bearbeiten, während Metall schon an der Oberfläche absorbiert? Hier klärst du die Grundlagen der Absorption: Bänder, Reflexion, Eindringtiefe und der Unterschied zwischen linearer und nichtlinearer Absorption.",
+  "einleitung": "Glas lässt Laserlicht durch und lässt sich trotzdem im Inneren bearbeiten. Metall nimmt dasselbe Licht schon an der Oberfläche auf. Die Gründe: Bänder, Eindringtiefe und der Unterschied zwischen linearer und nichtlinearer Absorption.",
   "ziele": [
     "Metalle, Halbleiter und Dielektrika über das Bändermodell unterscheiden",
     "Absorption und Reflexion mit Lambert-Beer und Fresnel quantitativ abschätzen",
@@ -16,15 +16,17 @@
     {
       "id": "k03.l01",
       "titel": "Bänder: Metall, Halbleiter, Dielektrikum",
+      "kurz": "Hat ein Photon weniger Energie als die Bandlücke, geht es durch. Metalle haben keine Lücke, Halbleiter eine kleine, Dielektrika eine große.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k03.l01.b01",
           "typ": "text",
           "inhalt": [
-            "In einem Festkörper verschmelzen die Energieniveaus der Atome zu **Bändern**. Zwei Bänder sind für die Absorption entscheidend: das **Valenzband** (energetisch tief, bei tiefen Temperaturen mit Elektronen gefüllt) und das **Leitungsband** (darüber, im Grundzustand leer). Dazwischen liegt die **Bandlücke** ([[bandluecke]]) $E_\\mathrm{g}$, in der es keine erlaubten Zustände gibt.",
-            "Ein Photon kann ein Elektron nur anregen, wenn die Photonenenergie ausreicht, um einen freien Zielzustand zu erreichen. Das erklärt den Unterschied der drei Materialklassen."
-          ]
+            "In einem Festkörper verschmelzen die Energieniveaus der Atome zu **Bändern**. Zwei davon zählen für die Absorption: das **[[valenzband|Valenzband]]** (unten, mit Elektronen gefüllt) und das **[[leitungsband|Leitungsband]]** (darüber, im Grundzustand leer). Dazwischen liegt die **[[bandluecke|Bandlücke]]** $E_\\mathrm{g}$. Dort gibt es keine erlaubten Zustände.",
+            "Ein Photon wird nur aufgenommen, wenn seine Energie das Elektron bis zu einem freien Platz hebt. Das ist wie bei einer Stufe: Reicht der Schritt nicht, bleibt das Elektron unten und das Licht läuft weiter."
+          ],
+          "titel": "Bänder und Bandlücke"
         },
         {
           "id": "k03.l01.b02",
@@ -35,18 +37,15 @@
         {
           "id": "k03.l01.b03",
           "typ": "text",
-          "inhalt": [
-            "- **Metall:** Das Leitungsband ist teilweise gefüllt, es gibt keine Bandlücke. Freie Elektronen nehmen Photonenenergie praktisch jeder Wellenlänge auf. Absorption passiert in einer dünnen Schicht an der Oberfläche.",
-            "- **Halbleiter:** Kleine Bandlücke. Photonen mit $h\\nu\\ge E_\\mathrm{g}$ werden stark absorbiert, mit $h\\nu<E_\\mathrm{g}$ ist das Material (fast) transparent.",
-            "- **Dielektrikum (Isolator):** Große Bandlücke. Bei Photonenenergien unter der Lücke bleibt das Material im sichtbaren und nahen Infrarot transparent. Quarzglas und Saphir gehören dazu."
-          ],
+          "inhalt": "- **Metall:** keine Bandlücke. Freie Elektronen nehmen praktisch jede Wellenlänge auf, und zwar in einer dünnen Schicht an der Oberfläche.\n- **Halbleiter:** kleine Bandlücke. Photonen mit $h\\nu\\ge E_\\mathrm{g}$ werden stark absorbiert, für $h\\nu<E_\\mathrm{g}$ ist das Material (fast) durchsichtig.\n- **Dielektrikum (Isolator):** große Bandlücke. Sichtbares Licht und nahes Infrarot gehen durch. Quarzglas und Saphir gehören dazu.",
           "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "titel": "Drei Werkstoffklassen"
         },
         {
           "id": "k03.l01.b04",
           "typ": "merke",
-          "inhalt": "**Transparenz ist eine Frage von $h\\nu$ gegen $E_\\mathrm{g}$.** Ist ein Photon energieärmer als die Bandlücke, kann es einzeln nichts anregen, das Licht geht hindurch. Ultrakurzpulse ändern das, weil bei hoher Intensität mehrere Photonen gleichzeitig wirken (Lektion 3).",
+          "inhalt": "**Transparenz ist eine Frage von $h\\nu$ gegen $E_\\mathrm{g}$.** Ein Photon mit zu wenig Energie regt allein nichts an, das Licht geht durch. Ultrakurzpulse ändern das: Bei hoher Intensität wirken mehrere Photonen gleichzeitig (Lektion 3).",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -119,15 +118,14 @@
     {
       "id": "k03.l02",
       "titel": "Absorption, Reflexion, Eindringtiefe",
+      "kurz": "Erst wird ein Teil reflektiert, dann klingt der Rest im Material exponentiell ab. In der Eindringtiefe $\\delta=1/\\alpha$ sind noch 37 % übrig.",
       "minuten": 10,
       "blocks": [
         {
           "id": "k03.l02.b01",
           "typ": "text",
           "titel": "Zwei Schritte: Reflexion, dann Abschwächung",
-          "inhalt": [
-            "Trifft Licht auf eine Oberfläche, wird ein Teil reflektiert, der Rest dringt ein und wird entlang seines Weges abgeschwächt. Beide Anteile lassen sich mit einfachen Formeln beschreiben."
-          ]
+          "inhalt": "Trifft Licht auf eine Oberfläche, wird ein Teil **reflektiert**. Der Rest dringt ein und wird auf seinem Weg immer schwächer. Für beides gibt es eine einfache Formel."
         },
         {
           "id": "k03.l02.b02",
@@ -171,14 +169,13 @@
         {
           "id": "k03.l02.b05",
           "typ": "text",
-          "inhalt": [
-            "Du kennst aus dem PBF-LB/M, dass der Absorptionsgrad vom Werkstoff, von der Wellenlänge, von der Oberflächenrauheit und vom Pulverbett abhängt. Bei metallischen Oberflächen kommt zur Absorption die Reflexion als große Verlustgröße, bei Dielektrika sind es Reflexion (klein) und Transmission (groß)."
-          ]
+          "inhalt": "Aus dem PBF-LB/M kennst du das: Wie viel ein Werkstoff aufnimmt, hängt von Material, Wellenlänge, Rauheit und Pulverbett ab. Bei blanken Metallen ist die Reflexion der große Verlust. Bei Dielektrika ist sie klein, dafür läuft der größte Teil einfach durch (Transmission).",
+          "titel": "Verluste bei Metall und Glas"
         },
         {
           "id": "k03.l02.b06",
           "typ": "merke",
-          "inhalt": "Die Eindringtiefe $\\delta=1/\\alpha$ entscheidet, in **wie viel Material** die Energie landet. Eine kleine Tiefe bedeutet hohe Energiedichte im Absorptionsvolumen, und damit eine niedrige Schwellfluenz.",
+          "inhalt": "Die Eindringtiefe $\\delta=1/\\alpha$ legt fest, in **wie viel Material** die Energie landet. Kleine Tiefe heißt hohe Energiedichte und damit niedrige Schwellfluenz.",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -230,15 +227,17 @@
     {
       "id": "k03.l03",
       "titel": "Lineare vs. nichtlineare Absorption",
+      "kurz": "Linear nimmt ein Elektron ein Photon auf, nichtlinear mehrere zugleich. Das wächst mit $I^n$ und passiert deshalb praktisch nur im Fokus.",
       "minuten": 9,
       "blocks": [
         {
           "id": "k03.l03.b01",
           "typ": "text",
           "inhalt": [
-            "**Lineare Absorption** heißt: Ein Photon wird von einem Elektron aufgenommen, die Absorptionsrate wächst proportional zur Intensität. $\\alpha$ ist dann eine Materialkonstante, das Lambert-Beer-Gesetz gilt wie oben.",
-            "Bei sehr hoher Intensität, wie sie nur Ultrakurzpulse im Fokus erreichen, werden **mehrere Photonen gleichzeitig** von einem Elektron aufgenommen ([[multiphotonenabsorption]]). Die Absorptionsrate wächst dann mit $I^n$, wobei $n$ die Zahl der beteiligten Photonen ist. Der effektive Absorptionskoeffizient $\\alpha_n\\propto I^{\\,n-1}$ steigt mit der Intensität selbst."
-          ]
+            "**Linear:** Ein Elektron nimmt ein Photon auf. Die Absorption wächst proportional zur Intensität, $\\alpha$ ist eine Materialkonstante, und Lambert-Beer gilt.",
+            "**Nichtlinear:** Bei sehr hoher Intensität nimmt ein Elektron **mehrere Photonen gleichzeitig** auf ([[multiphotonenabsorption]]). Die Rate wächst mit $I^n$, wobei $n$ die Zahl der Photonen ist. Der wirksame Absorptionskoeffizient $\\alpha_n\\propto I^{\\,n-1}$ steigt also mit der Intensität selbst. Solche Intensitäten erreichen Ultrakurzpulse im Fokus."
+          ],
+          "titel": "Ein Photon oder mehrere"
         },
         {
           "id": "k03.l03.b02",
@@ -248,7 +247,7 @@
         {
           "id": "k03.l03.b03",
           "typ": "merke",
-          "inhalt": "Weil die nichtlineare Absorption mit $I^n$ steigt, passiert sie praktisch nur dort, wo die Intensität hoch genug ist, also im **Fokus**. Das Material davor und dahinter bleibt unbeeinflusst. Dadurch ist Bearbeitung *im Inneren* eines transparenten Werkstoffs möglich, und der wirksame Fokus ist kleiner als der Strahl ($w_\\mathrm{eff}=w_0/\\sqrt{n}$).",
+          "inhalt": "Nichtlineare Absorption passiert praktisch nur dort, wo die Intensität am höchsten ist: im **Fokus**. Davor und dahinter bleibt das Material unberührt. So kannst du *im Inneren* eines durchsichtigen Werkstoffs arbeiten, und der wirksame Fleck ist kleiner als der Strahl ($w_\\mathrm{eff}=w_0/\\sqrt{n}$).",
           "verifiziert": true,
           "quelle": "Herleitung"
         },
@@ -307,25 +306,18 @@
     {
       "id": "k03.l04",
       "titel": "Brücke: PBF-LB/M vs. UKP-Ablation",
+      "kurz": "Beim PBF-LB/M steuerst du ein Schmelzbad über die Energie pro Länge. Bei UKP entfernst du Material und steuerst die Fluenz pro Puls gegenüber der Schwelle.",
       "minuten": 7,
       "blocks": [
         {
           "id": "k03.l04.b01",
           "typ": "text",
-          "inhalt": [
-            "Du kennst die Wechselwirkung Laser–Metall aus dem Pulverbettschmelzen. Hier der Vergleich, damit du die Intuition aus dem PBF-LB/M gezielt umstellen kannst:"
-          ]
+          "inhalt": "Laser und Metall kennst du aus dem Pulverbettschmelzen. Fünf Dinge sind bei UKP anders:"
         },
         {
           "id": "k03.l04.b02",
           "typ": "text",
-          "inhalt": [
-            "- **Zeitskala:** Beim PBF-LB/M wirkt der Laser über Mikrosekunden bis Millisekunden. Bei UKP dauert der Puls Pikosekunden bis Femtosekunden. Das ist Faktor $10^{6}$ bis $10^{12}$ kürzer.",
-            "- **Ziel:** PBF-LB/M will ein **Schmelzbad**, das erstarrt. UKP will **Material entfernen**, ohne dass Schmelze zurückbleibt.",
-            "- **Wärme:** Im PBF-LB/M ist die Wärmeleitung die Regelgröße. Bei UKP ist die Energie weg, bevor die Wärme abfließen kann (Kapitel 5).",
-            "- **Absorption:** Im Metall linear über freie Elektronen; im Dielektrikum nur nichtlinear, wenn die Intensität hoch genug ist.",
-            "- **Messgröße:** Statt Laserleistung und Scangeschwindigkeit (Energiedichte pro Länge/Volumen) zählt die **Fluenz** pro Puls gegenüber der Schwelle."
-          ],
+          "inhalt": "- **Zeit:** Beim PBF-LB/M wirkt der Laser Mikro- bis Millisekunden, bei UKP Piko- bis Femtosekunden. Das ist um den Faktor $10^{6}$ bis $10^{12}$ kürzer.\n- **Ziel:** PBF-LB/M will ein **Schmelzbad**, das erstarrt. UKP will **Material entfernen**, ohne dass Schmelze zurückbleibt.\n- **Wärme:** Beim PBF-LB/M bestimmt die Wärmeleitung den Prozess. Bei UKP ist die Energie weg, bevor viel Wärme abfließt (K05).\n- **Absorption:** Im Metall linear über freie Elektronen, im Dielektrikum nur nichtlinear bei hoher Intensität.\n- **Stellgröße:** Statt Energie pro Länge oder Volumen zählt die **Fluenz** pro Puls gegenüber der Schwelle.",
           "verifiziert": true,
           "quelle": "Gegenüberstellung aus den Definitionen (Faktor 10^6 bis 10^12 aus ms…µs vs ps…fs)"
         },
@@ -398,14 +390,16 @@
     {
       "id": "k03.l05",
       "titel": "Rechentraining: Absorption und Photonen",
+      "kurz": "Rechenaufgaben zu Reflexion, Lambert-Beer und Mehrphotonenabsorption.",
       "minuten": 12,
       "blocks": [
         {
           "id": "k03.l05.b01",
           "typ": "text",
-          "inhalt": "Rechenaufgaben zu Reflexion, Lambert-Beer und Mehrphotonenabsorption. Alle Zahlen sind frei gewählt und keine Materialwerte. Für $e^{-x}$ nutzt du am Taschenrechner die Taste **2nd → eˣ** oder die Konstante **e** mit **xʸ**.",
+          "inhalt": "Alle Zahlen sind frei gewählt und keine Materialwerte. Für $e^{-x}$ nutzt du am Taschenrechner **2nd → eˣ** oder die Konstante **e** mit **xʸ**.",
           "verifiziert": true,
-          "quelle": "Herleitung"
+          "quelle": "Herleitung",
+          "titel": "So rechnest du hier"
         },
         {
           "id": "k03.q12",
