@@ -1,6 +1,6 @@
 # ADR 0005 · Labor, Simulationen und Spiele als Module
 
-**Status:** angenommen (Version 0.2)
+**Status:** angenommen (Version 0.2), ergänzt durch [ADR 0012](0012-nachschlagen-zuerst.md). Seit Version 0.11 heißen die Simulationen in der Oberfläche „Animationen“, ihre Titel stehen in `content/labor.json` statt in `meta`, und Formeln, Normen und Konstanten liegen unter „Start“ statt im Labor.
 
 **Kontext:** Die App soll visuell und interaktiv lehren: Formeln anfassen, Parameter verändern, Zusammenhänge sehen. Dafür braucht es Diagramme und Simulationen, ohne das Prinzip „Inhalt und Code trennen" und ohne Build-Schritt zu verlassen.
 

@@ -1,6 +1,6 @@
 # ADR 0008 · Lektionen als Seiten, Laborspiele und Diagrammfragen
 
-**Status:** angenommen (Version 0.4)
+**Status:** angenommen (Version 0.4), ergänzt durch [ADR 0012](0012-nachschlagen-zuerst.md): Seit Version 0.11 öffnen Lektionen als Lesetext. Die Seiten gibt es weiter unter „Mit Fragen“.
 
 **Kontext:** Lektionen waren eine lange Scrollseite. Am iPhone verliert man darin den Überblick, und Fragen gehen zwischen den Textblöcken unter. Außerdem fehlte ein Gefühl dafür, was man an einer UKP-Anlage tatsächlich tut (justieren, Fokus suchen, Leistung einstellen, Pulsdauer prüfen, Schwelle auswerten), und das Lesen von Diagrammen wurde nicht geübt.
 

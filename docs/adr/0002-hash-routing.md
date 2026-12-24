@@ -1,6 +1,6 @@
 # ADR 0002 · Hash-Routing
 
-**Status:** angenommen
+**Status:** angenommen. Die Adressen seit Version 0.11 stehen in `src/main.js`, alte leiten weiter.
 
 **Kontext:** GitHub Pages hat keinen Rewrite auf `index.html`; die App liegt unter `/UKP-Basics/`.
 
