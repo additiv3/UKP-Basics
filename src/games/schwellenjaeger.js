@@ -7,8 +7,6 @@ import { canvasView, control, alpha } from '../sims/kit.js';
 import { sub } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Schwellenjäger', kurz: 'Triff den Kraterdurchmesser mit der richtigen Pulsenergie', max: 24 };
-
 const ROUNDS = 8;
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 

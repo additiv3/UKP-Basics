@@ -7,8 +7,6 @@ import { canvasView, control, Plot, alpha } from '../sims/kit.js';
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, pick, rand, gauss } from './_common.js';
 
-export const meta = { titel: 'Fokussuche', kurz: 'Finde die Fokuslage mit einer Spotreihe in z, wie beim Einrichten einer neuen Probe', max: 12 };
-
 const ROUNDS = 3;
 const SHOTS = 12;
 const LAMBDA = 1.03e-3; // mm

@@ -5,7 +5,6 @@ import { canvasView, control, readouts, group, note, label, tween, Plot, alpha }
 import { t } from '../core/i18n.js';
 import { C } from '../core/constants.js';
 
-export const meta = { titel: 'Modenkopplung', kurz: 'Aus vielen Wellen wird ein Puls, sobald ihre Phasen zusammenpassen' };
 export const formel = ['T_\\mathrm{R}=\\frac{2L}{c}\\,,\\qquad \\tau\\approx\\frac{T_\\mathrm{R}}{N}'];
 export const aufgaben = [
   'Tippe auf „Phasen koppeln": Was passiert mit der Leistung im Mittel und in der Spitze? (Das Mittel bleibt gleich, die Spitze wächst auf das $N$-Fache.)',

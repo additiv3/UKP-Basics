@@ -5,7 +5,6 @@ import { canvasView, control, readouts, segmented, group, note, label, scrub, cl
 import { t } from '../core/i18n.js';
 import { C } from '../core/constants.js';
 
-export const meta = { titel: 'Autokorrelation abfahren', kurz: 'Der Puls misst sich selbst: zwei Kopien, ein Spiegel auf dem Schlitten' };
 export const formel = ['\\begin{gathered}A(\\Delta t)=\\int I(t)\\,I(t-\\Delta t)\\,\\mathrm{d}t\\,,\\\\ \\tau=\\frac{\\tau_\\mathrm{AC}}{\\kappa}\\end{gathered}'];
 export const aufgaben = [
   'Fahre die Verzögerung ab: Wann ist das Signal am größten? (Wenn beide Kopien genau übereinander liegen.)',

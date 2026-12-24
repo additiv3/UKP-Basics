@@ -6,7 +6,6 @@ import { canvasView, animate, control, readouts, group, note, label, scrub, clam
 import { t } from '../core/i18n.js';
 import { C, EPS0, HC_EV_NM, ME, QE } from '../core/constants.js';
 
-export const meta = { titel: 'Keldysh: Photonen sammeln oder tunneln', kurz: 'Das Laserfeld kippt die Barriere. Reicht die Zeit zum Tunneln?' };
 export const formel = ['\\gamma=\\frac{\\omega}{e}\\sqrt{\\frac{m^\\ast c\\,n_0\\varepsilon_0E_\\mathrm{g}}{I}}=\\omega\\,\\tau_\\mathrm{Tunnel}'];
 export const aufgaben = [
   'Erhöhe die Intensität: Was passiert mit der Barriere, und wohin wandert $\\gamma$? (Sie wird dünner, $\\gamma$ sinkt: Tunneln.)',

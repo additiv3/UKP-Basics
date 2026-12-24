@@ -4,7 +4,6 @@ import { num, sci } from '../core/format.js';
 import { canvasView, control, readouts, group, note, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Eine schlechte Via genügt', kurz: 'Warum ein Fehler pro Million schon weh tut' };
 export const formel = ['Y=(1-q)^{N}\\approx e^{-Nq}'];
 export const aufgaben = [
   'Stelle 50 000 Vias und $q=10^{-6}$ ein: Wie viele von 100 Substraten sind gut? (Etwa 95.)',

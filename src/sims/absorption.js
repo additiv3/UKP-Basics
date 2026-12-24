@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, group, note, heatmap, ramp, label, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Linear vs. nichtlinear absorbieren', kurz: 'Warum nichtlineare Absorption den Fokus „schärft"' };
 export const formel = [
   '\\frac{\\mathrm{d}I}{\\mathrm{d}z}=-\\frac{I}{\\delta}\\quad\\text{(linear)},\\qquad \\frac{\\mathrm{d}I}{\\mathrm{d}z}=-\\beta\\,I^{\\,n}',
   'w_\\mathrm{eff}=\\frac{w_0}{\\sqrt{n}}',

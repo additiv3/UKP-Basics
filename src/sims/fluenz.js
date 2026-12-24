@@ -6,7 +6,6 @@ import { num, sci } from '../core/format.js';
 import { canvasView, control, readouts, segmented, group, subhead, note, label, dimension, niceMax, tween, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Mittelfluenz und Spitzenfluenz', kurz: 'Dieselbe Energie, zwei Zahlen: woher der Faktor 2 kommt' };
 export const formel = ['F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}\\,,\\qquad F_0=2F'];
 export const aufgaben = [
   'Tippe auf „Einebnen": Welche Höhe hat das flache Profil? (Genau $F$. Die Mittelfluenz ist die Fluenz, die ein gleichmäßiger Strahl mit dem Radius $w_0$ bei gleicher Energie hätte.)',

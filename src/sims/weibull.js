@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, group, note, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Chips brechen nach Weibull', kurz: 'Wie viele Chips musst du brechen, um dem Ergebnis zu trauen?' };
 export const formel = ['P_\\mathrm{f}=1-\\exp\\!\\left[-\\left(\\frac{\\sigma}{\\sigma_0}\\right)^{m}\\right]'];
 export const aufgaben = [
   'Ziehe bei 10 Proben mehrmals eine neue Stichprobe: Wie stark schwankt der geschätzte Modul $m$? (Bei wahrem $m=8$ meist zwischen 6 und 11. Darum gehören Probenzahl und Vertrauensbereich in jede Angabe.)',

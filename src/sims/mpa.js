@@ -6,7 +6,6 @@ import { canvasView, control, readouts, segmented, group, note, label, scrub, cl
 import { t } from '../core/i18n.js';
 import { HC_EV_NM } from '../core/constants.js';
 
-export const meta = { titel: 'Mehrphotonenabsorption', kurz: 'Wie viele Photonen brauchst du für die Bandlücke?' };
 export const formel = ['n=\\left\\lceil \\frac{E_\\mathrm{g}}{h\\nu}\\right\\rceil,\\qquad \\mathrm{Rate}\\propto I^{\\,n}'];
 export const aufgaben = [
   'Halbiere die Wellenlänge auf 515 nm: Wie viele Photonen braucht es nun? (Bei 5 eV Bandlücke 3 statt 5. Jedes Photon trägt doppelt so viel Energie.)',

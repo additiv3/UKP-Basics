@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, segmented, group, note, label, clamp, tween, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Zwei Werkstoffe, eine Temperatur', kurz: 'Unterschiedliche Ausdehnung schert die Lötkugeln oder biegt das Package' };
 export const formel = ['\\gamma=\\frac{\\Delta\\alpha\\,\\Delta T\\,L_\\mathrm{DNP}}{h}\\,,\\qquad \\delta=\\frac{\\kappa L^2}{8}'];
 export const aufgaben = [
   'Lötkugeln frei: Welche Kugel wird am stärksten geschert, und warum? (Die äußerste. Sie ist am weitesten vom neutralen Punkt in der Mitte entfernt.)',

@@ -4,8 +4,6 @@ import { si, num } from '../core/format.js';
 import { t } from '../core/i18n.js';
 import { HC_EV_NM } from '../core/constants.js';
 
-export const meta = { titel: 'Zahlen-Blitz', kurz: '60 Sekunden Kopfrechnen mit UKP-Größen', max: 40 };
-
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const shuffle = (a) => {
   const x = [...a];

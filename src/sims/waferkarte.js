@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, segmented, group, note, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Waferkarte: Chips, Sägestraßen, Defekte', kurz: 'Kleine Chips verlieren Fläche an die Straßen, große an Defekte' };
 export const formel = ['N_\\mathrm{max}\\approx\\frac{\\pi d^2}{4\\,(a+s)^2}\\,,\\qquad Y\\approx e^{-a^2D_0}'];
 export const aufgaben = [
   'Stelle $a=26\\,\\mathrm{mm}$ und dann $a=13\\,\\mathrm{mm}$ ein: Wie ändert sich die Ausbeute? (Ein Defekt kostet nur noch ein Viertel der Fläche. Das ist das Argument für Chiplets.)',

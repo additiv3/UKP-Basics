@@ -4,7 +4,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, group, note, label, scrub, tween, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Inkubation: Schwelle sinkt mit Pulszahl', kurz: 'Wie viele Pulse braucht es unterhalb der Einzelpuls-Schwelle?' };
 export const formel = [
   'F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{\\,S-1}',
   'N^\\ast=\\left(\\frac{F_\\mathrm{th}(1)}{F}\\right)^{\\frac{1}{1-S}}',

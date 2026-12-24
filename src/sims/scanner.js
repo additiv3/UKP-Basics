@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, animate, control, readouts, segmented, group, note, label, scrub, clamp, niceMax, reducedMotion, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Scanner mit und ohne f-Theta-Linse', kurz: 'Ein Spiegel kippt, der Fokus wandert. Bleibt er auf dem Werkstück?' };
 export const formel = ['x=f\\,\\theta\\,,\\qquad w_0=\\frac{M^2\\lambda f}{\\pi w_\\mathrm{in}}'];
 export const aufgaben = [
   'Wähle die einfache Linse und schau auf den Feldrand: Warum bricht die Fluenz ein? (Der Fokus liegt auf einer gekrümmten Fläche über dem Werkstück, dort ist der Strahl schon wieder breit.)',

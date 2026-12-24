@@ -6,7 +6,6 @@ import { canvasView, control, readouts, group, note, Plot, segmented, label, dim
 import { t } from '../core/i18n.js';
 import { C } from '../core/constants.js';
 
-export const meta = { titel: 'Puls, Spektrum und Chirp', kurz: 'Kurze Pulse brauchen Bandbreite; Dispersion zieht sie auseinander' };
 export const formel = [
   '\\tau\\,\\Delta\\nu\\ge 0{,}441\\ \\text{(Gauß)}',
   '\\tau_\\mathrm{out}=\\tau_0\\sqrt{1+\\left(\\frac{4\\ln 2\\;\\varphi_2}{\\tau_0^2}\\right)^2}',

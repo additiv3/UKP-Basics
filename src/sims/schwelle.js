@@ -1,18 +1,22 @@
 // Ablation threshold and the D² method (Liu 1982): crater diameter vs pulse energy gives w0 and F_th.
 // Fluences are mean fluences F = E_p/(pi w0²); the local fluence peaks at 2F, so the local threshold is 2F_th.
+// Reading the diameter a little below the rim (depth z_k) shifts the whole line: the slope stays, the threshold comes out too high.
 import { h } from '../ui/dom.js';
 import { num, si } from '../core/format.js';
 import { canvasView, control, readouts, group, subhead, label, dimension, niceMax, tween, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Ablationsschwelle und D²-Methode', kurz: 'Krater vermessen, Schwelle und Strahlradius bestimmen' };
 export const formel = ['D^2=2w_0^2\\,\\ln\\frac{F}{F_\\mathrm{th}},\\qquad F=\\frac{E_\\mathrm{p}}{\\pi w_0^2}'];
 export const aufgaben = [
   'Nimm eine Messreihe auf: Warum trägt man $D^2$ über $\\ln E_\\mathrm{p}$ auf? (So liegen die Punkte auf einer Geraden, und ihre Steigung ist $2w_0^2$.)',
   'Was sagt dir der Punkt, an dem die Gerade die Achse $D^2=0$ schneidet? (Die Schwellenenergie $E_\\mathrm{th}$. Mit $w_0$ folgt daraus $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$.)',
   'Ändere die Schwelle $F_\\mathrm{th}$ und miss erneut: Was ändert sich an der Geraden? (Nur ihre Lage. Die Steigung hängt allein von $w_0$ ab.)',
   'Bei welchem Verhältnis $F/F_\\mathrm{th}$ ist der Krater genau so breit wie der Strahl? (Bei $e^2\\approx7{,}4$.)',
+  'Lies den Rand erst in einer Tiefe von $z_\\mathrm{k}=0{,}5\\,\\delta$ ab und miss neu: Welche Größe wird falsch? (Nur die Schwelle, sie kommt um den Faktor $e^{0{,}5}\\approx1{,}65$ zu hoch heraus. Die Steigung und damit $w_0$ bleiben richtig.)',
 ];
+
+/** Square of the crater diameter in units of w0², read at the depth zk (in units of delta) below the surface. */
+export const diameter2 = (ratio, zk = 0) => Math.max(0, 2 * (Math.log(ratio) - zk));
 
 const DEBRIS = Array.from({ length: 26 }, (_, i) => ({ a: ((i * 0.618) % 1) * 2 - 1, v: 0.55 + ((i * 0.377) % 1) * 0.6, r: 1 + ((i * 0.713) % 1) * 1.8 }));
 
@@ -20,6 +24,7 @@ export function mount(root) {
   let Ep = 6; // µJ
   let w0 = 15; // µm
   let Fth = 0.4; // J/cm², mean fluence
+  let zk = 0; // depth at which the rim is read, in units of delta
   let pts = []; // { Ep, D2 } with D2 in µm²
   let shot = 1; // progress of the shot animation (1 = finished crater)
   let cancel = null;
@@ -28,8 +33,8 @@ export function mount(root) {
   const calc = (E = Ep) => {
     const F = (E * 1e-6) / area();
     const ratio = F / Fth;
-    const D2 = ratio > 1 ? 2 * w0 * w0 * Math.log(ratio) : 0;
-    return { F, ratio, D2, D: Math.sqrt(D2) };
+    const D2 = w0 * w0 * diameter2(ratio, zk); // what you measure
+    return { F, ratio, D2, D: Math.sqrt(D2), rim: w0 * Math.sqrt(diameter2(ratio)) };
   };
 
   const out = readouts();
@@ -38,13 +43,14 @@ export function mount(root) {
     control({ label: 'Pulsenergie E_p', unit: 'µJ', min: 0.2, max: 200, value: Ep, log: true, onInput: (v) => { Ep = v; update(); } }),
     control({ label: 'Strahlradius w₀ (zu bestimmen)', unit: 'µm', min: 5, max: 50, value: w0, log: true, onInput: (v) => { w0 = v; pts = []; update(); } }),
     control({ label: 'Schwelle F_th (frei gewählt)', unit: 'J/cm²', min: 0.05, max: 3, value: Fth, log: true, onInput: (v) => { Fth = v; pts = []; update(); } }),
+    control({ label: 'Rand abgelesen in der Tiefe z_k', unit: 'δ', min: 0, max: 1, step: 0.05, value: zk, onInput: (v) => { zk = v; pts = []; update(); } }),
   ];
 
   const profBox = h('div', { class: 'sim-canvas-box' });
   const prof = canvasView(profBox, {
     aspect: 0.82,
     draw(ctx, W, H, pal) {
-      const { F, ratio, D } = calc();
+      const { F, ratio, D: read, rim: D } = calc();
       const rmax = 2.2 * w0;
       const plotH = Math.round(H * 0.6);
       const p = new Plot(ctx, pal, { x: 42, y: 24, w: W - 54, h: plotH - 32 }, { xmin: -rmax, xmax: rmax, ymin: 0, ymax: niceMax(Math.max(2.2 * F, 2.8 * Fth)) });
@@ -108,7 +114,8 @@ export function mount(root) {
           ctx.stroke();
         }
         ctx.restore();
-        if (shot >= 1) dimension(ctx, p.X(-D / 2), p.X(D / 2), y0 - 8, `D = ${num(D, 3)} µm`, { color: pal.text, halo, below: false });
+        if (shot >= 1 && zk === 0) dimension(ctx, p.X(-D / 2), p.X(D / 2), y0 - 8, `D = ${num(D, 3)} µm`, { color: pal.text, halo, below: false });
+        if (shot >= 1 && zk > 0 && read > 0) dimension(ctx, p.X(-read / 2), p.X(read / 2), y0 + (zk / Math.log(ratio)) * zc, `D = ${num(read, 3)} µm`, { color: pal.text, halo, below: false });
       } else {
         label(ctx, t('unter der Schwelle: kein Abtrag'), p.X(0), y0 - 9, { color: pal.muted, bold: true, align: 'center', halo });
       }
@@ -185,7 +192,7 @@ export function mount(root) {
 
   function shoot(E) {
     const c = calc(E);
-    if (c.ratio <= 1) {
+    if (c.D2 <= 0) {
       msg.textContent = t('Unter der Schwelle: Hier entsteht kein Krater, also auch kein Messpunkt.');
       return false;
     }

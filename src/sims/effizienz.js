@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, group, label, scrub, tween, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Abtragtiefe und Effizienz', kurz: 'Warum mehr Fluenz nicht mehr Effizienz bedeutet' };
 export const formel = [
   'z_0=\\delta\\,\\ln\\frac{F}{F_\\mathrm{th}},\\qquad \\frac{V}{E_\\mathrm{p}}\\propto\\frac{\\ln^2(F/F_\\mathrm{th})}{F/F_\\mathrm{th}}',
 ];

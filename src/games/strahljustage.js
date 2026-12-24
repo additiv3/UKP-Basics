@@ -7,8 +7,6 @@ import { canvasView, segmented, alpha } from '../sims/kit.js';
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, rand, holdButton } from './_common.js';
 
-export const meta = { titel: 'Strahljustage', kurz: 'Bring den Strahl mit zwei Spiegeln durch zwei Irisblenden (Beam Walking)', max: 9 };
-
 const ROUNDS = 3;
 const L = 300; // mm, M1 → M2
 const Z1 = 100; // mm, M2 → iris 1

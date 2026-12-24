@@ -7,8 +7,6 @@ import { sub } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, pick, rand, gauss } from './_common.js';
 
-export const meta = { titel: 'Liu-Plot', kurz: 'Bestimme Strahlradius und Schwelle aus Kraterdurchmessern mit der D²-Methode', max: 9 };
-
 const ROUNDS = 3;
 
 function newRound() {

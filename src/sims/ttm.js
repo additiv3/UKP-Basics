@@ -6,7 +6,6 @@ import { num, si } from '../core/format.js';
 import { canvasView, control, readouts, group, note, label, scrub, tween, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Zwei-Temperatur-Modell', kurz: 'Elektronen heizen sich auf, das Gitter hinkt hinterher' };
 export const formel = [
   'C_\\mathrm{e}(T_\\mathrm{e})\\frac{\\partial T_\\mathrm{e}}{\\partial t}=-G\\,(T_\\mathrm{e}-T_\\mathrm{l})+S(t)',
   'C_\\mathrm{l}\\frac{\\partial T_\\mathrm{l}}{\\partial t}=G\\,(T_\\mathrm{e}-T_\\mathrm{l})',

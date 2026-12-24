@@ -6,7 +6,6 @@ import { num, si } from '../core/format.js';
 import { canvasView, animate, control, readouts, group, note, heatmap, ramp, label, dimension, reducedMotion, clamp, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Pulsabstand, Überlapp und Hatch', kurz: 'Scangeschwindigkeit, Repetitionsrate und Spurabstand zusammen denken' };
 export const formel = [
   '\\Delta x=\\frac{v}{f},\\qquad O=1-\\frac{\\Delta x}{2w_0}',
   'N_\\mathrm{2D}=\\frac{\\pi w_0^2}{\\Delta x\\,h},\\qquad \\Phi=N_\\mathrm{2D}\\,F',

@@ -14,7 +14,7 @@ test('every simulation is complete, listed in the lab and every task has an answ
   assert.deepEqual([...listed].sort(), sims);
   for (const id of sims) {
     const mod = await sim(id);
-    assert.ok(mod.meta?.titel && mod.meta.kurz && typeof mod.mount === 'function', id);
+    assert.equal(typeof mod.mount, 'function', id);
     assert.ok(mod.aufgaben?.length, `${id}: no tasks`);
     for (const task of mod.aufgaben) {
       for (const text of [task, EN[task]]) {
@@ -119,6 +119,9 @@ test('heat: diffusion keeps the energy, the two-temperature model as well', asyn
 });
 
 test('ablation: incubation, dose ripple, heat accumulation', async () => {
+  const { diameter2 } = await sim('schwelle');
+  near(diameter2(Math.E ** 2), 4, 1e-9, 'crater as wide as the beam');
+  near(diameter2(10, 0.5), diameter2(10 / Math.E ** 0.5), 1e-9, 'reading below the rim looks like a higher threshold');
   const { pulsesToAblation } = await sim('inkubation');
   near(pulsesToAblation(0.5, 0.9), 1024, 1e-9);
   near(pulsesToAblation(0.5, 0.8), 32, 1e-9);
@@ -131,6 +134,81 @@ test('ablation: incubation, dose ripple, heat accumulation', async () => {
   near(kernel(0, 0, 0), 1, 1e-9);
   assert.ok(baseAfter(40, 0.01) > baseAfter(40, 10));
   assert.ok(baseAfter(10, 1) < baseAfter(20, 1));
+});
+
+test('area: the sum of the craters gives the depth of the formula, shifting or turning the raster smooths the floor', async () => {
+  const { depthPerPass, pocket, floorStats } = await sim('flaeche');
+  near(depthPerPass(Math.E ** 2, 0.5, 0.5), 4 * Math.PI, 1e-9);
+  for (const [p, q] of [[0.6, 1.2], [0.5, 0.5], [0.05, 0.08]]) {
+    near(floorStats(pocket({ ratio: 5, p, q, passes: 4, mode: 'gleich' })).mean, 4 * depthPerPass(5, p, q), 0.03, `Δx=${p}, h=${q}`);
+  }
+  const sa = (mode, passes) => floorStats(pocket({ ratio: 5, p: 0.6, q: 1.2, passes, mode })).sa;
+  near(sa('gleich', 10), 10 * sa('gleich', 1), 1e-6);
+  assert.ok(sa('versetzt', 10) < 0.6 * sa('gleich', 10));
+  assert.ok(sa('gedreht', 10) < 0.8 * sa('gleich', 10));
+});
+
+test('depth milling: Rayleigh length, limit without refocusing, defocus helps above the optimum', async () => {
+  const { rayleigh, mill, removal, limit } = await sim('tiefe');
+  near(rayleigh(10, 1030), 305, 0.001);
+  const deep = mill({ ratio: 5, n2d: 20, d: 1e-3, passes: 4000, every: 0 }).depth;
+  assert.ok(deep.at(-1) < limit(5) && deep.at(-1) > 0.9 * limit(5));
+  near(limit(5), 2, 1e-9);
+  assert.ok(removal(40, 10, 0.8) > removal(40, 10, 0), 'above e² the larger spot removes more');
+  assert.ok(removal(5, 10, 0.8) < removal(5, 10, 0), 'below e² it removes less');
+  const flat = mill({ ratio: 5, n2d: 20, d: 1e-3, passes: 100, every: 1 }).depth;
+  near(flat[100], 100 * 1e-3 * removal(5, 20, 0), 1e-9);
+});
+
+test('scanner: burn-in at the start of a line, run-up, delay', async () => {
+  const { motion, pulses, runUp } = await sim('linienanfang');
+  const cfg = { v: 2, f: 400, a: 2e4, L: 600 };
+  const m = motion(cfg);
+  near(m.sa, 100, 1e-9);
+  near(m.at(m.T / 2), 300, 1e-9);
+  near(runUp(cfg), 100, 1e-9);
+  const early = (mode, delay) => pulses({ ...cfg, mode, delay }).filter((x) => x <= 20).length;
+  assert.equal(early('anlauf'), 5);
+  assert.equal(early('direkt'), 18);
+  assert.equal(early('direkt', 100), 0);
+  const speedNeverReached = motion({ v: 10, a: 2000, L: 200 });
+  assert.ok(speedNeverReached.top < 1 && Math.abs(speedNeverReached.at(speedNeverReached.T) - 200) < 1e-9);
+});
+
+test('roughness: the Gaussian filter passes one half at its cut-off, levelling removes a tilt', async () => {
+  const { smooth, level, values, profile } = await sim('rauheit');
+  const wave = Float64Array.from({ length: 4000 }, (_, i) => Math.sin((2 * Math.PI * i * 0.5) / 50));
+  near(Math.max(...smooth(wave, 50).slice(1500, 2500)), 0.5, 1e-3);
+  assert.ok(values(level(Float64Array.from({ length: 100 }, (_, i) => 3 * i + 2))).ra < 1e-9);
+  near(values(Float64Array.from([2, -1, -3, 1, 1])).ra, 1.6, 1e-9, 'example of lesson K11.3');
+  const ra = (opts, lc) => { const z = smooth(level(profile(opts)), 2.5); const w = smooth(z, lc); return values(z.map((v, i) => v - w[i])); };
+  assert.ok(ra({}, 800).ra > 1.5 * ra({}, 80).ra);
+  assert.ok(ra({ scratch: true }, 80).rz > 2 * ra({}, 80).rz && ra({ scratch: true }, 80).ra < 1.1 * ra({}, 80).ra);
+});
+
+test('drilling: threshold contour at the top, flat top steeper, wall angle limited by the threshold', async () => {
+  const { drill, diameters } = await sim('taper');
+  const last = (shape, ratio) => diameters(drill({ shape, ratio, d: 0.02, n: 400, stop: 2 }).at(-1), 2);
+  near(last('gauss', 8).top, 2 * Math.sqrt(Math.log(8) / 2), 0.02);
+  assert.ok(last('tophat', 20).bottom / last('tophat', 20).top > last('gauss', 20).bottom / last('gauss', 20).top);
+  assert.ok(last('gauss', 20).bottom > last('gauss', 8).bottom);
+});
+
+test('burst, ripples, slow motion', async () => {
+  const { share, best } = await sim('burst');
+  assert.equal(best(60), 8);
+  assert.equal(best(7.4), 1);
+  assert.equal(share(5, 5), 0);
+  near(share(Math.E ** 2, 1), 1, 1e-9);
+  const { resolution, contrast, direction } = await sim('lipss');
+  near(resolution(405, 0.95), 260, 0.001);
+  assert.equal(contrast(343, 405, 0.55), 0);
+  assert.ok(contrast(1030, 405, 0.95) > 0.7);
+  assert.equal(direction(90, 'glas'), 90);
+  assert.equal(direction(0, 'metall'), 90);
+  const { state } = await sim('zeitreise');
+  assert.ok(state(-12.3).electrons > 0.95 && state(-12.3).lattice < 0.05, '500 fs: hot electrons, cold lattice');
+  assert.ok(state(-10.9).lattice > 0.95 && state(-11).removal === 0);
 });
 
 test('packaging: dies per wafer, Weibull, shear and bow, yield', async () => {

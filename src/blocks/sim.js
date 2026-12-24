@@ -1,35 +1,29 @@
-// Interactive simulation block. block.modell selects src/sims/<modell>.js (exports meta, formel, aufgaben, mount).
+// Interactive simulation block: block.modell selects src/sims/<modell>.js (exports formel, aufgaben, mount).
+// Its title and short text live in content/labor.json.
 import { h } from '../ui/dom.js';
-import { icon } from '../ui/icons.js';
 import { formulaBox } from '../ui/formula.js';
 import { tryCards } from '../ui/trycards.js';
 import { t } from '../core/i18n.js';
 
-async function loadSim(modell) {
-  if (!/^[a-z0-9-]+$/.test(modell) || modell === 'kit') throw new Error('invalid model');
-  return import(`../sims/${modell}.js`);
-}
-
-/** Full simulation card: title, formula, canvas + controls, experiment tasks. */
-export async function simCard(modell, { titel, showTitle = true } = {}) {
-  let mod;
+/** Full simulation card: title, formula, tasks to try, canvas and controls. */
+export async function simCard(modell, data, { titel, showTitle = true } = {}) {
+  const entry = data.labor.sims.find((s) => s.id === modell);
+  let sim;
   try {
-    mod = await loadSim(modell);
+    sim = await import(`../sims/${entry.id}.js`);
   } catch {
     return h('div', { class: 'hint' }, t('Simulation „{m}" konnte nicht geladen werden.', { m: modell }));
   }
   const body = h('div', { class: 'sim-body' });
-  mod.mount(body);
+  sim.mount(body);
   return h(
     'div',
     { class: 'sim' },
-    showTitle ? h('strong', { class: 'sim-title' }, titel ?? t(mod.meta.titel)) : null,
-    ...[].concat(mod.formel ?? []).map((f) => formulaBox(f, 'small')),
-    mod.aufgaben?.length ? tryCards(mod.aufgaben) : null,
+    showTitle ? h('strong', { class: 'sim-title' }, titel ?? entry.titel) : null,
+    [sim.formel ?? []].flat().map((f) => formulaBox(f, 'small')),
+    sim.aufgaben?.length ? tryCards(sim.aufgaben) : null,
     body,
   );
 }
 
-export async function render(block) {
-  return simCard(block.modell, { titel: block.titel });
-}
+export const render = (block, { data }) => simCard(block.modell, data, { titel: block.titel });

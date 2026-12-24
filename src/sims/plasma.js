@@ -6,7 +6,6 @@ import { canvasView, control, readouts, segmented, group, note, label, scrub, cl
 import { t } from '../core/i18n.js';
 import { C, EPS0, ME, QE } from '../core/constants.js';
 
-export const meta = { titel: 'Vom Fenster zum Spiegel', kurz: 'Freie Elektronen machen aus Glas erst einen Absorber, dann einen Spiegel' };
 export const formel = ['n_\\mathrm{c}=\\frac{\\varepsilon_0m_\\mathrm{e}\\,\\omega^2}{e^2}\\,,\\qquad \\varepsilon=n_0^2-\\frac{\\omega_\\mathrm{p}^2}{\\omega^2+i\\,\\omega/\\tau_\\mathrm{s}}'];
 export const aufgaben = [
   'Ziehe im Diagramm von links nach rechts: Bei welcher Dichte geht am meisten Energie in das Glas? (Knapp über der kritischen Dichte.)',

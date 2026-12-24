@@ -1,196 +1,45 @@
 {
   "sims": [
-    {
-      "id": "fluenz",
-      "kapitel": "k01",
-      "stufe": "b",
-      "icon": "sigma",
-      "gruppe": "strahl"
-    },
-    {
-      "id": "gauss",
-      "kapitel": "k02",
-      "stufe": "b",
-      "icon": "beam",
-      "gruppe": "strahl"
-    },
-    {
-      "id": "puls",
-      "kapitel": "k04",
-      "stufe": "c",
-      "icon": "pulse",
-      "gruppe": "strahl"
-    },
-    {
-      "id": "moden",
-      "kapitel": "k04",
-      "stufe": "c",
-      "icon": "wave",
-      "gruppe": "strahl"
-    },
-    {
-      "id": "cpa",
-      "kapitel": "k04",
-      "stufe": "c",
-      "icon": "stack",
-      "gruppe": "strahl"
-    },
-    {
-      "id": "absorption",
-      "kapitel": "k03",
-      "stufe": "b",
-      "icon": "absorb",
-      "gruppe": "material"
-    },
-    {
-      "id": "mpa",
-      "kapitel": "k06",
-      "stufe": "c",
-      "icon": "band",
-      "gruppe": "material"
-    },
-    {
-      "id": "keldysh",
-      "kapitel": "k06",
-      "stufe": "c",
-      "icon": "well",
-      "gruppe": "material"
-    },
-    {
-      "id": "plasma",
-      "kapitel": "k06",
-      "stufe": "c",
-      "icon": "mirror",
-      "gruppe": "material"
-    },
-    {
-      "id": "diffusion",
-      "kapitel": "k05",
-      "stufe": "c",
-      "icon": "heat",
-      "gruppe": "material"
-    },
-    {
-      "id": "ttm",
-      "kapitel": "k05",
-      "stufe": "c",
-      "icon": "vessels",
-      "gruppe": "material"
-    },
-    {
-      "id": "schwelle",
-      "kapitel": "k07",
-      "stufe": "d",
-      "icon": "crater",
-      "gruppe": "abtrag"
-    },
-    {
-      "id": "effizienz",
-      "kapitel": "k07",
-      "stufe": "d",
-      "icon": "target",
-      "gruppe": "abtrag"
-    },
-    {
-      "id": "inkubation",
-      "kapitel": "k07",
-      "stufe": "d",
-      "icon": "stack",
-      "gruppe": "abtrag"
-    },
-    {
-      "id": "akkumulation",
-      "kapitel": "k07",
-      "stufe": "d",
-      "icon": "heat",
-      "gruppe": "abtrag"
-    },
-    {
-      "id": "scanner",
-      "kapitel": "k09",
-      "stufe": "f",
-      "icon": "scan",
-      "gruppe": "anlage"
-    },
-    {
-      "id": "ueberlapp",
-      "kapitel": "k09",
-      "stufe": "f",
-      "icon": "dots",
-      "gruppe": "anlage"
-    },
-    {
-      "id": "bessel",
-      "kapitel": "k10",
-      "stufe": "e",
-      "icon": "needle",
-      "gruppe": "anlage"
-    },
-    {
-      "id": "autokorrelation",
-      "kapitel": "k11",
-      "stufe": "f",
-      "icon": "twin",
-      "gruppe": "anlage"
-    },
-    {
-      "id": "waferkarte",
-      "kapitel": "k15",
-      "stufe": "a",
-      "icon": "wafer",
-      "gruppe": "packaging"
-    },
-    {
-      "id": "verzug",
-      "kapitel": "k17",
-      "stufe": "d",
-      "icon": "bend",
-      "gruppe": "packaging"
-    },
-    {
-      "id": "weibull",
-      "kapitel": "k17",
-      "stufe": "d",
-      "icon": "crack",
-      "gruppe": "packaging"
-    },
-    {
-      "id": "ausbeute",
-      "kapitel": "k20",
-      "stufe": "g",
-      "icon": "grid",
-      "gruppe": "packaging"
-    }
+    { "id": "fluenz", "titel": "Mittelfluenz und Spitzenfluenz", "kurz": "Dieselbe Energie, zwei Zahlen: woher der Faktor 2 kommt", "kapitel": "k01", "stufe": "b", "icon": "sigma", "gruppe": "strahl" },
+    { "id": "gauss", "titel": "Gauß-Strahl im Fokus", "kurz": "Taille, Rayleighlänge und Divergenz live verändern", "kapitel": "k02", "stufe": "b", "icon": "beam", "gruppe": "strahl" },
+    { "id": "puls", "titel": "Puls, Spektrum und Chirp", "kurz": "Kurze Pulse brauchen Bandbreite; Dispersion zieht sie auseinander", "kapitel": "k04", "stufe": "c", "icon": "pulse", "gruppe": "strahl" },
+    { "id": "moden", "titel": "Modenkopplung", "kurz": "Aus vielen Wellen wird ein Puls, sobald ihre Phasen zusammenpassen", "kapitel": "k04", "stufe": "c", "icon": "wave", "gruppe": "strahl" },
+    { "id": "cpa", "titel": "CPA: strecken, verstärken, komprimieren", "kurz": "Warum der Verstärker den Puls nie in voller Spitzenleistung sieht", "kapitel": "k04", "stufe": "c", "icon": "stack", "gruppe": "strahl" },
+    { "id": "absorption", "titel": "Linear vs. nichtlinear absorbieren", "kurz": "Warum nichtlineare Absorption den Fokus „schärft\"", "kapitel": "k03", "stufe": "b", "icon": "absorb", "gruppe": "material" },
+    { "id": "mpa", "titel": "Mehrphotonen-Absorption", "kurz": "Wie viele Photonen brauchst du für die Bandlücke?", "kapitel": "k06", "stufe": "c", "icon": "band", "gruppe": "material" },
+    { "id": "keldysh", "titel": "Keldysh: Photonen sammeln oder tunneln", "kurz": "Das Laserfeld kippt die Barriere. Reicht die Zeit zum Tunneln?", "kapitel": "k06", "stufe": "c", "icon": "well", "gruppe": "material" },
+    { "id": "plasma", "titel": "Vom Fenster zum Spiegel", "kurz": "Freie Elektronen machen aus Glas erst einen Absorber, dann einen Spiegel", "kapitel": "k06", "stufe": "c", "icon": "mirror", "gruppe": "material" },
+    { "id": "lipss", "titel": "Riffel lesen (LIPSS)", "kurz": "Richtung und Periode, und was dein Mikroskop davon noch zeigt", "kapitel": "k10", "stufe": "e", "icon": "ripples", "gruppe": "material" },
+    { "id": "diffusion", "titel": "Wärmediffusion vs. Pulsdauer", "kurz": "Wann bleibt die Wärme im Absorptionsvolumen?", "kapitel": "k05", "stufe": "c", "icon": "heat", "gruppe": "material" },
+    { "id": "ttm", "titel": "Zwei-Temperatur-Modell", "kurz": "Elektronen heizen sich auf, das Gitter hinkt hinterher", "kapitel": "k05", "stufe": "c", "icon": "vessels", "gruppe": "material" },
+    { "id": "zeitreise", "titel": "Ein Puls in Zeitlupe", "kurz": "Von Femtosekunden bis Mikrosekunden: was wann in der Oberfläche passiert", "kapitel": "k05", "stufe": "c", "icon": "clock", "gruppe": "material" },
+    { "id": "schwelle", "titel": "Schwelle und D²-Methode", "kurz": "Krater vermessen, Schwelle und Strahlradius bestimmen", "kapitel": "k07", "stufe": "d", "icon": "crater", "gruppe": "abtrag" },
+    { "id": "effizienz", "titel": "Abtragtiefe und Effizienz", "kurz": "Warum mehr Fluenz nicht mehr Effizienz bedeutet", "kapitel": "k07", "stufe": "d", "icon": "target", "gruppe": "abtrag" },
+    { "id": "flaeche", "titel": "Fläche abtragen", "kurz": "Überfahrt für Überfahrt zum Boden: Tiefe und Rauheit aus dem Raster", "kapitel": "k24", "stufe": "f", "icon": "area", "gruppe": "abtrag" },
+    { "id": "tiefe", "titel": "Defokus in der Tiefe", "kurz": "Der Boden wandert aus dem Fokus. Wann musst du nachstellen?", "kapitel": "k24", "stufe": "f", "icon": "defocus", "gruppe": "abtrag" },
+    { "id": "inkubation", "titel": "Inkubation: Schwelle sinkt mit Pulszahl", "kurz": "Wie viele Pulse braucht es unterhalb der Einzelpuls-Schwelle?", "kapitel": "k07", "stufe": "d", "icon": "stack", "gruppe": "abtrag" },
+    { "id": "akkumulation", "titel": "Wärmestau im Pulszug", "kurz": "Kühlt die Stelle ab, bevor der nächste Puls kommt?", "kapitel": "k07", "stufe": "d", "icon": "heat", "gruppe": "abtrag" },
+    { "id": "burst", "titel": "Eine Energie, viele Pulse", "kurz": "Wann sich Aufteilen im Burst lohnt und wann nicht", "kapitel": "k07", "stufe": "d", "icon": "spark", "gruppe": "abtrag" },
+    { "id": "scanner", "titel": "Scanner mit und ohne f-Theta-Linse", "kurz": "Ein Spiegel kippt, der Fokus wandert. Bleibt er auf dem Werkstück?", "kapitel": "k09", "stufe": "f", "icon": "scan", "gruppe": "anlage" },
+    { "id": "ueberlapp", "titel": "Pulsabstand, Überlapp und Hatch", "kurz": "Scangeschwindigkeit, Repetitionsrate und Spurabstand zusammen denken", "kapitel": "k09", "stufe": "f", "icon": "dots", "gruppe": "anlage" },
+    { "id": "linienanfang", "titel": "Linienanfang und Skywriting", "kurz": "Der Scanner muss erst beschleunigen, bis dahin landen zu viele Pulse", "kapitel": "k09", "stufe": "f", "icon": "path", "gruppe": "anlage" },
+    { "id": "bessel", "titel": "Bessel-Nadel und Gauß-Punkt", "kurz": "Gleich schmal, aber hundertmal so lang: was das Axicon bringt und kostet", "kapitel": "k10", "stufe": "e", "icon": "needle", "gruppe": "anlage" },
+    { "id": "autokorrelation", "titel": "Autokorrelation abfahren", "kurz": "Der Puls misst sich selbst: zwei Kopien, ein Spiegel auf dem Schlitten", "kapitel": "k11", "stufe": "f", "icon": "twin", "gruppe": "anlage" },
+    { "id": "rauheit", "titel": "Vom Höhenprofil zum Rauheitswert", "kurz": "Ausrichten, filtern, mitteln: Der Filter entscheidet, was als rau zählt", "kapitel": "k11", "stufe": "f", "icon": "roughness", "gruppe": "anlage" },
+    { "id": "waferkarte", "titel": "Waferkarte: Chips, Sägestraßen, Defekte", "kurz": "Kleine Chips verlieren Fläche an die Straßen, große an Defekte", "kapitel": "k15", "stufe": "a", "icon": "wafer", "gruppe": "packaging" },
+    { "id": "taper", "titel": "Warum Löcher konisch werden", "kurz": "Puls für Puls bis zum Kupfer, mit Gauß-Strahl und Top-Hat", "kapitel": "k18", "stufe": "e", "icon": "drill", "gruppe": "packaging" },
+    { "id": "verzug", "titel": "Zwei Werkstoffe, eine Temperatur", "kurz": "Unterschiedliche Ausdehnung schert die Lötkugeln oder biegt das Package", "kapitel": "k17", "stufe": "d", "icon": "bend", "gruppe": "packaging" },
+    { "id": "weibull", "titel": "Chips brechen nach Weibull", "kurz": "Wie viele Chips musst du brechen, um dem Ergebnis zu trauen?", "kapitel": "k17", "stufe": "d", "icon": "crack", "gruppe": "packaging" },
+    { "id": "ausbeute", "titel": "Eine schlechte Via genügt", "kurz": "Warum ein Fehler pro Million schon weh tut", "kapitel": "k20", "stufe": "g", "icon": "grid", "gruppe": "packaging" }
   ],
   "spiele": [
-    {
-      "id": "fokussuche",
-      "icon": "target"
-    },
-    {
-      "id": "strahljustage",
-      "icon": "beam"
-    },
-    {
-      "id": "leistung",
-      "icon": "bolt"
-    },
-    {
-      "id": "kompressor",
-      "icon": "pulse"
-    },
-    {
-      "id": "liuplot",
-      "icon": "crater"
-    },
-    {
-      "id": "rechenwerkstatt"
-    },
-    {
-      "id": "zahlenblitz"
-    },
-    {
-      "id": "schwellenjaeger"
-    }
+    { "id": "fokussuche", "titel": "Fokussuche", "kurz": "Finde die Fokuslage mit einer Spotreihe in z, wie beim Einrichten einer neuen Probe", "icon": "target" },
+    { "id": "strahljustage", "titel": "Strahljustage", "kurz": "Bring den Strahl mit zwei Spiegeln durch zwei Irisblenden (Beam Walking)", "icon": "beam" },
+    { "id": "leistung", "titel": "Leistung einstellen", "kurz": "Ziel-Fluenz in Leistung umrechnen und mit λ/2-Platte und Leistungsmesser einstellen", "icon": "bolt" },
+    { "id": "kompressor", "titel": "Pulskompressor", "kurz": "Kompressor auf kürzesten Puls einstellen und die Pulsdauer am Autokorrelator messen", "icon": "pulse" },
+    { "id": "liuplot", "titel": "Liu-Plot", "kurz": "Bestimme Strahlradius und Schwelle aus Kraterdurchmessern mit der D²-Methode", "icon": "crater" },
+    { "id": "rechenwerkstatt", "titel": "Rechenwerkstatt", "kurz": "Zufällige Rechenaufgaben mit Taschenrechner und Formelhinweis", "icon": "calc" },
+    { "id": "zahlenblitz", "titel": "Zahlen-Blitz", "kurz": "60 Sekunden Kopfrechnen mit UKP-Größen", "icon": "clock" },
+    { "id": "schwellenjaeger", "titel": "Schwellenjäger", "kurz": "Triff den Kraterdurchmesser mit der richtigen Pulsenergie", "icon": "target" }
   ]
 }

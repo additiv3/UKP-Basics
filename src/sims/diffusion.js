@@ -5,7 +5,6 @@ import { num, si } from '../core/format.js';
 import { canvasView, control, readouts, group, note, ramp, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Wärmediffusion vs. Pulsdauer', kurz: 'Wann bleibt die Wärme im Absorptionsvolumen?' };
 export const formel = 'L_\\mathrm{th}\\approx\\sqrt{D\\,\\tau},\\qquad \\tau^\\ast=\\frac{\\delta^2}{D}';
 export const aufgaben = [
   'Verlängere den Puls von 300 fs auf 10 ns: Was passiert mit dem Temperaturprofil? (Die Wärme läuft tief ins Material, an der Oberfläche bleibt viel weniger davon übrig.)',

@@ -7,7 +7,6 @@ import { num, si, sci } from '../core/format.js';
 import { canvasView, animate, control, readouts, group, note, heatmap, ramp, label, dimension, niceMax, reducedMotion, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Wärmeakkumulation im Pulszug', kurz: 'Kühlt die Stelle ab, bevor der nächste Puls kommt?' };
 export const formel = ['\\sqrt{D/f}\\lesssim w_0\\quad\\Leftrightarrow\\quad f\\gtrsim\\frac{D}{w_0^2}'];
 export const aufgaben = [
   'Stelle $f$ so ein, dass $f/f_\\mathrm{krit}$ unter 1 liegt: Was sieht der nächste Puls von der Wärme des vorigen? (Fast nichts.)',

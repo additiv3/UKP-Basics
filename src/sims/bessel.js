@@ -5,7 +5,6 @@ import { num } from '../core/format.js';
 import { canvasView, control, readouts, segmented, group, note, heatmap, ramp, label, dimension, scrub, clamp, niceMax, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Bessel-Nadel und Gauß-Punkt', kurz: 'Gleich schmal, aber hundertmal so lang: was das Axicon bringt und kostet' };
 export const formel = ['r_0=\\frac{0{,}383\\,\\lambda}{\\sin\\theta}\\,,\\qquad L=\\frac{w_\\mathrm{in}}{\\tan\\theta}'];
 export const aufgaben = [
   'Vergrößere $\\theta$: Was passiert mit Kernradius und Länge? (Der Kern wird schmaler, die Nadel kürzer.)',

@@ -6,8 +6,6 @@ import { t } from '../core/i18n.js';
 import { HC_EV_NM } from '../core/constants.js';
 import { numberField } from '../blocks/quiz/number.js';
 
-export const meta = { titel: 'Rechenwerkstatt', kurz: 'Zufällige Rechenaufgaben mit Taschenrechner und Formelhinweis', max: 24 };
-
 const ROUNDS = 8;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const fx = (x) => Number(x.toPrecision(3)); // short number for the solution line

@@ -9,8 +9,6 @@ import { sub } from '../core/richtext.js';
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, pick, rand, holdButton } from './_common.js';
 
-export const meta = { titel: 'Leistung einstellen', kurz: 'Ziel-Fluenz in Leistung umrechnen und mit λ/2-Platte und Leistungsmesser einstellen', max: 9 };
-
 const ROUNDS = 3;
 const TAU_METER = 1.4; // s, thermal sensor
 

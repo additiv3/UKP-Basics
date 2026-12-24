@@ -7,8 +7,6 @@ import { canvasView, control, segmented, Plot, clamp, alpha } from '../sims/kit.
 import { t } from '../core/i18n.js';
 import { intro, head, verdict, finishScreen, fill, pick, rand } from './_common.js';
 
-export const meta = { titel: 'Pulskompressor', kurz: 'Kompressor auf kürzesten Puls einstellen und die Pulsdauer am Autokorrelator messen', max: 12 };
-
 const ROUNDS = 2;
 const K = 20000; // fs² per mm grating distance
 const FACTOR = { gauss: Math.SQRT2, sech: 1.543 };

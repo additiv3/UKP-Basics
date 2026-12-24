@@ -5,7 +5,6 @@ import { num, si } from '../core/format.js';
 import { canvasView, animate, control, readouts, group, note, label, clamp, reducedMotion, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'CPA: strecken, verstärken, komprimieren', kurz: 'Warum der Verstärker den Puls nie in voller Spitzenleistung sieht' };
 export const formel = [
   'P_\\mathrm{peak}\\approx\\frac{E_\\mathrm{p}}{\\tau}\\,,\\quad \\tau_\\mathrm{str}=S\\,\\tau_0\\,,\\quad E_\\mathrm{out}=G\\,E_\\mathrm{seed}',
 ];

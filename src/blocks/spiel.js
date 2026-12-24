@@ -1,15 +1,15 @@
-// Game block: block.spiel selects src/games/<spiel>.js (exports meta, mount(root, ctx)).
+// Game block: block.spiel selects src/games/<spiel>.js (exports mount(root, ctx)). Its title lives in content/labor.json.
 import { h } from '../ui/dom.js';
 import * as store from '../core/store.js';
 import { recordGame } from '../core/progress.js';
 import { toDay } from '../core/dates.js';
 import { t } from '../core/i18n.js';
 
-export async function gameCard(id, { showTitle = true } = {}) {
-  if (!/^[a-z0-9-]+$/.test(id)) return h('div', {}, 'Invalid game.');
-  let mod;
+export async function gameCard(id, data, { showTitle = true } = {}) {
+  const entry = data.labor.spiele.find((g) => g.id === id);
+  let game;
   try {
-    mod = await import(`../games/${id}.js`);
+    game = await import(`../games/${entry.id}.js`);
   } catch {
     return h('div', { class: 'hint' }, t('Spiel „{m}" konnte nicht geladen werden.', { m: id }));
   }
@@ -20,7 +20,7 @@ export async function gameCard(id, { showTitle = true } = {}) {
   };
   showBest();
   const body = h('div', { class: 'game' });
-  mod.mount(body, {
+  game.mount(body, {
     record(score) {
       let res;
       store.mutate((s) => {
@@ -30,9 +30,7 @@ export async function gameCard(id, { showTitle = true } = {}) {
       return res;
     },
   });
-  return h('div', { class: 'sim game-card' }, showTitle ? h('div', { class: 'sim-head' }, h('strong', { class: 'sim-title' }, t(mod.meta.titel)), best) : null, body);
+  return h('div', { class: 'sim game-card' }, showTitle ? h('div', { class: 'sim-head' }, h('strong', { class: 'sim-title' }, entry.titel), best) : null, body);
 }
 
-export async function render(block) {
-  return gameCard(block.spiel);
-}
+export const render = (block, { data }) => gameCard(block.spiel, data);

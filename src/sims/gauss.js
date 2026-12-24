@@ -5,7 +5,6 @@ import { si, num } from '../core/format.js';
 import { canvasView, control, readouts, group, note, heatmap, ramp, label, scrub, clamp, Plot, alpha } from './kit.js';
 import { t } from '../core/i18n.js';
 
-export const meta = { titel: 'Gauß-Strahl im Fokus', kurz: 'Taille, Rayleighlänge und Divergenz live verändern' };
 export const formel = [
   'w(z)=w_0\\sqrt{1+\\left(\\frac{z}{z_\\mathrm{R}}\\right)^2}',
   'z_\\mathrm{R}=\\frac{\\pi w_0^2}{M^2\\lambda},\\qquad \\theta=\\frac{M^2\\lambda}{\\pi w_0}',
