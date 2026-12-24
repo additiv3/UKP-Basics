@@ -84,7 +84,7 @@ export async function renderStandards(_params, app) {
       h('div', { class: 'std-top' }, h('strong', { class: 'std-num' }, n.nummer), h('span', { class: 'chip small' }, n.bereich)),
       h('p', { class: 'std-title' }, n.titel),
       h('p', { class: 'small', html: inline(n.wozu) }),
-      h('span', { class: 'badge badge-warn' }, t('Titel ungeprüft')),
+      n.verifiziert === false ? h('span', { class: 'badge badge-warn' }, t('Titel ungeprüft')) : null,
     );
   const list = filterList(
     app.data.referenz.normen.map((n) => ({ el: card(n), text: `${n.nummer} ${n.titel} ${n.bereich} ${n.wozu}` })),
@@ -93,7 +93,7 @@ export async function renderStandards(_params, app) {
   return page(
     app,
     t('Normen'),
-    t('Normen, die dir in der Laserbearbeitung und Messtechnik ständig begegnen. Die Titel sind sinngemäß wiedergegeben: Wortlaut und Ausgabestand bitte im Normenverzeichnis der Hochschule prüfen.'),
+    t('Normen, die dir in der Laserbearbeitung und Messtechnik ständig begegnen. Die Titel sind mit den Einträgen von DIN Media und BSI abgeglichen. Den Ausgabestand bitte vor dem Zitieren im Normenverzeichnis der Hochschule prüfen.'),
     list.el,
     h('p', { class: 'hint' }, t('Normen sind urheberrechtlich geschützt; hier steht nur eine kurze Einordnung in eigenen Worten.')),
   );

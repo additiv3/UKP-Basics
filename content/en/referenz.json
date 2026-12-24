@@ -108,7 +108,7 @@
       "wozu": "Extends part 1 to beams with general astigmatism (e.g. twisted beam axes)."
     },
     {
-      "nummer": "ISO 11146-3",
+      "nummer": "ISO/TR 11146-3",
       "titel": "Lasers and laser-related equipment – Test methods for laser beam widths, divergence angles and beam propagation ratios – Part 3: Intrinsic and geometrical laser beam classification, propagation and details of test methods",
       "bereich": "Beam characterization",
       "wozu": "Background on beam classification and propagation; complements the measurement methods of parts 1 and 2."
@@ -121,19 +121,19 @@
     },
     {
       "nummer": "ISO 11554",
-      "titel": "Optics and photonics – Lasers and laser-related equipment – Test methods for laser beam power, energy and temporal characteristics",
+      "titel": "Optics and photonics – Lasers and laser-related equipment – Test methods for laser beam radiant power, radiant energy and temporal characteristics",
       "bereich": "Power and energy",
       "wozu": "Measurement of average power, pulse energy, pulse duration and their stability, i.e. the quantities from chapter K01."
     },
     {
-      "nummer": "ISO 21254-1 bis -4",
+      "nummer": "ISO 21254-1 to -4",
       "titel": "Lasers and laser-related equipment – Test methods for laser-induced damage threshold (parts 1 to 4)",
       "bereich": "Threshold",
       "wozu": "Framework for damage and ablation thresholds: terms, determination of the threshold (e.g. 1-on-1 and S-on-1), power handling and damage detection. Important if threshold fluences are to be reported comparably. Part 1 has been available in its second edition since 2025 (ISO 21254-1:2025)."
     },
     {
       "nummer": "ISO 21920-2 / -3",
-      "titel": "Geometrical product specifications (GPS) – Surface texture: Profile – Part 2: Terms and parameters, Part 3: Specification operators",
+      "titel": "Geometrical product specifications (GPS) – Surface texture: Profile – Part 2: Terms, definitions and surface texture parameters, Part 3: Specification operators",
       "bereich": "Surface",
       "wozu": "Roughness parameters in the profile section (e.g. $Ra$, $Rz$) and filters. Replaces the former standards ISO 4287 and ISO 4288."
     },
@@ -150,7 +150,7 @@
       "wozu": "Laser classes (1, 1M, 2, 2M, 3R, 3B, 4) and requirements for manufacturers. Enclosed systems are often classified as class 1; the open beam path in the lab usually falls into class 4 (check the type plate or the risk assessment)."
     },
     {
-      "nummer": "OStrV und TROS Laserstrahlung",
+      "nummer": "OStrV and TROS Laserstrahlung",
       "titel": "German ordinance on artificial optical radiation and technical rules",
       "bereich": "Safety",
       "wozu": "Duties of the employer when operating lasers in Germany: risk assessment, laser safety officer, protective measures."
