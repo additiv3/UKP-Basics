@@ -1,0 +1,1582 @@
+{
+  "start": [
+    "fluenz",
+    "schwelle",
+    "effizienz",
+    "ueberlapp",
+    "flaechenabtrag",
+    "rauheit",
+    "fokuslage",
+    "quarzglas"
+  ],
+  "gruppen": [
+    {
+      "id": "strahl",
+      "titel": "Strahl und Puls"
+    },
+    {
+      "id": "material",
+      "titel": "Licht im Material"
+    },
+    {
+      "id": "abtrag",
+      "titel": "Abtrag"
+    },
+    {
+      "id": "prozess",
+      "titel": "Fläche und Qualität"
+    },
+    {
+      "id": "werkstoff",
+      "titel": "Werkstoffe"
+    },
+    {
+      "id": "packaging",
+      "titel": "Packaging"
+    },
+    {
+      "id": "labor",
+      "titel": "Messen und Labor"
+    },
+    {
+      "id": "verfahren",
+      "titel": "Verfahren"
+    }
+  ],
+  "themen": [
+    {
+      "id": "fluenz",
+      "gruppe": "strahl",
+      "stufe": "B",
+      "icon": "fluence",
+      "titel": "Fluenz",
+      "kurz": "Pulsenergie pro Fläche, deine wichtigste Stellgröße",
+      "inhalt": [
+        "Die [[fluenz|Fluenz]] verteilt die Pulsenergie auf die Strahlfläche. Sie entscheidet, **ob** Material abgetragen wird, **wie tief** und **wie effizient**.",
+        "- **Hier immer [[mittelfluenz|Mittelfluenz]]:** $F=E_\\mathrm{p}/(\\pi w_0^2)$ mit dem $1/e^2$-Radius $w_0$.\n- **In der Strahlmitte** liegt das Doppelte an, die [[spitzenfluenz|Spitzenfluenz]] $F_0=2F$. Viele Papers geben diese an. Halbiere sie vor dem Vergleich.\n- **Der Radius zählt mehr als die Energie:** Doppelte Energie gibt die doppelte Fluenz, der halbe Radius die vierfache."
+      ],
+      "praxis": "- **Energie an der Probe messen**, nicht am Laserausgang: $E_\\mathrm{p}=P/f$.\n- **Strahlradius messen**, mit der D²-Methode oder einer Strahlkamera. 5 % Fehler beim Radius sind 10 % bei der Fluenz.\n- **Dazuschreiben:** Mittelfluenz, $w_0$ und wie du ihn bestimmt hast.",
+      "zeigen": [
+        "k01.l03.b04",
+        "k01.l03.b03",
+        "k01.l03.b11",
+        "k01.l03.b10",
+        "k01.l03.b07",
+        "k24.l01.fig1",
+        "k01.l03.b12"
+      ],
+      "lektionen": [
+        "k01.l03",
+        "k02.l01",
+        "k24.l01"
+      ],
+      "begriffe": [
+        "fluenz",
+        "mittelfluenz",
+        "spitzenfluenz",
+        "pulsenergie",
+        "strahlradius"
+      ],
+      "siehe": [
+        "schwelle",
+        "strahlradius",
+        "effizienz",
+        "leistung"
+      ],
+      "suche": "J/cm² Energiedichte Bestrahlung energy density Spotfläche",
+      "quelle": "Herleitung"
+    },
+    {
+      "id": "leistung",
+      "gruppe": "strahl",
+      "stufe": "B",
+      "icon": "bolt",
+      "titel": "Leistung und Intensität",
+      "kurz": "Mittel, Spitze, Intensität: drei Zahlen für einen Puls",
+      "inhalt": [
+        "- **[[mittlere-leistung|Mittlere Leistung]]** $P=E_\\mathrm{p}\\cdot f$: Das zeigt der Messkopf an. Sie bestimmt Wärmelast und Durchsatz.\n- **[[spitzenleistung|Spitzenleistung]]** $\\approx E_\\mathrm{p}/\\tau$: die Leistung während des Pulses. Bei 100 kHz und 300 fs werden aus 1 W im Mittel rund 33 MW im Puls.\n- **[[intensitaet|Intensität]]** $\\approx2F/\\tau$ in der Strahlmitte: Sie entscheidet, ob Glas überhaupt absorbiert.",
+        "Die halbe Pulsdauer verdoppelt bei gleicher Energie Spitzenleistung und Intensität. Fluenz und mittlere Leistung bleiben gleich."
+      ],
+      "praxis": "- Aus der gemessenen mittleren Leistung wird die Pulsenergie, wenn du durch die Repetitionsrate teilst.\n- Mit [[pulspicker|Pulspicker]] zählt die Rate, mit der die Pulse wirklich ankommen.\n- Für die Intensität brauchst du die gemessene Pulsdauer, nicht den Wert aus dem Datenblatt.",
+      "zeigen": [
+        "k01.l02.b02",
+        "k01.l02.b03",
+        "k01.l02.b04",
+        "k01.l03.b07"
+      ],
+      "lektionen": [
+        "k01.l02",
+        "k01.l03",
+        "k04.l05"
+      ],
+      "begriffe": [
+        "mittlere-leistung",
+        "spitzenleistung",
+        "intensitaet",
+        "repetitionsrate",
+        "pulsenergie"
+      ],
+      "siehe": [
+        "fluenz",
+        "pulsdauer",
+        "leistung-einstellen",
+        "ionisation"
+      ],
+      "suche": "Watt W/cm² Megawatt peak power average power Repetitionsrate",
+      "quelle": "Herleitung",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "fokus",
+      "gruppe": "strahl",
+      "stufe": "B",
+      "icon": "waist",
+      "titel": "Fokus und Rayleighlänge",
+      "kurz": "Wie klein der Fleck wird und wie viel Abstand er verzeiht",
+      "inhalt": "- **Kleiner Fokus:** Dafür brauchst du eine kurze Brennweite, einen großen Strahl auf der Linse, eine kurze Wellenlänge und gute Strahlqualität ([[m2|M²]] nahe 1).\n- **[[rayleighlaenge|Rayleighlänge]]** $z_\\mathrm{R}$: In diesem Abstand vom Fokus ist die Fluenz auf die Hälfte gefallen.\n- **Der Preis:** Sie wächst mit dem Quadrat des Fokusradius. Halber Radius heißt ein Viertel der Rayleighlänge, und der Fokus verzeiht kaum noch Abstandsfehler.",
+      "praxis": "- Rechne vor jedem Linsenwechsel $w_0$ und $z_\\mathrm{R}$ aus und miss den Radius danach trotzdem.\n- **Wie genau muss der Fokus sitzen?** Bei einem Viertel von $z_\\mathrm{R}$ daneben fehlen 6 % Fluenz, bei der Hälfte schon 20 %.",
+      "zeigen": [
+        "k02.l02.b02",
+        "k02.l02.fig1",
+        "k02.l02.b04",
+        "k02.l02.b06",
+        "k02.l03.fig1"
+      ],
+      "lektionen": [
+        "k02.l02",
+        "k02.l03",
+        "k02.l06"
+      ],
+      "begriffe": [
+        "strahltaille",
+        "rayleighlaenge",
+        "m2",
+        "brennweite",
+        "divergenz"
+      ],
+      "siehe": [
+        "fokuslage",
+        "scanner",
+        "bessel",
+        "strahlradius"
+      ],
+      "suche": "Spotgröße Schärfentiefe Kaustik Taille Brennweite spot size depth of focus beam waist",
+      "quelle": "Herleitung"
+    },
+    {
+      "id": "pulsdauer",
+      "gruppe": "strahl",
+      "stufe": "C",
+      "icon": "pulse",
+      "titel": "Pulsdauer, Spektrum, Chirp",
+      "kurz": "Kurze Pulse brauchen viele Farben, Glas zieht sie lang",
+      "inhalt": "- **Kurz heißt breit:** Für Gauß-Pulse gilt $\\tau\\cdot\\Delta\\nu\\ge0{,}441$. Ein Puls von 100 fs bei 1030 nm braucht mindestens 16 nm Bandbreite.\n- **Glas verlängert:** Die Farben laufen verschieden schnell, der Puls wird [[chirp|gechirpt]]. Seine Energie bleibt, die Spitzenleistung sinkt.\n- **[[cpa|CPA]]** nutzt genau das: erst strecken, dann verstärken, dann wieder zusammenschieben. So zerstört der Puls den Verstärker nicht.",
+      "praxis": "- An der Probe ist der Puls nur so kurz, wie die Dispersion auf dem Weg dorthin ausgeglichen ist.\n- **Größenordnung:** 1000 fs² verlängern einen Puls von 50 fs auf etwa 75 fs. Bei 300 fs merkst du davon nichts.",
+      "zeigen": [
+        "k04.l01.b02",
+        "k04.l03.fig1",
+        "k04.l01.b04",
+        "k04.l03.b02",
+        "k04.l04.fig1",
+        "k04.l04.b02"
+      ],
+      "lektionen": [
+        "k04.l01",
+        "k04.l03",
+        "k04.l04"
+      ],
+      "begriffe": [
+        "pulsdauer",
+        "zeit-bandbreite-produkt",
+        "chirp",
+        "gdd",
+        "dispersion",
+        "cpa"
+      ],
+      "siehe": [
+        "pulsdauer-messen",
+        "leistung",
+        "ttm"
+      ],
+      "suche": "Femtosekunde Bandbreite GDD Dispersion Verstärker bandwidth amplifier",
+      "quelle": "diels"
+    },
+    {
+      "id": "absorption",
+      "gruppe": "material",
+      "stufe": "B",
+      "icon": "absorb",
+      "titel": "Absorption",
+      "kurz": "Wo die Energie landet: an der Oberfläche oder im Volumen",
+      "inhalt": [
+        "Erst wird ein Teil reflektiert, dann klingt der Rest im Material exponentiell ab. Nach der [[eindringtiefe|Eindringtiefe]] $\\delta=1/\\alpha$ sind noch 37 % übrig.",
+        "- **Metall:** absorbiert in einer dünnen Schicht an der Oberfläche. Der große Verlust ist die Reflexion.\n- **Halbleiter:** absorbiert, sobald ein Photon mehr Energie hat als die [[bandluecke|Bandlücke]].\n- **Glas:** Das Licht geht durch. Absorbiert wird erst im Fokus, wenn die Intensität für mehrere Photonen zugleich reicht.",
+        "Eine kleine Eindringtiefe bringt die Energie in wenig Material. Dann genügt eine kleine Fluenz."
+      ],
+      "praxis": "- Vergleiche zuerst Photonenenergie und Bandlücke: 1030 nm bringen 1,20 eV, 515 nm 2,41 eV und 343 nm 3,61 eV.\n- Bei durchsichtigen Proben trifft der Rest die Rückseite und die Auflage. Sieh dir beides an.",
+      "zeigen": [
+        "k03.l02.b02",
+        "k03.l02.fig1",
+        "k03.l03.b02",
+        "k03.l01.b02",
+        "k03.l02.b03"
+      ],
+      "lektionen": [
+        "k03.l01",
+        "k03.l02",
+        "k03.l03",
+        "k08.l02"
+      ],
+      "begriffe": [
+        "absorption",
+        "eindringtiefe",
+        "absorptionskoeffizient",
+        "bandluecke",
+        "reflexion"
+      ],
+      "siehe": [
+        "ionisation",
+        "werkstoffe",
+        "schwelle"
+      ],
+      "suche": "Reflexion Lambert-Beer Bandlücke Eindringtiefe band gap reflection",
+      "quelle": "Herleitung"
+    },
+    {
+      "id": "ionisation",
+      "gruppe": "material",
+      "stufe": "C",
+      "icon": "band",
+      "titel": "Nichtlineare Absorption",
+      "kurz": "Wie durchsichtiges Glas im Fokus doch absorbiert",
+      "inhalt": [
+        "1. **[[multiphotonenabsorption|Mehrere Photonen zugleich]]** heben ein Elektron über die Bandlücke. Die Rate wächst mit $I^n$, deshalb passiert das praktisch nur im Fokus.\n2. **Tunneln:** Bei sehr starkem Feld geht das Elektron durch die Barriere. Was überwiegt, sagt der [[keldysh-parameter|Keldysh-Parameter]] $\\gamma$: groß heißt Photonen sammeln, klein heißt tunneln.\n3. **[[avalanche-ionisation|Lawine]]:** Freie Elektronen nehmen im Laserfeld Energie auf und schlagen weitere frei. Das braucht Startelektronen und Zeit.",
+        "Für Quarzglas (etwa 9 eV) sind es bei 1030 nm 8 Photonen, bei 343 nm nur 3."
+      ],
+      "praxis": "- Nichtlineare Absorption reagiert empfindlich auf die Intensität. Schon kleine Fehler bei Fokuslage, Pulsdauer oder Energie ändern das Ergebnis deutlich.\n- Eine kürzere Wellenlänge senkt die Schwelle nicht automatisch: Für Dielektrika mit großer Bandlücke blieb sie vom Sichtbaren bis 3,5 µm fast gleich (García-Lechuga et al. 2023).",
+      "zeigen": [
+        "k06.l01.b02",
+        "k06.l01.fig1",
+        "k06.l01.b03",
+        "k06.l02.b02",
+        "k06.l02.fig1",
+        "k06.l02.b06",
+        "k06.l03.fig1"
+      ],
+      "lektionen": [
+        "k06.l01",
+        "k06.l02",
+        "k06.l03",
+        "k06.l06"
+      ],
+      "begriffe": [
+        "multiphotonenabsorption",
+        "keldysh-parameter",
+        "avalanche-ionisation",
+        "ionisation",
+        "bandluecke"
+      ],
+      "siehe": [
+        "plasma",
+        "absorption",
+        "quarzglas",
+        "werkstoffe"
+      ],
+      "suche": "Mehrphotonen Tunnelionisation Keldysh Avalanche multiphoton tunnelling MPI",
+      "quelle": "schwarz2023diss"
+    },
+    {
+      "id": "plasma",
+      "gruppe": "material",
+      "stufe": "C",
+      "icon": "mirror",
+      "titel": "Plasma und kritische Dichte",
+      "kurz": "Ab wann freie Elektronen den Puls abschirmen",
+      "inhalt": [
+        "Mit genug freien Elektronen verhält sich Glas für kurze Zeit wie ein Metall. Ab der [[kritische-dichte|kritischen Dichte]] folgen die Elektronen dem Laserfeld und schirmen den Rest des Pulses ab.",
+        "- **Bei 1030 nm** liegt sie bei $1{,}05\\cdot10^{21}\\,\\mathrm{cm^{-3}}$. Sie wächst mit $1/\\lambda^2$, bei 515 nm ist sie also viermal so hoch.\n- **Darunter** absorbiert das Plasma weiter, **darüber** spiegelt es.\n- **Für den Abtrag** heißt das: Mehr Fluenz geht nicht beliebig tiefer, die Energie bleibt an der Oberfläche.",
+        "Viele Modelle nehmen die kritische Dichte als Kriterium für Schaden. Das ist eine Annahme, keine Regel."
+      ],
+      "praxis": "Sinkt die Effizienz bei hoher Fluenz, kann das Plasma die Ursache sein. An Quarzglas blieb sie im UV mit steigender Fluenz stabil, im Infraroten sank sie (Yang et al. 2024).",
+      "zeigen": [
+        "k06.l04.b02",
+        "k06.l04.fig1",
+        "k06.l04.b06"
+      ],
+      "lektionen": [
+        "k06.l04",
+        "k06.l03"
+      ],
+      "begriffe": [
+        "plasma",
+        "plasmafrequenz",
+        "kritische-dichte"
+      ],
+      "siehe": [
+        "ionisation",
+        "abtragtiefe",
+        "effizienz"
+      ],
+      "suche": "Abschirmung Elektronendichte shielding electron density",
+      "quelle": "schwarz2023diss"
+    },
+    {
+      "id": "ttm",
+      "gruppe": "material",
+      "stufe": "C",
+      "icon": "vessels",
+      "titel": "Zwei-Temperatur-Modell",
+      "kurz": "Erst werden die Elektronen heiß, dann das Gitter",
+      "inhalt": [
+        "Das Licht heizt nur die Elektronen. Das Gitter wird erst durch Stöße warm, typisch in einigen Pikosekunden. Für kurze Zeit gibt es also **zwei Temperaturen** im selben Material.",
+        "- **Puls kürzer als diese Zeit (fs):** Die Energie steckt in den Elektronen, bevor das Gitter reagiert. Sie hat wenig Zeit, in die Tiefe zu fließen.\n- **Puls viel länger (ns):** Elektronen und Gitter heizen sich gemeinsam auf. Wärme fließt schon während des Pulses ab.",
+        "Das Modell gilt für Metalle. In Glas muss erst ein Elektronenplasma entstehen."
+      ],
+      "praxis": "Suchst du bei Metall die beste Pulsdauer, taste den Bereich um die Kopplungszeit ab, von einigen 100 fs bis 10 ps. An Stahl trugen in diesem Bereich die kürzeren Pulse etwas mehr ab (Lauer et al. 2014).",
+      "zeigen": [
+        "k05.l03.b02",
+        "k05.l03.b03",
+        "k05.l03.fig1",
+        "k05.l03.b04",
+        "k05.l02.sim1",
+        "k05.l02.b02"
+      ],
+      "lektionen": [
+        "k05.l02",
+        "k05.l03",
+        "k05.l04"
+      ],
+      "begriffe": [
+        "ttm",
+        "elektron-phonon-kopplung",
+        "thermalisierung",
+        "phonon"
+      ],
+      "siehe": [
+        "waerme",
+        "mechanismen",
+        "pulsdauer"
+      ],
+      "suche": "TTM Elektronentemperatur Gitter Kopplung electron phonon",
+      "quelle": "marks2022"
+    },
+    {
+      "id": "waerme",
+      "gruppe": "material",
+      "stufe": "C",
+      "icon": "heat",
+      "titel": "Wärmediffusion",
+      "kurz": "Wie weit die Wärme kommt, solange der Puls dauert",
+      "inhalt": [
+        "In der Zeit $\\tau$ kommt die Wärme etwa $\\sqrt{D\\tau}$ weit. Mit $D=1\\,\\mathrm{cm^2/s}$ sind das 3 nm in 100 fs, aber 316 nm in 1 ns.",
+        "- **Kürzer als die Eindringtiefe:** Die Energie steckt noch dort, wo sie absorbiert wurde. Dann entsteht kaum eine [[haz|Wärmeeinflusszone]].\n- **Hundertfache Zeit** heißt nur zehnfache Strecke.\n- **„Kalt“ ist der Abtrag trotzdem nicht:** Ein Teil der Energie bleibt als Restwärme zurück. Bei hoher Fluenz und hoher Repetitionsrate wird sie wichtig."
+      ],
+      "praxis": "- Schmelzränder, Grate und Verfärbung zeigen dir, dass zu viel Wärme bleibt.\n- Dagegen helfen weniger Fluenz, eine niedrigere Rate, schnelleres Scannen und Pausen zwischen den Lagen.",
+      "zeigen": [
+        "k05.l01.b02",
+        "k05.l04.fig1",
+        "k05.l01.b03",
+        "k03.l04.fig1"
+      ],
+      "lektionen": [
+        "k05.l01",
+        "k05.l04",
+        "k03.l04"
+      ],
+      "begriffe": [
+        "diffusionslaenge",
+        "haz",
+        "temperaturleitfaehigkeit",
+        "nichtthermischer-abtrag"
+      ],
+      "siehe": [
+        "burst",
+        "ttm",
+        "risse",
+        "polymere"
+      ],
+      "suche": "Wärmeeinflusszone HAZ Diffusionslänge kalter Abtrag thermal diffusion",
+      "quelle": "Herleitung"
+    },
+    {
+      "id": "schwelle",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "crater",
+      "titel": "Ablationsschwelle",
+      "kurz": "Ab welcher Fluenz Material weggeht und wie du das misst",
+      "inhalt": [
+        "Unter der [[ablationsschwelle|Schwelle]] $F_\\mathrm{th}$ bleibt die Oberfläche stehen, darüber trägt jeder Puls ab. Du misst sie über die Breite der Krater:",
+        "1. Setze Krater bei mehreren Pulsenergien und miss ihre Durchmesser $D$.\n2. Trage $D^2$ über $\\ln E_\\mathrm{p}$ auf und lege eine Gerade hindurch.\n3. Die Steigung ist $2w_0^2$, der Nulldurchgang die Schwellenenergie $E_\\mathrm{th}$.",
+        "Daraus folgt $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$ als **Mittelfluenz**. Zum Einordnen: Für Quarzglas nennen neuere Arbeiten mit 160 bis 260 fs eine Einzelpulsschwelle von 1,2 bis 2,3 J/cm² (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026)."
+      ],
+      "praxis": "- **Energien:** acht bis zehn Stufen, logarithmisch, von knapp über der Schwelle bis deutlich darüber.\n- **Rand festlegen:** Veränderung oder Abtrag? Nimm für alle Krater dasselbe Kriterium. Ein Höhenprofil zeigt, wo wirklich Material fehlt.\n- **Gegenprobe:** Der Strahlradius aus der Steigung muss zu einer zweiten Messung passen.\n- **Dazuschreiben:** Fluenzdefinition, Pulszahl, Pulsdauer, Wellenlänge, Kriterium, Methode.",
+      "zeigen": [
+        "k07.l02.b02",
+        "k07.l02.fig1",
+        "k07.l02.b04",
+        "k07.l02.b03",
+        "k24.l02.fig1",
+        "k07.l02.b07"
+      ],
+      "lektionen": [
+        "k07.l01",
+        "k07.l02",
+        "k24.l02",
+        "k23.l02",
+        "k14.l06"
+      ],
+      "begriffe": [
+        "ablationsschwelle",
+        "d2-methode",
+        "krater",
+        "zerstoerschwelle"
+      ],
+      "siehe": [
+        "inkubation",
+        "strahlradius",
+        "abtragtiefe",
+        "effizienz"
+      ],
+      "suche": "Liu D2 Schwellfluenz Kraterdurchmesser Zerstörschwelle threshold LIDT",
+      "quelle": "liu1982"
+    },
+    {
+      "id": "inkubation",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "stack",
+      "titel": "Inkubation",
+      "kurz": "Warum die Schwelle mit jedem Puls sinkt",
+      "inhalt": [
+        "Jeder Puls hinterlässt Defekte, Rauheit und Spannungen. Der nächste braucht deshalb weniger Fluenz: $F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}$.",
+        "- **$S=1$** heißt: keine Inkubation. Je kleiner $S$, desto stärker sinkt die Schwelle.\n- **In Glas** fällt sie nach den ersten Pulsen steil und bleibt dann fast konstant (Ashkenasi et al. 1999). Ein einzelnes $S$ beschreibt dort nur einen Teil der Kurve.\n- **Beim Flächenabtrag** zählt die Schwelle für viele Pulse, nicht die für einen."
+      ],
+      "praxis": "- Stufe die Pulszahl unten fein, zum Beispiel $N=1, 2, 5, 10, 20, 50, 100$. Dort passiert am meisten.\n- Bestimme $w_0$ einmal sauber und halte ihn für alle Pulszahlen fest.\n- Schreib zum $S$ dazu, für welche $N$ du gefittet hast.",
+      "zeigen": [
+        "k07.l04.b02",
+        "k07.l04.b03",
+        "k23.l02.b05",
+        "k24.l02.b04"
+      ],
+      "lektionen": [
+        "k07.l04",
+        "k23.l02",
+        "k24.l02"
+      ],
+      "begriffe": [
+        "inkubation",
+        "ablationsschwelle"
+      ],
+      "siehe": [
+        "schwelle",
+        "flaechenabtrag",
+        "schichtverbund",
+        "quarzglas"
+      ],
+      "suche": "Pulszahl Mehrpulsschwelle S-Parameter Sättigung multi-pulse",
+      "quelle": "jee1988",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "abtragtiefe",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "depth",
+      "titel": "Abtragtiefe pro Puls",
+      "kurz": "Sie wächst nur logarithmisch mit der Fluenz",
+      "inhalt": [
+        "Über der Schwelle gilt oft $z=\\delta\\ln(F/F_\\mathrm{th})$, mit der effektiven [[eindringtiefe|Eindringtiefe]] $\\delta$.",
+        "- **Wenig Gewinn:** Jede Verdopplung der Fluenz bringt nur $0{,}69\\,\\delta$ mehr Tiefe.\n- **Breite und Tiefe:** Bei $7{,}4\\,F_\\mathrm{th}$ ist der Krater so breit wie der Strahl ($2w_0$) und in der Mitte $2\\delta$ tief.\n- **Zwei Bereiche:** Über einen großen Fluenzbereich findet man oft zwei verschiedene $\\delta$, an Metallen zum Beispiel Nolte et al. (1997)."
+      ],
+      "praxis": "- Trage die Tiefe über $\\ln F$ auf: Die Steigung ist $\\delta$, der Nulldurchgang die Schwelle, ganz ohne Kraterdurchmesser.\n- Bei vielen Pulsen teilst du die Tiefe durch $N$, aber nur, solange sie linear mit $N$ wächst.\n- Einzelpulskrater in Glas sind sehr flach. Plane dafür Laser-Scanning- oder Rasterkraftmikroskop ein.",
+      "zeigen": [
+        "k07.l01.b02",
+        "k07.l01.fig1",
+        "k07.l01.b04",
+        "k24.l02.b06"
+      ],
+      "lektionen": [
+        "k07.l01",
+        "k24.l02",
+        "k24.l03"
+      ],
+      "begriffe": [
+        "eindringtiefe",
+        "krater",
+        "ablation"
+      ],
+      "siehe": [
+        "schwelle",
+        "effizienz",
+        "flaechenabtrag",
+        "plasma"
+      ],
+      "suche": "Kratertiefe logarithmisches Abtraggesetz crater depth ablation rate per pulse",
+      "quelle": "nolte1997",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "effizienz",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "peak",
+      "titel": "Abtragseffizienz",
+      "kurz": "Bei welcher Fluenz ein Joule am meisten Volumen abträgt",
+      "inhalt": [
+        "Im Modell liegt das Maximum bei $F=e^2F_\\mathrm{th}\\approx7{,}4\\,F_\\mathrm{th}$ (Neuenschwander et al. 2014).",
+        "- **Darunter** liegt zu viel vom Strahlprofil unter der Schwelle.\n- **Darüber** wächst die Tiefe nur noch logarithmisch, die Energie aber linear.\n- **Das Optimum ist flach:** Doppelt so viel Fluenz kostet nur rund 9 %, halb so viel rund 15 %.\n- **Mehr Abtrag pro Zeit** holst du mit mehr Pulsen pro Sekunde, nicht mit mehr Fluenz."
+      ],
+      "praxis": "- **Aus der Messung:** abgetragenes Volumen durch Bearbeitungszeit und mittlere Leistung am Werkstück, in mm³/(min·W).\n- **Umrechnen:** $1\\,\\mathrm{µm^3/µJ}$ sind $0{,}06\\,\\mathrm{mm^3/(min\\,W)}$.\n- **Vergleichen** kannst du nur gleiche Geometrien. Krater, Linie und Fläche haben verschiedene Schwellen.\n- **Rauheit dazu:** Was schneller abträgt, macht die Fläche oft rauer.",
+      "zeigen": [
+        "k07.l01.b05",
+        "k07.l01.b04",
+        "k24.l04.b02",
+        "k22.l03.b03",
+        "k24.l04.b04"
+      ],
+      "lektionen": [
+        "k07.l01",
+        "k24.l04",
+        "k23.l03"
+      ],
+      "begriffe": [
+        "abtragseffizienz",
+        "abtragrate"
+      ],
+      "siehe": [
+        "schwelle",
+        "burst",
+        "flaechenabtrag",
+        "abtragtiefe"
+      ],
+      "suche": "Optimum e² Abtragrate MRR Volumen pro Energie removal rate optimum fluence",
+      "quelle": "neuenschwander2014",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "mechanismen",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "spark",
+      "titel": "Mechanismen",
+      "kurz": "Abreißen, zerplatzen, abstoßen: wie Material wegfliegt",
+      "inhalt": [
+        "- **[[spallation|Spallation]]**, nahe der Schwelle: Eine Zugwelle reißt eine dünne Schicht ab.\n- **[[phasenexplosion|Phasenexplosion]]**, bei höherer Fluenz: Die überhitzte Schmelze zerfällt schlagartig in Dampf und Tröpfchen.\n- **[[coulomb-explosion|Coulomb-Explosion]]**, an Dielektrika gemessen: Die Oberfläche lädt sich positiv auf, die Ionen stoßen sich ab.",
+        "Es gibt nicht den einen Mechanismus. Werkstoff, Fluenz und Pulszahl entscheiden, und auf derselben Stelle kann er von Puls zu Puls wechseln (Redka et al. 2026, Preprint)."
+      ],
+      "praxis": "Dem Krater siehst du den Mechanismus nicht sicher an. Beschreibe im Protokoll, was da ist (Rand, Tröpfchen, Schmelze, Ausbrüche), und trenne das von der Deutung.",
+      "zeigen": [
+        "k07.l03.fig1",
+        "k05.l02.sim1",
+        "k05.l02.b02"
+      ],
+      "lektionen": [
+        "k07.l03",
+        "k05.l02"
+      ],
+      "begriffe": [
+        "spallation",
+        "phasenexplosion",
+        "coulomb-explosion",
+        "nichtthermischer-abtrag"
+      ],
+      "siehe": [
+        "ttm",
+        "schwelle",
+        "burst"
+      ],
+      "suche": "Abtragsmechanismen Spallation Phasenexplosion Coulomb Schmelze ablation mechanisms regime melt ejection",
+      "quelle": "marks2022"
+    },
+    {
+      "id": "burst",
+      "gruppe": "abtrag",
+      "stufe": "D",
+      "icon": "stairs",
+      "titel": "Wärmestau und Burst",
+      "kurz": "Wenn der nächste Puls kommt, bevor die Stelle kalt ist",
+      "inhalt": "- **[[waermeakkumulation|Wärmestau]]:** Kommt der nächste Puls, bevor die Wärme abgeflossen ist, wird die Stelle von Puls zu Puls heißer. Grob gilt das ab $f\\approx D/w_0^2$.\n- **[[burst-mode|Burst]]:** Die Energie eines Pulses verteilt sich auf viele schnelle Teilpulse. Im GHz-Burst trägt der nächste Teilpuls ab, bevor die Restwärme in die Tiefe fließt (Kerse et al. 2016).\n- **Gewinn:** An Quarzglas stieg die Effizienz mit zehn Teilpulsen im GHz-Burst von 0,41 auf 3,05 mm³/(min·W) (Schwarz et al. 2021), im MHz-Burst auf etwa das 1,6-Fache (Yang et al. 2023).\n- **Preis:** In beiden Arbeiten wurde die Oberfläche mit mehr Teilpulsen rauer.",
+      "praxis": "- **Spielt Wärme mit?** Fahre dieselbe Fluenz und denselben Pulsabstand mit zwei Repetitionsraten. Ändert sich das Ergebnis, lautet die Antwort ja.\n- **Burst immer genau angeben:** Zahl der Teilpulse, ihr Abstand, Energie pro Teilpuls und pro Burst.\n- **Gegen den Stau:** niedrigere Rate, schnellerer Scan, Pausen zwischen Linien und Lagen.",
+      "zeigen": [
+        "k07.l05.b02",
+        "k07.l05.fig1",
+        "k07.l05.b06",
+        "k07.l05.sim1"
+      ],
+      "lektionen": [
+        "k07.l05",
+        "k05.l04",
+        "k23.l03"
+      ],
+      "begriffe": [
+        "burst-mode",
+        "waermeakkumulation",
+        "repetitionsrate",
+        "temperaturleitfaehigkeit"
+      ],
+      "siehe": [
+        "waerme",
+        "effizienz",
+        "rauheit",
+        "polymere"
+      ],
+      "suche": "GHz MHz Teilpulse Akkumulation Ablationskühlung sub-pulses ablation cooling",
+      "quelle": "schwarz2021ghz"
+    },
+    {
+      "id": "ueberlapp",
+      "gruppe": "prozess",
+      "stufe": "F",
+      "icon": "dots",
+      "titel": "Überlapp und Hatch",
+      "kurz": "Abstand der Pulse und Linien auf der Probe",
+      "inhalt": [
+        "- **[[pulsabstand|Pulsabstand]]** $\\Delta x=v/f$: Scangeschwindigkeit durch Repetitionsrate.\n- **[[ueberlapp|Überlapp]]** $O=1-\\Delta x/(2w_0)$, bezogen auf den Strahldurchmesser $2w_0$.\n- **[[hatch|Hatch]]** $h$: Abstand der Linien. Er legt zusammen mit $\\Delta x$ fest, wie viele Pulse jede Stelle treffen und wie viel Energie pro Fläche ankommt.",
+        "In den Arbeiten der AG alp sind Puls- und Linienabstand gleich. 65 % Überlapp haben sich dort als Kompromiss aus Oberfläche und Zeit bewährt (Bischoff et al. 2022)."
+      ],
+      "praxis": "- **Schneller mit gleichem Überlapp:** Verdopple Rate und Geschwindigkeit zusammen. Nur die Rate zu verdoppeln halbiert den Pulsabstand.\n- **Dosis ist nicht Fluenz:** Ob ein Puls abträgt, entscheidet seine eigene Fluenz. Die Energie pro Fläche $E_\\mathrm{p}/(\\Delta x\\,h)$ sagt nur, wie viel Wärme insgesamt ankommt.\n- **Notiere** $v$, $f$, $\\Delta x$, $h$ und $w_0$ und nicht nur „65 %“. Die Prozentzahl hängt davon ab, welchen Durchmesser du einsetzt.",
+      "zeigen": [
+        "k09.l01.b02",
+        "k09.l02.fig1",
+        "k09.l01.b03",
+        "k09.l02.b02"
+      ],
+      "lektionen": [
+        "k09.l01",
+        "k09.l02"
+      ],
+      "begriffe": [
+        "pulsabstand",
+        "ueberlapp",
+        "hatch",
+        "repetitionsrate"
+      ],
+      "siehe": [
+        "flaechenabtrag",
+        "rauheit",
+        "scanner",
+        "fluenz"
+      ],
+      "suche": "Scangeschwindigkeit Linienabstand Pulsüberlapp Dosis pulse spacing line spacing scan speed",
+      "quelle": "bischoff2022"
+    },
+    {
+      "id": "flaechenabtrag",
+      "gruppe": "prozess",
+      "stufe": "F",
+      "icon": "area",
+      "titel": "Flächenabtrag",
+      "kurz": "Vom einzelnen Krater zur Tiefe pro Überfahrt",
+      "inhalt": [
+        "Jeder Puls trägt ein Kratervolumen $V_\\mathrm{p}$ ab und rückt um die Fläche $\\Delta x\\cdot h$ weiter. Die Tiefe pro Überfahrt ist deshalb $\\Delta z=V_\\mathrm{p}/(\\Delta x\\,h)$.",
+        "**Grundrezept für Quarzglas** aus den Arbeiten der AG alp:",
+        "1. Die polierte Fläche mit einer ersten Überfahrt aufrauen.\n2. Puls- und Linienabstand gleich wählen.\n3. Die Linienrichtung von Lage zu Lage drehen.\n4. Den Fokus mit der Tiefe nachführen.",
+        "Weicht die Messung vom Modell ab, stecken oft Inkubation, Wärmestau oder die raue Oberfläche dahinter."
+      ],
+      "praxis": "- Fahre mehrere Überfahrtenzahlen und nimm die Tiefe pro Überfahrt aus der **Steigung**, nicht aus einer einzelnen Tiefe.\n- Wächst die Tiefe nicht mehr linear, prüfe Fokus, Debris und Wärme.\n- Gib effektive Schwelle und Eindringtiefe immer zusammen mit $\\Delta x$ und $h$ an.",
+      "zeigen": [
+        "k24.l03.b02",
+        "k23.l03.fig1",
+        "k24.l03.sim1",
+        "k24.l03.b04"
+      ],
+      "lektionen": [
+        "k24.l03",
+        "k23.l03",
+        "k09.l02"
+      ],
+      "begriffe": [
+        "hatch",
+        "pulsabstand",
+        "abtragrate"
+      ],
+      "siehe": [
+        "ueberlapp",
+        "rauheit",
+        "fokuslage",
+        "effizienz"
+      ],
+      "suche": "Tasche Fläche Lage Überfahrt schichtweise milling pocket layer pass",
+      "quelle": "schwarz2018"
+    },
+    {
+      "id": "rauheit",
+      "gruppe": "prozess",
+      "stufe": "F",
+      "icon": "roughness",
+      "titel": "Rauheit",
+      "kurz": "Was Sa sagt und warum der Filter dazugehört",
+      "inhalt": "- **Fläche statt Linie:** $Ra$ kommt aus einem Linienschnitt und hängt davon ab, ob du längs oder quer zu den Spuren misst. $Sa$ aus der Fläche hat dieses Problem nicht.\n- **Ohne Filter kein Vergleich:** S-Filter, L-Filter, Messfeld und Objektiv gehören zu jedem Wert.\n- **Woher kommt sie?** Zeigt das Spektrum die Periode von Pulsabstand oder Hatch, ist es das Scanraster. Sonst sind es Riffel, Risse, Ausbrüche oder Schmelze.\n- **Was macht Quarzglas rau?** Längere Pulse (Schwarz et al. 2018) und viele Teilpulse im Burst (Yang et al. 2023).",
+      "praxis": "- Miss zuerst eine polierte Stelle derselben Probe mit demselben Objektiv. Ihr $Sa$ ist deine Rauschgrenze.\n- Bleib für alle Werte, die du vergleichst, bei Objektiv, Messfeld und Filter.\n- Wähle das Messfeld am Boden der Tasche, mit Abstand zum Rand.",
+      "zeigen": [
+        "k11.l03.b02",
+        "k11.l03.fig1",
+        "k11.l03.sim1",
+        "k24.l05.fig1"
+      ],
+      "lektionen": [
+        "k11.l03",
+        "k24.l05"
+      ],
+      "begriffe": [
+        "rauheit",
+        "lsm",
+        "lipss",
+        "debris"
+      ],
+      "siehe": [
+        "lipss",
+        "flaechenabtrag",
+        "burst",
+        "ueberlapp"
+      ],
+      "suche": "Sa Ra Rz Sz ISO 25178 ISO 21920 Oberfläche Filter surface texture",
+      "quelle": "iso21920"
+    },
+    {
+      "id": "fokuslage",
+      "gruppe": "prozess",
+      "stufe": "F",
+      "icon": "defocus",
+      "titel": "Fokuslage",
+      "kurz": "Den Fokus finden und in der Tiefe nachführen",
+      "inhalt": [
+        "- **Finden:** Setze Krater oder kurze Linien in verschiedenen Höhen. Mit viel Energie ist der Krater im Fokus am **kleinsten**. Knapp über der Schwelle entsteht nur dort überhaupt einer.\n- **Genauer:** Die Mitte zwischen zwei gleich breiten Kratern links und rechts trifft den Fokus besser als der kleinste Punkt.\n- **Nachführen:** Beim Abtragen wandert der Boden aus dem Fokus. Nach einer [[rayleighlaenge|Rayleighlänge]] ist die Fluenz nur noch halb so groß.",
+        "**Beispiel der AG alp:** Mit Nachstellen alle 100 µm entstanden in Quarzglas Taschen bis 1900 µm Tiefe. Ohne Nachführen fiel die Fluenz ab etwa 600 µm Abstand unter die Schwelle (Mücke et al. 2026)."
+      ],
+      "praxis": "- Jede neu eingespannte Probe braucht ihre eigene Fokusserie.\n- Notiere die Fokuslage bei jedem Versuch, mit Vorzeichen: über oder unter der Oberfläche.\n- **Wann nachstellen?** Bei einem Viertel der Rayleighlänge fehlen erst 6 % Fluenz, bei der Hälfte schon 20 %.",
+      "zeigen": [
+        "k14.l03.b02",
+        "k14.l03.fig1",
+        "k24.l05.sim1",
+        "k14.l03.b03",
+        "k23.l03.fig2"
+      ],
+      "lektionen": [
+        "k14.l03",
+        "k09.l03",
+        "k24.l05",
+        "k23.l03"
+      ],
+      "begriffe": [
+        "fokuslage",
+        "rayleighlaenge",
+        "schaerfentiefe"
+      ],
+      "siehe": [
+        "fokus",
+        "flaechenabtrag",
+        "scanner"
+      ],
+      "suche": "Fokusserie Defokus z-Achse nachstellen refocusing z position",
+      "quelle": "muecke2026",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "scanner",
+      "gruppe": "prozess",
+      "stufe": "F",
+      "icon": "scan",
+      "titel": "Scanner und f-Theta",
+      "kurz": "Zwei Spiegel, eine Linse und der Einbrand am Linienanfang",
+      "inhalt": [
+        "- **[[galvo-scanner|Scanner]]:** Zwei Spiegel lenken den Strahl in x und y ab.\n- **[[f-theta|f-Theta-Linse]]:** Sie hält den Fokus auf einer Ebene, und die Position wächst proportional zum Winkel. Mehr Brennweite heißt größeres Feld, aber auch größerer Fokus.\n- **Linienanfang:** Der Spiegel muss erst beschleunigen. Feuert der Laser dabei mit fester Rate, liegen die Pulse dort dichter, und ein Einbrand entsteht.",
+        "Gegen den Einbrand helfen drei Dinge: verzögert einschalten, vor der Linie Anlauf nehmen (*Skywriting*) oder die Pulse nach Weg statt nach Zeit auslösen."
+      ],
+      "praxis": "- Siehst du Vertiefungen an den Enden der Linien, prüfe zuerst Skywriting und die Laserverzögerungen.\n- Arbeite für Vergleiche an derselben Stelle im Feld. Am Rand kann der Fokus anders aussehen als in der Mitte.",
+      "zeigen": [
+        "k09.l03.b02",
+        "k09.l03.fig1",
+        "k09.l03.b05",
+        "k09.l03.sim2"
+      ],
+      "lektionen": [
+        "k09.l03",
+        "k09.l04"
+      ],
+      "begriffe": [
+        "galvo-scanner",
+        "f-theta",
+        "brennweite"
+      ],
+      "siehe": [
+        "ueberlapp",
+        "fokuslage",
+        "fokus"
+      ],
+      "suche": "Galvo Skywriting Einbrand Beschleunigung mirror acceleration burn-in",
+      "quelle": "rung2022"
+    },
+    {
+      "id": "risse",
+      "gruppe": "prozess",
+      "stufe": "D",
+      "icon": "crack",
+      "titel": "Risse und Spannungen",
+      "kurz": "Warum es oft erst beim Abkühlen reißt",
+      "inhalt": [
+        "Spröde Werkstoffe brechen, wenn an einem Fehler die Zugspannung zu groß wird. Der Laser erzeugt sie durch **Wärme**, durch **Druckwellen** beim Abtrag und durch **Dichteänderung** im Volumen.",
+        "- **Beim Abkühlen** gerät die heiße Zone unter Zug. Deshalb reißt es oft erst dann.\n- **Gefährlich** sind viele Pulse kurz hintereinander auf derselben Stelle.\n- **Kürzer ist nicht immer besser:** Löcher in 200 µm dickem Borofloat-Glas bekamen mit Femtosekundenpulsen Mikrorisse, mit 5 ps nicht (Franz et al. 2025)."
+      ],
+      "praxis": "- Halte Wärmestau klein: niedrigere Rate, Pausen, schichtweise abtragen.\n- Sieh dir bei Glas immer auch die Rückseite an.\n- Zwischen gekreuzten Polarisatoren leuchten Eigenspannungen im Glas auf, bevor Risse sichtbar werden.\n- Festigkeiten spröder Teile streuen stark: viele Proben prüfen, nach Weibull auswerten.",
+      "zeigen": [
+        "k08.l03.b02",
+        "k08.l03.fig1",
+        "k17.l03.b04",
+        "k17.l03.b02",
+        "k17.l03.fig1"
+      ],
+      "lektionen": [
+        "k08.l03",
+        "k17.l03",
+        "k23.l05"
+      ],
+      "begriffe": [
+        "rissbildung",
+        "eigenspannung",
+        "thermoschock",
+        "bruchzaehigkeit",
+        "weibull"
+      ],
+      "siehe": [
+        "quarzglas",
+        "tgv",
+        "trennen",
+        "waerme"
+      ],
+      "suche": "Mikrorisse Ausbrüche Festigkeit Weibull Eigenspannung microcracks chipping residual stress",
+      "quelle": "franz2025"
+    },
+    {
+      "id": "lipss",
+      "gruppe": "prozess",
+      "stufe": "E",
+      "icon": "ripples",
+      "titel": "Riffel (LIPSS)",
+      "kurz": "Feine Streifen, die nahe der Schwelle von selbst wachsen",
+      "inhalt": [
+        "- **Grobe Riffel (LSFL):** Ihre Periode ist etwa so groß wie die Wellenlänge. Auf Metallen und Halbleitern liegen sie meist **quer** zur Polarisation, auf Quarzglas **längs** dazu (Höhm et al. 2012).\n- **Feine Riffel (HSFL):** Ihre Periode liegt deutlich unter der halben Wellenlänge.\n- **Ursache:** Das einfallende Licht überlagert sich mit Streuwellen an der Oberfläche. Mit jedem Puls verstärkt sich das Muster.",
+        "Beim Abtragen stören [[lipss|LIPSS]], weil sie die Rauheit erhöhen. Für Farben, Benetzung oder Reibung erzeugt man sie gezielt."
+      ],
+      "praxis": "- Riffel am Boden zeigen dir, dass du nahe der Schwelle arbeitest.\n- Dreh die Polarisation: Drehen sich die Streifen mit, sind es LIPSS. Bleiben sie liegen, sind es Scanlinien.\n- Feine Riffel löst das Lichtmikroskop meist nicht auf. Dafür brauchst du das REM.",
+      "zeigen": [
+        "k10.l01.fig1",
+        "k10.l01.sim1",
+        "k02.l04.fig1"
+      ],
+      "lektionen": [
+        "k10.l01",
+        "k02.l04"
+      ],
+      "begriffe": [
+        "lipss",
+        "polarisation",
+        "interferenz"
+      ],
+      "siehe": [
+        "rauheit",
+        "schwelle",
+        "quarzglas"
+      ],
+      "suche": "Ripples Nanostrukturen LSFL HSFL Polarisation periodic surface structures",
+      "quelle": "hoehm2012"
+    },
+    {
+      "id": "werkstoffe",
+      "gruppe": "werkstoff",
+      "stufe": "D",
+      "icon": "wafer",
+      "titel": "Werkstoffe im Vergleich",
+      "kurz": "Bandlücke gegen Photonenenergie: absorbiert er oder nicht?",
+      "inhalt": [
+        "Ein Photon bringt bei 1030 nm 1,20 eV, bei 515 nm 2,41 eV und bei 343 nm 3,61 eV. Vergleiche das mit der [[bandluecke|Bandlücke]]:",
+        "- **Quarzglas** (etwa 9 eV), **Saphir** (8,8 eV), **Aluminiumnitrid** (etwa 6,2 eV) und **COC** (etwa 4 eV): Ein Photon reicht bei keiner der drei Wellenlängen, sie absorbieren nur nichtlinear.\n- **Galliumnitrid** (3,39 eV) und **4H-SiC** (3,23 eV): Bei 343 nm reicht ein Photon, sonst nicht.\n- **Silizium** (1,12 eV): Bei 1030 nm reicht ein Photon gerade so, die Absorption ist aber schwach.",
+        "**Strategie:** Transparente Werkstoffe brauchen Intensität, absorbierende saubere Oberflächen ohne Schmelze, spröde wenig Wärme und Abtrag Schicht für Schicht."
+      ],
+      "praxis": "- Schreib immer dazu, welchen Wert der Bandlücke du benutzt. Für Quarzglas stehen in der Literatur je nach Messmethode 8,9 bis 9,9 eV.\n- Halte zu jeder Probe Sorte, Dicke, Dotierung und Oberflächenzustand fest. Alles davon kann die Schwelle verschieben.",
+      "zeigen": [
+        "k23.l01.b03",
+        "k08.l01.fig2",
+        "k08.l02.fig1",
+        "k08.l04.fig1",
+        "k08.l01.fig1",
+        "k03.l01.b05"
+      ],
+      "lektionen": [
+        "k08.l01",
+        "k08.l02",
+        "k08.l04",
+        "k03.l01"
+      ],
+      "begriffe": [
+        "bandluecke",
+        "photonenenergie",
+        "dielektrikum",
+        "halbleiter",
+        "keramik",
+        "saphir",
+        "silizium"
+      ],
+      "siehe": [
+        "quarzglas",
+        "polymere",
+        "absorption",
+        "ionisation"
+      ],
+      "suche": "Silizium SiC GaN Saphir Keramik AlN Bandlücken Tabelle silicon sapphire ceramic band gaps",
+      "quelle": "garcialechuga2023"
+    },
+    {
+      "id": "quarzglas",
+      "gruppe": "werkstoff",
+      "stufe": "F",
+      "icon": "glass",
+      "titel": "Quarzglas",
+      "kurz": "Durchsichtig, hart, spröde: worauf es beim Abtragen ankommt",
+      "inhalt": [
+        "[[quarzglas|Quarzglas]] ist reines, amorphes SiO₂ mit rund 9 eV Bandlücke. Es lässt 1030 nm durch und absorbiert nur nichtlinear.",
+        "- **Schwelle:** Für einen einzelnen Puls von 160 bis 260 fs nennen neuere Arbeiten 1,2 bis 2,3 J/cm² **Mittelfluenz** (García-Lechuga et al. 2023 und 2026, Metzner et al. 2026). Schon die ersten Pulse senken sie stark.\n- **Gegner** sind Risse und Ausbrüche, nicht die Schmelze.\n- **Pulsdauer:** Kürzere Pulse geben die glattere Fläche, längere tragen effizienter ab (Schwarz et al. 2018).\n- **Rückseite:** Ein großer Teil des Lichts geht durch die Probe und kann auch dort abtragen."
+      ],
+      "praxis": "- Die klare Oberfläche sieht man kaum. Mach die Fokusserie direkt auf der Probe.\n- Raue die Fläche in einer ersten Überfahrt auf, sonst ändert sich ihre Absorption während des Abtrags.\n- Reinige die Proben und fasse sie nur am Rand an: Staub und Fingerabdrücke senken die Schwelle lokal.\n- Prüfe nach jedem Versuch auch die Rückseite.",
+      "zeigen": [
+        "k23.l01.fig1",
+        "k23.l05.fig1",
+        "k06.l04.b06",
+        "k23.l02.fig1",
+        "k23.l05.fig2",
+        "k23.l03.b03"
+      ],
+      "lektionen": [
+        "k23.l01",
+        "k23.l02",
+        "k23.l03",
+        "k23.l05"
+      ],
+      "begriffe": [
+        "quarzglas",
+        "rueckseitenabtrag",
+        "rissbildung",
+        "borosilikatglas"
+      ],
+      "siehe": [
+        "flaechenabtrag",
+        "ionisation",
+        "risse",
+        "tgv"
+      ],
+      "suche": "fused silica SiO2 Glas Borofloat glass",
+      "quelle": "schwarz2018"
+    },
+    {
+      "id": "polymere",
+      "gruppe": "werkstoff",
+      "stufe": "F",
+      "icon": "chain",
+      "titel": "Polymere: COC und ABF",
+      "kurz": "Hier ist die Wärme der Gegner, nicht der Riss",
+      "inhalt": [
+        "Polymere leiten Wärme schlecht. Sie schmelzen, verrunden, verfärben sich oder bilden Blasen.",
+        "- **[[coc|COC]]:** klarer Kunststoff mit 175 °C Glasübergangstemperatur. Schnelle Sprünge zwischen den Linien ließen die Fläche verschmelzen, mit langsamen blieb genug Zeit zum Abkühlen. Bei 343 nm wurde sie glatter als bei 1030 nm (Bischoff et al. 2022).\n- **[[abf|ABF]]:** gefülltes Epoxidharz in IC-Substraten. Zwei Pulse pro Burst machten die Löcher steiler und das Bohren schneller. Staut sich im Burst die Wärme, entstehen aber Hohlräume, und die Lage löst sich ab (Franz et al. 2023)."
+      ],
+      "praxis": "- **Zeit ist ein Prozessparameter:** Notiere Repetitionsrate, Sprunggeschwindigkeit, Feldgröße und Pausen.\n- Beginne mit niedriger Rate, einer Scanrichtung und Pausen zwischen den Linien.\n- Reinige die Probe vor dem Messen im Ultraschallbad, sonst misst du lose Partikel mit.",
+      "zeigen": [
+        "k23.l04.b02",
+        "k23.l04.fig1",
+        "k07.l05.b06",
+        "k23.l05.b04"
+      ],
+      "lektionen": [
+        "k23.l04",
+        "k23.l05",
+        "k18.l03"
+      ],
+      "begriffe": [
+        "coc",
+        "abf",
+        "glasuebergangstemperatur",
+        "waermeakkumulation",
+        "moldmasse"
+      ],
+      "siehe": [
+        "burst",
+        "microvia",
+        "schichtverbund",
+        "waerme"
+      ],
+      "suche": "Kunststoff TOPAS Epoxid Schmelze Verfärbung plastic epoxy melting",
+      "quelle": "bischoff2022"
+    },
+    {
+      "id": "schichtverbund",
+      "gruppe": "werkstoff",
+      "stufe": "D",
+      "icon": "layers",
+      "titel": "Schichtverbund",
+      "kurz": "Oben abtragen, unten stoppen: das Fenster zwischen zwei Schwellen",
+      "inhalt": [
+        "Liegt die Fluenz **zwischen** den Schwellen zweier Schichten, trägt der Laser die obere ab und stoppt an der unteren. So öffnet man ein Polymer über Kupfer, ohne das Kupfer zu beschädigen.",
+        "- **Das Fenster ist nicht fest:** Inkubation und Wärme senken die Schwellen während des Prozesses. Mit jedem Puls wird es schmaler.\n- **Fasern und Füllstoffe** haben eine höhere Schwelle als das Harz. Sie bleiben stehen oder werden herausgerissen.\n- **Grenzflächen** sind Sollbruchstellen. Zu viel Wärme löst die Lagen voneinander."
+      ],
+      "praxis": "- Miss beide Schwellen bei der Pulszahl, mit der du später arbeitest, nicht nur für einen Puls.\n- Rechne mit, wie viele Pulse das Kupfer noch treffen, wenn die obere Schicht schon weg ist.\n- Prüfe den Boden im Querschliff: Ist Harz übrig? Ist das Kupfer angegriffen?",
+      "zeigen": [
+        "k22.l04.b03",
+        "k17.l04.fig2",
+        "k17.l04.fig1",
+        "k22.l04.b04"
+      ],
+      "lektionen": [
+        "k17.l04",
+        "k22.l04",
+        "k17.l01"
+      ],
+      "begriffe": [
+        "ablationsschwelle",
+        "inkubation",
+        "abf",
+        "querschliff"
+      ],
+      "siehe": [
+        "microvia",
+        "inkubation",
+        "polymere",
+        "verzug"
+      ],
+      "suche": "Selektivität Kupfer Prozessfenster Delamination selective ablation copper process window",
+      "quelle": "franz2023"
+    },
+    {
+      "id": "packaging",
+      "gruppe": "packaging",
+      "stufe": "A",
+      "icon": "chip",
+      "titel": "Packaging im Überblick",
+      "kurz": "Was zwischen Chip und Leiterplatte sitzt",
+      "inhalt": [
+        "Das [[packaging|Package]] verbindet den Chip elektrisch, weitet sein feines Anschlussraster auf, führt Wärme ab und schützt ihn.",
+        "- **Drahtbond:** Drähte am Chiprand, für wenige Anschlüsse.\n- **[[flip-chip|Flip-Chip]]:** Kontakte auf der ganzen Fläche, viel mehr Anschlüsse.\n- **[[fan-out|Fan-out]]:** Moldmasse vergrößert die Fläche für weitere Anschlüsse.\n- **2.5D und 3D:** mehrere [[chiplet|Chiplets]] nebeneinander auf einem [[interposer|Interposer]] oder gestapelt.",
+        "**Wo der Laser arbeitet:** Er bohrt Microvias und Löcher in Glas, öffnet Schichten, trennt Chips und löst Träger ab."
+      ],
+      "praxis": "Frag bei jeder Probe nach dem Aufbau: Welche Schichten sind es, wie dick sind sie, und was liegt darunter? Davon hängt ab, mit welcher Fluenz du arbeitest und wo der Abtrag stoppen soll.",
+      "zeigen": [
+        "k15.l01.fig1",
+        "k16.l02.b02",
+        "k16.l01.fig1",
+        "k16.l04.fig1",
+        "k15.l03.fig1",
+        "k15.l04.b04",
+        "k15.l04.b02"
+      ],
+      "lektionen": [
+        "k15.l01",
+        "k15.l03",
+        "k16.l01",
+        "k16.l02",
+        "k16.l04"
+      ],
+      "begriffe": [
+        "packaging",
+        "back-end",
+        "flip-chip",
+        "fan-out",
+        "interposer",
+        "chiplet",
+        "bga"
+      ],
+      "siehe": [
+        "microvia",
+        "tgv",
+        "trennen",
+        "verzug"
+      ],
+      "suche": "Halbleiter Gehäuse Advanced Packaging Drahtbond Architektur semiconductor wire bond",
+      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+      "verifiziert": false
+    },
+    {
+      "id": "microvia",
+      "gruppe": "packaging",
+      "stufe": "E",
+      "icon": "via",
+      "titel": "Microvia",
+      "kurz": "Kleine Löcher im IC-Substrat, sauber bis zum Kupfer",
+      "inhalt": [
+        "Eine [[microvia|Microvia]] verbindet zwei benachbarte Lagen im [[ic-substrat|IC-Substrat]]. Der Laser bohrt durch das Dielektrikum und stoppt am Kupferpad.",
+        "- **CO₂-Laser:** stoppt von selbst, weil Kupfer sein Licht reflektiert. Die Löcher sind aber groß.\n- **UV-ns-Laser:** öffnet auch Kupfer, lässt sich dort aber schlecht anhalten.\n- **UKP-Laser:** bohrt klein und mit wenig Wärme, braucht dafür viele Pulse.",
+        "**Hebel bei UKP:** Zwei Pulse pro Burst bohren schneller. Ein Top-Hat-Profil macht die Wand steiler, der Taper sank gegenüber dem Gauß-Strahl im Mittel um bis zu 26,8 % (Franz et al. 2023)."
+      ],
+      "praxis": "- Miss den Durchmesser oben **und** unten und gib an, wie du den Taper rechnest: als Verhältnis oder als Winkel.\n- Such im Querschliff nach Hohlräumen, Ablösung, Harzresten und Schäden am Kupfer.\n- Eine schlechte Via genügt, und das Bauteil ist verloren. Miss deshalb viele Löcher, nicht das schönste.",
+      "zeigen": [
+        "k18.l01.b04",
+        "k18.l01.b02",
+        "k18.l03.sim1",
+        "k18.l02.fig1",
+        "k18.l03.fig1",
+        "k20.l01.fig1",
+        "k18.l05.b02",
+        "k20.l03.b03"
+      ],
+      "lektionen": [
+        "k18.l01",
+        "k18.l02",
+        "k18.l03",
+        "k18.l05",
+        "k20.l01"
+      ],
+      "begriffe": [
+        "microvia",
+        "ic-substrat",
+        "abf",
+        "taper",
+        "perkussionsbohren",
+        "top-hat"
+      ],
+      "siehe": [
+        "schichtverbund",
+        "polymere",
+        "bohren",
+        "tgv"
+      ],
+      "suche": "Via Bohren Kupferpad Konizität Taper Substrat drilling copper pad",
+      "quelle": "franz2023uv"
+    },
+    {
+      "id": "tgv",
+      "gruppe": "packaging",
+      "stufe": "E",
+      "icon": "holes",
+      "titel": "Löcher durch Glas (TGV)",
+      "kurz": "Drei Laserwege durch den Glaskern und was danach zählt",
+      "inhalt": [
+        "Ein [[tgv|Through-Glass Via]] leitet Strom durch einen Glaskern oder Interposer. Drei Wege führen zum Loch:",
+        "1. **Laser plus Ätzbad** ([[lide|LIDE]]): Ein Puls verändert das Glas über die ganze Dicke, das Bad löst die Stelle heraus. Sehr schnell, braucht aber Nasschemie.\n2. **Direkt bohren mit UKP:** ohne Ätzbad, dafür drohen Mikrorisse und Ausbrüche. Die AG alp bohrte 200 µm dickes Borofloat 33 mit 5 ps rissfrei, bei 125 µm Durchmesser und 7,3° Taper (Franz et al. 2025).\n3. **Neue Verfahren im Labor:** GHz-Bursts oder zwei aufeinander abgestimmte Laser. Mit zwei Lasern bohrten Zhang et al. (2025) 1 mm Quarzglas in 20 µs.",
+        "Danach wird das Loch mit Kupfer gefüllt. Ob das gelingt, entscheiden Taper, Wandrauheit und Mikrorisse."
+      ],
+      "praxis": "- Notiere neben Durchmesser und Taper immer auch Mikrorisse, Wandrauheit und die Form von Ein- und Austritt.\n- Prüfe die Eigenspannung zwischen gekreuzten Polarisatoren.\n- Vergleiche fs und ps an deinem Glas. Die kürzesten Pulse sind beim Durchbohren nicht automatisch die besten.",
+      "zeigen": [
+        "k18.l04.b03",
+        "k18.l04.fig1",
+        "k10.l03.b05",
+        "k18.l06.fig1",
+        "k18.l06.fig2",
+        "k18.l06.fig3"
+      ],
+      "lektionen": [
+        "k18.l04",
+        "k18.l06",
+        "k10.l02"
+      ],
+      "begriffe": [
+        "tgv",
+        "glaskern-substrat",
+        "lide",
+        "borosilikatglas",
+        "aspektverhaeltnis"
+      ],
+      "siehe": [
+        "sle",
+        "bessel",
+        "risse",
+        "bohren"
+      ],
+      "suche": "Through-Glass Via Glaskern Interposer Borofloat glass core",
+      "quelle": "franz2025"
+    },
+    {
+      "id": "trennen",
+      "gruppe": "packaging",
+      "stufe": "E",
+      "icon": "cut",
+      "titel": "Trennen und Ablösen",
+      "kurz": "Säge, Laser oder Plasma: wie aus dem Wafer Chips werden",
+      "inhalt": [
+        "- **Säge:** der Klassiker, hinterlässt aber Mikrorisse und Ausbrüche.\n- **[[laser-grooving|Laser-Grooving]]:** Der Laser räumt Low-k und Metall aus der Straße, danach trennt die Säge nur noch Silizium.\n- **[[stealth-dicing|Stealth Dicing]]:** Der Laser schreibt Risse ins Innere. Beim Dehnen der Folie trennen sich die Chips.\n- **[[plasma-dicing|Plasma]]:** ätzt alle Straßen gleichzeitig, sie müssen aber frei von Metall sein.\n- **[[laser-debonding|Laser-Debonding]]:** Ein UV-Laser zerstört nur die Trennschicht und löst so den Glasträger.",
+        "**Das Verfahren bestimmt die Festigkeit:** gesägt 260 bis 1240 MPa, mit Plasma 1306 MPa, mit Stealth Dicing bis 2170 MPa (Marks et al. 2022)."
+      ],
+      "praxis": "- Beurteile die Kante an der Vorder- **und** an der Rückseite.\n- Die Festigkeit misst du im Biegeversuch, mit vielen Proben und Weibull-Auswertung.\n- Halte Straßenbreite, Schnittfuge und geschädigte Randzone getrennt fest.",
+      "zeigen": [
+        "k19.l01.fig1",
+        "k19.l02.fig1",
+        "k19.l03.fig1",
+        "k19.l04.fig1",
+        "k19.l04.b02",
+        "k19.l05.fig1",
+        "k15.l04.b04"
+      ],
+      "lektionen": [
+        "k19.l01",
+        "k19.l02",
+        "k19.l03",
+        "k19.l04",
+        "k19.l05",
+        "k17.l03"
+      ],
+      "begriffe": [
+        "dicing",
+        "laser-grooving",
+        "stealth-dicing",
+        "plasma-dicing",
+        "laser-debonding",
+        "kerf",
+        "chipping"
+      ],
+      "siehe": [
+        "packaging",
+        "risse",
+        "bessel"
+      ],
+      "suche": "Dicing Vereinzeln Sägestraße Wafersäge singulation street",
+      "quelle": "marks2022"
+    },
+    {
+      "id": "verzug",
+      "gruppe": "packaging",
+      "stufe": "D",
+      "icon": "bend",
+      "titel": "Wärmeausdehnung und Verzug",
+      "kurz": "Warum sich ein Package bei jedem Temperaturwechsel verbiegt",
+      "inhalt": [
+        "Fest verbundene Werkstoffe dehnen sich verschieden aus ([[cte|CTE]]). Der Unterschied wird zu Spannung, wenn der Verbund steif ist, oder zu Biegung.",
+        "- **Lötstellen** werden bei jedem Temperaturwechsel geschert und ermüden. Am stärksten trifft es die äußersten, denn die Verschiebung wächst mit dem Abstand zur Mitte.\n- **Silizium** dehnt sich mit wenigen ppm/K aus, Kupfer und organische Substrate mit deutlich mehr als 10 ppm/K.\n- **Glas** lässt sich nahe an Silizium einstellen. Das spricht für Glaskerne."
+      ],
+      "praxis": "Auch eine dünne Probe kann sich verbiegen, wenn du sie nur auf einer Seite abträgst, weil sich die Eigenspannungen neu verteilen. Miss die Ebenheit vorher und nachher.",
+      "zeigen": [
+        "k17.l02.b02",
+        "k17.l02.fig1",
+        "k17.l02.b04",
+        "k20.l02.b02",
+        "k20.l02.fig1"
+      ],
+      "lektionen": [
+        "k17.l02",
+        "k20.l02",
+        "k17.l01"
+      ],
+      "begriffe": [
+        "cte",
+        "verzug",
+        "eigenspannung",
+        "underfill"
+      ],
+      "siehe": [
+        "packaging",
+        "risse",
+        "schichtverbund",
+        "tgv"
+      ],
+      "suche": "Warpage CTE Lötkugel Ermüdung Coffin-Manson solder fatigue",
+      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+      "verifiziert": false
+    },
+    {
+      "id": "strahlradius",
+      "gruppe": "labor",
+      "stufe": "F",
+      "icon": "target",
+      "titel": "Strahlradius messen",
+      "kurz": "Drei Wege zu der Zahl, die in jeder Fluenz steckt",
+      "inhalt": [
+        "Der [[strahlradius|Strahlradius]] $w_0$ ist der Abstand von der Achse, bei dem die Intensität auf $1/e^2\\approx13{,}5\\,\\%$ gefallen ist.",
+        "- **Krater ([[d2-methode|D²-Methode]]):** $w_0$ steckt in der Steigung $2w_0^2$. Du misst genau dort, wo du arbeitest, und brauchst keine zusätzliche Optik.\n- **[[knife-edge|Messerschneide]]:** Du schiebst eine Kante durch den Strahl. Der Weg zwischen 10 % und 90 % der Leistung ist $1{,}28\\,w$.\n- **Strahlkamera:** Sie zeigt das ganze Profil, auch Abweichungen vom Gauß. Die Norm ISO 11146 rechnet mit den zweiten Momenten.",
+        "**Vorsicht bei Datenblättern:** Die Halbwertsbreite (FWHM) ist $1{,}18\\,w$, der $1/e^2$-Durchmesser dagegen $2w$."
+      ],
+      "praxis": "- Miss in der Probenebene, mit derselben Linse und derselben Wellenlänge wie im Versuch.\n- Vergleiche zwei Methoden. Passen sie nicht zusammen, such den Grund, bevor du weitermachst.\n- Ist der Strahl oval, miss beide Achsen. Die Mittelfluenz ist dann $F=E_\\mathrm{p}/(\\pi w_x w_y)$.",
+      "zeigen": [
+        "k11.l02.b03",
+        "k11.l02.fig1",
+        "k07.l02.b04",
+        "k02.l01.b02",
+        "k02.l01.b03",
+        "k14.l06.b02"
+      ],
+      "lektionen": [
+        "k11.l02",
+        "k07.l02",
+        "k24.l02",
+        "k02.l01"
+      ],
+      "begriffe": [
+        "strahlradius",
+        "knife-edge",
+        "d2-methode",
+        "halbwertsbreite",
+        "strahlprofil"
+      ],
+      "siehe": [
+        "fluenz",
+        "schwelle",
+        "unsicherheit",
+        "fokus"
+      ],
+      "suche": "Spotradius Fokusdurchmesser Strahlkamera Messerschneide FWHM spot radius beam profiler",
+      "quelle": "Herleitung"
+    },
+    {
+      "id": "leistung-einstellen",
+      "gruppe": "labor",
+      "stufe": "F",
+      "icon": "dial",
+      "titel": "Leistung einstellen",
+      "kurz": "λ/2-Platte und Polarisator statt Pumpstrom",
+      "inhalt": [
+        "Die λ/2-Platte dreht die [[polarisation|Polarisation]], der Polarisator lässt nur einen Anteil durch. So änderst du die Leistung, ohne am Laser selbst etwas zu verstellen.",
+        "- **45° Plattendrehung** liegen zwischen Maximum und Minimum. Alle 90° wiederholt sich die Kurve.\n- **Auf halber Höhe** reagiert die Leistung am stärksten auf den Winkel, nahe Maximum und Minimum kaum.\n- **An der Probe** bleibt die Polarisation gleich, denn der Polarisator legt sie fest."
+      ],
+      "praxis": "- Nimm zuerst eine Kennlinie auf: Winkel gegen Leistung **an der Probe**.\n- Ein thermischer Messkopf ist träge. Warte, bis der Wert steht.\n- Miss die Leistung vor und nach der Versuchsreihe. So bemerkst du Drift.",
+      "zeigen": [
+        "k14.l04.b02",
+        "k14.l04.fig1",
+        "k14.l04.b03"
+      ],
+      "lektionen": [
+        "k14.l04",
+        "k11.l02"
+      ],
+      "begriffe": [
+        "abschwaecher",
+        "polarisation",
+        "mittlere-leistung",
+        "pulspicker"
+      ],
+      "siehe": [
+        "leistung",
+        "fluenz",
+        "unsicherheit"
+      ],
+      "suche": "Abschwächer Attenuator Wellenplatte Messkopf power meter wave plate",
+      "quelle": "rung2022"
+    },
+    {
+      "id": "pulsdauer-messen",
+      "gruppe": "labor",
+      "stufe": "F",
+      "icon": "twin",
+      "titel": "Pulsdauer messen",
+      "kurz": "Autokorrelation: Der Puls misst sich selbst",
+      "inhalt": [
+        "Kein Detektor ist schnell genug. Im [[autokorrelation|Autokorrelator]] läuft der Puls deshalb gegen seine eigene, verzögerte Kopie. Nur wenn sich beide überlappen, entsteht frequenzverdoppeltes Licht.",
+        "- **Auswerten:** Die Spur ist breiter als der Puls. Teile ihre Breite durch 1,41 (Gauß) oder 1,54 (sech²).\n- **Grenze:** Die Pulsform musst du annehmen. Phase und Chirp zeigen erst [[frog|FROG]] oder [[spider|SPIDER]].\n- **Kompressor:** Stell ihn auf das stärkste Signal, dann ist der Puls am kürzesten."
+      ],
+      "praxis": "- Nenne zur Pulsdauer immer die angenommene Pulsform und die Methode.\n- Miss so nah wie möglich an der Probe, denn jede Optik verlängert den Puls.",
+      "zeigen": [
+        "k11.l01.b02",
+        "k11.l01.fig1",
+        "k11.l01.b05",
+        "k14.l05.b03"
+      ],
+      "lektionen": [
+        "k11.l01",
+        "k14.l05"
+      ],
+      "begriffe": [
+        "autokorrelation",
+        "pulsdauer",
+        "shg",
+        "frog",
+        "spider",
+        "kompressor"
+      ],
+      "siehe": [
+        "pulsdauer",
+        "leistung",
+        "unsicherheit"
+      ],
+      "suche": "Autokorrelator SHG FROG SPIDER Kompressor autocorrelator",
+      "quelle": "diels"
+    },
+    {
+      "id": "unsicherheit",
+      "gruppe": "labor",
+      "stufe": "F",
+      "icon": "bell",
+      "titel": "Messunsicherheit",
+      "kurz": "Wie genau deine Fluenz wirklich ist",
+      "inhalt": [
+        "In jeder Mittelfluenz stecken zwei Messungen, Pulsenergie und Strahlradius. Der Radius zählt doppelt, weil er quadratisch eingeht.",
+        "- **Beispiel:** 5 % beim Radius sind 10 % bei der Fluenz. Kommen 3 % bei der Energie dazu, sind es zusammen 10,4 %.\n- **Streuung** siehst du nur, wenn du jede Einstellung mehrfach fährst.\n- **Drift** siehst du nur mit Kontrollfeldern am Anfang und am Ende."
+      ],
+      "praxis": "- Nenne zu jedem Ergebnis Mittelwert, Streuung und Zahl der Wiederholungen.\n- Verbessere zuerst die größte Unsicherheit. Bei der Fluenz ist das meist der Strahlradius.\n- Gib bei Fits Konfidenzintervalle an, vor allem für Schwelle und Eindringtiefe.",
+      "zeigen": [
+        "k11.l02.b04",
+        "k11.l02.fig3",
+        "k11.l02.fig2",
+        "k24.l06.fig1"
+      ],
+      "lektionen": [
+        "k11.l02",
+        "k24.l06"
+      ],
+      "begriffe": [
+        "messunsicherheit",
+        "strahlradius",
+        "pulsenergie"
+      ],
+      "siehe": [
+        "strahlradius",
+        "fluenz",
+        "versuchsplanung"
+      ],
+      "suche": "Fehlerfortpflanzung Fehlerbalken Standardabweichung error propagation error bars",
+      "quelle": "Gaußsche Fehlerfortpflanzung"
+    },
+    {
+      "id": "versuchsplanung",
+      "gruppe": "labor",
+      "stufe": "F",
+      "icon": "list",
+      "titel": "Versuche planen",
+      "kurz": "Kalibrieren, Schwelle, Fläche, auswerten",
+      "inhalt": [
+        "**Diese Reihenfolge gilt auch bei einem neuen Werkstoff:** Leistung, Fokus und Strahlradius kalibrieren, Schwelle messen, Flächen abtragen, auswerten. Jeder Schritt liefert, was der nächste braucht.",
+        "- **Kenngrößen statt Maschinenwerte:** Variiere $F/F_\\mathrm{th}$ und Überlapp. Nur so lassen sich die Effekte trennen und auf andere Anlagen übertragen.\n- **Wiederholen und mischen:** jede Einstellung mehrfach, die Reihenfolge gemischt.\n- **Kontrollfeld** am Anfang und am Ende: Weichen beide voneinander ab, hat sich die Anlage verändert.\n- **Zuerst nachstellen:** Reproduziere ein veröffentlichtes Ergebnis, bevor du Neues misst."
+      ],
+      "praxis": "- Jeder Versuch bekommt eine ID, und jede Datei trägt sie im Namen.\n- Entscheide vor dem ersten Puls, womit du die Zielgröße misst.\n- Notiere Zwischenfälle sofort: verrutschte Probe, abgebrochener Job, getauschte Linse.",
+      "zeigen": [
+        "k09.l05.b03",
+        "k23.l06.fig1",
+        "k22.l02.fig1",
+        "k09.l05.fig1",
+        "k24.l06.fig1",
+        "k22.l05.b01"
+      ],
+      "lektionen": [
+        "k22.l02",
+        "k22.l05",
+        "k23.l06",
+        "k24.l06",
+        "k09.l05"
+      ],
+      "begriffe": [
+        "versuchsplanung",
+        "krater",
+        "messunsicherheit"
+      ],
+      "siehe": [
+        "schwelle",
+        "flaechenabtrag",
+        "unsicherheit",
+        "strahlradius"
+      ],
+      "suche": "DoE Parameterstudie Protokoll Matrix design of experiments protocol",
+      "quelle": "Didaktischer Leitfaden (Versuchsplanung), keine Fachaussage",
+      "fluenz": "mittel"
+    },
+    {
+      "id": "bohren",
+      "gruppe": "verfahren",
+      "stufe": "F",
+      "icon": "drill",
+      "titel": "Bohrstrategien",
+      "kurz": "Perkussion, Trepanieren, Wendeln: wann welches?",
+      "inhalt": [
+        "- **[[perkussionsbohren|Perkussion]]:** viele Pulse auf eine Stelle. Einfach und schnell, aber die Wand wird konisch und die Tiefe ist begrenzt.\n- **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet den Kern heraus. Für größere Löcher.\n- **[[wendelbohren|Wendeln]]:** Der Strahl kreist und arbeitet sich Schicht für Schicht in die Tiefe. Rund und steil, aber langsamer.",
+        "**Warum Löcher konisch werden:** Am Rand des Gauß-Strahls liegt die Fluenz nur knapp über der Schwelle, dort trägt jeder Puls wenig ab. Ein [[top-hat|Top-Hat-Profil]] macht die Wand steiler."
+      ],
+      "praxis": "- Stufe die Pulszahl logarithmisch und miss Eintritt, Austritt und Tiefe.\n- Wächst die Tiefe kaum noch, bringen weitere Pulse wenig. Ändere dann Fluenz oder Strategie.\n- Tiefe, enge Löcher löst das Mikroskop von oben oft nicht mehr auf. Plane einen Querschliff ein.",
+      "zeigen": [
+        "k22.l01.b02",
+        "k22.l01.fig1",
+        "k18.l03.sim1",
+        "k22.l03.fig1",
+        "k18.l05.b02"
+      ],
+      "lektionen": [
+        "k22.l01",
+        "k22.l03",
+        "k18.l03"
+      ],
+      "begriffe": [
+        "perkussionsbohren",
+        "trepanieren",
+        "wendelbohren",
+        "aspektverhaeltnis",
+        "taper",
+        "top-hat"
+      ],
+      "siehe": [
+        "microvia",
+        "tgv",
+        "schwelle",
+        "fokuslage"
+      ],
+      "suche": "Loch Perkussion Wendelbohren Trepanieren hole percussion trepanning helical",
+      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+      "verifiziert": false
+    },
+    {
+      "id": "sle",
+      "gruppe": "verfahren",
+      "stufe": "E",
+      "icon": "flask",
+      "titel": "Laser plus Ätzbad (SLE)",
+      "kurz": "Kanäle und 3D-Formen in Glas",
+      "inhalt": [
+        "Beim [[sle|Selective Laser Etching]] verändert ein Femtosekundenlaser das Glas entlang einer Bahn im Volumen. Ein Ätzbad (KOH oder HF) löst diese Bahn viel schneller heraus als das übrige Glas.",
+        "- **Selektivität** ist das Verhältnis der beiden Ätzraten. Mit Bessel-Strahl und KOH maßen Guilberteau et al. (2024) rund 2100, bei 606 µm/h.\n- **Zwei Überraschungen:** Die kürzeste Pulsdauer ist nicht die beste, und schnelleres Schreiben erhöht die Selektivität (Gottmann et al. 2017).\n- **Grenze:** Das Ätzmittel muss in den Kanal kommen. Lange Kanäle ätzen langsamer.",
+        "Derselbe Gedanke steckt hinter [[lide|LIDE]] für Löcher im Glaskern."
+      ],
+      "praxis": "- Schreib zuerst Testlinien mit steigender Pulsenergie und verschiedenen Schreibgeschwindigkeiten und miss die geätzte Länge nach festen Zeiten.\n- Miss die Ätzrate des unveränderten Glases mit, sonst kennst du die Selektivität nicht.\n- **Flusssäure (HF) ist sehr giftig:** nur mit Einweisung, Schutzausrüstung und im Abzug.",
+      "zeigen": [
+        "k10.l02.b02",
+        "k10.l02.fig1",
+        "k10.l03.b05",
+        "k10.l04.fig1"
+      ],
+      "lektionen": [
+        "k10.l02",
+        "k10.l04",
+        "k18.l04"
+      ],
+      "begriffe": [
+        "sle",
+        "volumenmodifikation",
+        "lide",
+        "wellenleiter"
+      ],
+      "siehe": [
+        "tgv",
+        "bessel",
+        "quarzglas"
+      ],
+      "suche": "Selective Laser Etching ISLE Ätzen KOH Nanogitter Wellenleiter waveguide nanograting",
+      "quelle": "guilberteau2024"
+    },
+    {
+      "id": "bessel",
+      "gruppe": "verfahren",
+      "stufe": "E",
+      "icon": "needle",
+      "titel": "Bessel-Strahl",
+      "kurz": "Eine Nadel aus Licht für die ganze Glasdicke",
+      "inhalt": [
+        "Ein [[axicon|Axicon]] überlagert Teile des Strahls unter einem Winkel. So entsteht eine lange, schmale Linie mit gleichbleibendem Kern, viel länger als ein Gauß-Fokus derselben Breite.",
+        "- **Wofür:** Glas in einem Durchgang über die volle Dicke verändern, danach trennen oder ätzen.\n- **Steilerer Winkel:** dünnerer Kern, aber kürzere Linie.\n- **Der Preis:** Viel Energie steckt in den Ringen um den Kern. Du brauchst mehr Pulsenergie als bei einem gleich schmalen Gauß-Fokus."
+      ],
+      "praxis": "- Finde heraus, wo die Linie anfängt und aufhört: Schreib Spuren in verschiedenen Höhen, brich die Probe und sieh sie dir von der Seite an.\n- Im Glas ist die Linie etwa um den Brechungsindex länger als in Luft. Der Kern bleibt gleich dick.",
+      "zeigen": [
+        "k10.l03.b02",
+        "k10.l03.fig1",
+        "k10.l03.b05"
+      ],
+      "lektionen": [
+        "k10.l03",
+        "k10.l02",
+        "k19.l05"
+      ],
+      "begriffe": [
+        "bessel-strahl",
+        "axicon",
+        "beugung",
+        "selbstfokussierung"
+      ],
+      "siehe": [
+        "fokus",
+        "sle",
+        "tgv",
+        "trennen"
+      ],
+      "suche": "Axicon Filament Glas schneiden filamentation glass cutting",
+      "quelle": "schwarz2023diss"
+    }
+  ]
+}

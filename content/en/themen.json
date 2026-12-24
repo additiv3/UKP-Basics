@@ -1,0 +1,381 @@
+{
+  "gruppen": {
+    "strahl": {
+      "titel": "Beam and pulse"
+    },
+    "material": {
+      "titel": "Light in the material"
+    },
+    "abtrag": {
+      "titel": "Ablation"
+    },
+    "prozess": {
+      "titel": "Area and quality"
+    },
+    "werkstoff": {
+      "titel": "Materials"
+    },
+    "packaging": {
+      "titel": "Packaging"
+    },
+    "labor": {
+      "titel": "Measuring and lab"
+    },
+    "verfahren": {
+      "titel": "Processes"
+    }
+  },
+  "themen": {
+    "fluenz": {
+      "titel": "Fluence",
+      "kurz": "Pulse energy per area, your most important setting",
+      "inhalt": [
+        "The [[fluenz|fluence]] spreads the pulse energy over the beam area. It decides **whether** material is ablated, **how deep** and **how efficiently**.",
+        "- **Here always the [[mittelfluenz|mean fluence]]:** $F=E_\\mathrm{p}/(\\pi w_0^2)$ with the $1/e^2$ radius $w_0$.\n- **In the beam centre** it is twice as high, the [[spitzenfluenz|peak fluence]] $F_0=2F$. Many papers state this one. Halve it before you compare.\n- **The radius counts more than the energy:** twice the energy gives twice the fluence, half the radius four times."
+      ],
+      "praxis": "- **Measure the energy at the sample**, not at the laser output: $E_\\mathrm{p}=P/f$.\n- **Measure the beam radius**, with the D² method or a beam camera. An error of 5 % in the radius is 10 % in the fluence.\n- **Write it down:** mean fluence, $w_0$ and how you determined it."
+    },
+    "leistung": {
+      "titel": "Power and intensity",
+      "kurz": "Average, peak, intensity: three numbers for one pulse",
+      "inhalt": [
+        "- **[[mittlere-leistung|Average power]]** $P=E_\\mathrm{p}\\cdot f$: this is what the power meter shows. It sets the heat load and the throughput.\n- **[[spitzenleistung|Peak power]]** $\\approx E_\\mathrm{p}/\\tau$: the power during the pulse. At 100 kHz and 300 fs, 1 W on average becomes about 33 MW in the pulse.\n- **[[intensitaet|Intensity]]** $\\approx2F/\\tau$ in the beam centre: it decides whether glass absorbs at all.",
+        "At the same energy, half the pulse duration doubles peak power and intensity. Fluence and average power stay the same."
+      ],
+      "praxis": "- Divide the measured average power by the repetition rate and you get the pulse energy.\n- With a [[pulspicker|pulse picker]] the rate at which the pulses really arrive counts.\n- For the intensity you need the measured pulse duration, not the value from the data sheet."
+    },
+    "fokus": {
+      "titel": "Focus and Rayleigh length",
+      "kurz": "How small the spot gets and how much distance error it forgives",
+      "inhalt": "- **Small focus:** you need a short focal length, a large beam on the lens, a short wavelength and good beam quality ([[m2|M²]] close to 1).\n- **[[rayleighlaenge|Rayleigh length]]** $z_\\mathrm{R}$: at this distance from the focus the fluence has dropped to one half.\n- **The price:** it grows with the square of the focus radius. Half the radius means a quarter of the Rayleigh length, and the focus forgives hardly any distance error.",
+      "praxis": "- Before every change of lens, calculate $w_0$ and $z_\\mathrm{R}$, and still measure the radius afterwards.\n- **How exact must the focus be?** A quarter of $z_\\mathrm{R}$ off costs 6 % of the fluence, half of it already 20 %."
+    },
+    "pulsdauer": {
+      "titel": "Pulse duration, spectrum, chirp",
+      "kurz": "Short pulses need many colours, glass stretches them",
+      "inhalt": "- **Short means broad:** for Gaussian pulses $\\tau\\cdot\\Delta\\nu\\ge0.441$. A 100 fs pulse at 1030 nm needs at least 16 nm of bandwidth.\n- **Glass stretches:** the colours travel at different speeds and the pulse gets [[chirp|chirped]]. Its energy stays, the peak power drops.\n- **[[cpa|CPA]]** uses exactly this: first stretch, then amplify, then compress again. So the pulse does not destroy the amplifier.",
+      "praxis": "- At the sample the pulse is only as short as the dispersion on the way there has been compensated.\n- **Order of magnitude:** 1000 fs² stretch a 50 fs pulse to about 75 fs. At 300 fs you notice nothing."
+    },
+    "absorption": {
+      "titel": "Absorption",
+      "kurz": "Where the energy ends up: at the surface or in the volume",
+      "inhalt": [
+        "First a part is reflected, then the rest decays exponentially in the material. After the [[eindringtiefe|penetration depth]] $\\delta=1/\\alpha$, 37 % is left.",
+        "- **Metal:** absorbs in a thin layer at the surface. The big loss is reflection.\n- **Semiconductor:** absorbs as soon as one photon has more energy than the [[bandluecke|band gap]].\n- **Glass:** the light passes through. It is only absorbed in the focus, when the intensity is high enough for several photons at once.",
+        "A small penetration depth puts the energy into little material. Then a small fluence is enough."
+      ],
+      "praxis": "- First compare photon energy and band gap: 1030 nm gives 1.20 eV, 515 nm 2.41 eV and 343 nm 3.61 eV.\n- With clear samples the rest hits the back side and the support. Look at both."
+    },
+    "ionisation": {
+      "titel": "Nonlinear absorption",
+      "kurz": "How clear glass absorbs in the focus after all",
+      "inhalt": [
+        "1. **[[multiphotonenabsorption|Several photons at once]]** lift an electron across the band gap. The rate grows with $I^n$, so this happens practically only in the focus.\n2. **Tunnelling:** in a very strong field the electron passes through the barrier. Which one dominates is told by the [[keldysh-parameter|Keldysh parameter]] $\\gamma$: large means collecting photons, small means tunnelling.\n3. **[[avalanche-ionisation|Avalanche]]:** free electrons take up energy in the laser field and knock out more. This needs seed electrons and time.",
+        "For fused silica (about 9 eV) it takes 8 photons at 1030 nm, but only 3 at 343 nm."
+      ],
+      "praxis": "- Nonlinear absorption reacts sensitively to the intensity. Even small errors in focus position, pulse duration or energy change the result clearly.\n- A shorter wavelength does not automatically lower the threshold: for dielectrics with a large band gap it stayed almost the same from the visible to 3.5 µm (García-Lechuga et al. 2023)."
+    },
+    "plasma": {
+      "titel": "Plasma and critical density",
+      "kurz": "When free electrons start to shield the pulse",
+      "inhalt": [
+        "With enough free electrons glass behaves like a metal for a short time. From the [[kritische-dichte|critical density]] on, the electrons follow the laser field and shield the rest of the pulse.",
+        "- **At 1030 nm** it is $1.05\\cdot10^{21}\\,\\mathrm{cm^{-3}}$. It grows with $1/\\lambda^2$, so at 515 nm it is four times as high.\n- **Below it** the plasma keeps absorbing, **above it** the plasma reflects.\n- **For ablation** this means: more fluence does not go deeper without limit, the energy stays at the surface.",
+        "Many models take the critical density as the criterion for damage. That is an assumption, not a rule."
+      ],
+      "praxis": "If the efficiency drops at high fluence, the plasma may be the cause. On fused silica it stayed stable with rising fluence in the UV, in the infrared it dropped (Yang et al. 2024)."
+    },
+    "ttm": {
+      "titel": "Two-temperature model",
+      "kurz": "First the electrons get hot, then the lattice",
+      "inhalt": [
+        "The light heats only the electrons. The lattice warms up through collisions, typically within a few picoseconds. So for a short time there are **two temperatures** in the same material.",
+        "- **Pulse shorter than this time (fs):** the energy sits in the electrons before the lattice reacts. It has little time to flow into the depth.\n- **Pulse much longer (ns):** electrons and lattice heat up together. Heat flows away while the pulse is still running.",
+        "The model holds for metals. In glass an electron plasma has to form first."
+      ],
+      "praxis": "If you are looking for the best pulse duration for a metal, scan the range around the coupling time, from a few 100 fs to 10 ps. On steel the shorter pulses in this range removed slightly more (Lauer et al. 2014)."
+    },
+    "waerme": {
+      "titel": "Heat diffusion",
+      "kurz": "How far heat travels while the pulse lasts",
+      "inhalt": [
+        "In the time $\\tau$ heat travels about $\\sqrt{D\\tau}$. With $D=1\\,\\mathrm{cm^2/s}$ that is 3 nm in 100 fs, but 316 nm in 1 ns.",
+        "- **Shorter than the penetration depth:** the energy is still where it was absorbed. Then hardly any [[haz|heat-affected zone]] forms.\n- **A hundred times the time** means only ten times the distance.\n- **Still, ablation is not “cold”:** part of the energy stays behind as residual heat. At high fluence and high repetition rate it becomes important."
+      ],
+      "praxis": "- Melted rims, burrs and discolouration show you that too much heat stays.\n- Less fluence, a lower rate, faster scanning and pauses between the layers help against it."
+    },
+    "schwelle": {
+      "titel": "Ablation threshold",
+      "kurz": "The fluence at which material goes, and how to measure it",
+      "inhalt": [
+        "Below the [[ablationsschwelle|threshold]] $F_\\mathrm{th}$ the surface stays, above it every pulse removes material. You measure it through the width of the craters:",
+        "1. Make craters at several pulse energies and measure their diameters $D$.\n2. Plot $D^2$ against $\\ln E_\\mathrm{p}$ and fit a straight line.\n3. The slope is $2w_0^2$, the zero crossing is the threshold energy $E_\\mathrm{th}$.",
+        "This gives $F_\\mathrm{th}=E_\\mathrm{th}/(\\pi w_0^2)$ as a **mean fluence**. For orientation: for fused silica, recent papers with 160 to 260 fs state a single-pulse threshold of 1.2 to 2.3 J/cm² (García-Lechuga et al. 2023 and 2026, Metzner et al. 2026)."
+      ],
+      "praxis": "- **Energies:** eight to ten steps, logarithmic, from just above the threshold to well above it.\n- **Define the rim:** modification or ablation? Use the same criterion for all craters. A height profile shows where material is really missing.\n- **Cross-check:** the beam radius from the slope has to match a second measurement.\n- **Write down:** fluence definition, number of pulses, pulse duration, wavelength, criterion, method."
+    },
+    "inkubation": {
+      "titel": "Incubation",
+      "kurz": "Why the threshold drops with every pulse",
+      "inhalt": [
+        "Every pulse leaves defects, roughness and stress behind. So the next one needs less fluence: $F_\\mathrm{th}(N)=F_\\mathrm{th}(1)\\,N^{S-1}$.",
+        "- **$S=1$** means no incubation. The smaller $S$, the more the threshold drops.\n- **In glass** it falls steeply after the first pulses and then stays almost constant (Ashkenasi et al. 1999). A single $S$ only describes part of the curve there.\n- **In area ablation** the threshold for many pulses counts, not the one for a single pulse."
+      ],
+      "praxis": "- Use fine steps for the number of pulses at the lower end, for example $N=1, 2, 5, 10, 20, 50, 100$. Most happens there.\n- Determine $w_0$ once carefully and keep it fixed for all pulse numbers.\n- State with $S$ for which $N$ you fitted."
+    },
+    "abtragtiefe": {
+      "titel": "Ablation depth per pulse",
+      "kurz": "It grows only logarithmically with the fluence",
+      "inhalt": [
+        "Above the threshold $z=\\delta\\ln(F/F_\\mathrm{th})$ often holds, with the effective [[eindringtiefe|penetration depth]] $\\delta$.",
+        "- **Little gain:** every doubling of the fluence adds only $0.69\\,\\delta$ of depth.\n- **Width and depth:** at $7.4\\,F_\\mathrm{th}$ the crater is as wide as the beam ($2w_0$) and $2\\delta$ deep in the centre.\n- **Two regimes:** over a wide range of fluence two different $\\delta$ are often found, on metals for example by Nolte et al. (1997)."
+      ],
+      "praxis": "- Plot the depth against $\\ln F$: the slope is $\\delta$, the zero crossing the threshold, without any crater diameter.\n- With many pulses divide the depth by $N$, but only as long as it grows linearly with $N$.\n- Single-pulse craters in glass are very shallow. Plan for a laser scanning or atomic force microscope."
+    },
+    "effizienz": {
+      "titel": "Ablation efficiency",
+      "kurz": "The fluence at which one joule removes the most volume",
+      "inhalt": [
+        "In the model the maximum is at $F=e^2F_\\mathrm{th}\\approx7.4\\,F_\\mathrm{th}$ (Neuenschwander et al. 2014).",
+        "- **Below it** too much of the beam profile lies under the threshold.\n- **Above it** the depth grows only logarithmically, but the energy linearly.\n- **The optimum is flat:** twice the fluence costs only about 9 %, half of it about 15 %.\n- **More removal per time** comes from more pulses per second, not from more fluence."
+      ],
+      "praxis": "- **From the measurement:** removed volume divided by processing time and average power at the workpiece, in mm³/(min·W).\n- **Convert:** $1\\,\\mathrm{µm^3/µJ}$ is $0.06\\,\\mathrm{mm^3/(min\\,W)}$.\n- **Compare** only equal geometries. Crater, line and area have different thresholds.\n- **Add the roughness:** what removes faster often makes the surface rougher."
+    },
+    "mechanismen": {
+      "titel": "Mechanisms",
+      "kurz": "Tearing off, bursting, repelling: how material leaves",
+      "inhalt": [
+        "- **[[spallation|Spallation]]**, close to the threshold: a tensile wave tears off a thin layer.\n- **[[phasenexplosion|Phase explosion]]**, at higher fluence: the overheated melt suddenly breaks up into vapour and droplets.\n- **[[coulomb-explosion|Coulomb explosion]]**, measured on dielectrics: the surface charges up positively and the ions repel each other.",
+        "There is no single mechanism. Material, fluence and pulse number decide, and on the same spot it can change from pulse to pulse (Redka et al. 2026, preprint)."
+      ],
+      "praxis": "You cannot tell the mechanism for certain from the crater. Describe in the protocol what is there (rim, droplets, melt, chipping) and keep that apart from the interpretation."
+    },
+    "burst": {
+      "titel": "Heat accumulation and burst",
+      "kurz": "When the next pulse arrives before the spot has cooled",
+      "inhalt": "- **[[waermeakkumulation|Heat accumulation]]:** if the next pulse arrives before the heat has flowed away, the spot gets hotter from pulse to pulse. Roughly this starts at $f\\approx D/w_0^2$.\n- **[[burst-mode|Burst]]:** the energy of one pulse is spread over many fast sub-pulses. In a GHz burst the next sub-pulse ablates before the residual heat flows into the depth (Kerse et al. 2016).\n- **Gain:** on fused silica the efficiency rose with ten sub-pulses in a GHz burst from 0.41 to 3.05 mm³/(min·W) (Schwarz et al. 2021), in a MHz burst to about 1.6 times the value (Yang et al. 2023).\n- **Price:** in both papers the surface got rougher with more sub-pulses.",
+      "praxis": "- **Does heat play a part?** Run the same fluence and the same pulse spacing at two repetition rates. If the result changes, the answer is yes.\n- **Always state bursts exactly:** number of sub-pulses, their spacing, energy per sub-pulse and per burst.\n- **Against the build-up:** lower rate, faster scan, pauses between lines and layers."
+    },
+    "ueberlapp": {
+      "titel": "Overlap and hatch",
+      "kurz": "Spacing of pulses and lines on the sample",
+      "inhalt": [
+        "- **[[pulsabstand|Pulse spacing]]** $\\Delta x=v/f$: scan speed divided by repetition rate.\n- **[[ueberlapp|Overlap]]** $O=1-\\Delta x/(2w_0)$, relative to the beam diameter $2w_0$.\n- **[[hatch|Hatch]]** $h$: spacing of the lines. Together with $\\Delta x$ it sets how many pulses hit every spot and how much energy arrives per area.",
+        "In the papers of the AG alp, pulse and line spacing are equal. An overlap of 65 % has proved to be a good compromise between surface and time there (Bischoff et al. 2022)."
+      ],
+      "praxis": "- **Faster at the same overlap:** double rate and speed together. Doubling only the rate halves the pulse spacing.\n- **Dose is not fluence:** whether a pulse ablates is decided by its own fluence. The energy per area $E_\\mathrm{p}/(\\Delta x\\,h)$ only tells how much heat arrives in total.\n- **Note** $v$, $f$, $\\Delta x$, $h$ and $w_0$ and not just “65 %”. The percentage depends on the diameter you use."
+    },
+    "flaechenabtrag": {
+      "titel": "Area ablation",
+      "kurz": "From a single crater to the depth per pass",
+      "inhalt": [
+        "Every pulse removes a crater volume $V_\\mathrm{p}$ and moves on by the area $\\Delta x\\cdot h$. So the depth per pass is $\\Delta z=V_\\mathrm{p}/(\\Delta x\\,h)$.",
+        "**Basic recipe for fused silica** from the papers of the AG alp:",
+        "1. Roughen the polished surface with a first pass.\n2. Choose equal pulse and line spacing.\n3. Turn the line direction from layer to layer.\n4. Let the focus follow the depth.",
+        "If the measurement differs from the model, the reason is often incubation, heat build-up or the rough surface."
+      ],
+      "praxis": "- Run several numbers of passes and take the depth per pass from the **slope**, not from a single depth.\n- If the depth no longer grows linearly, check focus, debris and heat.\n- Always state effective threshold and penetration depth together with $\\Delta x$ and $h$."
+    },
+    "rauheit": {
+      "titel": "Roughness",
+      "kurz": "What Sa tells you and why the filter belongs to it",
+      "inhalt": "- **Area instead of line:** $Ra$ comes from a line profile and depends on whether you measure along or across the tracks. $Sa$ from the area does not have this problem.\n- **No comparison without the filter:** S filter, L filter, measuring field and objective belong to every value.\n- **Where does it come from?** If the spectrum shows the period of pulse spacing or hatch, it is the scan pattern. Otherwise it is ripples, cracks, chipping or melt.\n- **What makes fused silica rough?** Longer pulses (Schwarz et al. 2018) and many sub-pulses in a burst (Yang et al. 2023).",
+      "praxis": "- First measure a polished spot of the same sample with the same objective. Its $Sa$ is your noise limit.\n- Keep objective, measuring field and filter for all values you want to compare.\n- Place the measuring field on the floor of the pocket, away from the rim."
+    },
+    "fokuslage": {
+      "titel": "Focus position",
+      "kurz": "Finding the focus and following it into the depth",
+      "inhalt": [
+        "- **Finding it:** make craters or short lines at different heights. With a lot of energy the crater is **smallest** in the focus. Just above the threshold one only appears there at all.\n- **More exactly:** the middle between two craters of equal width to the left and right hits the focus better than the smallest point.\n- **Following it:** during ablation the floor moves out of the focus. After one [[rayleighlaenge|Rayleigh length]] the fluence is only half as high.",
+        "**Example from the AG alp:** with a readjustment every 100 µm, pockets up to 1900 µm deep were made in fused silica. Without it the fluence fell below the threshold from a distance of about 600 µm (Mücke et al. 2026)."
+      ],
+      "praxis": "- Every newly clamped sample needs its own focus series.\n- Note the focus position for every experiment, with its sign: above or below the surface.\n- **When to readjust?** At a quarter of the Rayleigh length only 6 % of the fluence is missing, at half of it already 20 %."
+    },
+    "scanner": {
+      "titel": "Scanner and f-theta",
+      "kurz": "Two mirrors, one lens and the burn-in at the start of a line",
+      "inhalt": [
+        "- **[[galvo-scanner|Scanner]]:** two mirrors deflect the beam in x and y.\n- **[[f-theta|F-theta lens]]:** it keeps the focus on one plane, and the position grows in proportion to the angle. A longer focal length means a larger field, but also a larger focus.\n- **Start of the line:** the mirror has to accelerate first. If the laser fires at a fixed rate meanwhile, the pulses lie closer together there and a burn-in forms.",
+        "Three things help against the burn-in: switching on with a delay, taking a run-up before the line (*skywriting*) or triggering the pulses by distance instead of by time."
+      ],
+      "praxis": "- If you see pits at the ends of the lines, check skywriting and the laser delays first.\n- For comparisons work at the same place in the field. At the edge the focus can look different from the centre."
+    },
+    "risse": {
+      "titel": "Cracks and stress",
+      "kurz": "Why cracks often appear only on cooling",
+      "inhalt": [
+        "Brittle materials break when the tensile stress at a flaw gets too high. The laser creates it through **heat**, through **pressure waves** during ablation and through a **change of density** in the volume.",
+        "- **On cooling** the hot zone comes under tension. That is why it often cracks only then.\n- **Dangerous** are many pulses in quick succession on the same spot.\n- **Shorter is not always better:** holes in Borofloat glass 200 µm thick got microcracks with femtosecond pulses, but not with 5 ps (Franz et al. 2025)."
+      ],
+      "praxis": "- Keep the heat build-up small: lower rate, pauses, ablation layer by layer.\n- With glass always look at the back side as well.\n- Between crossed polarizers residual stress in the glass lights up before cracks become visible.\n- The strength of brittle parts scatters widely: test many samples and evaluate with Weibull."
+    },
+    "lipss": {
+      "titel": "Ripples (LIPSS)",
+      "kurz": "Fine ripples that grow by themselves near the threshold",
+      "inhalt": [
+        "- **Coarse ripples (LSFL):** their period is about as large as the wavelength. On metals and semiconductors they mostly lie **across** the polarization, on fused silica **along** it (Höhm et al. 2012).\n- **Fine ripples (HSFL):** their period is well below half the wavelength.\n- **Cause:** the incoming light interferes with scattered waves at the surface. The pattern gets stronger with every pulse.",
+        "In ablation [[lipss|LIPSS]] are a nuisance because they raise the roughness. For colours, wetting or friction they are made on purpose."
+      ],
+      "praxis": "- Ripples on the floor show you that you are working close to the threshold.\n- Turn the polarization: if the stripes turn with it, they are LIPSS. If they stay, they are scan lines.\n- An optical microscope mostly cannot resolve fine ripples. You need the SEM for that."
+    },
+    "werkstoffe": {
+      "titel": "Materials compared",
+      "kurz": "Band gap versus photon energy: does it absorb or not?",
+      "inhalt": [
+        "One photon carries 1.20 eV at 1030 nm, 2.41 eV at 515 nm and 3.61 eV at 343 nm. Compare that with the [[bandluecke|band gap]]:",
+        "- **Fused silica** (about 9 eV), **sapphire** (8.8 eV), **aluminium nitride** (about 6.2 eV) and **COC** (about 4 eV): one photon is not enough at any of the three wavelengths, they absorb only nonlinearly.\n- **Gallium nitride** (3.39 eV) and **4H-SiC** (3.23 eV): at 343 nm one photon is enough, otherwise not.\n- **Silicon** (1.12 eV): at 1030 nm one photon is just enough, but the absorption is weak.",
+        "**Strategy:** transparent materials need intensity, absorbing ones clean surfaces without melt, brittle ones little heat and ablation layer by layer."
+      ],
+      "praxis": "- Always state which value of the band gap you use. For fused silica the literature gives 8.9 to 9.9 eV, depending on the method.\n- Record grade, thickness, doping and surface condition for every sample. Any of these can shift the threshold."
+    },
+    "quarzglas": {
+      "titel": "Fused silica",
+      "kurz": "Clear, hard, brittle: what matters when ablating it",
+      "inhalt": [
+        "[[quarzglas|Fused silica]] is pure, amorphous SiO₂ with a band gap of about 9 eV. It lets 1030 nm through and absorbs only nonlinearly.",
+        "- **Threshold:** for a single pulse of 160 to 260 fs, recent papers state 1.2 to 2.3 J/cm² **mean fluence** (García-Lechuga et al. 2023 and 2026, Metzner et al. 2026). Even the first pulses lower it strongly.\n- **The enemy** is cracks and chipping, not melt.\n- **Pulse duration:** shorter pulses give the smoother surface, longer ones ablate more efficiently (Schwarz et al. 2018).\n- **Back side:** a large part of the light passes through the sample and can ablate there too."
+      ],
+      "praxis": "- The clear surface is hard to see. Do the focus series directly on the sample.\n- Roughen the surface in a first pass, otherwise its absorption changes during ablation.\n- Clean the samples and hold them only at the edge: dust and fingerprints lower the threshold locally.\n- After every experiment check the back side as well."
+    },
+    "polymere": {
+      "titel": "Polymers: COC and ABF",
+      "kurz": "Here heat is the enemy, not cracking",
+      "inhalt": [
+        "Polymers conduct heat badly. They melt, round off, discolour or form bubbles.",
+        "- **[[coc|COC]]:** clear plastic with a glass transition temperature of 175 °C. Fast jumps between the lines made the surface fuse, with slow ones there was enough time to cool. At 343 nm it became smoother than at 1030 nm (Bischoff et al. 2022).\n- **[[abf|ABF]]:** filled epoxy resin in IC substrates. Two pulses per burst made the holes steeper and the drilling faster. But if heat builds up in the burst, voids form and the layer delaminates (Franz et al. 2023)."
+      ],
+      "praxis": "- **Time is a process parameter:** note repetition rate, jump speed, field size and pauses.\n- Start with a low rate, one scan direction and pauses between the lines.\n- Clean the sample in an ultrasonic bath before measuring, otherwise you measure loose particles too."
+    },
+    "schichtverbund": {
+      "titel": "Layer stack",
+      "kurz": "Ablate on top, stop below: the window between two thresholds",
+      "inhalt": [
+        "If the fluence lies **between** the thresholds of two layers, the laser ablates the upper one and stops at the lower one. This is how a polymer over copper is opened without damaging the copper.",
+        "- **The window is not fixed:** incubation and heat lower the thresholds during the process. It gets narrower with every pulse.\n- **Fibres and fillers** have a higher threshold than the resin. They stay behind or are torn out.\n- **Interfaces** are predetermined breaking points. Too much heat separates the layers."
+      ],
+      "praxis": "- Measure both thresholds at the pulse number you will work with later, not only for one pulse.\n- Work out how many pulses still hit the copper once the upper layer is gone.\n- Check the bottom in a cross-section: is resin left? Has the copper been attacked?"
+    },
+    "packaging": {
+      "titel": "Packaging at a glance",
+      "kurz": "What sits between chip and circuit board",
+      "inhalt": [
+        "The [[packaging|package]] connects the chip electrically, spreads its fine contact pitch, carries heat away and protects it.",
+        "- **Wire bond:** wires at the edge of the chip, for few connections.\n- **[[flip-chip|Flip chip]]:** contacts over the full area, many more connections.\n- **[[fan-out|Fan-out]]:** mold compound enlarges the area for further connections.\n- **2.5D and 3D:** several [[chiplet|chiplets]] side by side on an [[interposer|interposer]] or stacked.",
+        "**Where the laser works:** it drills microvias and holes in glass, opens layers, separates chips and releases carriers."
+      ],
+      "praxis": "For every sample ask about its structure: which layers are there, how thick are they, and what lies below? This decides which fluence you work with and where the ablation has to stop."
+    },
+    "microvia": {
+      "titel": "Microvia",
+      "kurz": "Small holes in the IC substrate, clean down to the copper",
+      "inhalt": [
+        "A [[microvia|microvia]] connects two neighbouring layers in the [[ic-substrat|IC substrate]]. The laser drills through the dielectric and stops at the copper pad.",
+        "- **CO₂ laser:** stops by itself because copper reflects its light. But the holes are large.\n- **UV-ns laser:** also opens copper, but is hard to stop there.\n- **Ultrafast laser:** drills small holes with little heat, but needs many pulses.",
+        "**Levers with ultrafast lasers:** two pulses per burst drill faster. A top-hat profile makes the wall steeper, the taper dropped by up to 26.8 % on average compared with the Gaussian beam (Franz et al. 2023)."
+      ],
+      "praxis": "- Measure the diameter at the top **and** at the bottom and state how you calculate the taper: as a ratio or as an angle.\n- Look for voids, delamination, resin residue and damage to the copper in the cross-section.\n- One bad via is enough and the part is lost. So measure many holes, not the prettiest one."
+    },
+    "tgv": {
+      "titel": "Holes through glass (TGV)",
+      "kurz": "Three laser routes through the glass core and what counts afterwards",
+      "inhalt": [
+        "A [[tgv|through-glass via]] carries current through a glass core or interposer. Three routes lead to the hole:",
+        "1. **Laser plus etching bath** ([[lide|LIDE]]): one pulse changes the glass through its full thickness, the bath dissolves the spot. Very fast, but needs wet chemistry.\n2. **Direct ultrafast drilling:** without an etching bath, but with the risk of microcracks and chipping. The AG alp drilled Borofloat 33 200 µm thick with 5 ps without cracks, at 125 µm diameter and 7.3° taper (Franz et al. 2025).\n3. **New methods in the lab:** GHz bursts or two matched lasers. With two lasers Zhang et al. (2025) drilled 1 mm of fused silica in 20 µs.",
+        "After that the hole is filled with copper. Whether this works is decided by taper, wall roughness and microcracks."
+      ],
+      "praxis": "- Besides diameter and taper always note microcracks, wall roughness and the shape of entrance and exit.\n- Check the residual stress between crossed polarizers.\n- Compare fs and ps on your glass. The shortest pulses are not automatically the best for drilling through."
+    },
+    "trennen": {
+      "titel": "Dicing and debonding",
+      "kurz": "Saw, laser or plasma: how a wafer becomes chips",
+      "inhalt": [
+        "- **Saw:** the classic, but it leaves microcracks and chipping.\n- **[[laser-grooving|Laser grooving]]:** the laser clears low-k and metal out of the street, then the saw only has to cut silicon.\n- **[[stealth-dicing|Stealth dicing]]:** the laser writes cracks inside. When the tape is stretched the chips separate.\n- **[[plasma-dicing|Plasma]]:** etches all streets at once, but they have to be free of metal.\n- **[[laser-debonding|Laser debonding]]:** a UV laser destroys only the release layer and so frees the glass carrier.",
+        "**The method sets the strength:** sawn 260 to 1240 MPa, with plasma 1306 MPa, with stealth dicing up to 2170 MPa (Marks et al. 2022)."
+      ],
+      "praxis": "- Judge the edge on the front **and** on the back side.\n- Measure the strength in a bending test, with many samples and a Weibull evaluation.\n- Record street width, kerf and damaged edge zone separately."
+    },
+    "verzug": {
+      "titel": "Thermal expansion and warpage",
+      "kurz": "Why a package bends with every change of temperature",
+      "inhalt": [
+        "Firmly bonded materials expand differently ([[cte|CTE]]). The difference turns into stress if the assembly is stiff, or into bending.",
+        "- **Solder joints** are sheared with every change of temperature and fatigue. The outermost ones suffer most, because the shift grows with the distance from the centre.\n- **Silicon** expands by a few ppm/K, copper and organic substrates by well over 10 ppm/K.\n- **Glass** can be tuned close to silicon. That speaks for glass cores."
+      ],
+      "praxis": "A thin sample can also bend if you ablate it on one side only, because the residual stress redistributes. Measure the flatness before and after."
+    },
+    "strahlradius": {
+      "titel": "Measuring the beam radius",
+      "kurz": "Three ways to the number behind every fluence",
+      "inhalt": [
+        "The [[strahlradius|beam radius]] $w_0$ is the distance from the axis at which the intensity has dropped to $1/e^2\\approx13.5\\,\\%$.",
+        "- **Craters ([[d2-methode|D² method]]):** $w_0$ sits in the slope $2w_0^2$. You measure exactly where you work and need no extra optics.\n- **[[knife-edge|Knife edge]]:** you move an edge through the beam. The distance between 10 % and 90 % of the power is $1.28\\,w$.\n- **Beam camera:** it shows the whole profile, also deviations from the Gaussian. The standard ISO 11146 uses the second moments.",
+        "**Careful with data sheets:** the full width at half maximum (FWHM) is $1.18\\,w$, but the $1/e^2$ diameter is $2w$."
+      ],
+      "praxis": "- Measure in the sample plane, with the same lens and the same wavelength as in the experiment.\n- Compare two methods. If they do not agree, find the reason before you go on.\n- If the beam is oval, measure both axes. The mean fluence is then $F=E_\\mathrm{p}/(\\pi w_x w_y)$."
+    },
+    "leistung-einstellen": {
+      "titel": "Setting the power",
+      "kurz": "Half-wave plate and polarizer instead of pump current",
+      "inhalt": [
+        "The half-wave plate turns the [[polarisation|polarization]], the polarizer lets only a part through. This changes the power without touching the laser itself.",
+        "- **45° of plate rotation** lie between maximum and minimum. The curve repeats every 90°.\n- **At half height** the power reacts most strongly to the angle, near maximum and minimum hardly at all.\n- **At the sample** the polarization stays the same, because the polarizer sets it."
+      ],
+      "praxis": "- First record a calibration curve: angle against power **at the sample**.\n- A thermal power meter is slow. Wait until the value is steady.\n- Measure the power before and after the test series. This way you notice drift."
+    },
+    "pulsdauer-messen": {
+      "titel": "Measuring the pulse duration",
+      "kurz": "Autocorrelation: the pulse measures itself",
+      "inhalt": [
+        "No detector is fast enough. So in the [[autokorrelation|autocorrelator]] the pulse runs against its own delayed copy. Only when both overlap is frequency-doubled light created.",
+        "- **Evaluating:** the trace is wider than the pulse. Divide its width by 1.41 (Gaussian) or 1.54 (sech²).\n- **Limit:** you have to assume the pulse shape. Phase and chirp are only shown by [[frog|FROG]] or [[spider|SPIDER]].\n- **Compressor:** set it to the strongest signal, then the pulse is shortest."
+      ],
+      "praxis": "- With the pulse duration always state the assumed pulse shape and the method.\n- Measure as close to the sample as possible, because every optic stretches the pulse."
+    },
+    "unsicherheit": {
+      "titel": "Measurement uncertainty",
+      "kurz": "How exact your fluence really is",
+      "inhalt": [
+        "Every mean fluence contains two measurements, pulse energy and beam radius. The radius counts twice because it enters squared.",
+        "- **Example:** 5 % in the radius is 10 % in the fluence. Add 3 % in the energy and together it is 10.4 %.\n- **Scatter** only shows if you run every setting several times.\n- **Drift** only shows with control fields at the start and at the end."
+      ],
+      "praxis": "- With every result state mean, scatter and number of repetitions.\n- Improve the largest uncertainty first. For the fluence this is mostly the beam radius.\n- For fits give confidence intervals, above all for threshold and penetration depth."
+    },
+    "versuchsplanung": {
+      "titel": "Planning experiments",
+      "kurz": "Calibrate, threshold, area, evaluate",
+      "inhalt": [
+        "**This order also holds for a new material:** calibrate power, focus and beam radius, measure the threshold, ablate areas, evaluate. Every step supplies what the next one needs.",
+        "- **Characteristic quantities instead of machine values:** vary $F/F_\\mathrm{th}$ and overlap. Only then can you separate the effects and transfer them to other machines.\n- **Repeat and mix:** every setting several times, in mixed order.\n- **Control field** at the start and at the end: if the two differ, the machine has changed.\n- **Reproduce first:** repeat a published result before you measure something new."
+      ],
+      "praxis": "- Every experiment gets an ID, and every file carries it in its name.\n- Decide before the first pulse how you will measure the target quantity.\n- Note incidents right away: a slipped sample, an aborted job, a changed lens."
+    },
+    "bohren": {
+      "titel": "Drilling strategies",
+      "kurz": "Percussion, trepanning, helical: which one when?",
+      "inhalt": [
+        "- **[[perkussionsbohren|Percussion]]:** many pulses on one spot. Simple and fast, but the wall gets tapered and the depth is limited.\n- **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the core. For larger holes.\n- **[[wendelbohren|Helical drilling]]:** the beam circles and works its way down layer by layer. Round and steep, but slower.",
+        "**Why holes get tapered:** at the edge of the Gaussian beam the fluence is only just above the threshold, so every pulse removes little there. A [[top-hat|top-hat profile]] makes the wall steeper."
+      ],
+      "praxis": "- Use logarithmic steps for the number of pulses and measure entrance, exit and depth.\n- If the depth hardly grows any more, further pulses bring little. Then change fluence or strategy.\n- A microscope often cannot resolve deep, narrow holes from above. Plan for a cross-section."
+    },
+    "sle": {
+      "titel": "Laser plus etching (SLE)",
+      "kurz": "Channels and 3D shapes in glass",
+      "inhalt": [
+        "In [[sle|selective laser etching]] a femtosecond laser changes the glass along a path in the volume. An etching bath (KOH or HF) dissolves this path much faster than the rest of the glass.",
+        "- **Selectivity** is the ratio of the two etching rates. With a Bessel beam and KOH, Guilberteau et al. (2024) measured about 2100, at 606 µm/h.\n- **Two surprises:** the shortest pulse duration is not the best, and faster writing increases the selectivity (Gottmann et al. 2017).\n- **Limit:** the etchant has to get into the channel. Long channels etch more slowly.",
+        "The same idea is behind [[lide|LIDE]] for holes in glass cores."
+      ],
+      "praxis": "- First write test lines with rising pulse energy and different writing speeds and measure the etched length after fixed times.\n- Also measure the etching rate of the unchanged glass, otherwise you do not know the selectivity.\n- **Hydrofluoric acid (HF) is very toxic:** only with training, protective equipment and under a fume hood."
+    },
+    "bessel": {
+      "titel": "Bessel beam",
+      "kurz": "A needle of light for the full glass thickness",
+      "inhalt": [
+        "An [[axicon|axicon]] superimposes parts of the beam at an angle. This creates a long, narrow line with a constant core, much longer than a Gaussian focus of the same width.",
+        "- **What for:** change glass through its full thickness in one pass, then cut or etch it.\n- **Steeper angle:** thinner core, but shorter line.\n- **The price:** a lot of energy sits in the rings around the core. You need more pulse energy than with a Gaussian focus of the same width."
+      ],
+      "praxis": "- Find out where the line starts and ends: write tracks at different heights, break the sample and look at it from the side.\n- In glass the line is longer than in air by about the refractive index. The core stays equally thick."
+    }
+  }
+}

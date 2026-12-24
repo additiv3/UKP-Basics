@@ -21,6 +21,7 @@ BLOCKS = ROOT / "src" / "blocks"
 SIMS = ROOT / "src" / "sims"
 GAMES = ROOT / "src" / "games"
 
+ICONS = set(re.findall(r"^  (\w+): '<", (ROOT / "src" / "ui" / "icons.js").read_text(encoding="utf-8"), re.M))
 # groups of the simulation list (src/ui/views/labor.js)
 SIM_GROUPS = {"strahl", "material", "abtrag", "anlage", "packaging"}
 QUIZ_ARTEN = {"multiple-choice", "zuordnung", "luecke", "sortieren", "zahl", "rechenweg"}
@@ -232,9 +233,13 @@ def check_chapter_overlay(ch, ov, label):
                 err(f"en/{bid}: {f} may only be translated for rechenweg tiles (indices must stay German)")
             if f in ("richtig", "ablenker") and len(v) != len(de.get(f, [])):
                 err(f"en/{bid}: {f} has {len(v)} entries, German has {len(de.get(f, []))}")
+    for name, field in (("lektionen", "titel"), ("lektionen_kurz", "kurz")):
+        given, wanted = set(ov.get(name, {})), {l["id"] for l in ch["lektionen"] if l.get(field)}
+        for lid in sorted(given - wanted):
+            err(f"en/{label}: {name} has the unknown lesson {lid}")
+        for lid in sorted(wanted - given):
+            warnings.append(f"en/{label}: {field} of lesson {lid} not translated")
     for l in ch["lektionen"]:
-        if l["id"] not in ov.get("lektionen", {}):
-            warnings.append(f"en/{label}: lesson title {l['id']} not translated")
         for b in l["blocks"]:
             if b["typ"] in MUST_TRANSLATE or (b["typ"] == "bild" and any(b.get(k) for k in FIGURE_TEXTS)) or (b["typ"] == "sim" and b.get("titel")):
                 total += 1
@@ -268,6 +273,10 @@ def check_english(index, chapters_data, glossar):
         for kid in en_idx.get("kapitel", {}):
             if kid not in {x["id"] for x in index["kapitel"]}:
                 err(f"en/index.json: unknown chapter {kid}")
+        for k in index["kapitel"]:
+            for key in ("titel", "kurztitel", "kurz", "bezug"):
+                if not k.get(key) or not en_idx.get("kapitel", {}).get(k["id"], {}).get(key):
+                    err(f"index.json: chapter {k['id']} needs {key!r} in both languages")
     en_g = load_opt(en_dir / "glossar.json")
     if en_g is None:
         warnings.append("content/en/glossar.json missing")
@@ -279,6 +288,93 @@ def check_english(index, chapters_data, glossar):
             if tid not in {t["id"] for t in glossar["begriffe"]}:
                 err(f"en/glossar.json: unknown term {tid}")
     print(f"English coverage: {total - missing}/{total} translatable blocks")
+
+
+def check_labor(labor, chapter_ids, used):
+    """Lists of simulations and games: modules exist, titles in both languages. used: simulations shown in lessons."""
+    en = load_opt(CONTENT / "en" / "labor.json") or {}
+    for name, folder in (("sims", SIMS), ("spiele", GAMES)):
+        ids = [x["id"] for x in labor[name]]
+        for x in labor[name]:
+            if not (folder / f"{x['id']}.js").exists():
+                err(f"labor.json: {folder.relative_to(ROOT).as_posix()}/{x['id']}.js is missing")
+            if x.get("icon") not in ICONS:
+                err(f"labor.json: {x['id']} has the unknown icon {x.get('icon')!r}")
+            for key in ("titel", "kurz"):
+                if not x.get(key) or not en.get(name, {}).get(x["id"], {}).get(key):
+                    err(f"labor.json: {x['id']} needs {key!r} in both languages")
+        for key in set(en.get(name, {})) - set(ids):
+            err(f"en/labor.json: unknown entry {key}")
+        for f in folder.glob("*.js"):
+            if f.stem != "kit" and not f.stem.startswith("_") and f.stem not in ids:
+                err(f"{f.relative_to(ROOT).as_posix()} is not listed in labor.json")
+    for sim in labor["sims"]:
+        if sim["kapitel"] not in chapter_ids:
+            err(f"labor.json: unknown chapter {sim['kapitel']}")
+        if sim.get("gruppe") not in SIM_GROUPS:
+            err(f"labor.json: simulation {sim['id']} needs a gruppe from {sorted(SIM_GROUPS)}")
+        if sim["id"] not in used:
+            warnings.append(f"simulation {sim['id']} is not used in any lesson")
+
+
+def check_topics(themen, chapters, term_ids, stages):
+    """Topics of the start page: every reference exists, texts in both languages, same rules for fluence and quantities."""
+    en = load_opt(CONTENT / "en" / "themen.json") or {}
+    lessons = {l["id"] for ch in chapters for l in ch["lektionen"]}
+    blocks = {b["id"]: b for ch in chapters for l in ch["lektionen"] for b in l["blocks"]}
+    ids = [x["id"] for x in themen["themen"]]
+    groups = [g["id"] for g in themen["gruppen"]]
+    if len(ids) != len(set(ids)):
+        err("themen.json: duplicate topic ids")
+    if set(ids) & (lessons | {ch["id"] for ch in chapters}):
+        err("themen.json: topic ids must differ from chapter and lesson ids (they share the address /ueben/<id>)")
+    for ref in themen["start"]:
+        if ref not in ids:
+            err(f"themen.json: unknown topic {ref} in 'start'")
+    for g in groups:
+        if not en.get("gruppen", {}).get(g, {}).get("titel"):
+            err(f"en/themen.json: group {g} has no English title")
+    for key in set(en.get("themen", {})) - set(ids):
+        err(f"en/themen.json: unknown topic {key}")
+    for x in themen["themen"]:
+        where = f"themen.json/{x['id']}"
+        for key, value, known in (("gruppe", x.get("gruppe"), groups), ("stufe", x.get("stufe"), stages), ("icon", x.get("icon"), ICONS)):
+            if value not in known:
+                err(f"{where}: unknown {key} {value!r}")
+        for key, known in (("zeigen", blocks), ("lektionen", lessons), ("begriffe", term_ids), ("siehe", ids)):
+            for ref in x.get(key, []):
+                if ref not in known or (key == "siehe" and ref == x["id"]):
+                    err(f"{where}: unknown reference {ref} in '{key}'")
+        if not x.get("zeigen") or not x.get("lektionen"):
+            err(f"{where}: needs 'zeigen' and 'lektionen'")
+        if any(blocks.get(ref, {}).get("typ") in ("quiz", "karte") for ref in x.get("zeigen", [])):
+            err(f"{where}: questions do not belong on a topic page")
+        for key in ("titel", "kurz", "inhalt", "praxis"):
+            if key != "praxis" and not x.get(key):
+                err(f"{where}: missing {key!r}")
+            if x.get(key) and not en.get("themen", {}).get(x["id"], {}).get(key):
+                err(f"{where}: {key!r} has no English text")
+        texts = {k: x.get(k, "") for k in ("kurz", "inhalt", "praxis")}
+        check_fluence({**texts, "fluenz": x.get("fluenz")}, where)
+        if "quelle" not in x and "verifiziert" not in x and QUANTITY_RE.search(json.dumps(texts, ensure_ascii=False)):
+            err(f"{where}: quantity without 'quelle' or 'verifiziert'")
+    print(f"{len(ids)} topics in {len(groups)} groups")
+
+
+def check_registry(item_ids, update):
+    """Stable ids: whatever was registered once must still exist."""
+    path = CONTENT / "id-registry.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))["ids"] if path.exists() else []
+    known, now = set(registry), set(item_ids)
+    for rid in registry:
+        if rid not in now:
+            err(f"registered ID {rid} no longer exists (IDs are stable and must never be removed or renamed)")
+    new = [i for i in item_ids if i not in known]
+    if new and update:
+        path.write_text(json.dumps({"ids": registry + new}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"registered {len(new)} new IDs")
+    elif new:
+        warnings.append(f"{len(new)} IDs not yet in id-registry.json (run with --update): {', '.join(new[:5])}{' ...' if len(new) > 5 else ''}")
 
 
 def check_pack(path, update):
@@ -428,6 +524,10 @@ def main():
         for ref in ch.get("weiterlesen", []):
             if ref not in source_ids:
                 err(f"{k['id']}: unknown source in weiterlesen: {ref}")
+        for l in ch["lektionen"]:
+            for key in ("titel", "kurz", "minuten"):  # shown at the top of the lesson and in the chapter
+                if not l.get(key):
+                    err(f"{l['id']}: missing {key!r}")
         item_ids += check_chapter_blocks(ch, k["id"], seen_blocks, ctx)
         texts.extend(strings(ch))
 
@@ -441,24 +541,15 @@ def main():
         if not f.name.endswith(".en.svg") and f.stem not in used:
             warnings.append(f"figure {f.stem} is not used in any lesson")
 
-    # lab configuration: every listed simulation / game must exist, every sim needs a chapter
-    labor = load(CONTENT / "labor.json") or {"sims": [], "spiele": []}
-    for sim in labor["sims"]:
-        if not (SIMS / f"{sim['id']}.js").exists():
-            err(f"labor.json: simulation {sim['id']} missing in src/sims")
-        if sim["kapitel"] not in ids:
-            err(f"labor.json: unknown chapter {sim['kapitel']}")
-        if sim.get("gruppe") not in SIM_GROUPS:
-            err(f"labor.json: simulation {sim['id']} needs a gruppe from {sorted(SIM_GROUPS)}")
-        if sim["id"] not in {b.get("modell") for _, ch in chapters_data.values() for l in ch["lektionen"] for b in l["blocks"]}:
-            warnings.append(f"simulation {sim['id']} is not used in any lesson")
-    for g in labor["spiele"]:
-        if not (GAMES / f"{g['id']}.js").exists():
-            err(f"labor.json: game {g['id']} missing in src/games")
-    listed = {s["id"] for s in labor["sims"]}
-    for f in SIMS.glob("*.js"):
-        if f.stem != "kit" and f.stem not in listed:
-            warnings.append(f"simulation {f.stem} is not listed in labor.json")
+    chapters = [ch for _, ch in chapters_data.values()]
+    labor, themen = load(CONTENT / "labor.json"), load(CONTENT / "themen.json")
+    if labor:
+        check_labor(labor, ids, {b.get("modell") for ch in chapters for l in ch["lektionen"] for b in l["blocks"]})
+    if themen:
+        check_topics(themen, chapters, term_ids, stufen)
+        texts.extend(strings(themen))
+    for f in (CONTENT / "en").rglob("*.json"):
+        texts.extend(strings(load(f)))
     referenz = load(CONTENT / "referenz.json")
     if referenz:
         for n in referenz.get("normen", []):
@@ -477,19 +568,7 @@ def main():
         if t.get("englisch"):
             item_ids += [f"v.{t['id']}.de", f"v.{t['id']}.en"]
 
-    # stable IDs
-    reg_path = CONTENT / "id-registry.json"
-    registry = json.loads(reg_path.read_text(encoding="utf-8"))["ids"] if reg_path.exists() else []
-    for rid in registry:
-        if rid not in item_ids:
-            err(f"registered ID {rid} no longer exists (IDs are stable and must never be removed or renamed)")
-    new = [i for i in item_ids if i not in registry]
-    if new and update:
-        reg_path.write_text(json.dumps({"ids": registry + new}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-        print(f"registered {len(new)} new IDs")
-    elif new:
-        warnings.append(f"{len(new)} IDs not yet in id-registry.json (run with --update): {', '.join(new[:5])}{' ...' if len(new) > 5 else ''}")
-
+    check_registry(item_ids, update)
     print(f"{len(seen_blocks)} blocks, {len(item_ids)} quiz/card items, {len(term_ids)} glossary terms")
     finish()
 
