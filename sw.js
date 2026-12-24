@@ -1,6 +1,6 @@
 // Service worker: precache app shell and content, serve cache-first (offline-capable).
 // VERSION and the PRECACHE block are maintained by tools/release.py - do not edit by hand.
-const VERSION = '0.11.0';
+const VERSION = '0.11.1';
 const CACHE = `ukp-basics-${VERSION}`;
 
 // BEGIN PRECACHE

@@ -6,6 +6,7 @@ Was die App kann, seit wann, und was als Nächstes sinnvoll ist. Einzelheiten je
 
 | Version | Datum | Was dazukam |
 |---|---|---|
+| 0.11.1 | Dezember 2026 | Dritter Faktencheck: 2 statt 67 ungeprüfte Blöcke, 69 neue Quellen, Korrekturen siehe [offene Punkte](offene-punkte.md) |
 | **0.11** | Dezember 2026 | **Zuerst nachschlagen, alles offen** ([ADR 0012](adr/0012-nachschlagen-zuerst.md)), siehe unten |
 | 0.10 | 23.12.2026 | Mittelfluenz in der ganzen App ([ADR 0010](adr/0010-mittelfluenz.md)), 107 Abbildungen aus Code ([ADR 0011](adr/0011-abbildungen-aus-code.md)), 23 Simulationen mit Aufgaben, antippbare Quellen, zweiter Faktencheck |
 | 0.9 | 10.12.2026 | K24 „Versuche auswerten“, Erklär-Karten, Schwachstellen üben, privates Inhaltspaket ([ADR 0009](adr/0009-private-inhaltspakete.md)) |
@@ -44,6 +45,6 @@ Was die App kann, seit wann, und was als Nächstes sinnvoll ist. Einzelheiten je
 ## Als Nächstes sinnvoll
 
 - Erklär-Karten (erst selbst erklären, dann Kernpunkte abhaken) auch in den älteren Kapiteln, bisher vor allem in K24.
-- Belege für die Blöcke mit „ungeprüft“, zuerst Packaging (K15 bis K20), siehe [offene Punkte](offene-punkte.md).
+- Laborablauf in K14 mit der Betriebsanweisung der Arbeitsgruppe abgleichen, siehe [offene Punkte](offene-punkte.md).
 - Kapitel zur Anlage und eigene Messbilder. Was unveröffentlicht ist, kommt in das private Inhaltspaket.
 - Statistik zum Üben und FSRS als Alternative zu SM-2 ([ADR 0004](adr/0004-sm2-wiederholung.md)), falls das Üben wieder mehr Gewicht bekommt.

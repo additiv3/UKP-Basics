@@ -11,7 +11,7 @@ Persönliche App zum Nachschlagen und Lernen rund um die **Laserablation mit ult
 - **31 Animationen** zum Einstellen und Ausprobieren, dazu alle 107 Abbildungen als Galerie, viele davon Schritt für Schritt oder zum Antippen.
 - **25 Kapitel als roter Faden** in acht Etappen, alle offen. Jede Lektion ist ein Text zum Durchlesen. „Mit Fragen“ zeigt sie Seite für Seite mit Fragen dazwischen.
 - **Üben, wenn du willst:** über 1000 Fragen und Karten mit wachsenden Abständen (SM-2), Schwachstellen, Vokabeln Deutsch und Englisch, acht Spiele rund um die Arbeit am Laser.
-- **Nachschlagen:** Formelsammlung, Glossar mit 190 Begriffen, Konstanten, Normen, 104 Quellen, Taschenrechner.
+- **Nachschlagen:** Formelsammlung, Glossar mit 190 Begriffen, Konstanten, Normen, 173 Quellen, Taschenrechner.
 - **Deutsch und Englisch** für alles, umschaltbar mit DE/EN oben auf der Seite.
 
 Fluenz heißt überall **Mittelfluenz** $F=E_\mathrm{p}/(\pi w_0^2)$ mit dem 1/e²-Radius $w_0$ ([ADR 0010](docs/adr/0010-mittelfluenz.md)). Aussagen ohne belegte Quelle tragen das Zeichen „ungeprüft“ ([Stand der Prüfung](docs/offene-punkte.md)).
