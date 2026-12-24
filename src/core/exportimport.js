@@ -28,6 +28,7 @@ export function parseImport(text) {
   const data = migrate(obj.data);
   for (const [id, it] of Object.entries(data.items)) if (!validItem(it)) delete data.items[id];
   for (const day of Object.keys(data.days)) if (!isDay(day)) delete data.days[day];
+  for (const [id, day] of Object.entries(data.read)) if (!isDay(day)) delete data.read[id];
   return data;
 }
 
@@ -46,7 +47,7 @@ export function mergeStates(local, incoming) {
     const cur = out.lessons[id];
     if (!cur || l.done < cur.done) out.lessons[id] = l;
   }
-  out.unlocked = [...new Set([...out.unlocked, ...incoming.unlocked])];
+  for (const [id, day] of Object.entries(incoming.read)) if (!out.read[id] || day < out.read[id]) out.read[id] = day;
   for (const [id, g] of Object.entries(incoming.games ?? {})) {
     const cur = out.games[id];
     out.games[id] = cur ? { best: Math.max(cur.best ?? 0, g.best ?? 0), plays: Math.max(cur.plays ?? 0, g.plays ?? 0) } : g;

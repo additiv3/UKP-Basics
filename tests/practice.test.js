@@ -1,13 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultState } from '../src/core/store.js';
+import * as store from '../src/core/store.js';
 import { scoreItem, weakIds, weakness } from '../src/core/progress.js';
 import { GRADE } from '../src/core/sm2.js';
-import { suggestGrade } from '../src/blocks/scoring.js';
+import { suggestGrade, scoreQuizAnswer, scoreCard } from '../src/blocks/scoring.js';
 import { parsePack, PACK_FORMAT } from '../src/core/pack.js';
 
 test('weak spots: only items with a lapse that are not mature, weakest first', () => {
-  const s = defaultState();
+  const s = store.defaultState();
   scoreItem(s, 'k01.q01', GRADE.good, '2026-12-01', 0); // never wrong
   scoreItem(s, 'k01.q02', GRADE.again, '2026-12-01', 0); // wrong once, last answer wrong
   scoreItem(s, 'k01.q03', GRADE.again, '2026-12-01', 0);
@@ -18,6 +18,20 @@ test('weak spots: only items with a lapse that are not mature, weakest first', (
   assert.deepEqual(weakIds(s), ['k01.q04', 'k01.q02', 'k01.q03']);
   s.items['k01.q03'].int = 30; // mature again: no longer a weak spot
   assert.deepEqual(weakIds(s), ['k01.q04', 'k01.q02']);
+});
+
+test('practice round: new questions enter the repetition, known ones keep their schedule unless they are missed', () => {
+  store.init();
+  const ctx = { mode: 'practice' };
+  const item = (id) => store.get().items[id];
+  assert.deepEqual(scoreQuizAnswer('k01.q01', true, ctx, 1, {}), { xp: 10, counted: true });
+  assert.deepEqual(scoreCard('k01.c01', GRADE.easy, ctx, {}), { xp: 5, counted: true });
+  assert.ok(item('k01.q01').due && item('k01.c01').due);
+  const before = { ...item('k01.q01') };
+  assert.deepEqual(scoreQuizAnswer('k01.q01', true, ctx, 1, { known: true }), { xp: 1, counted: false });
+  assert.deepEqual(item('k01.q01'), before);
+  assert.equal(scoreQuizAnswer('k01.q01', false, ctx, 1, { known: true }).counted, true);
+  assert.equal(item('k01.q01').lapses, 1);
 });
 
 test('explain cards suggest a grade from the ticked key points', () => {

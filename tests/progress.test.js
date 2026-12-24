@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultState } from '../src/core/store.js';
-import { addXp, completeLesson, levelInfo, scoreItem, streak, totalXp, dueIds, chapterStatus, recordGame, XP } from '../src/core/progress.js';
+import { defaultState, migrate } from '../src/core/store.js';
+import { addXp, completeLesson, markRead, lessonSeen, levelInfo, scoreItem, streak, totalXp, dueIds, chapterStatus, recordGame, XP } from '../src/core/progress.js';
 import { buildExport, mergeStates, parseImport } from '../src/core/exportimport.js';
 
 test('level thresholds follow 1 + floor(sqrt(xp/40))', () => {
@@ -35,27 +35,62 @@ test('scoring an item updates SM-2 state and XP; lessons award XP once', () => {
   assert.equal(totalXp(s), 10 + XP.lesson);
 });
 
-test('chapter status: planned, locked, open, running, done', () => {
+test('chapter status: planned, open, running, done; nothing is ever locked', () => {
   const s = defaultState();
   const ch = (id, lessons) => ({ id, lektionen: lessons.map((l) => ({ id: l, blocks: [] })) });
   const chapters = new Map([
     ['k01', ch('k01', ['k01.l01', 'k01.l02'])],
     ['k02', ch('k02', ['k02.l01'])],
   ]);
-  const m1 = { id: 'k01', voraussetzungen: [] };
-  const m2 = { id: 'k02', voraussetzungen: ['k01'] };
-  assert.equal(chapterStatus(s, { id: 'k03', voraussetzungen: [] }, chapters), 'geplant');
-  assert.equal(chapterStatus(s, m1, chapters), 'offen');
-  assert.equal(chapterStatus(s, m2, chapters), 'gesperrt');
-  completeLesson(s, 'k01.l01', '2026-10-14');
-  assert.equal(chapterStatus(s, m1, chapters), 'laeuft');
-  assert.equal(chapterStatus(s, m2, chapters), 'gesperrt'); // 50 % < 80 %
-  completeLesson(s, 'k01.l02', '2026-10-14');
-  assert.equal(chapterStatus(s, m1, chapters), 'fertig');
-  assert.equal(chapterStatus(s, m2, chapters), 'offen');
-  const s2 = defaultState();
-  s2.unlocked.push('k02');
-  assert.equal(chapterStatus(s2, m2, chapters), 'offen');
+  const status = (id, voraussetzungen = []) => chapterStatus(s, { id, voraussetzungen }, chapters);
+  assert.equal(status('k03'), 'geplant');
+  assert.equal(status('k01'), 'offen');
+  assert.equal(status('k02', ['k01']), 'offen'); // builds on k01, which nobody has opened yet
+  markRead(s, 'k01.l01', '2026-10-14');
+  assert.equal(status('k01'), 'laeuft');
+  completeLesson(s, 'k01.l02', '2026-10-14'); // reading and answering both count
+  assert.equal(status('k01'), 'fertig');
+});
+
+test('reading a lesson is noted once and pays no XP', () => {
+  const s = defaultState();
+  assert.equal(markRead(s, 'k01.l01', '2026-10-14'), true);
+  assert.equal(markRead(s, 'k01.l01', '2026-10-20'), false);
+  assert.equal(s.read['k01.l01'], '2026-10-14');
+  assert.equal(totalXp(s), 0);
+  assert.equal(lessonSeen(s, 'k01.l01'), true);
+  assert.equal(lessonSeen(s, 'k01.l02'), false);
+});
+
+test('read lessons survive export and import, merging keeps the earlier date; files from before 0.11 still work', () => {
+  const [a, b] = [defaultState(), defaultState()];
+  markRead(a, 'k01.l01', '2026-10-14');
+  markRead(b, 'k01.l01', '2026-10-12');
+  markRead(b, 'k01.l02', '2026-10-13');
+  const m = mergeStates(a, parseImport(JSON.stringify(buildExport(b, '0.11.0'))));
+  assert.deepEqual(m.read, { 'k01.l01': '2026-10-12', 'k01.l02': '2026-10-13' });
+  const old = buildExport(a, '0.10.0');
+  delete old.data.read;
+  assert.deepEqual(parseImport(JSON.stringify(old)).read, {});
+});
+
+test('progress of version 0.10 (with locks, without reading marks) is taken over', () => {
+  const old = {
+    schema: 1,
+    profile: { created: '2026-11-20', lastExport: null },
+    days: { '2026-12-23': { xp: 120, n: 14 } },
+    items: {},
+    lessons: { 'k07.l01': { done: '2026-12-20' } },
+    unlocked: ['k07'],
+    games: { liuplot: { best: 7, plays: 3 } },
+    settings: { dailyGoal: 60, reviewBatch: 25, lang: 'en' },
+  };
+  const s = migrate(old);
+  assert.equal(totalXp(s), 120);
+  assert.equal(lessonSeen(s, 'k07.l01'), true);
+  assert.equal(s.games.liuplot.best, 7);
+  assert.deepEqual(s.settings, { dailyGoal: 60, reviewBatch: 25, lang: 'en', modus: 'lesen', pins: null });
+  assert.equal('unlocked' in s, false);
 });
 
 test('export round-trips and import rejects foreign or broken files', () => {

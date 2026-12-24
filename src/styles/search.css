@@ -1,0 +1,116 @@
+/* Search on the start page (src/ui/search.js): field, filter chips, results by type. */
+.search-field {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+}
+.search-ic {
+  position: absolute;
+  left: 14px;
+  display: grid;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  min-height: 52px;
+  padding: 0 48px 0 44px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+.search-clear {
+  position: absolute;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.results {
+  margin-top: 10px;
+}
+.hits h2 {
+  margin: 1.1em 0 0.4em;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.hit {
+  display: flex;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+}
+/* rows of one group form one card */
+.hit + .hit {
+  border-top: 0;
+}
+.hits .hit:first-of-type {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.hits .hit:last-of-type {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.hits .hit:only-of-type {
+  border-radius: var(--radius);
+}
+a.hit {
+  color: var(--text);
+  text-decoration: none;
+}
+.hit-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hit-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.35;
+}
+.hit-body small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.hit-text {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.hit-text mark {
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--text);
+}
+.hit .formula {
+  padding: 4px 0;
+  text-align: left;
+}
+.hits-more {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}

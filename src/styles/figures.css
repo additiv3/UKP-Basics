@@ -67,7 +67,7 @@
 
 /* ---------- text ---------- */
 .fg-l, .fg-t, .fg-s, .fg-x {
-  font-family: var(--font-text, -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   fill: var(--fig-line);
   stroke: none;
 }
@@ -162,7 +162,7 @@ figcaption {
 }
 .figure-nav {
   display: grid;
-  grid-template-columns: 48px 1fr 48px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
@@ -188,7 +188,8 @@ figcaption {
   justify-content: center;
 }
 .fig-dot {
-  width: 26px;
+  flex: 0 1 26px;
+  min-width: 0;
   height: 40px;
   padding: 0;
   border: 0;

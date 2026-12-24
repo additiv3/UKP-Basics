@@ -7,8 +7,9 @@ import { toDay } from '../core/dates.js';
 export const isKnown = (id) => (store.get().items[id]?.seen ?? 0) > 0;
 
 /**
- * Extra practice outside the schedule (weak spots, chapter practice): a miss is real evidence and restarts the item,
- * a hit leaves the SM-2 schedule alone, so practising early never inflates the intervals. One XP per hit.
+ * Extra practice outside the schedule (weak spots, a topic, a chapter) with items seen before: a miss is real evidence
+ * and restarts the item, a hit leaves the SM-2 schedule alone, so practising early never inflates the intervals.
+ * One XP per hit. Items never seen before count like a first attempt in a lesson.
  */
 function scorePractice(id, correct, today, grade = GRADE.again) {
   if (!correct) {
@@ -20,13 +21,13 @@ function scorePractice(id, correct, today, grade = GRADE.again) {
 }
 
 /**
- * Score a quiz answer. Lesson mode: only the first attempt of a new item counts for SM-2;
+ * Score a quiz answer. Lesson mode, new items in a practice round: only the first attempt counts for SM-2;
  * a correct retry after a counted miss gives a small XP bonus once. Review mode: always counts.
  * flags: per-block-instance object { known, firstCounted, retryPaid } (mutated).
  */
 export function scoreQuizAnswer(id, correct, ctx, attempt, flags) {
   const today = toDay();
-  if (ctx.mode === 'practice') return scorePractice(id, correct, today);
+  if (ctx.mode === 'practice' && flags.known) return scorePractice(id, correct, today);
   if (ctx.mode === 'review') {
     const xp = correct ? XP.review : 0;
     store.mutate((s) => scoreItem(s, id, correct ? GRADE.good : GRADE.again, today, xp));
@@ -49,7 +50,7 @@ export function scoreQuizAnswer(id, correct, ctx, attempt, flags) {
 /** Score a flashcard grade (SM-2 quality 1/3/4/5). Returns { xp, counted }. */
 export function scoreCard(id, grade, ctx, flags) {
   const today = toDay();
-  if (ctx.mode === 'practice') return scorePractice(id, grade >= 3, today, grade);
+  if (ctx.mode === 'practice' && flags.known) return scorePractice(id, grade >= 3, today, grade);
   if (ctx.mode === 'review') {
     const xp = grade >= 3 ? XP.review : 0;
     store.mutate((s) => scoreItem(s, id, grade, today, xp));

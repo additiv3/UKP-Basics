@@ -1,7 +1,7 @@
 {
   "name": "UKP-Basics",
   "short_name": "UKP-Basics",
-  "description": "Lern-App zur Ultrakurzpuls-Laserablation im Halbleiter-Packaging",
+  "description": "Nachschlagen und Lernen rund um die Laserablation mit ultrakurzen Pulsen (UKP)",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -14,5 +14,11 @@
     { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Themen", "url": "./#/themen", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Formeln", "url": "./#/formeln", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Animationen", "url": "./#/labor", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Glossar", "url": "./#/glossar", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

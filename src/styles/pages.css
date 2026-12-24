@@ -1,4 +1,4 @@
-/* Chapter page, glossary list, bibliography and profile. */
+/* Chapter page, glossary list, bibliography and settings. */
 
 /* ---------- Rows of lessons and terms ---------- */
 .lesson-row,
@@ -13,9 +13,6 @@
   color: var(--text);
   text-decoration: none;
 }
-.lesson-row.disabled {
-  opacity: 0.65;
-}
 .lesson-body,
 .gloss-body {
   flex: 1;
@@ -25,6 +22,7 @@
   gap: 2px;
 }
 .chapter-kurz,
+.lesson-kurz,
 .lesson-body small,
 .gloss-short {
   font-size: 0.88rem;
@@ -48,9 +46,6 @@
   background: var(--surface);
   overflow: hidden;
 }
-.source-list:empty {
-  display: none;
-}
 .source-row {
   display: flex;
   align-items: center;
@@ -62,7 +57,7 @@
   font-size: 0.92rem;
   line-height: 1.35;
 }
-.source-row + .source-row {
+.source-row:not([hidden]) ~ .source-row {
   border-top: 1px solid var(--line);
 }
 .source-row small {
@@ -100,13 +95,54 @@
 .goals {
   padding-left: 1.2em;
 }
-.prereq {
-  font-size: 0.92rem;
+.lesson-list + .btn {
+  margin-top: 10px;
 }
-.practice-btn {
-  gap: 8px;
-  width: 100%;
-  margin: 4px 0 14px;
+.context-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+/* the chapter at a glance: folded lists of statements, formulas and pictures */
+.fold {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.fold summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold-ic {
+  display: grid;
+  color: var(--stage-text, var(--accent));
+}
+.fold-n {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.fold .chev {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.fold[open] .chev {
+  transform: rotate(180deg);
+}
+.glance {
+  margin: 0 14px;
+  padding: 12px 0 6px;
+  border-top: 1px solid var(--line);
 }
 .lesson-row .tag-live svg {
   fill: currentColor;
@@ -116,7 +152,7 @@
   color: var(--accent);
 }
 
-/* ---------- Profile ---------- */
+/* ---------- Settings ---------- */
 .setting {
   display: flex;
   align-items: center;
@@ -132,4 +168,22 @@
   padding: 12px;
   border-radius: 12px;
   background: var(--surface-2);
+}
+
+/* ---------- Narrow screens: small phones, and iPhones set to "larger" display ---------- */
+@media (max-width: 350px) {
+  .segmented {
+    max-width: 100%;
+  }
+  .segmented .seg {
+    min-width: 0;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .langswitch button {
+    min-width: 36px;
+    padding: 0 7px;
+  }
 }

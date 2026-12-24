@@ -1,0 +1,87 @@
+/* Topic page, list of topics, and the lists of links below pages. */
+.page-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--fig-soft);
+  cursor: pointer;
+}
+.pin.on {
+  color: var(--xp);
+}
+.pin.on svg {
+  fill: currentColor;
+}
+.pinned-tile {
+  position: relative;
+  display: grid;
+}
+.pinned-tile .pin {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.topic-page h1 {
+  margin-bottom: 0.25em;
+}
+.topic-page > .block {
+  margin: 14px 0 26px; /* the answer, before the parts */
+}
+.topic-part {
+  margin: 0 0 20px;
+  scroll-margin-top: calc(var(--sat) + 10px);
+}
+.topic-part h2 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+}
+.praxis {
+  margin: 4px 0 18px;
+  border-left: 4px solid var(--stage, var(--accent));
+  background: color-mix(in srgb, var(--stage, var(--accent)) 12%, var(--surface));
+}
+.praxis .callout-title {
+  color: var(--stage-text, var(--accent));
+}
+
+/* rows of links */
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.link-list h2 {
+  margin: 1em 0 0;
+}
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.row-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.row-title {
+  flex: 1;
+  font-weight: 650;
+  line-height: 1.3;
+}

@@ -1,10 +1,9 @@
-// Pure progress logic (XP, levels, streak, availability). Functions take state explicitly; no DOM.
+// Pure progress logic (XP, levels, streak, chapter progress). Functions take state explicitly; no DOM.
 import { addDays } from './dates.js';
 import { review, isDue, maturity } from './sm2.js';
 import { t } from './i18n.js';
 
 export const XP = { quizFirst: 10, quizRetry: 3, card: 5, lesson: 20, review: 3, practice: 1 };
-const UNLOCK_THRESHOLD = 0.8;
 
 const LEVEL_TITLES = [
   'Photon-Neuling',
@@ -63,10 +62,18 @@ export function scoreItem(state, id, q, today, xp) {
   addXp(state, today, xp, 1);
 }
 
+/** Every question of the lesson was answered. Pays XP once. Mutates state. */
 export function completeLesson(state, lessonId, today) {
   if (state.lessons[lessonId]) return false;
   state.lessons[lessonId] = { done: today };
   addXp(state, today, XP.lesson, 0);
+  return true;
+}
+
+/** The lesson was read to its end (reading mode); keeps the first date. Mutates state. */
+export function markRead(state, lessonId, today) {
+  if (state.read[lessonId]) return false;
+  state.read[lessonId] = today;
   return true;
 }
 
@@ -84,6 +91,9 @@ export function recordGame(state, id, score, today, xpPerPoint = 2) {
 }
 
 export const lessonDone = (state, lessonId) => Boolean(state.lessons[lessonId]);
+
+/** Read or practised: either way you have been through the lesson. */
+export const lessonSeen = (state, lessonId) => Boolean(state.lessons[lessonId] || state.read[lessonId]);
 
 export function dueIds(state, today) {
   return Object.entries(state.items)
@@ -125,33 +135,31 @@ export function weakIds(state) {
     .map(([id]) => id);
 }
 
-/** Item ids of a chapter: every quiz/karte block in all lessons. */
-export function chapterItemIds(chapter) {
-  return chapter.lektionen.flatMap((l) => l.blocks.filter((b) => b.typ === 'quiz' || b.typ === 'karte').map((b) => b.id));
-}
+export const isItem = (b) => b.typ === 'quiz' || b.typ === 'karte';
 
+/** Ids of the questions and cards in the given lessons. */
+export const lessonItemIds = (lessons) => lessons.flatMap((l) => l.blocks.filter(isItem).map((b) => b.id));
+
+/** lessons: how many there are, seen: read or practised, done: all questions answered; items and mature count questions and cards. */
 export function chapterStats(state, chapter) {
-  const lessons = chapter.lektionen.length;
-  const done = chapter.lektionen.filter((l) => lessonDone(state, l.id)).length;
-  const ids = chapterItemIds(chapter);
-  const mature = ids.filter((id) => maturity(state.items[id]) === 'gefestigt').length;
-  return { lessons, done, fraction: lessons ? done / lessons : 0, items: ids.length, mature };
+  const lessons = chapter.lektionen;
+  const ids = lessonItemIds(lessons);
+  const seen = lessons.filter((l) => lessonSeen(state, l.id)).length;
+  return {
+    lessons: lessons.length,
+    seen,
+    done: lessons.filter((l) => lessonDone(state, l.id)).length,
+    fraction: lessons.length ? seen / lessons.length : 0,
+    items: ids.length,
+    mature: ids.filter((id) => maturity(state.items[id]) === 'gefestigt').length,
+  };
 }
 
-/**
- * Chapter status for the path view.
- * 'geplant' (no content yet), 'gesperrt' (prerequisites open, not unlocked), 'offen', 'laeuft', 'fertig'.
- */
+/** 'geplant' (no content yet), 'offen', 'laeuft' or 'fertig'. Nothing is locked: the order is a suggestion (ADR 0012). */
 export function chapterStatus(state, meta, chapters) {
   const chapter = chapters.get(meta.id);
   if (!chapter) return 'geplant';
-  const { done, lessons } = chapterStats(state, chapter);
-  if (lessons > 0 && done === lessons) return 'fertig';
-  if (done > 0) return 'laeuft';
-  const prereqOk = (meta.voraussetzungen ?? []).every((pid) => {
-    const p = chapters.get(pid);
-    return p && chapterStats(state, p).fraction >= UNLOCK_THRESHOLD;
-  });
-  if (prereqOk || state.unlocked.includes(meta.id)) return 'offen';
-  return 'gesperrt';
+  const { seen, lessons } = chapterStats(state, chapter);
+  if (lessons > 0 && seen === lessons) return 'fertig';
+  return seen > 0 ? 'laeuft' : 'offen';
 }

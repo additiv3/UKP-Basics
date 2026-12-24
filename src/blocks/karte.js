@@ -91,8 +91,8 @@ export function render(block, ctx) {
             },
           },
           h('span', { class: 'grade-label' }, t(label)),
-          // in practice mode a hit leaves the schedule alone, so there is no interval to preview
-          ctx.mode === 'practice' ? null : h('span', { class: 'grade-int' }, intervalText(review(current, q, today).int)),
+          // a hit on a known card leaves the schedule alone in a practice round, so there is no interval to preview
+          ctx.mode === 'practice' && flags.known ? null : h('span', { class: 'grade-int' }, intervalText(review(current, q, today).int)),
         ),
       ),
     );

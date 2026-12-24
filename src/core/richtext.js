@@ -11,7 +11,7 @@ export function setGlossary(map) {
   glossaryTerms = map;
 }
 
-export const esc = (s) =>
+const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function math(latex, display = false) {
@@ -83,7 +83,7 @@ const UNIT = /(?:[([„“‚‘]|&quot;)*\u0001(\d+)\u0002(?:[)\].,;:!?…“�
 /** One line of text (no paragraph wrapping). */
 export function inline(str) {
   const parts = []; // set aside, so that the markup around them stays in one piece
-  const text = String(str).replace(/\$([^$]+)\$|`([^`]+)`/g, (_, latex, code) => `\u0001${parts.push(latex ? math(latex) : `<code>${esc(code)}</code>`) - 1}\u0002`);
+  const text = String(str ?? '').replace(/\$([^$]+)\$|`([^`]+)`/g, (_, latex, code) => `\u0001${parts.push(latex ? math(latex) : `<code>${esc(code)}</code>`) - 1}\u0002`);
   // .unit: no line break inside or before the punctuation, unless it is wider than the line
   return plain(text).replace(UNIT, (m, i) => `<span class="unit">${m.replace(/\u0001\d+\u0002/, () => parts[i])}</span>`);
 }

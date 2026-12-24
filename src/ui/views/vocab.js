@@ -1,13 +1,14 @@
 // Vocabulary trainer: every glossary term becomes two flashcards (DE -> EN and EN -> DE) with SM-2 repetition.
-import { h } from '../dom.js';
+import { h, shuffled } from '../dom.js';
 import { icon } from '../icons.js';
 import * as store from '../../core/store.js';
 import { dueIds } from '../../core/progress.js';
 import { toDay } from '../../core/dates.js';
-import { shuffled } from '../dom.js';
+import { query } from '../../core/router.js';
 import { t } from '../../core/i18n.js';
 import { runSession } from './review.js';
 import { langSwitch } from '../langswitch.js';
+import { pageTop } from '../tiles.js';
 
 const DIRS = [
   { id: 'both', label: 'Beide' },
@@ -29,13 +30,12 @@ export async function render(_params, app) {
   const fresh = shuffled(cards.filter((c) => !state.items[c.id])).slice(0, NEW_PER_ROUND).map((c) => c.id);
 
   const page = h('div', { class: 'page vocab' });
-  const params = new URLSearchParams(location.hash.split('?')[1] ?? '');
-  const mode = params.get('start');
+  const mode = query().get('start');
 
   if (mode) {
     const ids = mode === 'due' ? due.slice(0, 20) : mode === 'new' ? fresh : [...due.slice(0, 10), ...fresh].slice(0, 20);
     if (ids.length) {
-      await runSession(app, page, ids, { backHref: '#/vokabeln', kicker: t('Vokabeln'), moreHref: '#/vokabeln', moreLabel: t('Zur Vokabelübersicht') });
+      await runSession(app, page, ids, { backHref: '#/vokabeln', kicker: t('Vokabeln') });
       return page;
     }
   }
@@ -48,7 +48,9 @@ export async function render(_params, app) {
   return h(
     'div',
     { class: 'page vocab' },
-    h('div', { class: 'row-between' }, h('div', {}, h('p', { class: 'kicker' }, 'Vocabulary'), h('h1', {}, t('Vokabeln'))), langSwitch(app)),
+    pageTop('#/ueben', t('Üben'), langSwitch(app)),
+    h('p', { class: 'kicker' }, 'Vocabulary'),
+    h('h1', {}, t('Vokabeln')),
     h('p', { class: 'lead' }, t('Alle Fachbegriffe des Glossars als Karteikarten in beide Richtungen. Du musst die Begriffe auf Englisch sicher benennen und verstehen können.')),
     h('section', { class: 'stats three' }, stat(cards.length, t('Karten')), stat(known.length, t('begonnen')), stat(due.length, t('fällig'))),
     h(

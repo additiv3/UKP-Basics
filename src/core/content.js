@@ -1,10 +1,12 @@
-// Loads all content JSON (small, precached by the service worker) and builds lookup tables.
+// Loads all content JSON (small, precached by the service worker) and builds lookup tables: chapters, lessons, blocks,
+// questions (items), terms, sources and the topics of the start page.
 // German files are the source of truth; English lives in content/en/* as overlays that only carry
 // translated fields (ids, indices and numbers stay in the German file). Missing overlay entries fall back to German.
 import { setGlossary } from './richtext.js';
 import { setSources } from './citations.js';
 import { t } from './i18n.js';
 import { loadPack } from './pack.js';
+import { isItem } from './progress.js';
 
 // ?nosw (development) bypasses the HTTP cache so edited content shows up immediately
 const DEV = typeof location !== 'undefined' && location.search.includes('nosw');
@@ -22,37 +24,27 @@ async function getJson(path, optional = false) {
 }
 
 let rawCache = null;
-const enCache = { loaded: false, index: null, glossar: null, quellen: null, chapters: new Map() };
+// English overlays; the glossary is always loaded, so that both languages are at hand in look-ups and vocabulary cards
+const SHARED = ['glossar', 'quellen', 'labor', 'themen', 'referenz'];
+let enCache = null;
+let enGlossary = null;
 
 async function loadRaw() {
   if (rawCache) return rawCache;
   const index = await getJson('content/index.json');
-  const [glossar, quellen, labor] = await Promise.all([getJson('content/glossar.json'), getJson('content/quellen.json'), getJson('content/labor.json')]);
-  const chapters = new Map();
-  await Promise.all(
-    index.kapitel
-      .filter((k) => k.datei)
-      .map(async (k) => {
-        chapters.set(k.id, await getJson(`content/${k.datei}`));
-      }),
-  );
-  rawCache = { index, glossar, quellen, labor, chapters };
+  const written = index.kapitel.filter((k) => k.datei);
+  const files = await Promise.all([...SHARED.map((f) => `${f}.json`), ...written.map((k) => k.datei)].map((f) => getJson(`content/${f}`)));
+  const chapters = new Map(written.map((k, i) => [k.id, files[SHARED.length + i]])); // in the order of the path
+  rawCache = { index, chapters, ...Object.fromEntries(SHARED.map((name, i) => [name, files[i]])) };
   return rawCache;
 }
 
 async function loadEn(raw) {
-  if (enCache.loaded) return enCache;
-  enCache.index = await getJson('content/en/index.json', true);
-  enCache.glossar ??= await getJson('content/en/glossar.json', true);
-  enCache.quellen = await getJson('content/en/quellen.json', true);
-  await Promise.all(
-    raw.index.kapitel
-      .filter((k) => k.datei)
-      .map(async (k) => {
-        enCache.chapters.set(k.id, await getJson(`content/en/${k.datei}`, true));
-      }),
-  );
-  enCache.loaded = true;
+  if (enCache) return enCache;
+  const written = raw.index.kapitel.filter((k) => k.datei);
+  const names = ['index', ...SHARED];
+  const files = await Promise.all([...names.map((f) => `${f}.json`), ...written.map((k) => k.datei)].map((f) => getJson(`content/en/${f}`, true)));
+  enCache = { chapters: new Map(written.map((k, i) => [k.id, files[names.length + i]])), ...Object.fromEntries(names.map((name, i) => [name, files[i]])) };
   return enCache;
 }
 
@@ -67,6 +59,7 @@ function localizeChapter(ch, ov) {
     lektionen: ch.lektionen.map((l) => ({
       ...l,
       titel: ov.lektionen?.[l.id] ?? l.titel,
+      kurz: ov.lektionen_kurz?.[l.id] ?? l.kurz,
       blocks: l.blocks.map((b) => (ov.blocks?.[b.id] ? { ...b, ...ov.blocks[b.id] } : b)),
     })),
   };
@@ -79,6 +72,16 @@ function localizeIndex(index, ov) {
     stufen: index.stufen.map((s) => ({ ...s, ...(ov.stufen?.[s.id] ?? {}) })),
     kapitel: index.kapitel.map((k) => ({ ...k, ...(ov.kapitel?.[k.id] ?? {}) })),
   };
+}
+
+/** Simulations and games: titles from the overlay, order and grouping from the German file. */
+const localizeLabor = (labor, ov) => Object.fromEntries(['sims', 'spiele'].map((list) => [list, labor[list].map((x) => ({ ...x, ...(ov?.[list]?.[x.id] ?? {}) }))]));
+
+/** Topics of the start page: texts of their own plus the blocks, lessons and terms they point to. */
+function buildTopics(themen, ov) {
+  const topics = new Map(themen.themen.map((x) => [x.id, { ...x, ...(ov?.themen?.[x.id] ?? {}) }]));
+  const groups = themen.gruppen.map((g) => ({ ...g, ...(ov?.gruppen?.[g.id] ?? {}), topics: [...topics.values()].filter((x) => x.gruppe === g.id) }));
+  return { topics, topicGroups: groups, startTopics: themen.start };
 }
 
 /** Glossary term with display fields: name (UI language) and alt (the other language's term).
@@ -152,6 +155,7 @@ function withPack(raw, pack) {
     id: ch.id,
     stufe: stufe.id,
     titel: ch.titel,
+    kurztitel: ch.kurztitel,
     kurz: ch.kurz ?? '',
     bezug: ch.bezug,
     voraussetzungen: ch.voraussetzungen ?? [],
@@ -164,7 +168,7 @@ function withPack(raw, pack) {
   const enIndex = {
     stufen: en.stufe ? { [stufe.id]: en.stufe } : {},
     // only fields that are present, so a missing translation keeps the German text
-    kapitel: Object.fromEntries(Object.entries(en.kapitel ?? {}).map(([id, o]) => [id, Object.fromEntries(['titel', 'kurz', 'bezug'].filter((k) => o[k] != null).map((k) => [k, o[k]]))])),
+    kapitel: Object.fromEntries(Object.entries(en.kapitel ?? {}).map(([id, o]) => [id, Object.fromEntries(['titel', 'kurztitel', 'kurz', 'bezug'].filter((k) => o[k] != null).map((k) => [k, o[k]]))])),
   };
   return { raw: { ...raw, index, chapters }, enIndex, enChapters: new Map(Object.entries(en.kapitel ?? {})) };
 }
@@ -193,14 +197,15 @@ export async function loadAll(lang = 'de') {
   const chapters = new Map();
   for (const [id, ch] of raw.chapters) chapters.set(id, lang === 'en' ? localizeChapter(ch, en.chapters.get(id) ?? merged.enChapters.get(id)) : ch);
 
-  // the English glossary is small and always loaded, so both languages are at hand in look-ups and vocab cards
-  if (!enCache.glossar) enCache.glossar = await getJson('content/en/glossar.json', true);
-  const enGloss = enCache.glossar;
+  enGlossary ??= en?.glossar ?? (await getJson('content/en/glossar.json', true));
+  const enGloss = enGlossary;
   const terms = new Map(raw.glossar.begriffe.map((b) => [b.id, localizeTerm(b, lang === 'en' ? enGloss?.[b.id] : null, lang, enGloss)]));
   const glossaryNames = new Map([...terms.values()].map((b) => [b.id, b.name]));
   setGlossary(glossaryNames);
 
-  const items = new Map(); // quiz/karte id -> { chapter, lesson, block }
+  const lessons = new Map(); // lesson id -> { chapter, lesson }
+  const blocks = new Map(); // block id -> { chapter, lesson, block }
+  const items = new Map(); // the questions and cards among them, plus the vocabulary cards
   const termChapters = new Map(); // glossary id -> Set(chapter ids)
   for (const chapter of raw.chapters.values()) {
     for (const m of JSON.stringify(chapter).matchAll(/\[\[([a-z0-9-]+)/g)) {
@@ -210,8 +215,11 @@ export async function loadAll(lang = 'de') {
   }
   for (const chapter of chapters.values()) {
     for (const lesson of chapter.lektionen) {
+      lessons.set(lesson.id, { chapter, lesson });
       for (const block of lesson.blocks) {
-        if (block.typ === 'quiz' || block.typ === 'karte') items.set(block.id, { chapter, lesson, block });
+        const entry = { chapter, lesson, block };
+        blocks.set(block.id, entry);
+        if (isItem(block)) items.set(block.id, entry);
       }
     }
   }
@@ -222,9 +230,20 @@ export async function loadAll(lang = 'de') {
 
   const sources = new Map(raw.quellen.quellen.map((q) => [q.id, lang === 'en' ? { ...q, ...(en.quellen?.[q.id] ?? {}) } : q]));
   setSources(sources);
-  const data = { lang, index, chapters, items, terms, termChapters, sources, labor: raw.labor, vocab, glossaryNames };
+  const labor = localizeLabor(raw.labor, en?.labor);
+  const referenz = en?.referenz ?? raw.referenz; // constants, rules of thumb, standards
+  const data = { lang, index, chapters, lessons, blocks, items, terms, termChapters, sources, labor, referenz, vocab, glossaryNames, ...buildTopics(raw.themen, en?.themen) };
   dataCache.set(lang, data);
   return data;
 }
 
 export const chapterMeta = (data, id) => data.index.kapitel.find((k) => k.id === id);
+
+/** Short name for chips and lists: "Strahloptik" instead of "Strahloptik: vom Laser zum Fokus". */
+export const shortTitle = (meta) => meta.kurztitel ?? meta.titel;
+
+/** Lessons that contain a block for which fits(block) is true: [{ chapter, lesson }], in the order of the path. */
+export const lessonsWith = (data, fits) => [...data.lessons.values()].filter(({ lesson }) => lesson.blocks.some(fits));
+
+/** Address of a passage: the lesson opens there. */
+export const passageHref = ({ chapter, lesson, block }) => `#/kapitel/${chapter.id}/${lesson.id}${block ? `?b=${block.id}` : ''}`;

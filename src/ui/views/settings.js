@@ -1,13 +1,13 @@
-// Profile and settings: stats, language, goals, backup (export/import), storage, version, reset.
+// Settings: language, lesson view, goals, backup (export/import), private pack, version, reset.
 import { h, toast } from '../dom.js';
 import * as store from '../../core/store.js';
 import * as storage from '../../core/storage.js';
-import { levelInfo, totalXp, streak } from '../../core/progress.js';
 import { buildExport, deliverExport, parseImport, mergeStates } from '../../core/exportimport.js';
 import { toDay } from '../../core/dates.js';
-import { maturity } from '../../core/sm2.js';
 import { t } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
+import { modeSwitch } from '../modeswitch.js';
+import { pageTop } from '../tiles.js';
 import { APP_VERSION } from '../../version.js';
 import { parsePack, loadPack, savePack, clearPack, packSummary } from '../../core/pack.js';
 import { loadAll, resetContentCache } from '../../core/content.js';
@@ -73,13 +73,8 @@ function packSection(app) {
 
 export async function render(_params, app) {
   const state = store.get();
-  const today = toDay();
-  const lv = levelInfo(totalXp(state));
-  const items = Object.values(state.items);
-  const mature = items.filter((it) => maturity(it) === 'gefestigt').length;
   const persisted = await (navigator.storage?.persisted?.() ?? Promise.resolve(null)).catch(() => null);
 
-  const stat = (value, label) => h('div', { class: 'stat' }, h('strong', {}, String(value)), h('span', {}, label));
   const importBox = h('div', { class: 'import-box', hidden: true });
   const fileInput = h('input', {
     type: 'file',
@@ -103,7 +98,7 @@ export async function render(_params, app) {
         );
       } catch (e) {
         importBox.hidden = false;
-        importBox.replaceChildren(h('p', { class: 'verdict bad' }, e.message));
+        importBox.replaceChildren(h('p', { class: 'verdict bad' }, t(e.message)));
       }
     },
   });
@@ -111,8 +106,8 @@ export async function render(_params, app) {
   return h(
     'div',
     { class: 'page' },
-    h('h1', {}, t('Profil')),
-    h('section', { class: 'stats' }, stat(`Lv ${lv.level}`, lv.title), stat(totalXp(state), t('XP gesamt')), stat(streak(state, today), t('Tage in Folge')), stat(`${mature}/${items.length}`, t('gefestigt'))),
+    pageTop('#/', t('Start')),
+    h('h1', {}, t('Einstellungen')),
     h(
       'section',
       {},
@@ -123,7 +118,14 @@ export async function render(_params, app) {
     h(
       'section',
       {},
-      h('h2', {}, t('Lernen')),
+      h('h2', {}, t('Lektionen')),
+      h('p', { class: 'hint' }, t('„Lesen“ zeigt eine Lektion als durchgehenden Text. „Mit Fragen“ führt dich Seite für Seite, mit den Fragen dazwischen.')),
+      modeSwitch(app),
+    ),
+    h(
+      'section',
+      {},
+      h('h2', {}, t('Üben')),
       select(t('Tagesziel (XP)'), state.settings.dailyGoal, [20, 40, 60, 100], (v) => store.mutate((s) => { s.settings.dailyGoal = v; })),
       select(t('Fragen pro Wiederholungsrunde'), state.settings.reviewBatch, [10, 15, 25, 40], (v) => store.mutate((s) => { s.settings.reviewBatch = v; })),
     ),
@@ -131,7 +133,7 @@ export async function render(_params, app) {
       'section',
       {},
       h('h2', {}, t('Datensicherung')),
-      h('p', { class: 'hint' }, t('Dein Fortschritt liegt nur in diesem Browser. iOS kann ihn löschen, wenn die App lange ungenutzt bleibt. Sichere ihn deshalb regelmäßig.')),
+      h('p', { class: 'hint' }, t('Dein Fortschritt liegt nur auf diesem Gerät. Der Browser kann ihn löschen, wenn die App lange ungenutzt bleibt, vor allem auf dem iPhone. Sichere ihn deshalb regelmäßig. Mit der Datei nimmst du ihn auch auf ein anderes Gerät mit.')),
       h('p', { class: 'hint' }, state.profile.lastExport ? t('Letztes Backup: {d}', { d: state.profile.lastExport }) : t('Noch kein Backup erstellt.')),
       h('div', { class: 'quiz-actions' }, [
         h('button', { type: 'button', class: 'btn btn-primary', onClick: async () => {

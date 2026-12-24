@@ -99,6 +99,43 @@ async function openFigure(block, step) {
   panZoom(stage, box);
 }
 
+/* ---------- small preview for the gallery: loaded when it comes near the screen, opens full screen ---------- */
+
+const thumbs = new WeakMap(); // button -> block
+const loader = new IntersectionObserver(
+  (entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      loader.unobserve(target);
+      drawThumb(target, thumbs.get(target));
+    }
+  },
+  { rootMargin: '400px 0px' },
+);
+
+async function drawThumb(btn, block) {
+  const src = figureSrc(block);
+  try {
+    btn.innerHTML = await loadSvg(src);
+  } catch {
+    btn.append(h('img', { src, alt: '' }));
+  }
+  if (!block.schritte?.length) return;
+  btn.classList.add('steps'); // a sequence is shown in its last step
+  const last = block.schritte.length;
+  for (const g of btn.querySelectorAll('[data-s]')) {
+    const [from, to = Infinity] = g.dataset.s.split('-').map(Number);
+    g.classList.toggle('on', from <= last && last <= to);
+  }
+}
+
+export function figureThumb(block) {
+  const btn = h('button', { type: 'button', class: 'figure-box', 'aria-label': t('Groß anzeigen'), onClick: () => openFigure(block) });
+  thumbs.set(btn, block);
+  loader.observe(btn);
+  return btn;
+}
+
 /** Figure for a lesson page: picture, reading aid, caption with buttons. */
 export async function figureView(block) {
   const { box, below, extra, tools } = await build(block);

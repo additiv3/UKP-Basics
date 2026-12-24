@@ -10,10 +10,11 @@ export function defaultState() {
     profile: { created: toDay(), lastExport: null },
     days: {}, // 'YYYY-MM-DD' -> { xp, n }
     items: {}, // item id -> SM-2 state
-    lessons: {}, // lesson id -> { done: 'YYYY-MM-DD' }
-    unlocked: [], // chapter ids opened manually
+    lessons: {}, // lesson id -> { done: 'YYYY-MM-DD' }: all questions answered
+    read: {}, // lesson id -> 'YYYY-MM-DD': read to the end
     games: {}, // game id -> { best, plays }
-    settings: { dailyGoal: 40, reviewBatch: 15, lang: 'de' },
+    // modus: how lessons open ('lesen' | 'fragen'), pins: topics on the start page (null = the suggestion in content/themen.json)
+    settings: { dailyGoal: 40, reviewBatch: 15, lang: 'de', modus: 'lesen', pins: null },
   };
 }
 
@@ -27,7 +28,7 @@ export function migrate(raw) {
     days: raw.days && typeof raw.days === 'object' ? raw.days : {},
     items: raw.items && typeof raw.items === 'object' ? raw.items : {},
     lessons: raw.lessons && typeof raw.lessons === 'object' ? raw.lessons : {},
-    unlocked: Array.isArray(raw.unlocked) ? raw.unlocked : [],
+    read: raw.read && typeof raw.read === 'object' ? raw.read : {},
     games: raw.games && typeof raw.games === 'object' ? raw.games : {},
     settings: { ...base.settings, ...(raw.settings ?? {}) },
   };

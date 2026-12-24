@@ -3,41 +3,35 @@
 import { h } from '../dom.js';
 import { icon } from '../icons.js';
 import { inline, rich } from '../../core/richtext.js';
-import { matches, searchable } from '../../core/search.js';
 import { t, getLang } from '../../core/i18n.js';
 import { langSwitch } from '../langswitch.js';
 import { sourceNote } from '../sources.js';
+import { filterList } from '../filterlist.js';
+import { pageTop } from '../tiles.js';
+
+const termRow = (x) =>
+  h('a', { class: 'gloss-row', href: `#/glossar/${x.id}` }, h('span', { class: 'gloss-body' }, h('strong', {}, x.name), x.alt && x.alt !== x.name ? h('small', {}, ` (${x.alt})`) : null, h('span', { class: 'gloss-short', html: inline(x.kurz) })), h('span', { class: 'chev', html: icon('chevron', 18) }));
 
 export async function renderList(_params, app) {
-  const terms = [...app.data.terms.values()].sort((a, b) => a.name.localeCompare(b.name, getLang())).map((x) => ({ ...x, text: searchable(`${x.begriff} ${x.englisch ?? ''} ${x.kurz}`) }));
-  const list = h('div', { class: 'gloss-list' });
-  const empty = h('p', { class: 'hint', hidden: true }, t('Kein Begriff gefunden.'));
-  const draw = (q) => {
-    const hits = terms.filter((x) => matches(x.text, q));
-    list.replaceChildren(
-      ...hits.map((x) =>
-        h('a', { class: 'gloss-row', href: `#/glossar/${x.id}` }, h('span', { class: 'gloss-body' }, h('strong', {}, x.name), x.alt && x.alt !== x.name ? h('small', {}, ` (${x.alt})`) : null, h('span', { class: 'gloss-short', html: inline(x.kurz) })), h('span', { class: 'chev', html: icon('chevron', 18) })),
-      ),
-    );
-    empty.hidden = hits.length > 0;
-  };
-  const search = h('input', { type: 'search', class: 'input', placeholder: t('Begriff suchen (DE oder EN)'), 'aria-label': t('Glossar durchsuchen'), autocomplete: 'off', onInput: () => draw(search.value) });
-  draw('');
+  const terms = [...app.data.terms.values()].sort((a, b) => a.name.localeCompare(b.name, getLang()));
+  const list = filterList(
+    terms.map((x) => ({ el: termRow(x), text: `${x.begriff} ${x.englisch ?? ''} ${x.kurz}` })),
+    { placeholder: t('Begriff suchen (DE oder EN)'), label: t('Glossar durchsuchen'), none: t('Kein Begriff gefunden.'), cls: 'gloss-list' },
+  );
   return h(
     'div',
     { class: 'page' },
-    h('div', { class: 'row-between' }, h('h1', {}, t('Glossar')), langSwitch(app)),
+    pageTop('#/', t('Start'), langSwitch(app)),
+    h('h1', {}, t('Glossar')),
     h('p', { class: 'lead' }, t('{n} Begriffe in Deutsch und Englisch, verlinkt aus den Lektionen.', { n: terms.length })),
-    h('div', { class: 'chips' }, h('a', { class: 'chip link', href: '#/vokabeln' }, t('Als Vokabelkarten üben')), h('a', { class: 'chip link', href: '#/quellen' }, t('Literatur ({n} Quellen)', { n: app.data.sources.size }))),
-    search,
-    list,
-    empty,
+    h('div', { class: 'chips' }, h('a', { class: 'chip link', href: '#/vokabeln' }, t('Als Vokabelkarten üben'))),
+    list.el,
   );
 }
 
 export async function renderTerm({ id }, app) {
   const x = app.data.terms.get(id);
-  const back = h('a', { class: 'back', href: '#/glossar' }, h('span', { html: icon('back', 18) }), t('Glossar'));
+  const back = pageTop('#/glossar', t('Glossar'), langSwitch(app));
   if (!x) return h('div', { class: 'page' }, back, h('p', {}, t('Begriff nicht gefunden.')));
   const chapters = [...(app.data.termChapters.get(id) ?? [])].map((cid) => app.data.chapters.get(cid)).filter(Boolean);
   const see = (x.siehe ?? []).map((sid) => app.data.terms.get(sid)).filter(Boolean);

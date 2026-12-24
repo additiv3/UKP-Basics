@@ -170,3 +170,7 @@
 [data-stage='P'] {
   --stage: var(--st-p);
 }
+/* the stage colour as text (contrast) */
+[data-stage] {
+  --stage-text: color-mix(in srgb, var(--stage) 72%, var(--text));
+}

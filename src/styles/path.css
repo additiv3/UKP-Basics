@@ -1,0 +1,183 @@
+/* The red thread: next lesson, stages, chapters on a line. */
+
+/* ---------- Continue card ---------- */
+.continue-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hm-continue {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 6px;
+  padding: 16px;
+  border-radius: 22px;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--stage) 92%, #000 8%), color-mix(in srgb, var(--stage) 55%, #061030));
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--stage) 38%, transparent);
+}
+.hm-continue::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -50px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 22%), transparent 70%);
+}
+.hm-continue .play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 95%);
+  color: #08224a;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 25%);
+}
+.hm-continue .continue-body {
+  z-index: 1;
+}
+.hm-continue .continue-body strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.hm-continue .continue-body small {
+  color: rgb(255 255 255 / 85%);
+}
+.hm-continue .chev {
+  color: #fff;
+  z-index: 1;
+}
+
+/* ---------- Learning path ---------- */
+.tl-stage {
+  margin-bottom: 8px;
+  scroll-margin-top: calc(var(--sat) + 8px);
+}
+.stage-nav .chip b {
+  color: var(--stage);
+}
+.tl-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.tl-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.stage-desc {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.stage-id {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--stage, var(--accent));
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.tl-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 2px;
+}
+.tl-list::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--stage, var(--accent)) 30%, var(--surface-3));
+}
+.tl-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+.tl-node {
+  flex: none;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: var(--surface-3);
+  color: var(--muted);
+  font-weight: 800;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--stage, var(--accent)) 35%, transparent);
+}
+.tl-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.tl-item:active .tl-card {
+  transform: scale(0.985);
+}
+.tl-item.status-offen .tl-node,
+.tl-item.status-laeuft .tl-node {
+  background: var(--stage, var(--accent));
+  color: #fff;
+}
+.tl-item.status-offen .tl-card,
+.tl-item.status-laeuft .tl-card {
+  border-color: color-mix(in srgb, var(--stage, var(--accent)) 55%, var(--line));
+}
+.tl-item.status-fertig .tl-node {
+  background: var(--ok);
+  color: #fff;
+}
+.tl-item.status-geplant {
+  opacity: 0.7;
+}
+.tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.tl-meta .progress {
+  flex: 1;
+  height: 6px;
+}
+.tl-meta .progress-fill {
+  background: var(--stage, var(--accent));
+}
+.tl-meta small {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
