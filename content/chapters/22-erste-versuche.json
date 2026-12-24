@@ -27,11 +27,12 @@
           "typ": "text",
           "inhalt": [
             "Der Unterschied liegt darin, ob und wie sich der Strahl bewegt:",
-            "1. **Einzelpulsbohren:** ein Puls, ein Loch. Nur für sehr dünne Folien oder Schichten.\n2. **[[perkussionsbohren|Perkussionsbohren]]:** viele Pulse auf dieselbe Stelle. Der Durchmesser folgt aus Fokus und Fluenz (Schwellenkontur, K07). Einfach und schnell, aber die Wand wird konisch, Partikel bleiben im Loch, und das [[aspektverhaeltnis|Aspektverhältnis]] ist begrenzt.\n3. **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet die Kontur aus, der Kern fällt heraus. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Gut für größere Löcher.\n4. **[[wendelbohren|Wendelbohren]]:** Der Strahl kreist viele Male und arbeitet sich Schicht für Schicht in die Tiefe, oft mit einer Drehoptik, die auch den Anstellwinkel einstellt. Rundere, präzisere Löcher, deren Konizität sich bis zum Zylinder steuern lässt, aber langsamer.",
-            "Die Begriffe werden nicht überall gleich verwendet: Manche Arbeiten nennen auch das Wendelbohren *Trepanieren*. Prüfe in jedem Paper, was gemeint ist."
+            "1. **Einzelpulsbohren:** ein Puls, ein Loch. Nur für dünne Folien oder Schichten.\n2. **[[perkussionsbohren|Perkussionsbohren]]:** viele Pulse auf dieselbe Stelle. Der Durchmesser folgt aus Fokus und Fluenz (Schwellenkontur, K07). Einfach und schnell, aber die Wand wird konisch, und das [[aspektverhaeltnis|Aspektverhältnis]] ist begrenzt (Förster et al. 2018).\n3. **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet die Kontur aus. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Gut für größere Löcher.\n4. **[[wendelbohren|Wendelbohren]]:** Der Strahl kreist viele Male und arbeitet sich in die Tiefe, oft mit einer Drehoptik, die auch den Anstellwinkel einstellt (He et al. 2018). So lässt sich die Konizität bis zum Zylinder steuern.",
+            "Perkussion trägt schnell ab, ein bewegter Strahl liefert die bessere Qualität und braucht mehr Zeit (Jia et al. 2022).",
+            "Die Begriffe werden nicht überall gleich verwendet: Manche Arbeiten nennen auch das schichtweise Kreisen *Trepanieren* (Wang et al. 2025). Prüfe in jedem Paper, was gemeint ist."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "rp-laser-drilling",
           "titel": "Vier Arten, ein Loch zu bohren"
         },
         {
@@ -113,9 +114,9 @@
           "id": "k22.c01",
           "typ": "karte",
           "vorne": "Vier Bohrstrategien und ihr Kompromiss?",
-          "hinten": "Einzelpuls (dünne Folien), Perkussion (schnell, konisch), Trepanieren (Kontur, große Löcher), Wendeln (präzise, Konizität steuerbar, langsam). Präzision gegen Zeit.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "hinten": "Einzelpuls (dünne Folien), Perkussion (schnell, konisch), Trepanieren (Kontur, größere Löcher), Wendeln (Konizität steuerbar). Der Kompromiss: schnell oder präzise (Jia et al. 2022).",
+          "verifiziert": true,
+          "quelle": "rp-laser-drilling"
         }
       ]
     },
@@ -258,11 +259,11 @@
           "inhalt": [
             "**Aufbau:** Bei fester Fluenz bohrst du eine Reihe von Löchern mit logarithmisch gestufter Pulszahl. Du misst Eintrittsdurchmesser und Tiefe, bei Durchbohrung auch den Austrittsdurchmesser, und daraus die Konizität (K18).",
             "**Erwartung (Hypothese):** Die Tiefe wächst zuerst etwa proportional zur Pulszahl, dann immer langsamer, bis sie fast stehen bleibt. Mögliche Gründe:",
-            "- Die Fluenz sinkt an der schrägen Wand.\n- Partikel im Loch schirmen ab.\n- Energie geht an der Wand verloren.",
+            "- An der Lochspitze kommt immer weniger Energie an. Sinkt die Fluenz dort unter die Schwelle, endet der Abtrag.\n- Abgetragenes Material im Loch schirmt ab.\n- Die Wand reflektiert und streut einen Teil des Lichts (Gruner et al. 2019).",
             "Wo die Sättigung einsetzt, hängt von Werkstoff, Fluenz und Lochgeometrie ab. Tiefe, enge Löcher löst das Mikroskop von oben oft nicht mehr auf. Dann hilft ein **Querschliff** (K11)."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "balage2024",
           "titel": "Versuch 2: Perkussionsbohrungen"
         },
         {
@@ -353,10 +354,10 @@
           "typ": "text",
           "inhalt": [
             "Schreibe deine Erwartungen **vorher** als Hypothesen auf und prüfe sie dann:",
-            "- **Silizium** ([[halbleiter|Halbleiter]]): Bei $1030\\,\\mathrm{nm}$ liegt die Photonenenergie nur knapp über der [[bandluecke|Bandlücke]], linear absorbiert es dort schwach, bei $515\\,\\mathrm{nm}$ deutlich stärker. Achte auf Schmelzränder, [[lipss|LIPSS]] und Risse bei hoher Energie.\n- **Glas** ([[dielektrikum|Dielektrikum]]): transparent, Abtrag nur über nichtlineare Absorption (K06). Achte auf Ausbrüche ([[chipping|Chipping]]), Risse und Schäden an der Rückseite.\n- **Kupfer** (Metall): freie Elektronen, hohe Reflexion im Infraroten, hohe Wärmeleitfähigkeit. Achte auf Schmelze und Grat, besonders bei hoher Repetitionsrate.\n- **Polymer** (z. B. [[abf|ABF]] oder [[moldmasse|Moldmasse]]): niedrige Schwelle, wärmeempfindlich, oft mit Glasfüllstoff. Achte auf Verkohlung, Blasen und ungleichmäßigen Abtrag um Füllstoffpartikel."
+            "- **Silizium** ([[halbleiter|Halbleiter]]): Bei $1030\\,\\mathrm{nm}$ liegt die Photonenenergie ($1{,}20\\,\\mathrm{eV}$) nur knapp über der [[bandluecke|Bandlücke]] ($1{,}12\\,\\mathrm{eV}$), linear absorbiert es dort schwach. Bei $515\\,\\mathrm{nm}$ ist der Absorptionskoeffizient rund 300-mal so groß (Green & Keevers 1995). Achte auf Schmelzränder, [[lipss|LIPSS]] und Mikrorisse.\n- **Glas** ([[dielektrikum|Dielektrikum]]): transparent, Abtrag nur über nichtlineare Absorption (K06). Achte auf Ausbrüche ([[chipping|Chipping]]), Risse und Schäden an der Rückseite (Franz et al. 2025).\n- **Kupfer** (Metall): freie Elektronen, hohe Reflexion im Infraroten, hohe Wärmeleitfähigkeit. Achte auf Schmelze und Grat, besonders bei hoher Repetitionsrate oder Bursts (Förster et al. 2021).\n- **Polymer** (z. B. [[abf|ABF]] oder [[moldmasse|Moldmasse]]): Schwelle im Einzelpulsbetrieb niedriger als bei Kupfer, schlechter Wärmeleiter (Franz et al. 2023), oft mit Siliziumdioxid gefüllt. Achte auf Verkohlung (Zhang et al. 2021), Blasen und ungleichmäßigen Abtrag um Füllstoffpartikel (Yi 2020)."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "marks2022",
           "titel": "Was du an vier Werkstoffen erwartest"
         },
         {
@@ -473,9 +474,9 @@
         {
           "id": "k22.l05.b02",
           "typ": "text",
-          "inhalt": "- **[[lsm|Laser-Scanning-Mikroskop]]:** 3D-Topografie, also Durchmesser, Tiefe, Profil und Rauheit. Steile Wände und tiefe, enge Löcher liefern kein Signal. Bei Glas können Reflexe der Rückseite stören.\n- **[[rem|Rasterelektronenmikroskop]]:** Risse, Debris, Schmelze und LIPSS im Detail. Glas und Polymer laden sich auf, sie werden dünn leitfähig beschichtet oder im Niedervakuum untersucht.\n- **[[querschliff|Querschliff]]:** Lochprofil, Wandwinkel und Schäden unter der Oberfläche. Hier hilft deine Erfahrung aus der Metallographie.\n- **Leistungsmesskopf:** Pulsenergie am Werkstück, vor und nach jeder Serie.",
-          "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät",
+          "inhalt": "- **[[lsm|Laser-Scanning-Mikroskop]]:** 3D-Topografie, also Durchmesser, Tiefe, Profil und Rauheit. Von sehr steilen Wänden kommt kein Licht zurück, dort fehlen Daten. Misst du durch Glas hindurch, musst du die Tiefe mit der Brechzahl korrigieren.\n- **[[rem|Rasterelektronenmikroskop]]:** Risse, Debris, Schmelze und LIPSS im Detail. Glas und Polymer laden sich auf, sie werden dünn leitfähig beschichtet oder im Niedervakuum untersucht (Jaques et al. 2022).\n- **[[querschliff|Querschliff]]:** Lochprofil, Wandwinkel und Schäden unter der Oberfläche. Er zerstört die Probe und kann selbst Risse verändern. Hier hilft deine Erfahrung aus der Metallographie.\n- **Leistungsmesskopf:** mittlere Leistung am Werkstück, daraus die Pulsenergie ($E_\\mathrm{p}=P/f$). Miss vor und nach jeder Serie.",
+          "verifiziert": true,
+          "quelle": "das2026",
           "titel": "Welches Messverfahren wofür?"
         },
         {
@@ -582,8 +583,8 @@
           "typ": "karte",
           "vorne": "LSM, REM, Querschliff: wer misst was?",
           "hinten": "**LSM:** Durchmesser, Tiefe, Profil, Rauheit. **REM:** Risse, Debris, Schmelze, LIPSS (Glas und Polymer leitfähig machen). **Querschliff:** Lochprofil und Schäden unter der Oberfläche.",
-          "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+          "verifiziert": true,
+          "quelle": "das2026"
         },
         {
           "id": "k22.l05.b04",

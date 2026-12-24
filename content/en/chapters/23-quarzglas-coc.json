@@ -45,11 +45,11 @@
       "titel": "Profiles",
       "inhalt": [
         "**[[quarzglas|Fused silica]]**",
-        "- amorphous, very pure SiO₂\n- band gap about 9 eV (common literature value)\n- softening temperature around 1600 °C, thermal conductivity about 1.38 W/(m·K) (data sheet values for synthetic fused silica)\n- **Risk:** cracks and chipping",
+        "- amorphous, very pure SiO₂\n- band gap about 9 eV (Guilberteau et al. 2024)\n- softening temperature 1585 °C, thermal conductivity 1.38 W/(m·K) (Corning 2015, grade HPFS 7980)\n- **Risk:** cracks and chipping",
         "**[[coc|COC]]** (in the paper of the AG alp: TOPAS 6017S, sheets 1.5 mm thick)",
         "- amorphous thermoplastic, crystal clear\n- band gap about 4 eV (determined from a transmission measurement)\n- [[glasuebergangstemperatur|glass transition temperature]] 175 °C\n- thermal diffusivity $9\\cdot10^{-8}\\,\\mathrm{m^2/s}$, so heat flows away very slowly\n- **Risk:** melting, rounding and discolouration",
-        "**[[borosilikatglas|Borofloat 33]]** for comparison, the glass of the TGV experiments",
-        "- thermal expansion $3.25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$, transformation temperature 525 °C (data sheet)\n- withstands heat much less well than fused silica",
+        "**[[borosilikatglas|Borofloat 33]]** for comparison, the glass of the TGV experiments (Franz et al. 2025)",
+        "- thermal expansion $3.25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$, transformation temperature 525 °C\n- already softens at 820 °C, so it withstands heat much less well than fused silica",
         "Always check the data sheet of the actual grade of your samples."
       ]
     },
@@ -106,7 +106,7 @@
     "k23.l02.b01": {
       "inhalt": [
         "Experiment A transfers the threshold measurement from K22 to a transparent material. You measure the beam radius beforehand on a silicon wafer (K22) or directly on the glass: a field of single pulses ($N=1$) over an energy series gives $w_0$ and $F_\\mathrm{th}(1)$ at the same time (K24). Be prepared for four things:",
-        "1. **Finding the focus:** you can hardly see the polished, clear surface. Make a focus series directly on the sample (K14) or use a roughened corner.\n2. **Shallow craters:** single-pulse craters in glass are often only a few ten to a hundred nanometres deep and hard to see in an optical microscope. Plan for the laser scanning microscope or an atomic force microscope.\n3. **The back side:** most of the pulse energy passes through the sample. After every experiment also check the back side and the support ([[rueckseitenabtrag|rear-side ablation]]).\n4. **Cleanliness:** dust and fingerprints absorb linearly and lower the threshold locally. Clean the samples and only touch them at the edge."
+        "1. **Finding the focus:** you can hardly see the polished, clear surface. Make a focus series directly on the sample (K14) or use a roughened corner.\n2. **Shallow craters:** just above the threshold a single femtosecond pulse leaves a depth of only about 65 nm in fused silica. Even at high fluence it stops at around 450 nm (García-Lechuga et al. 2023). Plan for the laser scanning microscope or an atomic force microscope.\n3. **The back side:** most of the pulse energy passes through the sample, still 73 % at almost four times the threshold fluence. After every experiment also check the back side and the support ([[rueckseitenabtrag|rear-side ablation]]).\n4. **Cleanliness:** even single particles enhance the light field locally. On a laser mirror they caused damage far below the threshold of the clean surface (Kafka et al. 2020). Clean the samples and only touch them at the edge."
       ],
       "titel": "What is different on glass"
     },
@@ -151,7 +151,7 @@
     },
     "k23.l02.b05": {
       "titel": "Incubation with saturation (model)",
-      "erklaerung": "Exponential saturation model for dielectrics: start at the single-pulse threshold $F_1$, limit $F_\\infty$ for many pulses, $k$ describes how fast the threshold falls. In the literature this form is attributed to Ashkenasi et al. (1999); check the equation against the full text."
+      "erklaerung": "Exponential saturation model for dielectrics: start at the single-pulse threshold $F_1$, limit $F_\\infty$ for many pulses, $k$ describes how fast the threshold falls. The model appears in this form in Nolasco et al. (2021), there for gallium nitride and with reference to Ashkenasi et al. (1999)."
     },
     "k23.l02.b06": {
       "inhalt": "Decide before you measure **which** threshold you are looking for: visible change or measurable ablation. Every threshold fluence then needs **fluence definition, pulse number, pulse duration, wavelength, criterion and method**. For fused silica, single-pulse and multi-pulse values can easily differ by factors."
@@ -447,7 +447,7 @@
     },
     "k23.l05.b05": {
       "titel": "Measuring transparent samples",
-      "inhalt": "- **Clean:** put the sample in an ultrasonic bath before measuring (about ten minutes in the COC paper), otherwise you measure loose particles as well.\n- **Laser scanning microscope:** average the depth over an area and determine the roughness on a smaller field on the floor. It cannot reach the floor of very deep pockets. In the COC paper the samples were ground down for this after the depth measurement.\n- **Scanning electron microscope:** glass and COC are insulators and get a conductive sputter coating first.\n- **Photoelasticity:** between crossed polarizers residual stress in glass lights up. A quick test before cracks become visible.\n- **Both sides:** on glass the back side is always part of the programme."
+      "inhalt": "- **Clean:** put the sample in an ultrasonic bath before measuring (about ten minutes in the COC paper), otherwise you measure loose particles as well.\n- **Laser scanning microscope:** average the depth over an area and determine the roughness on a smaller field on the floor. It cannot reach the floor of very deep pockets. In the COC paper the samples were ground down for this after the depth measurement.\n- **Scanning electron microscope:** glass and COC are insulators and get a conductive sputter coating first. But the coating distorts roughness values in the nanometre range (Das et al. 2026).\n- **Photoelasticity:** between crossed polarizers residual stress in glass lights up. This way you see it even where there is no crack yet.\n- **Both sides:** on glass the back side is always part of the programme."
     },
     "k23.c09": {
       "vorne": "Typical defect patterns in glass and in COC?",
@@ -604,8 +604,8 @@
       "titel": "Deep ablation: let the focus follow",
       "inhalt": [
         "A paper of the AG alp shows how much this helps (Mücke et al. 2026): fused silica, 1030 nm, 191 fs, 1 MHz, focus diameter $d=30\\,\\mu\\mathrm{m}$ ($1/e^2$), about 1 µm of ablation per layer.",
-        "- **Result:** up to **1900 µm deep**, the target depth was met to within about 0.5 %.\n- **With refocusing:** the focus was moved every 100 µm, starting 50 µm below the surface. So the floor is never more than 50 µm away from the focus.\n- **Without refocusing:** beyond a distance of about 600 µm the fluence fell below the ablation threshold. The Rayleigh length was about 680 µm.\n- **Speed and roughness:** 4.2 mm³/min at 1.48 J/cm² per pulse, $Sa$ stayed at 0.3 to 0.4 µm down to 1 mm depth.",
-        "Careful with the 1.48 J/cm²: the paper does not say explicitly whether mean or peak fluence is meant. In its formula the value is the maximum of the Gaussian profile, which would point to peak fluence. Ask in the group before you use it."
+        "- **Result:** up to **1900 µm deep**, the target depth was met to within about 0.5 %.\n- **With refocusing:** the focus was moved every 100 µm, starting 50 µm below the surface. So the floor is never more than 50 µm away from the focus.\n- **Without refocusing:** beyond a distance of about 600 µm the fluence fell below the ablation threshold. The Rayleigh length was about 680 µm.\n- **Speed and roughness:** 4.2 mm³/min at 1.48 J/cm² per pulse (peak value, see below), $Sa$ stayed at 0.3 to 0.4 µm down to 1 mm depth.",
+        "Careful with the 1.48 J/cm²: in the paper's formula this value is the maximum of the Gaussian profile, so it is the peak fluence. Recalculated, this fits its Fig. 4b. As a mean fluence it is then 0.74 J/cm². The paper does not give the pulse energy. So ask in the group before you use the value."
       ]
     },
     "k23.q32": {

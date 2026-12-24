@@ -42,7 +42,7 @@
       "ergebnis": "150 fs (Gaussian) or about 137 fs (sech²). The assumption about the pulse shape changes the result by just under 10 %."
     },
     "k11.l01.b04": {
-      "inhalt": "Autocorrelation does not show phase and chirp. **[[frog|FROG]]** and **[[spider|SPIDER]]** reconstruct the amplitude and phase of the pulse. You need this if you want to compensate dispersion or set pulse shapes on purpose.",
+      "inhalt": "The intensity autocorrelation does not show phase and chirp. **[[frog|FROG]]** (Trebino et al. 1997) and **[[spider|SPIDER]]** (Iaconis & Walmsley 1998) reconstruct the amplitude and phase of the pulse. You need this if you want to compensate dispersion or set pulse shapes on purpose.",
       "titel": "When the width is not enough: FROG and SPIDER"
     },
     "k11.q01": {
@@ -130,7 +130,7 @@
     "k11.l03.b03": {
       "inhalt": [
         "Instruments are the stylus profiler, confocal microscope, white-light interferometer or [[lsm|laser scanning microscope]]. The data is filtered before evaluation: the **cut-off wavelengths** $\\lambda_\\mathrm{s}$ and $\\lambda_\\mathrm{c}$ (S and L filter for areas) separate noise, roughness and waviness. Without this information roughness values cannot be compared.",
-        "On ablated surfaces several scales often overlap: LIPSS, melt droplets and waviness."
+        "On ablated surfaces several scales often overlap. On tool steel, LIPSS and coarser ripples in the micrometre range lay on top of each other, and at higher fluence micro-craters were added (Thomas et al. 2026)."
       ],
       "titel": "No comparison without filters"
     },

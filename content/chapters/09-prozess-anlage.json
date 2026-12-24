@@ -11,7 +11,9 @@
   ],
   "weiterlesen": [
     "sugioka2014",
-    "chichkov1996"
+    "chichkov1996",
+    "rp-beam-expanders",
+    "rp-pulse-pickers"
   ],
   "lektionen": [
     {
@@ -315,9 +317,9 @@
         {
           "id": "k09.l04.b02",
           "typ": "text",
-          "inhalt": "- **[[abschwaecher|Abschwächer]]** (z. B. Lambda-Halbe-Platte mit Polarisator): stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern.\n- **[[strahlaufweiter|Strahlaufweiter]]** (Teleskop): vergrößert den Strahl vor der Fokussierung. Er legt $w_\\mathrm{in}$ und damit den Fokus fest.\n- **[[pulspicker|Pulspicker]]** oder akustooptischer Modulator: wählt einzelne Pulse oder Bursts aus (Repetitionsrate, Pulse on Demand).\n- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (K04). Ihre Beschichtungen müssen die Spitzenintensität aushalten.\n- **Strahlformung:** diffraktive optische Elemente, [[axicon]] (Bessel-Strahl, K10) und räumliche Lichtmodulatoren ([[slm|SLM]]) für Top-Hat- oder Mehrfachstrahlen.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "- **[[abschwaecher|Abschwächer]]** (z. B. Lambda-Halbe-Platte mit Polarisator): stellt die Pulsenergie stufenlos ein, ohne den Laser zu verändern.\n- **[[strahlaufweiter|Strahlaufweiter]]** (Teleskop): vergrößert den Strahl vor der Fokussierung. Er legt $w_\\mathrm{in}$ und damit den Fokus fest.\n- **[[pulspicker|Pulspicker]]** oder akustooptischer Modulator: wählt einzelne Pulse oder Bursts aus (Repetitionsrate, Pulse on Demand).\n- **Spiegel, Fenster, Optiken:** fügen Dispersion hinzu und verlängern kurze Pulse (K04). Ihre Beschichtungen haben eine Zerstörschwelle, und schon einzelne Schmutzpartikel senken sie (Kafka et al. 2020).\n- **Strahlformung:** diffraktive optische Elemente, [[axicon]] (Bessel-Strahl, K10) und räumliche Lichtmodulatoren ([[slm|SLM]]) für Top-Hat- oder Mehrfachstrahlen (Gafner et al. 2021).",
+          "verifiziert": true,
+          "quelle": "rp-optical-attenuators",
           "titel": "Die Bausteine im Strahlengang"
         },
         {

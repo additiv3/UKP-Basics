@@ -22,11 +22,11 @@
   },
   "blocks": {
     "k21.l01.b01": {
-      "inhalt": "1. **Field of application:** [[packaging|semiconductor packaging]] is everything that happens after the chip is made. The [[die|chip]] is connected to the outside world electrically, thermally and mechanically, and protected. The trend is called *advanced packaging*: several [[chiplet|chiplets]] in one package, [[interposer|interposers]] with fine wiring, new substrates such as glass.\n2. **Demand:** holes, trenches and openings, often through a stack of different materials: polymer on copper, glass, silicon, mold compound. A laser works without contact, without a mask and can be positioned digitally. That is why it has long been used in the back end, for example for [[microvia|microvias]].\n3. **Tool:** what changes when the pulses last only picoseconds or femtoseconds? That is your topic: the physics of [[ukp|ultrafast]] ablation, applied to the materials and requirements of packaging.",
+      "inhalt": "1. **Field of application:** [[packaging|semiconductor packaging]] covers the steps after wafer fabrication. The [[die|chip]] is connected to the outside world electrically, thermally and mechanically, and protected. The trend is called *advanced packaging*: several [[chiplet|chiplets]] in one package, [[interposer|interposers]] with fine wiring, new substrates such as glass.\n2. **Demand:** holes, trenches and openings, often through a stack of different materials: polymer on copper, glass, silicon, mold compound. A laser works without contact (Hsu et al. 2014), without a mask (Berényi 2026) and can be positioned digitally. Industry has been drilling small [[microvia|microvias]] with UV lasers for more than twenty years (Liu et al. 2019).\n3. **Tool:** what changes when the pulses last only picoseconds or femtoseconds? That is your topic: the physics of [[ukp|ultrafast]] ablation, applied to the materials and requirements of packaging.",
       "titel": "Application, demand, tool"
     },
     "k21.l01.b02": {
-      "inhalt": "- **Little heat input:** the energy is deposited faster than heat flows away (K05). This protects polymers and thin layers.\n- **Transparent and brittle materials:** through [[multiphotonenabsorption|nonlinear absorption]] even glass and other dielectrics can be processed (K06).\n- **Small structures:** material is only removed where the fluence is above the threshold (K07). This gives structures smaller than the focus.\n- **Selectivity:** if the fluence lies between the thresholds of two materials, one is ablated and the other stays (K17).",
+      "inhalt": "- **Little heat input:** the energy is deposited faster than heat flows away (K05). The heat-affected zone stays small.\n- **Transparent and brittle materials:** through [[multiphotonenabsorption|nonlinear absorption]] even glass and other dielectrics can be processed (K06).\n- **Small structures:** material is only removed where the fluence is above the threshold (K07). This gives structures smaller than the focus.\n- **Selectivity:** if the fluence lies between the thresholds of two materials, one is ablated and the other stays (Franz et al. 2023, K17).",
       "titel": "What speaks for ultrafast lasers"
     },
     "k21.l01.b03": {
@@ -77,7 +77,7 @@
     },
     "k21.c01": {
       "vorne": "Why ultrafast lasers in packaging? Four reasons, four limits.",
-      "hinten": "**Reasons:** little heat input, glass via nonlinear absorption, structures smaller than the focus, selectivity via threshold differences. **Limits:** throughput, heat accumulation, cracks in glass, delamination."
+      "hinten": "**Reasons:** little heat input, glass via nonlinear absorption, structures smaller than the focus, selectivity via threshold differences. **Limits:** throughput (Zhang et al. 2025), heat accumulation and delamination (Franz et al. 2023), cracks in glass (Franz et al. 2025)."
     },
     "k21.l02.b01": {
       "inhalt": [
@@ -301,7 +301,10 @@
     },
     "k21.l01.b04": {
       "titel": "Where it gets difficult",
-      "inhalt": "**Throughput** (industry counts holes per second), **heat accumulation** at a high repetition rate, **cracks** in glass, **delamination** in the layer stack and the **cost** of the laser sources. These are the points where research questions arise."
+      "inhalt": [
+        "- **Throughput:** industry counts holes per second. For glass up to 1000 are wanted (Zhang et al. 2025).\n- **Heat accumulation** at a high repetition rate or in a burst. In the build-up film [[abf|ABF]] it led to voids and **delamination** (Franz et al. 2023).\n- **Cracks** in glass caused by thermal stress (Franz et al. 2025).\n- **Cost:** femtosecond lasers are more expensive and more complex to run than conventional lasers (Chen et al. 2025).",
+        "These are the points where research questions arise."
+      ]
     }
   }
 }

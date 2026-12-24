@@ -11,7 +11,8 @@
   "weiterlesen": [
     "gattass2008",
     "sugioka2014",
-    "schaffer2001"
+    "schaffer2001",
+    "rp-band-gap"
   ],
   "lektionen": [
     {
@@ -25,10 +26,10 @@
           "typ": "text",
           "inhalt": [
             "Diese Werkstoffe begegnen dir in der Promotion:",
-            "- **[[quarzglas|Quarzglas]]** (fused silica): amorphes SiO₂, sehr rein, von UV bis nahes Infrarot transparent, sehr kleine thermische Ausdehnung.\n- **[[saphir|Saphir]]:** einkristallines Al₂O₃, hart, transparent.\n- **Oxidkeramik** (z. B. Aluminiumoxid, Zirkonoxid): polykristallin, hart, spröde.\n- **Nichtoxidkeramik** (z. B. Siliziumnitrid, Siliziumkarbid, Aluminiumnitrid): meist sehr hart und temperaturbeständig.\n- **[[halbleiter|Halbleiter]]** (z. B. Silizium, Siliziumkarbid, Galliumnitrid): kleine bis mittlere Bandlücke, Grundstoff der Elektronik."
+            "- **[[quarzglas|Quarzglas]]** (fused silica): amorphes SiO₂, sehr rein, vom tiefen UV bis ins Infrarot transparent. Es dehnt sich mit rund 0,6 ppm/K sehr wenig aus (Corning 2015).\n- **[[saphir|Saphir]]:** einkristallines Al₂O₃, sehr hart (Mohs 9), spröde, vom UV bis ins mittlere Infrarot transparent (Liang et al. 2026).\n- **Oxidkeramik** (z. B. Aluminiumoxid, Zirkonoxid): polykristallin, hart, spröde.\n- **Nichtoxidkeramik** (z. B. Siliziumnitrid, Siliziumkarbid, Aluminiumnitrid): ebenfalls hart und spröde, dazu temperaturbeständig.\n- **[[halbleiter|Halbleiter]]** (z. B. Silizium, Siliziumkarbid, Galliumnitrid): Bandlücke zum Beispiel 1,12 eV (Silizium) oder 3,4 eV (Galliumnitrid), Grundstoff der Elektronik."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "jia2022",
           "titel": "Fünf Klassen im Steckbrief"
         },
         {
@@ -310,9 +311,9 @@
         {
           "id": "k08.l03.b04",
           "typ": "merke",
-          "inhalt": "Nicht nur die Temperatur zählt, sondern der **Temperaturgradient**: Je schneller und lokaler du heizt, desto weniger kann die Umgebung mitwachsen. Ein einzelner UKP-Puls erhitzt nur eine sehr dünne Schicht. Gefährlich werden viele Pulse kurz hintereinander auf derselben Stelle (**[[waermeakkumulation|Wärmeakkumulation]]**).",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": "Nicht nur die Temperatur zählt, sondern der **Temperaturgradient**: Je schneller und lokaler du heizt, desto weniger kann die Umgebung mitwachsen (Nedyalkov et al. 2023). Ein einzelner UKP-Puls erhitzt nur eine sehr dünne Schicht. Gefährlich werden viele Pulse kurz hintereinander auf derselben Stelle (**[[waermeakkumulation|Wärmeakkumulation]]**). Bei eng gesetzten Löchern in Borosilikatglas staute sich die Wärme in den dünnen Stegen, und genau dort entstanden Risse (Franz et al. 2025).",
+          "verifiziert": true,
+          "quelle": "franz2025"
         },
         {
           "id": "k08.q09",
@@ -407,11 +408,11 @@
           "id": "k08.l04.b01",
           "typ": "text",
           "inhalt": [
-            "- **Transparent (große Bandlücke):** Abtrag nur dort, wo die Intensität für nichtlineare Absorption reicht. Dafür kannst du auch im Volumen arbeiten ([[sle]], [[wellenleiter]]).\n- **Absorbierend (kleine Bandlücke):** Die Energie landet direkt an der Oberfläche. Achte auf Schmelze und Ablagerungen ([[debris]]).\n- **Spröde:** Halte Wärmestau und Gradienten klein, trage schichtweise ab und plane Abkühlzeit ein.\n- **Gute Wärmeleitung:** Die Wärme fließt schneller ab, höhere Raten sind eher möglich.",
+            "- **Transparent (große Bandlücke):** Abtrag nur dort, wo die Intensität für nichtlineare Absorption reicht. Dafür kannst du auch im Volumen arbeiten ([[sle]], [[wellenleiter]]).\n- **Absorbierend (Metall oder Halbleiter mit Photonen klar über der Bandlücke):** Die Energie landet direkt an der Oberfläche (Marks et al. 2022). Achte auf Schmelze und Ablagerungen ([[debris]]).\n- **Spröde:** Halte Wärmestau und Gradienten klein (Franz et al. 2025), trage schichtweise ab und plane Zeit zum Abkühlen zwischen den Lagen ein (Bischoff et al. 2022).\n- **Gute Wärmeleitung:** Die Wärme fließt schneller ab, höhere Raten sind eher möglich. Bei Stahl bremst vor allem der Wärmestau (Förster et al. 2021).",
             "Das ist eine Entscheidungshilfe. Schwelle und Rissgrenze misst du für dein Material trotzdem selbst."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "raciukaitis2021",
           "titel": "Vier Eigenschaften, vier Konsequenzen"
         },
         {

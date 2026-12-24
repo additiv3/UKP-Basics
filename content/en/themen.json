@@ -260,7 +260,7 @@
       "kurz": "What sits between chip and circuit board",
       "inhalt": [
         "The [[packaging|package]] connects the chip electrically, spreads its fine contact pitch, carries heat away and protects it.",
-        "- **Wire bond:** wires at the edge of the chip, for few connections.\n- **[[flip-chip|Flip chip]]:** contacts over the full area, many more connections.\n- **[[fan-out|Fan-out]]:** mold compound enlarges the area for further connections.\n- **2.5D and 3D:** several [[chiplet|chiplets]] side by side on an [[interposer|interposer]] or stacked.",
+        "- **Wire bond:** wires, mostly at the edge of the chip. Cheap, but with fewer connections.\n- **[[flip-chip|Flip chip]]:** contacts over the full area, many more connections (Zhang & Wong 2004).\n- **[[fan-out|Fan-out]]:** mold compound enlarges the area for further connections.\n- **2.5D and 3D:** several [[chiplet|chiplets]] side by side on an [[interposer|interposer]] or stacked.",
         "**Where the laser works:** it drills microvias and holes in glass, opens layers, separates chips and releases carriers."
       ],
       "praxis": "For every sample ask about its structure: which layers are there, how thick are they, and what lies below? This decides which fluence you work with and where the ablation has to stop."
@@ -299,7 +299,7 @@
       "kurz": "Why a package bends with every change of temperature",
       "inhalt": [
         "Firmly bonded materials expand differently ([[cte|CTE]]). The difference turns into stress if the assembly is stiff, or into bending.",
-        "- **Solder joints** are sheared with every change of temperature and fatigue. The outermost ones suffer most, because the shift grows with the distance from the centre.\n- **Silicon** expands by a few ppm/K, copper and organic substrates by well over 10 ppm/K.\n- **Glass** can be tuned close to silicon. That speaks for glass cores."
+        "- **Solder joints** are sheared with every change of temperature and fatigue. The outermost ones suffer most, because the shift grows with the distance from the centre.\n- **Silicon** expands by 2.6 ppm/K, organic substrates by 15 to 18 ppm/K, mold compound by 10 to 20 ppm/K.\n- **Glass** can be tuned close to silicon (Park et al. 2026). That speaks for glass cores."
       ],
       "praxis": "A thin sample can also bend if you ablate it on one side only, because the residual stress redistributes. Measure the flatness before and after."
     },
@@ -353,7 +353,7 @@
       "titel": "Drilling strategies",
       "kurz": "Percussion, trepanning, helical: which one when?",
       "inhalt": [
-        "- **[[perkussionsbohren|Percussion]]:** many pulses on one spot. Simple and fast, but the wall gets tapered and the depth is limited.\n- **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the core. For larger holes.\n- **[[wendelbohren|Helical drilling]]:** the beam circles and works its way down layer by layer. Round and steep, but slower.",
+        "- **[[perkussionsbohren|Percussion]]:** many pulses on one spot. Simple and fast, but the wall gets tapered and the depth is limited (Förster et al. 2018).\n- **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the core. For larger holes.\n- **[[wendelbohren|Helical drilling]]:** the beam circles and works its way down layer by layer. Round and steep, but slower (Jia et al. 2022).",
         "**Why holes get tapered:** at the edge of the Gaussian beam the fluence is only just above the threshold, so every pulse removes little there. A [[top-hat|top-hat profile]] makes the wall steeper."
       ],
       "praxis": "- Use logarithmic steps for the number of pulses and measure entrance, exit and depth.\n- If the depth hardly grows any more, further pulses bring little. Then change fluence or strategy.\n- A microscope often cannot resolve deep, narrow holes from above. Plan for a cross-section."

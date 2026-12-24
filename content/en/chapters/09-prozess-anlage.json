@@ -153,7 +153,7 @@
       "hinten": "It focuses so that the position in the working plane is proportional to the deflection angle ($x=f\\theta$) and the focus lies on a plane."
     },
     "k09.l04.b02": {
-      "inhalt": "- **[[abschwaecher|Attenuator]]** (e.g. half-wave plate with polarizer): sets the pulse energy continuously without changing the laser.\n- **[[strahlaufweiter|Beam expander]]** (telescope): enlarges the beam before focusing. It sets $w_\\mathrm{in}$ and with it the focus.\n- **[[pulspicker|Pulse picker]]** or acousto-optic modulator: selects single pulses or bursts (repetition rate, pulse on demand).\n- **Mirrors, windows, optics:** add dispersion and lengthen short pulses (K04). Their coatings have to withstand the peak intensity.\n- **Beam shaping:** diffractive optical elements, [[axicon]] (Bessel beam, K10) and spatial light modulators ([[slm|SLM]]) for top-hat or multiple beams.",
+      "inhalt": "- **[[abschwaecher|Attenuator]]** (e.g. half-wave plate with polarizer): sets the pulse energy continuously without changing the laser.\n- **[[strahlaufweiter|Beam expander]]** (telescope): enlarges the beam before focusing. It sets $w_\\mathrm{in}$ and with it the focus.\n- **[[pulspicker|Pulse picker]]** or acousto-optic modulator: selects single pulses or bursts (repetition rate, pulse on demand).\n- **Mirrors, windows, optics:** add dispersion and lengthen short pulses (K04). Their coatings have a damage threshold, and even single dirt particles lower it (Kafka et al. 2020).\n- **Beam shaping:** diffractive optical elements, [[axicon]] (Bessel beam, K10) and spatial light modulators ([[slm|SLM]]) for top-hat or multiple beams (Gafner et al. 2021).",
       "titel": "The parts of the beam path"
     },
     "k09.l04.b03": {

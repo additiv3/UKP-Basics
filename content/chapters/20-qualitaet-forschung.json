@@ -24,8 +24,8 @@
         {
           "id": "k20.l01.b01",
           "typ": "text",
-          "inhalt": "- **Microvia:** oberer und unterer Durchmesser, Taper, Wandrauheit, Hohlräume und Delamination im Dielektrikum, Harzreste am Boden, Schäden am Kupferpad, Glasfaserüberstand.\n- **TGV:** Eintritts- und Austrittsdurchmesser, Taper, Mikrorisse, Ausbrüche an der Rückseite, Eigenspannung im Glas.\n- **Vereinzeln:** Ausbrüche an Vorder- und Rückseite, Breite der Schnittfuge, Delamination, Ablagerungen, Rauheit der Seitenwand, Chipfestigkeit.",
-          "verifiziert": false,
+          "inhalt": "- **Microvia:** oberer und unterer Durchmesser, Taper, Wandrauheit, Hohlräume und Delamination im Dielektrikum, Harzreste am Boden, Schäden am Kupferpad, Glasfaserüberstand (Franz et al. 2022, 2023).\n- **TGV:** Eintritts- und Austrittsdurchmesser, Taper, Wandrauheit, Mikrorisse, Schäden an der Rückseite, Eigenspannung im Glas (Das et al. 2026, Franz et al. 2025).\n- **Vereinzeln:** Ausbrüche an Vorder- und Rückseite, Breite der Schnittfuge, Delamination, Ablagerungen, Rauheit der Seitenwand, Chipfestigkeit (Marks et al. 2022).",
+          "verifiziert": true,
           "quelle": "das2026",
           "titel": "Welche Merkmale zählen"
         },
@@ -33,8 +33,8 @@
           "id": "k20.l01.b02",
           "typ": "text",
           "titel": "Womit du sie misst",
-          "inhalt": "- **Lichtmikroskop und automatische optische Inspektion (AOI):** Durchmesser, Ausbrüche, Ablagerungen.\n- **Konfokal- oder Weißlichtmikroskop:** 3D-Form, Tiefe, Rauheit (K11).\n- **Rasterelektronenmikroskop (REM):** Wände, Füllstoffe, Mikrorisse.\n- **[[querschliff|Querschliff]]** und **FIB-Schnitt:** Via-Profil, Grenzflächen, Taper im Schnitt.\n- **Ultraschallmikroskopie** ([[csam|CSAM]]): Delamination und Hohlräume, zerstörungsfrei.\n- **Röntgen und CT:** Vias, Füllung, Hohlräume im Volumen.\n- **Spannungsoptik:** Eigenspannungen in Glas über die Doppelbrechung im polarisierten Licht.\n- **Biegeversuch:** Chip- und Kantenfestigkeit (K17).\n- **Elektrische Tests:** Widerstand von Via-Ketten (*daisy chain*).",
-          "verifiziert": false,
+          "inhalt": "- **Lichtmikroskop und automatische optische Inspektion (AOI):** Durchmesser, Ausbrüche, Ablagerungen.\n- **Konfokal- oder Weißlichtmikroskop:** 3D-Form, Tiefe, Rauheit (K11).\n- **Rasterelektronenmikroskop (REM):** Wände, Füllstoffe, Mikrorisse.\n- **[[querschliff|Querschliff]]** und **FIB-Schnitt:** Via-Profil, Grenzflächen, Taper im Schnitt.\n- **Ultraschallmikroskopie** ([[csam|CSAM]]): Delamination und Hohlräume, zerstörungsfrei (HIR 2025).\n- **Röntgen und CT:** Vias, Füllung, Hohlräume im Volumen.\n- **Spannungsoptik:** Eigenspannungen in Glas über die Doppelbrechung im polarisierten Licht.\n- **Biegeversuch:** Chip- und Kantenfestigkeit (K17, Marks et al. 2022).\n- **Elektrische Tests:** Widerstand von Via-Ketten (*daisy chain*, Nimbalkar et al. 2025).",
+          "verifiziert": true,
           "quelle": "das2026"
         },
         {
@@ -124,8 +124,8 @@
           "id": "k20.c01",
           "typ": "karte",
           "vorne": "Messmethoden für Laserprozesse im Packaging?",
-          "hinten": "Mikroskop/AOI, Konfokal/Weißlicht, REM, Querschliff/FIB, Ultraschall (CSAM), Röntgen/CT, Spannungsoptik, Biegeversuch, elektrische Via-Ketten.",
-          "verifiziert": false,
+          "hinten": "Mikroskop/AOI, Konfokal/Weißlicht, REM, Querschliff/FIB, Ultraschall (CSAM), Röntgen/CT, Spannungsoptik, Biegeversuch, elektrische Via-Ketten (Das et al. 2026, HIR 2025, Marks et al. 2022, Nimbalkar et al. 2025).",
+          "verifiziert": true,
           "quelle": "das2026"
         }
       ]
@@ -139,9 +139,9 @@
         {
           "id": "k20.l02.b01",
           "typ": "text",
-          "inhalt": "- **Mikrorisse** an Glas- oder Chipkanten wachsen bei Temperaturwechseln, bis die Restfestigkeit nicht mehr reicht.\n- **Harzreste** am Via-Boden schwächen die Kupferhaftung. Die Via reißt im Zyklus ab.\n- **Delamination** wächst mit aufgenommener Feuchte. Beim nächsten Löten verdampft sie schlagartig (*Popcorn-Effekt*).",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "- **Mikrorisse** an Glas- oder Chipkanten können unter wechselnder Temperatur und Last wachsen, bis das Bauteil ausfällt.\n- **Harzreste** am Via-Boden schwächen die Kupferhaftung. Im Temperaturwechsel löst sich die Via vom Pad (CALCE 2026).\n- **Aufgenommene Feuchte** verdampft beim nächsten Löten schlagartig und treibt die Schichten auseinander. Das heißt *Popcorn-Effekt*.",
+          "verifiziert": true,
+          "quelle": "hir2025-24",
           "titel": "Drei typische Spätfolgen"
         },
         {
@@ -156,10 +156,10 @@
           "titel": "Beschleunigt prüfen",
           "inhalt": [
             "Üblich sind **Temperaturwechsel**, **Feuchte-Wärme-Lagerung**, **Vorbehandlung mit Feuchte und Reflow-Löten** und elektrische Messungen an Via-Ketten. Die Abläufe stehen in Normen der JEDEC und IPC. Nummern und Ausgabestände prüfst du am besten in der Normendatenbank.",
-            "Lötstellen ermüden nach dem **Coffin-Manson-Ansatz** aus der Betriebsfestigkeit: Die Lebensdauer fällt mit einer Potenz der plastischen Dehnungsschwingbreite. Jede Senkung der Scherung (K17) zahlt sich also überproportional aus."
+            "Lötstellen ermüden nach dem **Coffin-Manson-Ansatz** aus der Betriebsfestigkeit (Barbagallo et al. 2017): Die Lebensdauer fällt mit einer Potenz der plastischen Dehnungsschwingbreite. Weniger Scherung (K17) verlängert sie also."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "hir2025-24"
         },
         {
           "id": "k20.l02.b02",
@@ -192,7 +192,9 @@
             "Weil der Laser nachträglich weiterbohrt"
           ],
           "richtig": 0,
-          "erklaerung": "Anfangs leitet die Via noch; Zyklen öffnen den Kontakt."
+          "erklaerung": "Anfangs leitet die Via noch; Zyklen öffnen den Kontakt.",
+          "verifiziert": true,
+          "quelle": "calce-microvia"
         },
         {
           "id": "k20.q06",
@@ -219,9 +221,9 @@
           "id": "k20.c02",
           "typ": "karte",
           "vorne": "Drei Spätfolgen von Laserschäden?",
-          "hinten": "Mikrorisse wachsen im Temperaturwechsel, Harzreste lösen die Via-Haftung, Delamination plus Feuchte führt beim Löten zum Popcorn-Effekt.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "hinten": "Mikrorisse wachsen im Temperaturwechsel, Harzreste schwächen die Haftung der Via (CALCE 2026), aufgenommene Feuchte führt beim Löten zum Popcorn-Effekt.",
+          "verifiziert": true,
+          "quelle": "hir2025-24"
         }
       ]
     },
@@ -236,19 +238,19 @@
           "typ": "text",
           "inhalt": [
             "In der Industrie zählt nicht das schönste Loch, sondern das **zuverlässige Loch zu kleinen Kosten**:",
-            "- **Durchsatz:** Löcher oder Wafer pro Stunde, begrenzt durch Bohrzeit und Nebenzeiten (Scannersprünge, Tischbewegung, Ausrichten).\n- **Kosten pro Stunde:** Anlage, Laser, Fläche, Personal, Energie (oft zusammengefasst als *Cost of Ownership*).\n- **Ausbeute:** Anteil guter Teile. Ein Substrat hat sehr viele Vias, deshalb muss die Fehlerrate pro Via extrem klein sein."
+            "- **Durchsatz:** Löcher oder Wafer pro Stunde, begrenzt durch Bohrzeit und Nebenzeiten (Scannersprünge, Tischbewegung, Ausrichten).\n- **Kosten:** Der Stundensatz fasst Anlage, Laser, Fläche, Personal und Energie zusammen. Die *Cost of Ownership* rechnet alle Kosten samt Ausschuss auf ein gutes Teil um. Durchsatz, Auslastung und Ausbeute stehen dort im Nenner.\n- **Ausbeute:** Anteil guter Teile. Ein Substrat hat sehr viele Vias, deshalb muss die Fehlerrate pro Via extrem klein sein."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "jimenez2009",
           "titel": "Drei Größen entscheiden"
         },
         {
           "id": "k20.l03.b04",
           "typ": "text",
           "titel": "Mehr Durchsatz mit UKP",
-          "inhalt": "Mehr mittlere Leistung nutzt du über **Mehrstrahl-Optiken** (z. B. [[doe-element|diffraktive Strahlteiler]]), schnellere Scanner, Burst und Strahlformung. Die Grenze ist häufig nicht die Laserleistung, sondern die **Wärmeakkumulation** (K07) und die Mechanik der Strahlführung.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": "Mehr mittlere Leistung nutzt du über **Mehrstrahl-Optiken** (z. B. [[doe-element|diffraktive Strahlteiler]], Gafner et al. 2021), schnellere Scanner, Burst und Strahlformung. Die Grenze ist häufig nicht die Laserleistung, sondern die **Wärmeakkumulation** (K07, Weber et al. 2014) und die Mechanik der Strahlführung.",
+          "verifiziert": true,
+          "quelle": "raciukaitis2021"
         },
         {
           "id": "k20.l03.fig1",
@@ -336,10 +338,10 @@
           "typ": "text",
           "inhalt": [
             "Eine Orientierung, ohne Anspruch auf Vollständigkeit:",
-            "- **Chiphersteller und Foundries** treiben Advanced Packaging (z. B. Intel mit Glaskern-Substraten).\n- **Montage- und Testdienstleister** ([[osat|OSATs]]) und **Substrathersteller** fertigen in großer Stückzahl.\n- **Anlagenbauer** liefern die Prozesse: DISCO (Sägen, Grooving, Stealth Dicing), Hamamatsu (Ursprung des Stealth Dicing), LPKF (LIDE), EV Group (Bonden und Debonding), Schmoll Maschinen (Bohranlagen für Leiterplatten und Substrate).\n- **Forschung:** Fraunhofer-Institute für Zuverlässigkeit und Mikrointegration bzw. Lasertechnik, imec und Hochschulgruppen wie die AG alp in Aschaffenburg, die mit Schmoll Maschinen und der Ruhr-Universität Bochum zu UKP-Microvias und TGVs veröffentlicht."
+            "- **Chiphersteller und Foundries** treiben Advanced Packaging (z. B. Intel mit Glaskern-Substraten).\n- **Montage- und Testdienstleister** ([[osat|OSATs]]) und **Substrathersteller** fertigen in großer Stückzahl.\n- **Anlagenbauer** liefern die Prozesse: DISCO (Sägen, Grooving, Stealth Dicing), Hamamatsu (Ursprung des Stealth Dicing), LPKF (LIDE), EV Group (Bonden und Debonding), Schmoll Maschinen (Bohranlagen für Leiterplatten, auch mit Laser).\n- **Forschung:** Fraunhofer-Institute für Zuverlässigkeit und Mikrointegration bzw. Lasertechnik, imec und Hochschulgruppen wie die AG alp in Aschaffenburg, die mit Schmoll Maschinen und der Ruhr-Universität Bochum zu UKP-Microvias und TGVs veröffentlicht (Franz et al. 2022, 2023, 2025)."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "Webseiten der Einrichtungen, Konferenzen und Verlage, Stand Dezember 2026",
           "titel": "Wer arbeitet woran?"
         },
         {
@@ -353,8 +355,8 @@
           "typ": "text",
           "titel": "Wo wird publiziert?",
           "inhalt": "- **Packaging-Konferenzen:** ECTC (IEEE Electronic Components and Technology Conference), ESTC (europäisches Pendant), EPTC, IMAPS-Symposium.\n- **Laser-Konferenzen:** LPM (Laser Precision Microfabrication), LAMP, Photonics West (LASE), ICALEO, LiM (Lasers in Manufacturing).\n- **Journale:** *IEEE Transactions on Components, Packaging and Manufacturing Technology*, *Microelectronics Reliability*, *Journal of Laser Applications*, *Journal of Laser Micro/Nanoengineering*, *Optics & Laser Technology*.\n- **Roadmap:** Die *Heterogeneous Integration Roadmap* (HIR) der IEEE Electronics Packaging Society ist frei verfügbar und beschreibt Anforderungen über viele Jahre im Voraus.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "Webseiten der Einrichtungen, Konferenzen und Verlage, Stand Dezember 2026"
         },
         {
           "id": "k20.l04.b02",
@@ -440,17 +442,17 @@
             "Mit niemandem, nur intern"
           ],
           "richtig": 0,
-          "erklaerung": "Die Autoren des LAMP-2025-Beitrags und der Zeitschriftenarbeit zu TGVs (Franz et al. 2025) sind D. Franz, D. Schuster, S. Schwarz, S. Rung, C. Esen und R. Hellmann. Welche Einrichtungen dahinterstehen, steht in den Arbeiten selbst; prüfe die aktuelle Partnerlage im Gespräch mit der Gruppe.",
-          "verifiziert": false,
-          "quelle": "lamp2025"
+          "erklaerung": "Die Arbeiten zu Microvias und TGVs nennen als Einrichtungen die AG alp der TH Aschaffenburg, Schmoll Maschinen und die Ruhr-Universität Bochum (Franz et al. 2022, 2023, 2025). Den heutigen Stand erfährst du in der Gruppe.",
+          "verifiziert": true,
+          "quelle": "franz2022"
         },
         {
           "id": "k20.c04",
           "typ": "karte",
           "vorne": "Wo publiziert man zu UKP im Packaging?",
           "hinten": "Packaging: ECTC, ESTC, EPTC, IMAPS; IEEE T-CPMT, Microelectronics Reliability. Laser: LPM, LAMP, Photonics West, ICALEO, LiM; JLA, JLMN, Optics & Laser Technology. Roadmap: HIR.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "Webseiten der Einrichtungen, Konferenzen und Verlage, Stand Dezember 2026"
         }
       ]
     }

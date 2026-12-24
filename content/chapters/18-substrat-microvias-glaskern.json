@@ -36,10 +36,10 @@
           "typ": "text",
           "inhalt": [
             "In der Mitte des [[ic-substrat|IC-Substrats]] sitzt ein steifer **Kern** aus glasfaserverstärktem Epoxid mit mechanisch gebohrten, verkupferten Durchgangslöchern. Darauf wachsen beidseitig die **Aufbaulagen**. Wie eine Lage entsteht, zeigt das Bild.",
-            "Eine Microvia verbindet immer nur **zwei benachbarte Lagen**. Über mehrere Lagen setzt man Vias versetzt (*staggered*) oder direkt übereinander (*stacked*). Ein großes Substrat enthält sehr viele davon, deshalb zählen Qualität **und** Durchsatz."
+            "Eine Microvia verbindet in der Regel **zwei benachbarte Lagen**. Über mehrere Lagen setzt man Vias versetzt (*staggered*) oder direkt übereinander (*stacked*, Cauwe et al. 2021). Ein großes Substrat enthält sehr viele davon, deshalb zählen Qualität **und** Durchsatz."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "hir2025-08",
           "titel": "Lage für Lage"
         },
         {
@@ -54,8 +54,8 @@
             "**Kupfer aufbauen:** Fotolack gibt die Form vor. Galvanisches Kupfer füllt die Vias und baut die Leiterbahnen (semi-additives Verfahren, SAP).",
             "**Freilegen:** Lack und Keimschicht verschwinden. Übrig bleiben Bahnen und Vias, die nächste Lage kann kommen."
           ],
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-          "verifiziert": false
+          "quelle": "narahashi2010",
+          "verifiziert": true
         },
         {
           "id": "k18.l01.b02",
@@ -394,12 +394,13 @@
           "id": "k18.l04.b01",
           "typ": "text",
           "inhalt": [
-            "Organische Kerne stoßen bei sehr großen Packages an Grenzen: Verzug, Formstabilität, Lochdichte. Beim **[[glaskern-substrat|Glaskern-Substrat]]** besteht der Kern aus einer dünnen Glasplatte, die Aufbaulagen bleiben organisch. Intel stellte das 2023 vor und nannte drei Vorteile:",
-            "- Wärmeausdehnung nahe an Silizium\n- große Ebenheit\n- etwa zehnfach höhere Lochdichte als bei organischen Kernen",
-            "Glas taucht auch als **Interposer** und als Träger auf. Schon 2014 nannten Ostholt und Kollegen die **Lochherstellung** als Haupthindernis."
+            "Organische Kerne stoßen bei sehr großen Packages an Grenzen: Verzug, Formstabilität, Lochdichte. Beim **[[glaskern-substrat|Glaskern-Substrat]]** besteht der Kern aus einer Glasplatte, die Aufbaulagen bleiben organisch (Nimbalkar et al. 2025). Intel stellte das 2023 vor und nannte drei Vorteile:",
+            "- sehr große Ebenheit\n- bessere thermische und mechanische Stabilität\n- bis zu zehnfach höhere Verbindungsdichte im Substrat",
+            "Außerdem lässt sich die Wärmeausdehnung von Glas nahe an Silizium einstellen (K17).",
+            "Glas taucht auch als **Interposer** und als Träger auf. Schon 2014 galt die **Lochherstellung** als eines der Haupthindernisse (Ostholt et al. 2014)."
           ],
-          "verifiziert": false,
-          "quelle": "Fachpresse, Stand Dezember 2026",
+          "verifiziert": true,
+          "quelle": "intel2023",
           "titel": "Warum ein Kern aus Glas?"
         },
         {
@@ -407,12 +408,12 @@
           "typ": "text",
           "titel": "Stand der Serie, Dezember 2026",
           "inhalt": [
-            "Eine Großserie läuft noch bei keinem Hersteller. Laut Fachpresse nennen die Firmen diese Termine:",
-            "- **Absolics (SKC):** Ende 2026 bis 2027\n- **Samsung Electro-Mechanics:** zweite Hälfte 2027\n- **LG Innotek:** 2027 bis 2028\n- **Intel:** Ende des Jahrzehnts",
-            "Offen sind vor allem rissfreie Durchkontaktierungen und der Nachweis der Zuverlässigkeit."
+            "Eine Großserie läuft noch bei keinem Hersteller. Diese Termine nennen Firmen und Fachpresse (James 2026):",
+            "- **Absolics (SKC):** Ziel Ende 2026, die Prüfung der Zuverlässigkeit läuft noch\n- **Samsung Electro-Mechanics:** Glaskerne ab der zweiten Hälfte 2027, fertige Substrate in Großserie ab 2028\n- **LG Innotek:** ab 2028\n- **DNP:** Fertigungslinie ab 2028, Großserie ab 2030\n- **Intel:** kein eigener Termin, die Fachpresse rechnet mit etwa 2030",
+            "Offen sind vor allem rissfreie Kanten und Durchkontaktierungen, die Metallisierung sehr kleiner Löcher und der Nachweis der Zuverlässigkeit."
           ],
-          "verifiziert": false,
-          "quelle": "Fachpresse, Stand Dezember 2026"
+          "verifiziert": true,
+          "quelle": "herald2026"
         },
         {
           "id": "k18.l04.b02",

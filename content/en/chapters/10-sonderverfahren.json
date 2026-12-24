@@ -134,7 +134,7 @@
       "titel": "Worked example"
     },
     "k10.l03.b04": {
-      "inhalt": "A large part of the energy lies in the **rings** around the core, not in the core itself. A Bessel beam therefore needs more pulse energy than a Gaussian focus of the same width."
+      "inhalt": "Only a small part of the energy lies in the core, most of it in the **rings**. In an ideal Bessel beam every single ring already carries about 1.3 times as much energy as the core. A Bessel beam therefore needs more pulse energy than a Gaussian focus of the same width."
     },
     "k10.q08": {
       "frage": "Core radius $r_0=0.383\\,\\lambda/\\sin\\theta$ for $\\lambda=515\\,\\mathrm{nm}$ and $\\theta=15^{\\circ}$. Answer in µm (calculator in DEG mode).",

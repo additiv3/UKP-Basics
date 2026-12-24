@@ -13,7 +13,8 @@
     "diels",
     "iso11146",
     "iso21254",
-    "iso21920"
+    "iso21920",
+    "digitalsurf"
   ],
   "lektionen": [
     {
@@ -94,9 +95,9 @@
         {
           "id": "k11.l01.b04",
           "typ": "text",
-          "inhalt": "Phase und Chirp zeigt die Autokorrelation nicht. **[[frog|FROG]]** und **[[spider|SPIDER]]** rekonstruieren Amplitude und Phase des Pulses. Das brauchst du, wenn du Dispersion kompensieren oder Pulsformen gezielt einstellen willst.",
-          "verifiziert": false,
-          "quelle": "diels",
+          "inhalt": "Phase und Chirp zeigt die Intensitäts-Autokorrelation nicht. **[[frog|FROG]]** (Trebino et al. 1997) und **[[spider|SPIDER]]** (Iaconis & Walmsley 1998) rekonstruieren Amplitude und Phase des Pulses. Das brauchst du, wenn du Dispersion kompensieren oder Pulsformen gezielt einstellen willst.",
+          "verifiziert": true,
+          "quelle": "rp-autocorrelators",
           "titel": "Wenn die Breite nicht reicht: FROG und SPIDER"
         },
         {
@@ -297,10 +298,10 @@
           "typ": "text",
           "inhalt": [
             "Gemessen wird mit Tastschnittgerät, Konfokalmikroskop, Weißlichtinterferometer oder [[lsm|Laser-Scanning-Mikroskop]]. Vor der Auswertung wird gefiltert: Die **Grenzwellenlängen** $\\lambda_\\mathrm{s}$ und $\\lambda_\\mathrm{c}$ (bei Flächen S- und L-Filter) trennen Rauschen, Rauheit und Welligkeit. Ohne diese Angabe sind Rauheitswerte nicht vergleichbar.",
-            "Auf Ablationsflächen überlagern sich oft mehrere Skalen: LIPSS, Schmelztröpfchen und Welligkeit."
+            "Auf Ablationsflächen überlagern sich oft mehrere Skalen. Auf Werkzeugstahl lagen LIPSS und gröbere Rippel im Mikrometerbereich übereinander, bei höherer Fluenz kamen Mikrokrater dazu (Thomas et al. 2026)."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "he2021",
           "titel": "Ohne Filter kein Vergleich"
         },
         {

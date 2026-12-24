@@ -68,7 +68,7 @@
     },
     "k05.l02.b03": {
       "inhalt": [
-        "1. **Absorption:** during the pulse (fs).\n2. **The electrons share the energy:** they collide with each other and form a hot Fermi distribution (collision times of roughly 1 to 100 fs).\n3. **The electrons heat the lattice:** typically within a few ps, up to about 10 ps.\n4. **Heat flows, material is ejected:** ps to ns.",
+        "1. **Absorption:** during the pulse (fs).\n2. **The electrons share the energy:** they collide with each other and form a hot Fermi distribution (collision times of roughly 1 to 100 fs).\n3. **The electrons heat the lattice:** typically within a few ps, up to about 10 ps. Copper and gold couple more slowly, here Förster et al. (2021) give about 60 and 115 ps.\n4. **Heat flows, material is ejected:** ps to ns.",
         "These are orders of magnitude. The times depend on material and fluence."
       ],
       "titel": "The four steps"

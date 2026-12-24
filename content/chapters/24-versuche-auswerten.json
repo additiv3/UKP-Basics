@@ -890,10 +890,10 @@
         {
           "id": "k24.l05.b04",
           "typ": "text",
-          "verifiziert": false,
-          "quelle": "Erfahrungswert, an eigenen Daten prüfen",
+          "verifiziert": true,
+          "quelle": "schwarz2023diss",
           "titel": "Richtung und Rand",
-          "inhalt": "- **Spurrichtung:** Am Anfang der Spuren sehen Wand und Boden oft anders aus als am Ende, etwa weil der Scanner beschleunigt oder sich Wärme staut. Dreh die Schraffur von Lage zu Lage oder halte sie bewusst fest, und notiere sie.\n- **Rand:** Auch [[debris|Debris]] am Rand der Tasche gehört ins Protokoll, mit Bild."
+          "inhalt": "- **Spurrichtung:** Am Anfang der Spuren sehen Wand und Boden oft anders aus als am Ende, etwa weil die Pulse beim Beschleunigen und Bremsen des Scanners dichter liegen oder sich Wärme staut. Dreh die Schraffur von Lage zu Lage (Bischoff et al. 2022) oder halte sie bewusst fest, und notiere sie.\n- **Rand:** Auch [[debris|Debris]] am Rand der Tasche gehört ins Protokoll, mit Bild."
         },
         {
           "id": "k24.l05.b05",

@@ -37,9 +37,9 @@
         {
           "id": "k03.l01.b03",
           "typ": "text",
-          "inhalt": "- **Metall:** keine Bandlücke. Freie Elektronen nehmen praktisch jede Wellenlänge auf, und zwar in einer dünnen Schicht an der Oberfläche.\n- **Halbleiter:** kleine Bandlücke. Photonen mit $h\\nu\\ge E_\\mathrm{g}$ werden stark absorbiert, für $h\\nu<E_\\mathrm{g}$ ist das Material (fast) durchsichtig.\n- **Dielektrikum (Isolator):** große Bandlücke. Sichtbares Licht und nahes Infrarot gehen durch. Quarzglas und Saphir gehören dazu.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "- **Metall:** keine Bandlücke. Freie Elektronen nehmen praktisch jede Wellenlänge auf, und zwar in einer Schicht von wenigen zehn Nanometern an der Oberfläche. Die meisten Metalle reflektieren aber den größten Teil des Lichts, typisch über 90 % (Marks et al. 2022).\n- **Halbleiter:** kleine Bandlücke. Photonen mit $h\\nu\\ge E_\\mathrm{g}$ werden absorbiert, für $h\\nu<E_\\mathrm{g}$ ist das Material (fast) durchsichtig. In Silizium bleibt die Absorption knapp über der Bandlücke noch schwach, weil die Bandlücke indirekt ist.\n- **Dielektrikum (Isolator):** große Bandlücke. Sichtbares Licht und nahes Infrarot gehen durch. Quarzglas und Saphir gehören dazu.",
+          "verifiziert": true,
+          "quelle": "rp-band-gap",
           "titel": "Drei Werkstoffklassen"
         },
         {

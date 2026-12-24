@@ -104,7 +104,7 @@
   },
   "debris": {
     "kurz": "Redeposited ablation material around the processed spot.",
-    "definition": "Debris consists of particles, droplets and condensate. It degrades edge quality and roughness and is reduced by extraction or shielding gas."
+    "definition": "Debris consists of particles and resolidified material. For deep holes it has to get out of the hole. A gas flow across the processing zone is commonly used to flush it away."
   },
   "dielektrikum": {
     "kurz": "Electrical insulator with a large band gap, usually transparent in the visible.",
@@ -154,7 +154,7 @@
   },
   "faserlaser": {
     "kurz": "Laser with a doped glass fibre as the gain medium.",
-    "definition": "Fibre lasers are compact, robust and easy to cool; the high intensity in the small fibre core limits the pulse energy through nonlinearities."
+    "definition": "Fibre lasers can be built compact and robust and deliver good beam quality. The intensity in the thin fibre core is high, so nonlinear effects limit the pulse energy."
   },
   "fluenz": {
     "kurz": "Pulse energy per area in J/cm², central process quantity. In this app always given as mean fluence.",
@@ -182,7 +182,7 @@
   "frog": {
     "kurz": "Method for reconstructing the amplitude and phase of a pulse.",
     "definition": "FROG measures a spectrogram (spectrally resolved autocorrelation) and provides pulse shape and chirp, unlike plain [[autokorrelation|autocorrelation]].",
-    "mehr": "An autocorrelation only gives a width. FROG additionally resolves the signal spectrally: a spectrum is recorded for every delay. From this 2D image (spectrogram) an algorithm reconstructs intensity and phase of the pulse, and hence also the chirp."
+    "mehr": "An intensity autocorrelation only gives a width. FROG additionally resolves the signal spectrally: a spectrum is recorded for every delay. From this 2D image (spectrogram) an algorithm reconstructs intensity and phase of the pulse, and hence also the chirp."
   },
   "galvo-scanner": {
     "kurz": "Two fast mirrors that deflect the beam.",
@@ -219,7 +219,7 @@
   "haz": {
     "kurz": "Edge region altered by heat; minimal with USP.",
     "definition": "The heat-affected zone (HAZ) is the region next to the processed spot whose microstructure or properties were changed by heat. With USP it is considered minimal.",
-    "mehr": "In metals, the HAZ shows up as microstructural change, temper colours or a melt rim; in glass and ceramics rather as microcracks, stresses or a changed refractive index. “Minimal” does not mean zero: at high repetition rates or with many pulses, a measurable HAZ can form even with ultrashort pulses."
+    "mehr": "In metals, the HAZ shows up as microstructural change or a melt rim, in glass and ceramics rather as microcracks or stresses. “Minimal” does not mean zero: in fused silica a large HAZ formed around the drilled channel at 200 to 1000 kHz (overview in Franz et al. 2022)."
   },
   "inkubation": {
     "kurz": "Lowering of the ablation threshold by preceding pulses.",
@@ -417,7 +417,7 @@
   },
   "rissbildung": {
     "kurz": "Formation of cracks by thermal or mechanical stresses.",
-    "definition": "In laser ablation of brittle materials cracks arise from steep temperature gradients, residual stresses or pressure waves. Countermeasures: lower fluence, less heat accumulation, adapted scan strategy."
+    "definition": "In laser ablation of brittle materials cracks arise from steep temperature gradients (Nedyalkov et al. 2023), heat build-up (Franz et al. 2025) or pressure waves (Jia et al. 2022). Countermeasures: fluence close to the threshold, less heat accumulation, adapted scan strategy."
   },
   "saphir": {
     "kurz": "Single-crystal aluminium oxide (Al₂O₃), hard and transparent.",
@@ -466,7 +466,7 @@
   },
   "spider": {
     "kurz": "Interferometric method for measuring pulse shape and phase.",
-    "definition": "SPIDER reconstructs the spectral phase directly from an interferogram and is suited for very short pulses."
+    "definition": "SPIDER overlaps the pulse with a spectrally shifted copy of itself. The spectral phase follows directly from the interferogram, without iteration."
   },
   "spitzenleistung": {
     "kurz": "Maximum optical power during the pulse, approximately $E_\\mathrm{p}/\\tau$.",
@@ -527,8 +527,8 @@
     "definition": "From 1030 nm one obtains about 343 nm. A shorter wavelength means a smaller focus and fewer photons needed for the band gap."
   },
   "ti-saphir": {
-    "kurz": "Solid-state laser with a very large gain bandwidth around 800 nm.",
-    "definition": "Because of the large bandwidth pulses of a few femtoseconds are possible. Kerr-lens mode locking is common."
+    "kurz": "Solid-state laser with a very large gain bandwidth, mostly operated at around 800 nm.",
+    "definition": "The crystal amplifies from about 650 to 1100 nm. Because of this large bandwidth pulses of a few femtoseconds are possible. Kerr-lens mode locking is common."
   },
   "transmission": {
     "kurz": "Passage of light through the material.",
@@ -536,8 +536,8 @@
   },
   "ttm": {
     "kurz": "Model with separate temperatures for electron and lattice systems.",
-    "definition": "The two-temperature model (TTM) describes the electron and lattice systems with separate temperatures that exchange energy through a coupling. It is the standard model for the interaction of ultrashort pulses with metals.",
-    "mehr": "Why two temperatures? Right after the pulse the electrons are extremely hot while the ion cores are still cold; there is no common temperature. The TTM describes both systems with their own heat equations, coupled through $G(T_\\mathrm{e}-T_\\mathrm{l})$. After a few picoseconds both have equilibrated. For dielectrics the model has to be extended, because the free electrons first have to be generated."
+    "definition": "The two-temperature model (TTM) describes the electron and lattice systems with separate temperatures that exchange energy through a coupling. It is widely used, above all for ultrashort pulses on metals.",
+    "mehr": "Why two temperatures? Right after the pulse the electrons are extremely hot while the ion cores are still cold; there is no common temperature. The TTM describes both systems with their own heat equations, coupled through $G(T_\\mathrm{e}-T_\\mathrm{l})$. Until both have equilibrated it takes, depending on the metal, about 1 ps (iron) to more than 100 ps (gold, Förster et al. 2021). For dielectrics the model has to be extended, because the free electrons first have to be generated (Mirza et al. 2016)."
   },
   "ueberlapp": {
     "kurz": "Fraction of the spot diameter that consecutive pulses cover jointly.",
@@ -547,7 +547,7 @@
   "ukp": {
     "kurz": "Laser pulse in the picosecond to femtosecond range.",
     "definition": "An ultrashort pulse (UKP, USP) has a duration in the picosecond to femtosecond range. The energy enters the material faster than heat can flow away (see [[ttm]]).",
-    "mehr": "Where “ultrashort” begins is not sharply defined. What matters is the comparison with the time scales in the material: if the pulse is shorter than electron–lattice coupling and heat conduction, the process works in a fundamentally different way. That is why pico- and femtosecond pulses differ strongly or hardly at all, depending on the material."
+    "mehr": "Where “ultrashort” begins is not sharply defined. What matters is the comparison with the time scales in the material: if the pulse is shorter than electron–lattice coupling and heat conduction, the process works in a fundamentally different way (Förster et al. 2021). That is why pico- and femtosecond pulses differ strongly or hardly at all, depending on the material."
   },
   "valenzband": {
     "kurz": "Energetically low electron band that is filled at $T=0$.",
@@ -559,7 +559,7 @@
   },
   "verstaerkungsmedium": {
     "kurz": "Material that amplifies light by stimulated emission.",
-    "definition": "Examples: ytterbium-doped crystals and fibres (around 1030 nm) and titanium–sapphire (around 800 nm). The bandwidth of the medium limits the shortest pulse duration."
+    "definition": "Examples: ytterbium-doped crystals and fibres (around 1030 nm) and titanium–sapphire (around 800 nm, García-Lechuga et al. 2023). The bandwidth of the medium limits the shortest pulse duration."
   },
   "versuchsplanung": {
     "kurz": "Systematic planning of experiments to gain a lot of information with few runs.",
@@ -646,7 +646,7 @@
     "definition": "The underfill couples chip and substrate mechanically and relieves the solder joints from shear caused by different thermal expansion."
   },
   "moldmasse": {
-    "kurz": "Epoxy with silicon dioxide filler for encapsulating chips.",
+    "kurz": "Epoxy with about 60 to 90 percent by weight of silicon dioxide filler for encapsulating chips.",
     "definition": "Mould compound protects the chip and forms the reconstituted wafer in fan-out. For the laser it is a composite of polymer and transparent filler."
   },
   "bga": {
@@ -695,7 +695,7 @@
   },
   "hybrid-bonding": {
     "kurz": "Direct bonding of copper to copper and dielectric to dielectric, without solder.",
-    "definition": "Hybrid bonding allows very tight pitches for chip stacks. It requires extremely clean, flat surfaces and therefore low-particle separation processes."
+    "definition": "For chip stacks, hybrid bonding aims at pitches of 10 µm and below. It requires extremely clean, flat surfaces and therefore low-particle separation processes (Evertsen et al. 2023)."
   },
   "chiplet": {
     "kurz": "Small partial chip of a system that is tightly connected with others in the package.",
@@ -747,7 +747,7 @@
   },
   "laser-debonding": {
     "kurz": "Releasing a glass carrier by laser irradiation of a release layer.",
-    "definition": "A UV laser irradiates through the transparent carrier; the release layer decomposes above a threshold and the carrier releases with low force."
+    "definition": "Usually a UV laser irradiates through the transparent carrier; the release layer decomposes above a threshold and the carrier releases with low force (Mo et al. 2023)."
   },
   "lide": {
     "kurz": "Laser modifies glass, then hydrofluoric acid preferentially etches the track.",
@@ -775,11 +775,11 @@
   },
   "trepanieren": {
     "kurz": "Drilling by cutting out a circular contour; the core drops out.",
-    "definition": "The beam follows a circular path and cuts through the contour. The diameter follows from the path, not the focus. Some papers also use the term for [[wendelbohren|helical drilling]]."
+    "definition": "The beam follows a circular path and cuts through the contour. The diameter follows from the path, not the focus. Some papers also use the term for [[wendelbohren|helical drilling]] (Wang et al. 2025)."
   },
   "wendelbohren": {
     "kurz": "Drilling with many circular revolutions, layer by layer into depth.",
-    "definition": "The beam circles many times and removes material layer by layer, often with a rotating optic that also sets the angle of incidence. Gives round, precise holes with adjustable [[taper|taper]], but is slower than [[perkussionsbohren|percussion drilling]]."
+    "definition": "The beam circles many times and removes material layer by layer, often with a rotating optic that also sets the angle of incidence (He et al. 2018). Gives round, precise holes with adjustable [[taper|taper]], but is slower than [[perkussionsbohren|percussion drilling]] (Jia et al. 2022)."
   },
   "aspektverhaeltnis": {
     "kurz": "Ratio of depth to diameter of a hole or trench.",
@@ -787,11 +787,11 @@
   },
   "lsm": {
     "kurz": "Confocal microscope that scans a surface point by point and delivers 3D topography.",
-    "definition": "Delivers height maps for diameter, depth, profile and [[rauheit|roughness]]. Steep walls and deep, narrow holes give hardly any signal; with transparent samples, reflections from the rear side can interfere."
+    "definition": "Delivers height maps for diameter, depth, profile and [[rauheit|roughness]]. Hardly any light returns from steep walls, so data is missing there. If you measure through glass, you have to correct the depth with the refractive index."
   },
   "rem": {
-    "kurz": "Microscope that scans the surface with an electron beam; high magnification and depth of field.",
-    "definition": "Shows cracks, [[debris|debris]], melt and [[lipss|LIPSS]] in detail. Non-conductive samples (glass, polymer) charge up and are coated with a thin conductive layer or examined in low vacuum."
+    "kurz": "Microscope that scans the surface with an electron beam; its resolution is much finer than that of a light microscope.",
+    "definition": "Shows cracks, [[debris|debris]], melt and [[lipss|LIPSS]] in detail. Non-conductive samples (glass, polymer) charge up and are coated with a thin conductive layer or examined in low vacuum (Jaques et al. 2022). The coating distorts roughness values in the nanometre range."
   },
   "coc": {
     "kurz": "Amorphous, crystal-clear engineering plastic, e.g. for microfluidics and optics.",

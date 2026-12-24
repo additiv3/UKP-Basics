@@ -39,13 +39,11 @@
   },
   "hir": {
     "autoren": "IEEE Electronics Packaging Society et al.",
-    "jahr": "editions 2019, 2021, 2024",
+    "jahr": "editions 2019, 2021, 2024, 2025",
     "ort": "freely available via the IEEE EPS website"
   },
   "semieng-bumps": {
-    "autoren": "Semiconductor Engineering (trade press)",
-    "jahr": "check date",
-    "ort": "online article, industry information"
+    "ort": "Semiconductor Engineering (trade press), 23 June 2021"
   },
   "semi-g86": {
     "jahr": "ongoing (G86-0217, older edition G86-0303)",
@@ -56,7 +54,7 @@
     "ort": "PCB007 Magazine, June 2025 (trade press)"
   },
   "intel2023": {
-    "ort": "press release, Intel Newsroom, September 2023"
+    "ort": "press release, 18 September 2023"
   },
   "lamp2025": {
     "autoren": "D. Franz, D. Schuster, S. Schwarz, S. Rung, C. Esen, R. Hellmann",
@@ -71,10 +69,7 @@
     "ort": "online article, June 2023"
   },
   "semidigest-debond": {
-    "kurz": "Semiconductor Digest (laser debonding)",
-    "autoren": "Semiconductor Digest (trade press)",
-    "jahr": "check date",
-    "ort": "online article"
+    "ort": "Solid State Technology / Semiconductor Digest, July 2017 (manufacturer report by EV Group)"
   },
   "schoenfelder2007": {
     "kurz": "Schönfelder et al. 2007"
@@ -95,7 +90,7 @@
     "ort": "Soviet Physics JETP 39, 375–377 (no DOI)"
   },
   "franz2023uv": {
-    "ort": "Publication server of TH Aschaffenburg (OPUS, document 2243); check journal or proceedings and DOI there",
+    "ort": "International Congress on Applications of Lasers & Electro-Optics (ICALEO) 2023, conference paper, not peer-reviewed; publication server of TH Aschaffenburg (OPUS, document 2243)",
     "kurz": "Franz et al. 2023 (UV, top hat)"
   },
   "schwarz2021ghz": {
@@ -110,5 +105,200 @@
   },
   "redka2026": {
     "ort": "arXiv:2604.13858 (preprint)"
+  },
+  "hir2025-08": {
+    "kurz": "HIR 2025 (Ch. 8)",
+    "autoren": "IEEE Electronics Packaging Society et al.",
+    "ort": "online 2026, freely available via the IEEE EPS website"
+  },
+  "hir2025-15": {
+    "kurz": "HIR 2025 (Ch. 15)",
+    "autoren": "IEEE Electronics Packaging Society et al.",
+    "ort": "online 2026, freely available via the IEEE EPS website"
+  },
+  "hir2025-21": {
+    "kurz": "HIR 2025 (Ch. 21)",
+    "autoren": "IEEE Electronics Packaging Society et al.",
+    "ort": "online 2026, freely available via the IEEE EPS website"
+  },
+  "hir2025-23": {
+    "kurz": "HIR 2025 (Ch. 23)",
+    "autoren": "IEEE Electronics Packaging Society et al.",
+    "ort": "online 2026, freely available via the IEEE EPS website"
+  },
+  "hir2025-24": {
+    "kurz": "HIR 2025 (Ch. 24)",
+    "autoren": "IEEE Electronics Packaging Society et al.",
+    "ort": "online 2026, freely available via the IEEE EPS website"
+  },
+  "yi2020": {
+    "ort": "PhD thesis, TU Delft (open access)"
+  },
+  "kim2022": {
+    "ort": "Electronics 11(18), 2914 (open access, review)"
+  },
+  "gupta2015": {
+    "ort": "thesis, University of Texas at Austin"
+  },
+  "ozel2026": {
+    "ort": "Journal of Manufacturing and Materials Processing 10(1), 2 (open access, review)"
+  },
+  "narahashi2010": {
+    "ort": "Transactions of The Japan Institute of Electronics Packaging 3(1), 86–90 (free access)"
+  },
+  "cauwe2021": {
+    "ort": "CEAS Space Journal 15(1), 101–112 (issue 2023)"
+  },
+  "herald2026": {
+    "autoren": "The Herald Business (business press, South Korea)",
+    "ort": "online article, 6 December 2026"
+  },
+  "james2026": {
+    "ort": "Tom's Hardware (trade press), 27 August 2026"
+  },
+  "disco-lowk": {
+    "kurz": "DISCO (low-k grooving)",
+    "jahr": "accessed 12/2026",
+    "ort": "manufacturer website with cross-section drawings"
+  },
+  "mo2023": {
+    "ort": "Electronics 12(7), 1666 (open access, review)"
+  },
+  "dudutis2020": {
+    "ort": "Optics Express 28(21), 32133 (open access)"
+  },
+  "markauskas2022": {
+    "ort": "Micromachines 13(5), 785 (open access)"
+  },
+  "calce-microvia": {
+    "kurz": "CALCE 2026 (microvia)",
+    "jahr": "accessed 12/2026",
+    "ort": "website, description of a microvia defect"
+  },
+  "barbagallo2017": {
+    "ort": "Journal of Physics: Conference Series 841, 012014 (open access)"
+  },
+  "jimenez2009": {
+    "ort": "Photovoltaics International, 6th edition (explains SEMI E35)"
+  },
+  "raciukaitis2021": {
+    "ort": "IEEE Journal of Selected Topics in Quantum Electronics 27(6), 1–12 (review)"
+  },
+  "rp-laser-drilling": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "jia2022": {
+    "ort": "Nanomaterials 12(2), 230 (open access, review)"
+  },
+  "he2018": {
+    "ort": "Journal of Laser Micro/Nanoengineering 13(1), 31–35 (open access)"
+  },
+  "wang2025": {
+    "ort": "Micromachines 16(8), 846 (open access)"
+  },
+  "foerster2018": {
+    "ort": "Optics Express 26(9), 11546 (open access)"
+  },
+  "foerster2021": {
+    "ort": "Materials 14(12), 3331 (open access, review)"
+  },
+  "gruner2019": {
+    "ort": "Journal of Laser Micro/Nanoengineering 14(3), 190–197 (open access)"
+  },
+  "balage2024": {
+    "ort": "Micromachines 15(5), 632 (open access)"
+  },
+  "green1995": {
+    "ort": "Progress in Photovoltaics: Research and Applications 3(3), 189–192 (table also at PVEducation)"
+  },
+  "zhang2021": {
+    "ort": "e-Polymers 21(1), 734–741 (open access)"
+  },
+  "jaques2022": {
+    "ort": "Scientific Reports 12, 19650 (open access)"
+  },
+  "corning2015": {
+    "ort": "product data sheet, July 2015"
+  },
+  "lebugle2014": {
+    "ort": "Journal of Applied Physics 116, 063105 (full text at HAL)"
+  },
+  "rp-band-gap": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-chromatic-dispersion": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-ultrafast-amplifiers": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-fiber-lasers": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-thin-disk-lasers": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-titanium-sapphire-lasers": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-gain-media": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-optical-attenuators": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-beam-expanders": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-pulse-pickers": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-autocorrelators": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-laser-safety": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "rp-laser-safety-classes": {
+    "jahr": "accessed 12/2026",
+    "ort": "RP Photonics Encyclopedia (reference work, free access)"
+  },
+  "dietz2020": {
+    "ort": "Optics Express 28(8), 11415 (open access)"
+  },
+  "liang2026": {
+    "ort": "Materials 19(1), 206 (open access, review)"
+  },
+  "he2021": {
+    "ort": "Metrology and Measurement Systems 28(2), 217–253 (open access, review)"
+  },
+  "digitalsurf": {
+    "jahr": "accessed 12/2026",
+    "ort": "Surface Metrology Guide (website, free access)"
+  },
+  "thomas2026": {
+    "ort": "Journal of Manufacturing and Materials Processing 10(2), 58 (open access)"
+  },
+  "woods2011": {
+    "ort": "International Laser Safety Conference (ILSC) 2011, 92–97 (SLAC, free access)"
+  },
+  "barcikowski2009": {
+    "ort": "Journal of Laser Micro/Nanoengineering 4(3), 159–164 (open access)"
+  },
+  "berenyi2026": {
+    "ort": "Discover Electronics 3(1), 164 (open access, review)"
   }
 }

@@ -21,7 +21,7 @@
   },
   "blocks": {
     "k16.l01.b01": {
-      "inhalt": "- **[[drahtbonden|Wire bonding]]:** the active side faces up. A thin wire of gold, copper or aluminium is welded with ultrasound, heat and force to the pad and then to the leadframe or substrate. Robust and cheap, but the pads only sit at the **edge**. So the number of contacts only grows with the perimeter.\n- **[[flip-chip|Flip chip]]:** the chip carries solder [[bump|bumps]] or copper pillars over its whole area, is turned upside down and soldered on. This gives contacts over the **area**, short electrical paths and a free back side for the heat sink.",
+      "inhalt": "- **[[drahtbonden|Wire bonding]]:** the active side faces up. A thin wire of gold, copper or aluminium is welded with ultrasound, heat and force to the pad and then to the leadframe or substrate. Robust and cheap, but the pads usually sit at the **edge**, in several rows if there are many contacts (HIR 2025). So their number grows roughly with the perimeter, not with the area.\n- **[[flip-chip|Flip chip]]:** the chip carries solder [[bump|bumps]] or copper pillars over its whole area, is turned upside down and soldered on. This gives contacts over the **area**, short electrical paths and a free back side for the heat sink (Zhang & Wong 2004).",
       "titel": "Two ways from chip to substrate"
     },
     "k16.l01.b02": {
@@ -52,7 +52,7 @@
       "paare": [
         [
           "Wire bonding",
-          "Pads at the edge, active side up"
+          "Pads usually at the edge, active side up"
         ],
         [
           "Flip chip",
@@ -223,12 +223,12 @@
     },
     "k16.c03": {
       "vorne": "Chip-first or chip-last?",
-      "hinten": "**Chip-first:** embed chips in mould compound first, then RDL. **Chip-last (RDL-first):** build and test RDL on a carrier first, then place tested chips. Both use temporary carriers."
+      "hinten": "**Chip-first:** embed chips in mould compound first, then RDL. **Chip-last (RDL-first):** build and test RDL on a carrier first, then place tested chips (Gunji & Hibarino 2018). Both use temporary carriers."
     },
     "k16.l04.b01": {
       "inhalt": [
         "The larger a chip, the more likely it carries a defect. **[[chiplet|Chiplets]]** split the system into smaller chips that are tested one by one and then closely connected. Each part can also be made in the process node that suits it.",
-        "- **2.5D:** the chips sit side by side on an **[[interposer|interposer]]** (silicon with through-vias, organic or glass) or are connected through embedded silicon bridges.\n- **3D:** the chips are stacked, for example in memory stacks (HBM). **[[tsv|Through-silicon vias]]** (TSV) connect vertically, microbumps or **[[hybrid-bonding|hybrid bonding]]** connect the levels, that is copper to copper and dielectric to dielectric, without solder."
+        "- **2.5D:** the chips sit side by side on an **[[interposer|interposer]]** (silicon with through-vias, organic or glass, Chen et al. 2025) or are connected through embedded silicon bridges.\n- **3D:** the chips are stacked, for example in memory stacks (HBM). **[[tsv|Through-silicon vias]]** (TSV) connect vertically, microbumps or **[[hybrid-bonding|hybrid bonding]]** connect the levels, that is copper to copper and dielectric to dielectric, without solder."
       ],
       "titel": "Why small chips?"
     },
@@ -324,14 +324,14 @@
     "k16.l03.b02": {
       "titel": "Chip first or wiring first?",
       "inhalt": [
-        "- **Chip first:** the chips are embedded first, then the RDL is built on top (examples: eWLB, InFO).\n- **Chip last (RDL first):** the RDL is built on a carrier first and tested. Then only tested chips are placed on it.",
+        "- **Chip first:** the chips are embedded first, then the RDL is built on top (examples: eWLB, InFO).\n- **Chip last (RDL first):** the RDL is built on a carrier first and tested. Then only tested chips are placed on it (Gunji & Hibarino 2018).",
         "Both need a **temporary carrier**, often made of glass. It is released at the end, for example by laser ([[laser-debonding]], K19).",
         "A constant issue is the **[[verzug|warpage]]** of the mold wafers: mold compound, silicon and copper expand differently."
       ]
     },
     "k16.l04.b04": {
       "titel": "Tighter and tighter grids",
-      "inhalt": "In the trade press microbumps are at about $40\\,\\mu\\mathrm{m}$, hybrid bonding aims at $10\\,\\mu\\mathrm{m}$ and below. The tighter the grid, the more sensitive the bond is to particles and chipped edges, and the cleaner the dicing has to be."
+      "inhalt": "Microbumps are at about $40\\,\\mu\\mathrm{m}$ today, hybrid bonding aims at $10\\,\\mu\\mathrm{m}$ and below. The tighter the grid, the more sensitive the bond is to particles and chipped edges, and the cleaner the dicing has to be (Evertsen et al. 2023)."
     }
   }
 }

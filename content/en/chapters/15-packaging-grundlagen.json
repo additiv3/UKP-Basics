@@ -1,6 +1,6 @@
 {
   "titel": "Semiconductor packaging: from chip to system",
-  "einleitung": "What happens after the chip factory? Here you see what a package has to do, what a chip looks like in cross-section, which steps follow in the back end and where lasers work there. At the end you calculate what a narrow dicing street gains. The badge “unverified” marks overview knowledge that still lacks a source.",
+  "einleitung": "What happens after the chip factory? Here you see what a package has to do, what a chip looks like in cross-section, which steps follow in the back end and where lasers work there. At the end you calculate what a narrow dicing street gains.",
   "ziele": [
     "Name the five tasks of a package",
     "Reliably distinguish front end, BEOL and back end",
@@ -24,7 +24,7 @@
     "k15.l01.b01": {
       "inhalt": [
         "A finished chip ([[die]]) is not usable on its own: its contacts sit very close together, it is brittle, sensitive to moisture and dirt, and it gets warm in operation. **[[packaging|Packaging]]** (also called assembly and interconnect technology) turns it into a component you can solder onto a circuit board:",
-        "1. **Connect electrically:** carry signals and power from the chip to the board.\n2. **Widen the grid:** translate the narrow contact spacing (pitch) to the coarser grid of the board.\n3. **Carry heat away:** pass the power loss on to a heat sink or the board.\n4. **Protect:** against moisture, corrosion, particles and mechanical load.\n5. **Make it easy to handle and test:** place, test, replace.",
+        "1. **Connect electrically:** carry signals and power from the chip to the board.\n2. **Widen the grid:** translate the narrow contact spacing (pitch) to the coarser grid of the board.\n3. **Carry heat away:** pass the power loss on to a heat sink or the board.\n4. **Protect:** against moisture, chemicals, dust and mechanical load (Yi 2020).\n5. **Make it easy to handle and test:** place and test.",
         "You know heat conduction, stress and fatigue from mechanical engineering. The electrical requirements and the length scales are new."
       ],
       "titel": "Five tasks"
@@ -32,7 +32,7 @@
     "k15.l01.b02": {
       "inhalt": [
         "- **Front end** (in the semiconductor factory, the fab): transistors and the wiring above them are made on the [[wafer]].\n- **[[back-end|Back end]]:** the wafer is thinned, separated into chips, mounted, connected, encapsulated and tested. This is often done by specialized service providers ([[osat|OSAT]]).",
-        "**Careful, easy to confuse:** the wiring levels on the chip are called [[beol]] (*back end of line*). Despite the name they belong to the front end, not to packaging.",
+        "**Careful, easy to confuse:** the wiring levels on the chip are called [[beol]] (*back end of line*, Kim 2022). Despite the name they are made in wafer production, that is in the front end and not in packaging.",
         "In **advanced packaging** the boundary blurs: processes from wafer production (fine redistribution layers, wafer-to-wafer bonding) move into packaging, often to the foundries themselves. You also hear the term *mid end* for this."
       ],
       "titel": "Front end, back end and the BEOL trap"
@@ -127,8 +127,8 @@
     },
     "k15.l02.b01": {
       "inhalt": [
-        "- **Silicon** with the transistors (*front end of line*, FEOL).\n- **Metallization stack** ([[beol]]): many levels of copper lines in a dielectric, connected by small vias. The lines are very fine at the bottom and get coarser towards the top.\n- **Contact pads** and above them a protective **passivation**, e.g. silicon nitride or polyimide.",
-        "A **seal ring** runs along the edge of every chip, a closed metal ring through all levels. It keeps cracks and moisture away from the active area."
+        "- **Silicon** with the transistors (*front end of line*, FEOL).\n- **Metallization stack** ([[beol]]): many levels of copper lines in a dielectric, connected by small vias. The lines are very fine at the bottom and get coarser towards the top.\n- **Contact pads** and above them a protective **passivation**, e.g. silicon nitride or polyimide (HIR 2025).",
+        "A **seal ring** usually runs along the edge of the chip: metal structures that are built up level by level. It keeps cracks and moisture away from the active area (Rabie et al. 2018)."
       ],
       "titel": "From bottom to top"
     },
@@ -386,7 +386,7 @@
     },
     "k15.l03.fig1": {
       "schritte": [
-        "**Wafer test:** each chip is tested electrically, defective ones are marked.",
+        "**Wafer test:** each chip is tested electrically, only good ones move on.",
         "**[[rueckduennen|Backgrinding]]:** the wafer is ground from the back side, for thin packages and for stacking.",
         "**Mounting:** the wafer is stuck onto a stretchable dicing tape in a frame.",
         "**[[dicing|Singulation]]** (*dicing*): saw, laser or plasma separate the chips.",
@@ -397,12 +397,12 @@
       ]
     },
     "k15.l03.b03": {
-      "inhalt": "- **Flip chip:** the solder bumps are already put on the chip at wafer level.\n- **[[dbg|Dicing before grinding]]:** the wafer is first scored and then thinned until the chips separate by themselves.",
+      "inhalt": "- **Flip chip:** the solder bumps are already put on the chip at wafer level (HIR 2025).\n- **[[dbg|Dicing before grinding]]:** the wafer is first scored and then thinned until the chips separate by themselves.",
       "titel": "Variants"
     },
     "k15.l02.b05": {
       "titel": "The street between the chips",
-      "inhalt": "Between the chips lies the **[[ritzgraben|dicing street]]** (also called *scribe line*). It is not empty: **test structures** (*test element groups*, TEG) made of metal and dielectric often sit there, which the fab uses to monitor the process. So whoever separates chips cuts through a layer stack, not just through silicon."
+      "inhalt": "Between the chips lies the **[[ritzgraben|dicing street]]** (also called *scribe line*). It is not empty: **test structures** (*test element groups*, TEG) made of metal and dielectric often sit there (Kumagai et al. 2007, Hsu et al. 2014), which the fab uses to monitor the process (Gupta 2015). So whoever separates chips cuts through a layer stack, not just through silicon."
     }
   }
 }

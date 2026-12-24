@@ -130,7 +130,7 @@
           "id": "k05.l02.b03",
           "typ": "text",
           "inhalt": [
-            "1. **Absorption:** während des Pulses (fs).\n2. **Die Elektronen verteilen die Energie:** Sie stoßen miteinander und bilden eine heiße Fermi-Verteilung (Stoßzeiten von rund 1 bis 100 fs).\n3. **Die Elektronen heizen das Gitter:** typisch in einigen ps, bis etwa 10 ps.\n4. **Wärme fließt, Material wird ausgeworfen:** ps bis ns.",
+            "1. **Absorption:** während des Pulses (fs).\n2. **Die Elektronen verteilen die Energie:** Sie stoßen miteinander und bilden eine heiße Fermi-Verteilung (Stoßzeiten von rund 1 bis 100 fs).\n3. **Die Elektronen heizen das Gitter:** typisch in einigen ps, bis etwa 10 ps. Kupfer und Gold koppeln langsamer, hier nennen Förster et al. (2021) rund 60 und 115 ps.\n4. **Wärme fließt, Material wird ausgeworfen:** ps bis ns.",
             "Das sind Größenordnungen. Die Zeiten hängen von Material und Fluenz ab."
           ],
           "verifiziert": true,

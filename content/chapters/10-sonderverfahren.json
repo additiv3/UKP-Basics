@@ -278,9 +278,9 @@
         {
           "id": "k10.l03.b04",
           "typ": "merke",
-          "inhalt": "Ein großer Teil der Energie liegt in den **Ringen** um den Kern, nicht im Kern selbst. Deshalb braucht ein Bessel-Strahl mehr Pulsenergie als ein gleich schmaler Gauß-Fokus.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": "Nur ein kleiner Teil der Energie liegt im Kern, der größte Teil in den **Ringen**. Beim idealen Bessel-Strahl trägt schon jeder einzelne Ring rund 1,3-mal so viel Energie wie der Kern. Deshalb braucht ein Bessel-Strahl mehr Pulsenergie als ein gleich schmaler Gauß-Fokus.",
+          "verifiziert": true,
+          "quelle": "Herleitung"
         },
         {
           "id": "k10.q08",

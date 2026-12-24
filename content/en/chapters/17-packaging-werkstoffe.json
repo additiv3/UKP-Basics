@@ -23,13 +23,13 @@
     "k17.l01.b01": {
       "inhalt": [
         "**Semiconductors**",
-        "- **Silicon:** chip, interposer, carrier wafer\n- **SiC and GaN:** large band gap, very hard, for power devices",
+        "- **Silicon:** chip, interposer, carrier wafer\n- **SiC and GaN:** large band gap, for power devices; SiC is also very hard and brittle (Özel & Ince 2026)",
         "**Metals**",
         "- **Copper:** lines, pads, pillars, vias\n- **Solders:** mostly lead-free tin-silver-copper alloys",
         "**Polymers**",
         "- **Build-up film** ([[abf]]): epoxy resin with a lot of silica filler, the dielectric of the build-up layers\n- **[[moldmasse|Mold compound]]** (EMC) and **[[underfill|underfill]]:** epoxy with silica filler\n- **Core material:** glass-fibre reinforced epoxy, like FR-4 in circuit boards\n- **Polyimide and similar:** passivation and dielectric of the RDL",
         "**Glass, ceramics, low-k**",
-        "- **Glass:** carriers, interposers, [[glaskern-substrat|glass-core substrates]]\n- **Ceramics:** alumina, aluminium nitride, silicon nitride in power electronics\n- **Low-k dielectrics:** in the chip (K15)"
+        "- **Glass:** carriers, interposers, [[glaskern-substrat|glass-core substrates]]\n- **Ceramics:** alumina, aluminium nitride, silicon nitride in power electronics (Nedyalkov et al. 2023)\n- **Low-k dielectrics:** in the chip (K15)"
       ],
       "titel": "What is inside"
     },
@@ -89,7 +89,7 @@
         "Every material expands with its [[cte|coefficient of thermal expansion]] $\\alpha$ (CTE). If two are firmly joined, heating creates a strain difference $\\Delta\\alpha\\,\\Delta T$. It turns into **stress** if the joint is stiff, or into **bending**. In a package this is called [[verzug|warpage]].",
         "Two consequences:",
         "- Every change of temperature shears the solder joints, they **fatigue**.\n- A warped package is hard to solder because not all balls touch at the same time.",
-        "**Order of magnitude:** silicon is at a few ppm/K, copper and organic substrates clearly above 10 ppm/K. Glasses can be tuned close to silicon through their composition. This is an argument for glass-core substrates."
+        "**Order of magnitude:** silicon is at 2.6 ppm/K, organic substrates at 15 to 18 ppm/K, mold compound at 10 to 20 ppm/K. Glasses can be tuned close to silicon through their composition (Park et al. 2026). This is an argument for glass-core substrates."
       ],
       "titel": "Like a bimetal strip"
     },
@@ -343,7 +343,7 @@
     },
     "k17.l01.b03": {
       "titel": "Why so much filler?",
-      "inhalt": "Polymers expand a lot when heated and shrink when they cure. Hard silica particles hardly expand. They lower the expansion and shrinkage of the composite and bring it closer to silicon and copper."
+      "inhalt": "Polymers expand a lot when heated and shrink when they cure. Hard silica particles hardly expand. They lower the expansion and shrinkage of the composite (Hu et al. 2009) and bring it closer to silicon."
     },
     "k17.l03.b05": {
       "titel": "How it is measured",

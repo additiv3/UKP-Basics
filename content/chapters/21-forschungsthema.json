@@ -25,9 +25,9 @@
         {
           "id": "k21.l01.b01",
           "typ": "text",
-          "inhalt": "1. **Anwendungsfeld:** [[packaging|Halbleiter-Packaging]] ist alles, was nach der Chipfertigung passiert. Der [[die|Chip]] wird elektrisch, thermisch und mechanisch mit der Außenwelt verbunden und geschützt. Der Trend heißt *Advanced Packaging*: mehrere [[chiplet|Chiplets]] in einem Gehäuse, [[interposer|Interposer]] mit feiner Verdrahtung, neue Substrate wie Glas.\n2. **Bedarf:** Löcher, Gräben und Öffnungen, oft durch einen Stapel verschiedener Werkstoffe: Polymer auf Kupfer, Glas, Silizium, Moldmasse. Ein Laser arbeitet berührungslos, ohne Maske und digital positionierbar. Im Back-End ist er deshalb seit Langem im Einsatz, etwa für [[microvia|Microvias]].\n3. **Werkzeug:** Was ändert sich, wenn die Pulse nur Piko- oder Femtosekunden dauern? Das ist dein Thema: die Physik des [[ukp|UKP]]-Abtrags, angewandt auf die Werkstoffe und Anforderungen des Packagings.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "1. **Anwendungsfeld:** [[packaging|Halbleiter-Packaging]] umfasst die Schritte nach der Waferfertigung. Der [[die|Chip]] wird elektrisch, thermisch und mechanisch mit der Außenwelt verbunden und geschützt. Der Trend heißt *Advanced Packaging*: mehrere [[chiplet|Chiplets]] in einem Gehäuse, [[interposer|Interposer]] mit feiner Verdrahtung, neue Substrate wie Glas.\n2. **Bedarf:** Löcher, Gräben und Öffnungen, oft durch einen Stapel verschiedener Werkstoffe: Polymer auf Kupfer, Glas, Silizium, Moldmasse. Ein Laser arbeitet berührungslos (Hsu et al. 2014), ohne Maske (Berényi 2026) und digital positionierbar. Kleine [[microvia|Microvias]] bohrt die Industrie schon seit über zwanzig Jahren mit dem UV-Laser (Liu et al. 2019).\n3. **Werkzeug:** Was ändert sich, wenn die Pulse nur Piko- oder Femtosekunden dauern? Das ist dein Thema: die Physik des [[ukp|UKP]]-Abtrags, angewandt auf die Werkstoffe und Anforderungen des Packagings.",
+          "verifiziert": true,
+          "quelle": "hir2025-08",
           "titel": "Anwendung, Bedarf, Werkzeug"
         },
         {
@@ -44,18 +44,21 @@
         {
           "id": "k21.l01.b02",
           "typ": "text",
-          "inhalt": "- **Wenig Wärmeeinfluss:** Die Energie wird schneller deponiert, als Wärme abfließt (K05). Das schont Polymere und dünne Schichten.\n- **Transparente und spröde Werkstoffe:** Über [[multiphotonenabsorption|nichtlineare Absorption]] lassen sich auch Glas und andere Dielektrika bearbeiten (K06).\n- **Kleine Strukturen:** Abgetragen wird nur, wo die Fluenz über der Schwelle liegt (K07). So entstehen Strukturen, die kleiner sind als der Fokus.\n- **Selektivität:** Liegt die Fluenz zwischen den Schwellen zweier Werkstoffe, wird der eine abgetragen und der andere bleibt stehen (K17).",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "- **Wenig Wärmeeinfluss:** Die Energie wird schneller deponiert, als Wärme abfließt (K05). Die Wärmeeinflusszone bleibt klein.\n- **Transparente und spröde Werkstoffe:** Über [[multiphotonenabsorption|nichtlineare Absorption]] lassen sich auch Glas und andere Dielektrika bearbeiten (K06).\n- **Kleine Strukturen:** Abgetragen wird nur, wo die Fluenz über der Schwelle liegt (K07). So entstehen Strukturen, die kleiner sind als der Fokus.\n- **Selektivität:** Liegt die Fluenz zwischen den Schwellen zweier Werkstoffe, wird der eine abgetragen und der andere bleibt stehen (Franz et al. 2023, K17).",
+          "verifiziert": true,
+          "quelle": "raciukaitis2021",
           "titel": "Was für UKP spricht"
         },
         {
           "id": "k21.l01.b04",
           "typ": "text",
           "titel": "Wo es hakt",
-          "inhalt": "**Durchsatz** (die Industrie zählt Löcher pro Sekunde), **Wärmeakkumulation** bei hoher Repetitionsrate, **Risse** in Glas, **Delamination** im Schichtverbund und die **Kosten** der Laserquellen. An diesen Stellen entstehen Forschungsfragen.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": [
+            "- **Durchsatz:** Die Industrie zählt Löcher pro Sekunde. Für Glas sind bis zu 1000 gefragt (Zhang et al. 2025).\n- **Wärmeakkumulation** bei hoher Repetitionsrate oder im Burst. In der Aufbaufolie [[abf|ABF]] führte sie zu Hohlräumen und **Delamination** (Franz et al. 2023).\n- **Risse** in Glas durch Wärmespannungen (Franz et al. 2025).\n- **Kosten:** Femtosekundenlaser sind teurer und aufwendiger im Betrieb als herkömmliche Laser (Chen et al. 2025).",
+            "An diesen Stellen entstehen Forschungsfragen."
+          ],
+          "verifiziert": true,
+          "quelle": "zhang2025"
         },
         {
           "id": "k21.l01.b03",
@@ -126,9 +129,9 @@
           "id": "k21.c01",
           "typ": "karte",
           "vorne": "Warum UKP-Laser im Packaging? Vier Gründe, vier Grenzen.",
-          "hinten": "**Gründe:** wenig Wärmeeinfluss, Glas über nichtlineare Absorption, Strukturen kleiner als der Fokus, Selektivität über Schwellenunterschiede. **Grenzen:** Durchsatz, Wärmeakkumulation, Risse in Glas, Delamination.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "hinten": "**Gründe:** wenig Wärmeeinfluss, Glas über nichtlineare Absorption, Strukturen kleiner als der Fokus, Selektivität über Schwellenunterschiede. **Grenzen:** Durchsatz (Zhang et al. 2025), Wärmeakkumulation und Delamination (Franz et al. 2023), Risse in Glas (Franz et al. 2025).",
+          "verifiziert": true,
+          "quelle": "raciukaitis2021"
         }
       ]
     },

@@ -21,7 +21,7 @@
   },
   "blocks": {
     "k20.l01.b01": {
-      "inhalt": "- **Microvia:** top and bottom diameter, taper, wall roughness, voids and delamination in the dielectric, resin residue at the bottom, damage to the copper pad, glass fibre protrusion.\n- **TGV:** entrance and exit diameter, taper, microcracks, chipping on the back side, residual stress in the glass.\n- **Dicing:** chipping on front and back side, kerf width, delamination, debris, roughness of the side wall, die strength.",
+      "inhalt": "- **Microvia:** top and bottom diameter, taper, wall roughness, voids and delamination in the dielectric, resin residue at the bottom, damage to the copper pad, glass fibre protrusion (Franz et al. 2022, 2023).\n- **TGV:** entrance and exit diameter, taper, wall roughness, microcracks, damage on the back side, residual stress in the glass (Das et al. 2026, Franz et al. 2025).\n- **Dicing:** chipping on front and back side, kerf width, delamination, debris, roughness of the side wall, die strength (Marks et al. 2022).",
       "titel": "Which features count"
     },
     "k20.q01": {
@@ -66,10 +66,10 @@
     },
     "k20.c01": {
       "vorne": "Measurement methods for laser processes in packaging?",
-      "hinten": "Microscope/AOI, confocal/white light, SEM, cross-section/FIB, ultrasound (CSAM), X-ray/CT, photoelasticity, bending test, electrical via chains."
+      "hinten": "Microscope/AOI, confocal/white light, SEM, cross-section/FIB, ultrasound (CSAM), X-ray/CT, photoelasticity, bending test, electrical via chains (Das et al. 2026, HIR 2025, Marks et al. 2022, Nimbalkar et al. 2025)."
     },
     "k20.l02.b01": {
-      "inhalt": "- **Microcracks** at glass or chip edges grow with changes of temperature until the remaining strength is no longer enough.\n- **Resin residue** at the via bottom weakens the adhesion of the copper. The via tears off during cycling.\n- **Delamination** grows with absorbed moisture. At the next soldering step it evaporates suddenly (*popcorn effect*).",
+      "inhalt": "- **Microcracks** at glass or chip edges can grow under changing temperature and load until the part fails.\n- **Resin residue** at the via bottom weakens the adhesion of the copper. During temperature cycling the via separates from the pad (CALCE 2026).\n- **Absorbed moisture** evaporates suddenly at the next soldering step and drives the layers apart. This is called the *popcorn effect*.",
       "titel": "Three typical late effects"
     },
     "k20.l02.b02": {
@@ -110,12 +110,12 @@
     },
     "k20.c02": {
       "vorne": "Three late consequences of laser damage?",
-      "hinten": "Microcracks grow in thermal cycling, resin residues loosen via adhesion, delamination plus moisture leads to the popcorn effect during soldering."
+      "hinten": "Microcracks grow in thermal cycling, resin residue weakens the via adhesion (CALCE 2026), absorbed moisture leads to the popcorn effect during soldering."
     },
     "k20.l03.b01": {
       "inhalt": [
         "In industry it is not the prettiest hole that counts but the **reliable hole at low cost**:",
-        "- **Throughput:** holes or wafers per hour, limited by drilling time and idle times (scanner jumps, stage movement, alignment).\n- **Cost per hour:** machine, laser, floor space, staff, energy (often summed up as *cost of ownership*).\n- **Yield:** share of good parts. A substrate has a great many vias, so the defect rate per via must be extremely small."
+        "- **Throughput:** holes or wafers per hour, limited by drilling time and idle times (scanner jumps, stage movement, alignment).\n- **Cost:** the hourly rate covers machine, laser, floor space, staff and energy. The *cost of ownership* relates all costs, including scrap, to one good part. Throughput, utilization and yield are in the denominator there.\n- **Yield:** share of good parts. A substrate has a great many vias, so the defect rate per via must be extremely small."
       ],
       "titel": "Three quantities decide"
     },
@@ -153,7 +153,7 @@
     "k20.l04.b01": {
       "inhalt": [
         "An orientation that does not claim to be complete:",
-        "- **Chip makers and foundries** drive advanced packaging (e.g. Intel with glass-core substrates).\n- **Assembly and test service providers** ([[osat|OSATs]]) and **substrate makers** produce in large volumes.\n- **Equipment makers** supply the processes: DISCO (sawing, grooving, stealth dicing), Hamamatsu (origin of stealth dicing), LPKF (LIDE), EV Group (bonding and debonding), Schmoll Maschinen (drilling machines for circuit boards and substrates).\n- **Research:** Fraunhofer institutes for reliability and microintegration and for laser technology, imec and university groups such as the AG alp in Aschaffenburg, which publishes on ultrafast microvias and TGVs together with Schmoll Maschinen and Ruhr University Bochum."
+        "- **Chip makers and foundries** drive advanced packaging (e.g. Intel with glass-core substrates).\n- **Assembly and test service providers** ([[osat|OSATs]]) and **substrate makers** produce in large volumes.\n- **Equipment makers** supply the processes: DISCO (sawing, grooving, stealth dicing), Hamamatsu (origin of stealth dicing), LPKF (LIDE), EV Group (bonding and debonding), Schmoll Maschinen (drilling machines for circuit boards, also with lasers).\n- **Research:** Fraunhofer institutes for reliability and microintegration and for laser technology, imec and university groups such as the AG alp in Aschaffenburg, which publishes on ultrafast microvias and TGVs together with Schmoll Maschinen and Ruhr University Bochum (Franz et al. 2022, 2023, 2025)."
       ],
       "titel": "Who works on what?"
     },
@@ -209,7 +209,7 @@
         "Only with Intel",
         "With no one, only internally"
       ],
-      "erklaerung": "The authors of the LAMP 2025 contribution and of the journal paper on TGVs (Franz et al. 2025) are D. Franz, D. Schuster, S. Schwarz, S. Rung, C. Esen and R. Hellmann. Their affiliations are given in the papers themselves; check the current partner situation in conversation with the group."
+      "erklaerung": "The papers on microvias and TGVs name the AG alp of TH Aschaffenburg, Schmoll Maschinen and Ruhr University Bochum as affiliations (Franz et al. 2022, 2023, 2025). Ask the group for the current situation."
     },
     "k20.c04": {
       "vorne": "Where is USP in packaging published?",
@@ -255,18 +255,18 @@
     },
     "k20.l01.b02": {
       "titel": "How to measure them",
-      "inhalt": "- **Optical microscope and automated optical inspection (AOI):** diameter, chipping, debris.\n- **Confocal or white-light microscope:** 3D shape, depth, roughness (K11).\n- **Scanning electron microscope (SEM):** walls, fillers, microcracks.\n- **[[querschliff|Cross-section]]** and **FIB cut:** via profile, interfaces, taper in section.\n- **Acoustic microscopy** ([[csam|CSAM]]): delamination and voids, non-destructive.\n- **X-ray and CT:** vias, filling, voids inside the volume.\n- **Photoelasticity:** residual stress in glass through birefringence in polarized light.\n- **Bending test:** die and edge strength (K17).\n- **Electrical tests:** resistance of via chains (*daisy chain*)."
+      "inhalt": "- **Optical microscope and automated optical inspection (AOI):** diameter, chipping, debris.\n- **Confocal or white-light microscope:** 3D shape, depth, roughness (K11).\n- **Scanning electron microscope (SEM):** walls, fillers, microcracks.\n- **[[querschliff|Cross-section]]** and **FIB cut:** via profile, interfaces, taper in section.\n- **Acoustic microscopy** ([[csam|CSAM]]): delamination and voids, non-destructive (HIR 2025).\n- **X-ray and CT:** vias, filling, voids inside the volume.\n- **Photoelasticity:** residual stress in glass through birefringence in polarized light.\n- **Bending test:** die and edge strength (K17, Marks et al. 2022).\n- **Electrical tests:** resistance of via chains (*daisy chain*, Nimbalkar et al. 2025)."
     },
     "k20.l02.b03": {
       "titel": "Accelerated testing",
       "inhalt": [
         "Common are **temperature cycling**, **storage in damp heat**, **preconditioning with moisture and reflow soldering** and electrical measurements on via chains. The procedures are laid down in JEDEC and IPC standards. It is best to check numbers and editions in the standards database.",
-        "Solder joints fatigue according to the **Coffin-Manson approach** known from structural durability: the lifetime falls with a power of the plastic strain range. So every reduction of the shear (K17) pays off more than proportionally."
+        "Solder joints fatigue according to the **Coffin-Manson approach** known from structural durability (Barbagallo et al. 2017): the lifetime falls with a power of the plastic strain range. So less shear (K17) extends it."
       ]
     },
     "k20.l03.b04": {
       "titel": "More throughput with ultrafast lasers",
-      "inhalt": "You use more average power through **multi-beam optics** (e.g. [[doe-element|diffractive beam splitters]]), faster scanners, burst and beam shaping. The limit is often not the laser power but **heat accumulation** (K07) and the mechanics of the beam delivery."
+      "inhalt": "You use more average power through **multi-beam optics** (e.g. [[doe-element|diffractive beam splitters]], Gafner et al. 2021), faster scanners, burst and beam shaping. The limit is often not the laser power but **heat accumulation** (K07, Weber et al. 2014) and the mechanics of the beam delivery."
     },
     "k20.l04.b05": {
       "titel": "Where are results published?",

@@ -29,7 +29,7 @@
     "k18.l01.b01": {
       "inhalt": [
         "In the middle of the [[ic-substrat|IC substrate]] is a stiff **core** of glass-fibre reinforced epoxy with mechanically drilled, copper-plated through-holes. The **build-up layers** grow on both sides. The figure shows how one layer is made.",
-        "A microvia always connects only **two neighbouring layers**. Across several layers, vias are offset (*staggered*) or placed directly on top of each other (*stacked*). A large substrate contains a great many of them, so quality **and** throughput count."
+        "A microvia usually connects **two neighbouring layers**. Across several layers, vias are offset (*staggered*) or placed directly on top of each other (*stacked*, Cauwe et al. 2021). A large substrate contains a great many of them, so quality **and** throughput count."
       ],
       "titel": "Layer by layer"
     },
@@ -216,9 +216,10 @@
     },
     "k18.l04.b01": {
       "inhalt": [
-        "With very large packages organic cores reach their limits: warpage, shape stability, hole density. In a **[[glaskern-substrat|glass-core substrate]]** the core is a thin glass plate, the build-up layers stay organic. Intel presented this in 2023 and named three advantages:",
-        "- thermal expansion close to silicon\n- high flatness\n- about ten times the hole density of organic cores",
-        "Glass is also used as an **interposer** and as a carrier. Back in 2014 Ostholt and colleagues already named **making the holes** as the main obstacle."
+        "With very large packages organic cores reach their limits: warpage, shape stability, hole density. In a **[[glaskern-substrat|glass-core substrate]]** the core is a glass plate, the build-up layers stay organic (Nimbalkar et al. 2025). Intel presented this in 2023 and named three advantages:",
+        "- very high flatness\n- better thermal and mechanical stability\n- up to ten times the interconnect density in the substrate",
+        "In addition, the thermal expansion of glass can be tuned close to silicon (K17).",
+        "Glass is also used as an **interposer** and as a carrier. As early as 2014, **making the holes** was named as one of the main obstacles (Ostholt et al. 2014)."
       ],
       "titel": "Why a core made of glass?"
     },
@@ -488,9 +489,9 @@
     "k18.l04.b05": {
       "titel": "State of volume production, December 2026",
       "inhalt": [
-        "No manufacturer runs volume production yet. According to the trade press the companies name these dates:",
-        "- **Absolics (SKC):** end of 2026 to 2027\n- **Samsung Electro-Mechanics:** second half of 2027\n- **LG Innotek:** 2027 to 2028\n- **Intel:** end of the decade",
-        "Open points are above all crack-free through-vias and proof of reliability."
+        "No manufacturer runs volume production yet. Companies and the trade press name these dates (James 2026):",
+        "- **Absolics (SKC):** target end of 2026, reliability tests are still running\n- **Samsung Electro-Mechanics:** glass cores from the second half of 2027, finished substrates in volume production from 2028\n- **LG Innotek:** from 2028\n- **DNP:** production line from 2028, volume production from 2030\n- **Intel:** no date of its own, the trade press expects about 2030",
+        "Open points are above all crack-free edges and through-vias, the metallization of very small holes and proof of reliability."
       ]
     }
   }

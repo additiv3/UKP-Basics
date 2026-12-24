@@ -26,8 +26,9 @@
     "k22.l01.b01": {
       "inhalt": [
         "The difference is whether and how the beam moves:",
-        "1. **Single-pulse drilling:** one pulse, one hole. Only for very thin foils or layers.\n2. **[[perkussionsbohren|Percussion drilling]]:** many pulses on the same spot. The diameter follows from focus and fluence (threshold contour, K07). Simple and fast, but the wall gets tapered, particles stay in the hole, and the [[aspektverhaeltnis|aspect ratio]] is limited.\n3. **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the contour, the core falls out. The diameter follows from the path, not from the focus. Good for larger holes.\n4. **[[wendelbohren|Helical drilling]]:** the beam circles many times and works its way down layer by layer, often with rotating optics that also set the angle of incidence. Rounder, more precise holes whose taper can be controlled down to a cylinder, but slower.",
-        "The terms are not used the same way everywhere: some papers also call helical drilling *trepanning*. Check in every paper what is meant."
+        "1. **Single-pulse drilling:** one pulse, one hole. Only for thin foils or layers.\n2. **[[perkussionsbohren|Percussion drilling]]:** many pulses on the same spot. The diameter follows from focus and fluence (threshold contour, K07). Simple and fast, but the wall gets tapered, and the [[aspektverhaeltnis|aspect ratio]] is limited (Förster et al. 2018).\n3. **[[trepanieren|Trepanning]]:** the beam runs along a circle and cuts out the contour. The diameter follows from the path, not from the focus. Good for larger holes.\n4. **[[wendelbohren|Helical drilling]]:** the beam circles many times and works its way down, often with rotating optics that also set the angle of incidence (He et al. 2018). This way the taper can be controlled down to a cylinder.",
+        "Percussion removes material quickly, a moving beam gives the better quality and takes more time (Jia et al. 2022).",
+        "The terms are not used the same way everywhere: some papers also call circling layer by layer *trepanning* (Wang et al. 2025). Check in every paper what is meant."
       ],
       "titel": "Four ways to drill a hole"
     },
@@ -77,7 +78,7 @@
     },
     "k22.c01": {
       "vorne": "Four drilling strategies and their trade-off?",
-      "hinten": "Single pulse (thin foils), percussion (fast, tapered), trepanning (contour, large holes), helical (precise, taper adjustable, slow). Precision versus time."
+      "hinten": "Single pulse (thin foils), percussion (fast, tapered), trepanning (contour, larger holes), helical (taper adjustable). The trade-off: fast or precise (Jia et al. 2022)."
     },
     "k22.l02.b01": {
       "inhalt": [
@@ -137,7 +138,7 @@
       "inhalt": [
         "**Setup:** at a fixed fluence you drill a row of holes with the number of pulses in logarithmic steps. You measure entrance diameter and depth, for through-holes also the exit diameter, and from that the taper (K18).",
         "**Expectation (hypothesis):** the depth first grows roughly in proportion to the number of pulses, then more and more slowly until it almost stops. Possible reasons:",
-        "- The fluence drops on the sloped wall.\n- Particles in the hole shield the light.\n- Energy is lost at the wall.",
+        "- Less and less energy reaches the tip of the hole. Once the fluence there drops below the threshold, ablation ends.\n- Ablated material in the hole shields the light.\n- The wall reflects and scatters part of the light (Gruner et al. 2019).",
         "Where the saturation sets in depends on material, fluence and hole geometry. A microscope often cannot resolve deep, narrow holes from above. Then a **cross-section** helps (K11)."
       ],
       "titel": "Experiment 2: percussion holes"
@@ -181,7 +182,7 @@
     "k22.l04.b01": {
       "inhalt": [
         "Write down your expectations as hypotheses **beforehand** and then test them:",
-        "- **Silicon** ([[halbleiter|semiconductor]]): at $1030\\,\\mathrm{nm}$ the photon energy is only just above the [[bandluecke|band gap]], so linear absorption is weak there and much stronger at $515\\,\\mathrm{nm}$. Watch out for melt rims, [[lipss|LIPSS]] and cracks at high energy.\n- **Glass** ([[dielektrikum|dielectric]]): transparent, ablation only through nonlinear absorption (K06). Watch out for [[chipping|chipping]], cracks and damage on the back side.\n- **Copper** (metal): free electrons, high reflection in the infrared, high thermal conductivity. Watch out for melt and burr, especially at a high repetition rate.\n- **Polymer** (e.g. [[abf|ABF]] or [[moldmasse|mold compound]]): low threshold, sensitive to heat, often with glass filler. Watch out for charring, bubbles and uneven ablation around filler particles."
+        "- **Silicon** ([[halbleiter|semiconductor]]): at $1030\\,\\mathrm{nm}$ the photon energy ($1.20\\,\\mathrm{eV}$) is only just above the [[bandluecke|band gap]] ($1.12\\,\\mathrm{eV}$), so linear absorption is weak there. At $515\\,\\mathrm{nm}$ the absorption coefficient is about 300 times as large (Green & Keevers 1995). Watch out for melt rims, [[lipss|LIPSS]] and microcracks.\n- **Glass** ([[dielektrikum|dielectric]]): transparent, ablation only through nonlinear absorption (K06). Watch out for [[chipping|chipping]], cracks and damage on the back side (Franz et al. 2025).\n- **Copper** (metal): free electrons, high reflection in the infrared, high thermal conductivity. Watch out for melt and burr, especially at a high repetition rate or with bursts (Förster et al. 2021).\n- **Polymer** (e.g. [[abf|ABF]] or [[moldmasse|mold compound]]): threshold in single-pulse mode lower than for copper, poor heat conductor (Franz et al. 2023), often filled with silica. Watch out for charring (Zhang et al. 2021), bubbles and uneven ablation around filler particles (Yi 2020)."
       ],
       "titel": "What to expect from four materials"
     },
@@ -248,7 +249,7 @@
       "titel": "What belongs in the protocol"
     },
     "k22.l05.b02": {
-      "inhalt": "- **[[lsm|Laser scanning microscope]]:** 3D topography, that is diameter, depth, profile and roughness. Steep walls and deep, narrow holes give no signal. On glass, reflections from the back side can interfere.\n- **[[rem|Scanning electron microscope]]:** cracks, debris, melt and LIPSS in detail. Glass and polymer charge up, so they get a thin conductive coating or are examined in low vacuum.\n- **[[querschliff|Cross-section]]:** hole profile, wall angle and damage below the surface. Your experience from metallography helps here.\n- **Power meter head:** pulse energy at the workpiece, before and after every series.",
+      "inhalt": "- **[[lsm|Laser scanning microscope]]:** 3D topography, that is diameter, depth, profile and roughness. No light returns from very steep walls, so data are missing there. If you measure through glass, you have to correct the depth with the refractive index.\n- **[[rem|Scanning electron microscope]]:** cracks, debris, melt and LIPSS in detail. Glass and polymer charge up, so they get a thin conductive coating or are examined in low vacuum (Jaques et al. 2022).\n- **[[querschliff|Cross-section]]:** hole profile, wall angle and damage below the surface. It destroys the sample and can itself change cracks. Your experience from metallography helps here.\n- **Power meter head:** average power at the workpiece, and from it the pulse energy ($E_\\mathrm{p}=P/f$). Measure before and after every series.",
       "titel": "Which method for what?"
     },
     "k22.l05.b03": {

@@ -24,9 +24,9 @@
         {
           "id": "k16.l01.b01",
           "typ": "text",
-          "inhalt": "- **[[drahtbonden|Drahtbonden]]** (*wire bonding*): Die aktive Seite zeigt nach oben. Ein dünner Draht aus Gold, Kupfer oder Aluminium wird mit Ultraschall, Wärme und Kraft auf das Pad und dann auf Leadframe oder Substrat geschweißt. Robust und günstig, aber die Pads liegen nur am **Rand**. Die Zahl der Anschlüsse wächst daher nur mit dem Umfang.\n- **[[flip-chip|Flip-Chip]]:** Der Chip trägt auf der ganzen Fläche Lothöcker ([[bump|Bumps]]) oder Kupfersäulen (*Cu pillars*), wird umgedreht und aufgelötet. Das gibt Anschlüsse in der **Fläche**, kurze elektrische Wege und eine freie Rückseite für den Kühlkörper.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "inhalt": "- **[[drahtbonden|Drahtbonden]]** (*wire bonding*): Die aktive Seite zeigt nach oben. Ein dünner Draht aus Gold, Kupfer oder Aluminium wird mit Ultraschall, Wärme und Kraft auf das Pad und dann auf Leadframe oder Substrat geschweißt. Robust und günstig, aber die Pads liegen meist am **Rand**, bei vielen Anschlüssen in mehreren Reihen (HIR 2025). Ihre Zahl wächst daher etwa mit dem Umfang, nicht mit der Fläche.\n- **[[flip-chip|Flip-Chip]]:** Der Chip trägt auf der ganzen Fläche Lothöcker ([[bump|Bumps]]) oder Kupfersäulen (*Cu pillars*), wird umgedreht und aufgelötet. Das gibt Anschlüsse in der **Fläche**, kurze elektrische Wege und eine freie Rückseite für den Kühlkörper (Zhang & Wong 2004).",
+          "verifiziert": true,
+          "quelle": "hir2025-21",
           "titel": "Zwei Wege vom Chip zum Substrat"
         },
         {
@@ -40,8 +40,8 @@
           "typ": "text",
           "titel": "Wozu der Underfill?",
           "inhalt": "Chip und Substrat dehnen sich bei Wärme verschieden aus. Den Spalt dazwischen füllt man deshalb mit **[[underfill|Underfill]]**, einem gefüllten Epoxid. Es verteilt die Spannung auf die ganze Fläche statt nur auf die Lötstellen (mehr in K17).",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "verifiziert": true,
+          "quelle": "zhang2004"
         },
         {
           "id": "k16.l01.b02",
@@ -95,7 +95,7 @@
           "paare": [
             [
               "Drahtbonden",
-              "Pads am Rand, aktive Seite oben"
+              "Pads meist am Rand, aktive Seite oben"
             ],
             [
               "Flip-Chip",
@@ -269,8 +269,8 @@
             "Beim **[[wlp|Wafer-Level-Packaging]]** (WLP) werden alle Chips gleichzeitig auf dem Wafer verpackt und erst danach vereinzelt. Die feine Verdrahtung entsteht als **Umverdrahtungslage** ([[rdl]], *redistribution layer*): Kupferbahnen in Polymer, lithografisch hergestellt wie in der Fab.",
             "- **Fan-in (WLCSP):** RDL und Lotkugeln liegen innerhalb der Chipfläche. Das Package ist so klein wie der Chip, aber die Chipfläche begrenzt die Zahl der Anschlüsse.\n- **[[fan-out|Fan-out]]:** Die Chips werden mit Abstand in [[moldmasse|Moldmasse]] eingebettet (rekonstituierter Wafer oder Panel). Die RDL darf über den Chiprand hinausgehen, es passen mehr Kugeln darunter."
           ],
-          "verifiziert": false,
-          "quelle": "lau2018",
+          "verifiziert": true,
+          "quelle": "hir2025-23",
           "titel": "Fan-in oder Fan-out"
         },
         {
@@ -284,12 +284,12 @@
           "typ": "text",
           "titel": "Erst der Chip oder erst die Verdrahtung?",
           "inhalt": [
-            "- **Chip-first:** Zuerst werden die Chips eingebettet, dann entsteht darauf die RDL (Beispiele: eWLB, InFO).\n- **Chip-last (RDL-first):** Zuerst entsteht die RDL auf einem Träger und wird geprüft. Dann kommen nur geprüfte Chips darauf.",
+            "- **Chip-first:** Zuerst werden die Chips eingebettet, dann entsteht darauf die RDL (Beispiele: eWLB, InFO).\n- **Chip-last (RDL-first):** Zuerst entsteht die RDL auf einem Träger und wird geprüft. Dann kommen nur geprüfte Chips darauf (Gunji & Hibarino 2018).",
             "Beide brauchen einen **temporären Träger**, oft aus Glas. Er wird am Ende abgelöst, zum Beispiel per Laser ([[laser-debonding]], K19).",
             "Ein Dauerthema ist der **[[verzug|Verzug]]** (*warpage*) der Moldwafer: Moldmasse, Silizium und Kupfer dehnen sich verschieden aus."
           ],
-          "verifiziert": false,
-          "quelle": "lau2018"
+          "verifiziert": true,
+          "quelle": "hir2025-23"
         },
         {
           "id": "k16.q08",
@@ -348,9 +348,9 @@
           "id": "k16.c03",
           "typ": "karte",
           "vorne": "Chip-first oder chip-last?",
-          "hinten": "**Chip-first:** erst Chips in Moldmasse einbetten, dann RDL. **Chip-last (RDL-first):** erst RDL auf einem Träger bauen und prüfen, dann geprüfte Chips aufsetzen. Beide nutzen temporäre Träger.",
-          "verifiziert": false,
-          "quelle": "lau2018"
+          "hinten": "**Chip-first:** erst Chips in Moldmasse einbetten, dann RDL. **Chip-last (RDL-first):** erst RDL auf einem Träger bauen und prüfen, dann geprüfte Chips aufsetzen (Gunji & Hibarino 2018). Beide nutzen temporäre Träger.",
+          "verifiziert": true,
+          "quelle": "hir2025-23"
         }
       ]
     },
@@ -365,10 +365,10 @@
           "typ": "text",
           "inhalt": [
             "Je größer ein Chip, desto wahrscheinlicher sitzt ein Defekt darauf. **[[chiplet|Chiplets]]** teilen das System in kleinere Chips, die einzeln geprüft und dann eng verbunden werden. Jeder Teil kann außerdem im passenden Prozessknoten gefertigt werden.",
-            "- **2.5D:** Die Chips liegen nebeneinander auf einem **[[interposer|Interposer]]** (Silizium mit Durchkontaktierungen, organisch oder aus Glas) oder sind über eingebettete Siliziumbrücken verbunden.\n- **3D:** Die Chips werden gestapelt, etwa in Speicherstapeln (HBM). Senkrecht verbinden **[[tsv|Through-Silicon Vias]]** (TSV), zwischen den Ebenen Microbumps oder **[[hybrid-bonding|Hybrid Bonding]]**, also Kupfer auf Kupfer und Dielektrikum auf Dielektrikum, ohne Lot."
+            "- **2.5D:** Die Chips liegen nebeneinander auf einem **[[interposer|Interposer]]** (Silizium mit Durchkontaktierungen, organisch oder aus Glas, Chen et al. 2025) oder sind über eingebettete Siliziumbrücken verbunden.\n- **3D:** Die Chips werden gestapelt, etwa in Speicherstapeln (HBM). Senkrecht verbinden **[[tsv|Through-Silicon Vias]]** (TSV), zwischen den Ebenen Microbumps oder **[[hybrid-bonding|Hybrid Bonding]]**, also Kupfer auf Kupfer und Dielektrikum auf Dielektrikum, ohne Lot."
           ],
-          "verifiziert": false,
-          "quelle": "chen2025",
+          "verifiziert": true,
+          "quelle": "hir2025-08",
           "titel": "Warum kleine Chips?"
         },
         {
@@ -381,9 +381,9 @@
           "id": "k16.l04.b04",
           "typ": "text",
           "titel": "Immer engere Raster",
-          "inhalt": "Microbumps liegen in der Fachpresse bei etwa $40\\,\\mu\\mathrm{m}$, Hybrid Bonding zielt auf $10\\,\\mu\\mathrm{m}$ und darunter. Je enger das Raster, desto empfindlicher ist der Verbund gegen Partikel und Kantenausbrüche, und desto sauberer muss das Vereinzeln sein.",
-          "verifiziert": false,
-          "quelle": "chen2025"
+          "inhalt": "Microbumps liegen heute bei etwa $40\\,\\mu\\mathrm{m}$, Hybrid Bonding zielt auf $10\\,\\mu\\mathrm{m}$ und darunter. Je enger das Raster, desto empfindlicher ist der Verbund gegen Partikel und Kantenausbrüche, und desto sauberer muss das Vereinzeln sein (Evertsen et al. 2023).",
+          "verifiziert": true,
+          "quelle": "hir2025-08"
         },
         {
           "id": "k16.l04.b03",

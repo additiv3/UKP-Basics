@@ -33,7 +33,7 @@
       "unterschrift": "Band diagram (not to scale), the same photon everywhere: a metal always has free states. In the semiconductor the energy is enough to cross the small gap, in the dielectric it is not."
     },
     "k03.l01.b03": {
-      "inhalt": "- **Metal:** no band gap. Free electrons take up practically any wavelength, in a thin layer at the surface.\n- **Semiconductor:** small band gap. Photons with $h\\nu\\ge E_\\mathrm{g}$ are absorbed strongly; for $h\\nu<E_\\mathrm{g}$ the material is (almost) transparent.\n- **Dielectric (insulator):** large band gap. Visible light and near infrared pass through. Fused silica and sapphire belong here.",
+      "inhalt": "- **Metal:** no band gap. Free electrons take up practically any wavelength, in a layer of a few tens of nanometres at the surface. But most metals reflect the larger part of the light, typically more than 90 % (Marks et al. 2022).\n- **Semiconductor:** small band gap. Photons with $h\\nu\\ge E_\\mathrm{g}$ are absorbed; for $h\\nu<E_\\mathrm{g}$ the material is (almost) transparent. In silicon the absorption just above the band gap is still weak, because the band gap is indirect.\n- **Dielectric (insulator):** large band gap. Visible light and near infrared pass through. Fused silica and sapphire belong here.",
       "titel": "Three classes of materials"
     },
     "k03.l01.b04": {

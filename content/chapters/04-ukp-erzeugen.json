@@ -12,7 +12,11 @@
   "weiterlesen": [
     "diels",
     "strickland1985",
-    "svelto2010"
+    "svelto2010",
+    "rp-gain-media",
+    "rp-fiber-lasers",
+    "rp-thin-disk-lasers",
+    "rp-titanium-sapphire-lasers"
   ],
   "lektionen": [
     {
@@ -263,9 +267,12 @@
         {
           "id": "k04.l03.b04",
           "typ": "text",
-          "inhalt": "In den meisten durchsichtigen Materialien läuft Rot voraus und Blau hinterher (positiver Chirp). Zum Verkürzen braucht man **negative GDD**: Gitterpaare, Prismenpaare oder spezielle Spiegel (*chirped mirrors*). Darauf beruhen Strecker und Kompressor im CPA-System.",
-          "verifiziert": false,
-          "quelle": "diels",
+          "inhalt": [
+            "In den meisten durchsichtigen Materialien läuft Rot voraus und Blau hinterher (positiver Chirp). In Quarzglas kehrt sich das erst oberhalb von etwa 1,3 µm Wellenlänge um.",
+            "Zum Verkürzen braucht man **negative GDD**: Gitterpaare (Treacy 1969), Prismenpaare (Fork et al. 1984) oder spezielle Spiegel (*chirped mirrors*, Szipőcs et al. 1994). Im CPA-System zieht der Strecker den Puls erst auseinander, der Kompressor nimmt den Chirp nach dem Verstärken wieder weg."
+          ],
+          "verifiziert": true,
+          "quelle": "rp-chromatic-dispersion",
           "titel": "Wieder kurz machen"
         },
         {
@@ -361,11 +368,11 @@
           "id": "k04.l04.b04",
           "typ": "text",
           "inhalt": [
-            "- **Regenerativer Verstärker:** Der Puls läuft viele Male durch das Medium.\n- **Multipass-Verstärker:** einige Durchläufe auf getrennten Wegen.\n- **Faserverstärker:** hohe Verstärkung, kompakt.\n- **Scheibenlaser (Thin Disk):** hohe mittlere Leistung.",
+            "- **Regenerativer Verstärker:** Der Puls läuft in einem Resonator viele Male durch das Medium.\n- **Multipass-Verstärker:** einige Durchläufe auf getrennten Wegen.\n- **Faserverstärker:** hohe Verstärkung, kompakt, gut für hohe Repetitionsraten. Nichtlineare Effekte in der Faser begrenzen die Pulsenergie.\n- **Scheibenlaser (Thin Disk):** hohe mittlere Leistung, zum Beispiel 1,9 kW bei 1 ps (Dietz et al. 2020).",
             "Welcher passt, hängt von Pulsenergie, Repetitionsrate und mittlerer Leistung ab."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "rp-ultrafast-amplifiers",
           "titel": "Verstärker im Überblick"
         },
         {

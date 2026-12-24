@@ -1,7 +1,7 @@
 {
   "id": "k19",
   "titel": "Trennen und Lösen: Dicing und Debonding",
-  "einleitung": "Wie aus einem Wafer einzelne Chips werden und wie man dünne Bauteile wieder von ihrem Träger löst: Säge, Laser-Grooving, Stealth Dicing, Laser-Vollschnitt und Plasma im Vergleich, dazu Laser-Debonding, Glastrennen und das Öffnen von Moldmasse. Ergebnisse aus Herstellerberichten und Fachpresse sind als ungeprüft markiert.",
+  "einleitung": "Wie aus einem Wafer einzelne Chips werden und wie man dünne Bauteile wieder von ihrem Träger löst: Säge, Laser-Grooving, Stealth Dicing, Laser-Vollschnitt und Plasma im Vergleich, dazu Laser-Debonding, Glastrennen und das Öffnen von Moldmasse. Ergebnisse aus Herstellerberichten sind im Text als solche genannt.",
   "ziele": [
     "Die Grenzen der Wafersäge benennen",
     "Laser-Grooving, Stealth Dicing, Laser-Vollschnitt und Plasma-Dicing unterscheiden",
@@ -99,10 +99,10 @@
           "id": "k19.l02.b01",
           "typ": "text",
           "inhalt": [
-            "Beim **[[laser-grooving|Laser-Grooving]]** entfernt der Laser zuerst den empfindlichen Schichtstapel (Low-k, Metall, Passivierung) in der Straße. Typisch sind **zwei äußere Rillen**, oft mit einem Abtrag dazwischen. Ihre Außenkanten liegen weiter auseinander, als das Sägeblatt breit ist. So berührt das Blatt keine Low-k-Schicht mehr.",
-            "- **ns-Pulse** sind seit Langem in der Fertigung. Wärmeeinflusszone und Schmelze an den Rillenkanten können aber die Chipfestigkeit senken, und an [[debris|Ablagerungen]] bleibt später das Blatt hängen.\n- **UKP-Pulse** bringen weniger Wärme ein. Der Anlagenhersteller DISCO meldet nach UKP-Grooving plus Sägen eine höhere Chipfestigkeit als nach reinem Sägen und als nach konventionellem Laser-Grooving plus Sägen.\n- **Für Hybrid Bonding** wurde UV-UKP-Grooving mit anschließendem Plasma-Dicing untersucht. Laser allein liefert keine gratfreie Kante, Plasma braucht eine saubere Maskenöffnung und eine metallfreie Straße. Zusammen klappt beides."
+            "Beim **[[laser-grooving|Laser-Grooving]]** entfernt der Laser zuerst den empfindlichen Schichtstapel (Low-k, Metall, Passivierung) in der Straße. Typisch sind **zwei äußere Rillen**, oft mit einem Abtrag dazwischen. Ihre Außenkanten liegen weiter auseinander, als das Sägeblatt breit ist. So berührt das Blatt die Low-k-Schicht der Chips nicht mehr.",
+            "- **ns-Pulse** sind in der Fertigung üblich. Ihre Wärme kann aber die Chipfestigkeit senken. Gegen [[debris|Ablagerungen]] schützt eine wasserlösliche Schicht, die man vorher aufträgt.\n- **UKP-Pulse** bringen weniger Wärme ein. Der Anlagenhersteller DISCO meldet nach UKP-Grooving plus Sägen eine höhere Chipfestigkeit als nach reinem Sägen und als nach konventionellem Laser-Grooving plus Sägen.\n- **Für Hybrid Bonding** wurde UV-UKP-Grooving mit anschließendem Plasma-Dicing untersucht (Evertsen et al. 2023). Laser allein liefert womöglich keine gratfreie Kante, Plasma braucht eine scharfe Maske und eine metallfreie Straße. Die Autoren setzen deshalb auf beides zusammen."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "disco2023",
           "titel": "Zwei Rillen für die Säge"
         },
@@ -113,7 +113,9 @@
           "schritte": [
             "**Öffnen:** Der Laser entfernt Low-k und Metall in zwei äußeren Rillen und dazwischen. Die Rillen liegen weiter auseinander, als das Blatt breit ist.",
             "**Trennen:** Das Blatt taucht in die geöffnete Straße und schneidet nur noch Silizium."
-          ]
+          ],
+          "verifiziert": true,
+          "quelle": "disco-lowk"
         },
         {
           "id": "k19.l02.b02",
@@ -132,12 +134,14 @@
             "Schutzschicht auf die Waferoberfläche",
             "Zwei äußere Rillen lasern",
             "Material zwischen den Rillen abtragen",
-            "Silizium mit dem Blatt trennen",
-            "Reinigen und Schutzschicht entfernen"
+            "Reinigen und Schutzschicht entfernen",
+            "Silizium mit dem Blatt trennen"
           ],
-          "erklaerung": "Eine wasserlösliche Schutzschicht fängt Ablagerungen auf und wird am Ende abgewaschen (gängige Praxis, Details je Anlage).",
+          "erklaerung": "Die wasserlösliche Schutzschicht fängt die Ablagerungen des Lasers auf. Sie wird abgewaschen, bevor gesägt wird.",
           "oben": "zuerst",
-          "unten": "zuletzt"
+          "unten": "zuletzt",
+          "verifiziert": true,
+          "quelle": "disco2023"
         },
         {
           "id": "k19.q04",
@@ -170,21 +174,21 @@
           "art": "multiple-choice",
           "frage": "Warum kombiniert man für Hybrid Bonding UKP-Grooving mit Plasma-Dicing?",
           "optionen": [
-            "Laser öffnet Metall und Dielektrikum sauber, Plasma trennt das Silizium gratfrei und ohne mechanische Schädigung",
+            "Laser entfernt Metall und Dielektrikum mit wenig Grat aus der Straße, Plasma ätzt danach das Silizium durch",
             "Weil Plasma allein schneller ist als jede Säge",
             "Weil der Laser Silizium nicht abtragen kann"
           ],
           "richtig": 0,
           "erklaerung": "Plasma ätzt Silizium, aber kein Metall in der Straße; der Laser bereitet die Straße vor.",
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "evertsen2023"
         },
         {
           "id": "k19.c02",
           "typ": "karte",
           "vorne": "Was bringt UKP beim Laser-Grooving?",
-          "hinten": "Weniger Wärmeeintrag als ns-Grooving: weniger Schmelze und Debris, laut Herstellerbericht höhere Chipfestigkeit; mit Plasma kombinierbar für Hybrid Bonding.",
-          "verifiziert": false,
+          "hinten": "Weniger Wärmeeintrag als ns-Grooving: weniger Schmelze, weniger Grat (Evertsen et al. 2023), laut Herstellerbericht höhere Chipfestigkeit; mit Plasma kombinierbar für Hybrid Bonding.",
+          "verifiziert": true,
           "quelle": "disco2023"
         }
       ]
@@ -425,9 +429,9 @@
           "typ": "text",
           "inhalt": [
             "Dünne Wafer und Fan-out-Aufbauten werden während der Bearbeitung auf einen Glasträger geklebt (temporäres Bonden). Zwischen Kleber und Glas liegt eine dünne **Trennschicht**.",
-            "Zum Lösen strahlt ein UV-Laser **durch das Glas**. Die Trennschicht absorbiert, ihre Polymerbindungen brechen auf, und der Träger lässt sich leicht abheben ([[laser-debonding|Laser-Debonding]]). Das Verfahren hat eine Schwelle: Bei zu wenig Bestrahlung löst sich nichts. Ungleichmäßige Schichten oder ein falscher Fokus können das Bauteil schädigen."
+            "Zum Lösen strahlt meist ein UV-Laser **durch das Glas**. Die Trennschicht absorbiert, ihre Polymerbindungen brechen auf, und der Träger lässt sich mit geringer Kraft abheben ([[laser-debonding|Laser-Debonding]], Mo et al. 2023). Das Verfahren hat eine Schwelle: Bei zu wenig Bestrahlung löst sich nichts. Überschüssige Energie wird zu Wärme und kann die Schicht verkohlen. Deshalb hat ein Top-Hat-Profil Vorteile."
           ],
-          "verifiziert": false,
+          "verifiziert": true,
           "quelle": "semidigest-debond",
           "titel": "Laser-Debonding"
         },
@@ -444,9 +448,9 @@
           "id": "k19.l05.b02",
           "typ": "text",
           "titel": "Glas trennen, Moldmasse öffnen",
-          "inhalt": "- **Glas trennen:** Glasträger, Glaskerne und Glasinterposer werden in Panels gefertigt und später geschnitten, mit Filamenten und Bessel-Strahlen (K10). Die Kantenfestigkeit bewertet man wieder nach Weibull (K17).\n- **Moldmasse öffnen:** Der Laser legt Kontaktflächen unter der Moldmasse frei oder bohrt hindurch, etwa für gestapelte Packages. Er arbeitet dabei in einem Verbund aus Epoxid und Siliziumdioxid-Füllstoff (K17).\n- **Markieren:** Auch die Beschriftung der Packages macht der Laser.",
-          "verifiziert": false,
-          "quelle": "semidigest-debond"
+          "inhalt": "- **Glas trennen:** Glasträger, Glaskerne und Glasinterposer werden in Panels gefertigt und später geschnitten, zum Beispiel mit Bessel-Strahlen (K10). Die Kantenfestigkeit bewertet man wieder nach Weibull (K17, Markauskas et al. 2022).\n- **Moldmasse öffnen:** Der Laser legt Kontaktflächen unter der Moldmasse frei oder bohrt hindurch, etwa für gestapelte Packages (Kim et al. 2008). Die Siliziumdioxid-Füllstoffe stören dabei den Strahl und machen die Wand rau (Yi 2020).\n- **Markieren:** Auch die Beschriftung der Packages macht der Laser (HIR 2025).",
+          "verifiziert": true,
+          "quelle": "dudutis2020"
         },
         {
           "id": "k19.q16",
@@ -521,8 +525,8 @@
           "id": "k19.c05",
           "typ": "karte",
           "vorne": "Laser-Debonding in einem Satz?",
-          "hinten": "UV-Laser durch den Glasträger zersetzt eine dünne Trennschicht oberhalb einer Schwelle, der Träger löst sich mit geringer Kraft vom dünnen Bauteil.",
-          "verifiziert": false,
+          "hinten": "UV-Laser durch den Glasträger zersetzt eine dünne Trennschicht oberhalb einer Schwelle, der Träger löst sich mit geringer Kraft vom dünnen Bauteil (Mo et al. 2023).",
+          "verifiziert": true,
           "quelle": "semidigest-debond"
         }
       ]

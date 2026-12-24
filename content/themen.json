@@ -1054,7 +1054,7 @@
       "kurz": "Was zwischen Chip und Leiterplatte sitzt",
       "inhalt": [
         "Das [[packaging|Package]] verbindet den Chip elektrisch, weitet sein feines Anschlussraster auf, führt Wärme ab und schützt ihn.",
-        "- **Drahtbond:** Drähte am Chiprand, für wenige Anschlüsse.\n- **[[flip-chip|Flip-Chip]]:** Kontakte auf der ganzen Fläche, viel mehr Anschlüsse.\n- **[[fan-out|Fan-out]]:** Moldmasse vergrößert die Fläche für weitere Anschlüsse.\n- **2.5D und 3D:** mehrere [[chiplet|Chiplets]] nebeneinander auf einem [[interposer|Interposer]] oder gestapelt.",
+        "- **Drahtbond:** Drähte, meist am Chiprand. Günstig, aber mit weniger Anschlüssen.\n- **[[flip-chip|Flip-Chip]]:** Kontakte auf der ganzen Fläche, viel mehr Anschlüsse (Zhang & Wong 2004).\n- **[[fan-out|Fan-out]]:** Moldmasse vergrößert die Fläche für weitere Anschlüsse.\n- **2.5D und 3D:** mehrere [[chiplet|Chiplets]] nebeneinander auf einem [[interposer|Interposer]] oder gestapelt.",
         "**Wo der Laser arbeitet:** Er bohrt Microvias und Löcher in Glas, öffnet Schichten, trennt Chips und löst Träger ab."
       ],
       "praxis": "Frag bei jeder Probe nach dem Aufbau: Welche Schichten sind es, wie dick sind sie, und was liegt darunter? Davon hängt ab, mit welcher Fluenz du arbeitest und wo der Abtrag stoppen soll.",
@@ -1090,8 +1090,8 @@
         "verzug"
       ],
       "suche": "Halbleiter Gehäuse Advanced Packaging Drahtbond Architektur semiconductor wire bond",
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "verifiziert": false
+      "quelle": "hir2025-08",
+      "verifiziert": true
     },
     {
       "id": "microvia",
@@ -1237,7 +1237,7 @@
       "kurz": "Warum sich ein Package bei jedem Temperaturwechsel verbiegt",
       "inhalt": [
         "Fest verbundene Werkstoffe dehnen sich verschieden aus ([[cte|CTE]]). Der Unterschied wird zu Spannung, wenn der Verbund steif ist, oder zu Biegung.",
-        "- **Lötstellen** werden bei jedem Temperaturwechsel geschert und ermüden. Am stärksten trifft es die äußersten, denn die Verschiebung wächst mit dem Abstand zur Mitte.\n- **Silizium** dehnt sich mit wenigen ppm/K aus, Kupfer und organische Substrate mit deutlich mehr als 10 ppm/K.\n- **Glas** lässt sich nahe an Silizium einstellen. Das spricht für Glaskerne."
+        "- **Lötstellen** werden bei jedem Temperaturwechsel geschert und ermüden. Am stärksten trifft es die äußersten, denn die Verschiebung wächst mit dem Abstand zur Mitte.\n- **Silizium** dehnt sich mit 2,6 ppm/K aus, organische Substrate mit 15 bis 18 ppm/K, Moldmasse mit 10 bis 20 ppm/K.\n- **Glas** lässt sich nahe an Silizium einstellen (Park et al. 2026). Das spricht für Glaskerne."
       ],
       "praxis": "Auch eine dünne Probe kann sich verbiegen, wenn du sie nur auf einer Seite abträgst, weil sich die Eigenspannungen neu verteilen. Miss die Ebenheit vorher und nachher.",
       "zeigen": [
@@ -1265,8 +1265,8 @@
         "tgv"
       ],
       "suche": "Warpage CTE Lötkugel Ermüdung Coffin-Manson solder fatigue",
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "verifiziert": false
+      "quelle": "hir2025-24",
+      "verifiziert": true
     },
     {
       "id": "strahlradius",
@@ -1469,7 +1469,7 @@
       "titel": "Bohrstrategien",
       "kurz": "Perkussion, Trepanieren, Wendeln: wann welches?",
       "inhalt": [
-        "- **[[perkussionsbohren|Perkussion]]:** viele Pulse auf eine Stelle. Einfach und schnell, aber die Wand wird konisch und die Tiefe ist begrenzt.\n- **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet den Kern heraus. Für größere Löcher.\n- **[[wendelbohren|Wendeln]]:** Der Strahl kreist und arbeitet sich Schicht für Schicht in die Tiefe. Rund und steil, aber langsamer.",
+        "- **[[perkussionsbohren|Perkussion]]:** viele Pulse auf eine Stelle. Einfach und schnell, aber die Wand wird konisch und die Tiefe ist begrenzt (Förster et al. 2018).\n- **[[trepanieren|Trepanieren]]:** Der Strahl fährt einen Kreis und schneidet den Kern heraus. Für größere Löcher.\n- **[[wendelbohren|Wendeln]]:** Der Strahl kreist und arbeitet sich Schicht für Schicht in die Tiefe. Rund und steil, aber langsamer (Jia et al. 2022).",
         "**Warum Löcher konisch werden:** Am Rand des Gauß-Strahls liegt die Fluenz nur knapp über der Schwelle, dort trägt jeder Puls wenig ab. Ein [[top-hat|Top-Hat-Profil]] macht die Wand steiler."
       ],
       "praxis": "- Stufe die Pulszahl logarithmisch und miss Eintritt, Austritt und Tiefe.\n- Wächst die Tiefe kaum noch, bringen weitere Pulse wenig. Ändere dann Fluenz oder Strategie.\n- Tiefe, enge Löcher löst das Mikroskop von oben oft nicht mehr auf. Plane einen Querschliff ein.",
@@ -1500,8 +1500,8 @@
         "fokuslage"
       ],
       "suche": "Loch Perkussion Wendelbohren Trepanieren hole percussion trepanning helical",
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "verifiziert": false
+      "quelle": "rp-laser-drilling",
+      "verifiziert": true
     },
     {
       "id": "sle",

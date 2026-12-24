@@ -1,7 +1,7 @@
 {
   "id": "k15",
   "titel": "Halbleiter-Packaging: vom Chip zum System",
-  "einleitung": "Was passiert nach der Chipfabrik? Hier siehst du, was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo dabei Laser arbeiten. Am Ende rechnest du aus, was eine schmale Sägestraße bringt. Das Badge „ungeprüft“ markiert Überblickswissen, für das noch eine Quelle fehlt.",
+  "einleitung": "Was passiert nach der Chipfabrik? Hier siehst du, was ein Package leisten muss, wie ein Chip im Schnitt aussieht, welche Schritte im Back-End folgen und wo dabei Laser arbeiten. Am Ende rechnest du aus, was eine schmale Sägestraße bringt.",
   "ziele": [
     "Die fünf Aufgaben eines Packages benennen",
     "Front-End, BEOL und Back-End sicher unterscheiden",
@@ -27,11 +27,11 @@
           "typ": "text",
           "inhalt": [
             "Ein fertiger Chip ([[die]]) ist allein nicht nutzbar: Seine Anschlüsse liegen dicht an dicht, er ist spröde, empfindlich gegen Feuchte und Schmutz und wird im Betrieb warm. Die **Aufbau- und Verbindungstechnik** (AVT, englisch [[packaging]]) macht daraus ein Bauteil, das man auf eine Leiterplatte löten kann:",
-            "1. **Elektrisch verbinden:** Signale und Versorgung vom Chip zur Leiterplatte führen.\n2. **Raster aufweiten:** die engen Anschlussabstände (Pitch) auf das gröbere Raster der Leiterplatte übersetzen.\n3. **Wärme abführen:** Verlustleistung an Kühlkörper oder Leiterplatte weitergeben.\n4. **Schützen:** gegen Feuchte, Korrosion, Partikel und mechanische Last.\n5. **Handhabbar und prüfbar machen:** bestücken, testen, austauschen.",
+            "1. **Elektrisch verbinden:** Signale und Versorgung vom Chip zur Leiterplatte führen.\n2. **Raster aufweiten:** die engen Anschlussabstände (Pitch) auf das gröbere Raster der Leiterplatte übersetzen.\n3. **Wärme abführen:** Verlustleistung an Kühlkörper oder Leiterplatte weitergeben.\n4. **Schützen:** gegen Feuchte, Chemikalien, Staub und mechanische Last (Yi 2020).\n5. **Handhabbar und prüfbar machen:** bestücken und testen.",
             "Wärmeleitung, Spannungen und Ermüdung kennst du aus dem Maschinenbau. Neu sind die elektrischen Anforderungen und die Größenordnungen."
           ],
-          "verifiziert": false,
-          "quelle": "tummala2001",
+          "verifiziert": true,
+          "quelle": "hir2025-15",
           "titel": "Fünf Aufgaben"
         },
         {
@@ -71,11 +71,11 @@
           "typ": "text",
           "inhalt": [
             "- **Front-End** (in der Halbleiterfabrik, der Fab): Auf dem [[wafer]] entstehen die Transistoren und darüber die Verdrahtung.\n- **[[back-end|Back-End]]:** Der Wafer wird gedünnt, in Chips vereinzelt, montiert, verbunden, verkapselt und getestet. Das übernehmen oft spezialisierte Dienstleister ([[osat|OSAT]]).",
-            "**Achtung, Verwechslungsgefahr:** Die Verdrahtungsebenen auf dem Chip heißen [[beol]] (*back end of line*). Trotz des Namens gehören sie zum Front-End, nicht zum Packaging.",
+            "**Achtung, Verwechslungsgefahr:** Die Verdrahtungsebenen auf dem Chip heißen [[beol]] (*back end of line*, Kim 2022). Trotz des Namens entstehen sie bei der Waferfertigung, also im Front-End und nicht im Packaging.",
             "Beim **Advanced Packaging** verschwimmt die Grenze: Verfahren der Waferfertigung (feine Umverdrahtungslagen, Wafer-zu-Wafer-Bonden) wandern ins Packaging, oft zu den Foundries selbst. Dafür hört man auch den Begriff *Mid-End*."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "yi2020",
           "titel": "Front-End, Back-End und die Falle BEOL"
         },
         {
@@ -86,8 +86,8 @@
             "Damit wächst der Bedarf an feinen Löchern, Schnitten und Strukturen in Glas, Polymeren, Silizium und Kupfer. Hier arbeiten Laser:",
             "- **Trennen:** Wafer und Panels vereinzeln, empfindliche Schichten in der Sägestraße öffnen (K19).\n- **Bohren:** Microvias in Aufbaulagen, Durchkontaktierungen in Glas (K18).\n- **Lösen:** Trägerwafer nach dem Bearbeiten abtrennen (K19).\n- **Strukturieren und Markieren:** Schichten selektiv entfernen, Packages beschriften."
           ],
-          "verifiziert": false,
-          "quelle": "lau2022",
+          "verifiziert": true,
+          "quelle": "hir2025-08",
           "titel": "Warum Packaging gerade so gefragt ist"
         },
         {
@@ -203,20 +203,20 @@
           "id": "k15.l02.b01",
           "typ": "text",
           "inhalt": [
-            "- **Silizium** mit den Transistoren (*front end of line*, FEOL).\n- **Metallisierungsstapel** ([[beol]]): viele Ebenen aus Kupferleitungen in einem Dielektrikum, verbunden durch kleine Durchkontakte. Unten sind die Leitungen sehr fein, nach oben werden sie gröber.\n- **Anschlussflächen** (Pads) und darüber eine schützende **Passivierung**, z. B. aus Siliziumnitrid oder Polyimid.",
-            "Am Rand jedes Chips läuft ein **Sealring**, ein geschlossener Metallring durch alle Ebenen. Er hält Risse und Feuchte vom aktiven Bereich fern."
+            "- **Silizium** mit den Transistoren (*front end of line*, FEOL).\n- **Metallisierungsstapel** ([[beol]]): viele Ebenen aus Kupferleitungen in einem Dielektrikum, verbunden durch kleine Durchkontakte. Unten sind die Leitungen sehr fein, nach oben werden sie gröber.\n- **Anschlussflächen** (Pads) und darüber eine schützende **Passivierung**, z. B. aus Siliziumnitrid oder Polyimid (HIR 2025).",
+            "Am Rand des Chips läuft meist ein **Sealring**: Metallstrukturen, die Ebene für Ebene mitgebaut werden. Er hält Risse und Feuchte vom aktiven Bereich fern (Rabie et al. 2018)."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "kim2022",
           "titel": "Von unten nach oben"
         },
         {
           "id": "k15.l02.b05",
           "typ": "text",
           "titel": "Die Straße zwischen den Chips",
-          "inhalt": "Zwischen den Chips liegt der **[[ritzgraben]]** (Sägestraße, *dicing street* oder *scribe line*). Er ist nicht leer: Oft sitzen dort **Teststrukturen** (*test element groups*, TEG) aus Metall und Dielektrikum, mit denen die Fab den Prozess überwacht. Wer vereinzelt, schneidet also durch einen Schichtverbund, nicht nur durch Silizium.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": "Zwischen den Chips liegt der **[[ritzgraben]]** (Sägestraße, *dicing street* oder *scribe line*). Er ist nicht leer: Oft sitzen dort **Teststrukturen** (*test element groups*, TEG) aus Metall und Dielektrikum (Kumagai et al. 2007, Hsu et al. 2014), mit denen die Fab den Prozess überwacht (Gupta 2015). Wer vereinzelt, schneidet also durch einen Schichtverbund, nicht nur durch Silizium.",
+          "verifiziert": true,
+          "quelle": "evertsen2023"
         },
         {
           "id": "k15.l02.fig1",
@@ -381,7 +381,7 @@
           "typ": "bild",
           "figur": "backend-kette",
           "schritte": [
-            "**Wafertest:** Jeder Chip wird elektrisch geprüft, defekte werden markiert.",
+            "**Wafertest:** Jeder Chip wird elektrisch geprüft, nur gute gehen weiter.",
             "**[[rueckduennen|Rückdünnen]]** (*backgrinding*): Der Wafer wird von der Rückseite abgeschliffen, für flache Packages und zum Stapeln.",
             "**Aufziehen:** Der Wafer klebt auf einer dehnbaren Sägefolie in einem Rahmen.",
             "**[[dicing|Vereinzeln]]** (*dicing*): Säge, Laser oder Plasma trennen die Chips.",
@@ -390,15 +390,15 @@
             "**Verkapseln:** Umspritzen mit [[moldmasse|Moldmasse]].",
             "**Fertigstellen:** Markieren, Kugeln setzen, Packages trennen, Endtest."
           ],
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-          "verifiziert": false
+          "quelle": "hir2025-08",
+          "verifiziert": true
         },
         {
           "id": "k15.l03.b03",
           "typ": "text",
-          "inhalt": "- **Flip-Chip:** Die Lothöcker kommen schon auf dem Wafer auf den Chip.\n- **[[dbg|Dicing before Grinding]]:** Der Wafer wird erst angeritzt und dann gedünnt, bis die Chips von selbst getrennt sind.",
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-          "verifiziert": false,
+          "inhalt": "- **Flip-Chip:** Die Lothöcker kommen schon auf dem Wafer auf den Chip (HIR 2025).\n- **[[dbg|Dicing before Grinding]]:** Der Wafer wird erst angeritzt und dann gedünnt, bis die Chips von selbst getrennt sind.",
+          "quelle": "marks2022",
+          "verifiziert": true,
           "titel": "Varianten"
         },
         {

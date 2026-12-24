@@ -13,7 +13,9 @@
   "weiterlesen": [
     "liu1982",
     "diels",
-    "siegman1986"
+    "siegman1986",
+    "rp-laser-safety",
+    "rp-laser-safety-classes"
   ],
   "lektionen": [
     {
@@ -41,11 +43,11 @@
           "typ": "text",
           "titel": "Sicherheit am offenen Aufbau",
           "inhalt": [
-            "Offene Strahlengänge fallen meist in Laserklasse 4. Prüfe Gefährdungsbeurteilung und Typenschild.",
-            "- **Augen:** Schutzbrille passend zur Wellenlänge, Strahlhöhe unter Augenhöhe, Kopf nie in die Strahlebene.\n- **Justage:** nur mit reduzierter Leistung, keine Uhren oder Ringe, die spiegeln.\n- **Luft:** Beim Abtrag entstehen Partikel und Nanopartikel, also Absaugung an."
+            "Offene Strahlengänge fallen meist in Laserklasse 4. Dort können auch diffuse Reflexe dem Auge schaden. Prüfe Gefährdungsbeurteilung und Typenschild. Dieser Überblick ersetzt keine Unterweisung am Gerät.",
+            "- **Augen:** Schutzbrille passend zur Wellenlänge, Strahlhöhe unter Augenhöhe, Kopf nie in die Strahlebene.\n- **Justage:** nur mit reduzierter Leistung, keine Uhren oder Ringe, die spiegeln.\n- **Luft:** Beim Abtrag entstehen Partikel. In der Luft waren über 80 % davon Nanopartikel (Barcikowski et al. 2009), also Absaugung an."
           ],
-          "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät"
+          "verifiziert": true,
+          "quelle": "woods2011"
         },
         {
           "id": "k14.l01.b02",

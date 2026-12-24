@@ -23,7 +23,7 @@
     "k08.l01.b01": {
       "inhalt": [
         "You meet these materials in your doctorate:",
-        "- **[[quarzglas|Fused silica]]:** amorphous SiO₂, very pure, transparent from UV to near infrared, very low thermal expansion.\n- **[[saphir|Sapphire]]:** single-crystal Al₂O₃, hard, transparent.\n- **Oxide ceramics** (e.g. alumina, zirconia): polycrystalline, hard, brittle.\n- **Non-oxide ceramics** (e.g. silicon nitride, silicon carbide, aluminium nitride): mostly very hard and temperature-resistant.\n- **[[halbleiter|Semiconductors]]** (e.g. silicon, silicon carbide, gallium nitride): small to medium band gap, the basis of electronics."
+        "- **[[quarzglas|Fused silica]]:** amorphous SiO₂, very pure, transparent from the deep UV into the infrared. At about 0.6 ppm/K it expands very little (Corning 2015).\n- **[[saphir|Sapphire]]:** single-crystal Al₂O₃, very hard (Mohs 9), brittle, transparent from the UV into the mid infrared (Liang et al. 2026).\n- **Oxide ceramics** (e.g. alumina, zirconia): polycrystalline, hard, brittle.\n- **Non-oxide ceramics** (e.g. silicon nitride, silicon carbide, aluminium nitride): also hard and brittle, and temperature-resistant as well.\n- **[[halbleiter|Semiconductors]]** (e.g. silicon, silicon carbide, gallium nitride): band gap for example 1.12 eV (silicon) or 3.4 eV (gallium nitride), the basis of electronics."
       ],
       "titel": "Five classes in brief"
     },
@@ -169,7 +169,7 @@
       "titel": "Worked example"
     },
     "k08.l03.b04": {
-      "inhalt": "It is not only the temperature that counts but the **temperature gradient**: the faster and more locally you heat, the less the surroundings can expand along with it. A single ultrashort pulse heats only a very thin layer. Many pulses in quick succession on the same spot become dangerous (**[[waermeakkumulation|heat accumulation]]**)."
+      "inhalt": "It is not only the temperature that counts but the **temperature gradient**: the faster and more locally you heat, the less the surroundings can expand along with it (Nedyalkov et al. 2023). A single ultrashort pulse heats only a very thin layer. Many pulses in quick succession on the same spot become dangerous (**[[waermeakkumulation|heat accumulation]]**). With closely spaced holes in borosilicate glass, heat built up in the thin walls between them, and that is exactly where cracks formed (Franz et al. 2025)."
     },
     "k08.q09": {
       "frage": "Build the formula for the thermal stress and calculate it for (numerical example) $E=100\\,\\mathrm{GPa}$, $\\alpha=4\\cdot10^{-6}\\,\\mathrm{K^{-1}}$ and $\\Delta T=150\\,\\mathrm{K}$. Answer in MPa.",
@@ -214,7 +214,7 @@
     },
     "k08.l04.b01": {
       "inhalt": [
-        "- **Transparent (large band gap):** ablation only where the intensity is high enough for nonlinear absorption. In return you can also work inside the volume ([[sle]], [[wellenleiter]]).\n- **Absorbing (small band gap):** the energy ends up right at the surface. Watch out for melt and [[debris]].\n- **Brittle:** keep heat build-up and gradients low, ablate layer by layer and allow time to cool.\n- **Good heat conduction:** heat flows away faster, higher rates are more likely to work.",
+        "- **Transparent (large band gap):** ablation only where the intensity is high enough for nonlinear absorption. In return you can also work inside the volume ([[sle]], [[wellenleiter]]).\n- **Absorbing (metal, or semiconductor with photons clearly above the band gap):** the energy ends up right at the surface (Marks et al. 2022). Watch out for melt and [[debris]].\n- **Brittle:** keep heat build-up and gradients low (Franz et al. 2025), ablate layer by layer and allow time to cool between the layers (Bischoff et al. 2022).\n- **Good heat conduction:** heat flows away faster, higher rates are more likely to work. With steel, heat build-up is the main brake (Förster et al. 2021).",
         "This helps you decide. You still have to measure threshold and cracking limit for your own material."
       ],
       "titel": "Four properties, four consequences"

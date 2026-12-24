@@ -1,6 +1,6 @@
 {
   "titel": "Separating and releasing: dicing and debonding",
-  "einleitung": "How a wafer becomes single chips and how thin components are released from their carrier: saw, laser grooving, stealth dicing, full laser cut and plasma compared, plus laser debonding, glass cutting and opening mold compound. Results from manufacturer reports and the trade press are marked as unverified.",
+  "einleitung": "How a wafer becomes single chips and how thin components are released from their carrier: saw, laser grooving, stealth dicing, full laser cut and plasma compared, plus laser debonding, glass cutting and opening mold compound. Results from manufacturer reports are named as such in the text.",
   "ziele": [
     "Name the limits of the wafer saw",
     "Distinguish laser grooving, stealth dicing, laser full cut and plasma dicing",
@@ -67,8 +67,8 @@
     },
     "k19.l02.b01": {
       "inhalt": [
-        "In **[[laser-grooving|laser grooving]]** the laser first removes the sensitive layer stack (low-k, metal, passivation) in the street. Typical are **two outer grooves**, often with ablation in between. Their outer edges are further apart than the saw blade is wide. So the blade no longer touches any low-k layer.",
-        "- **ns pulses** have long been used in production. But heat-affected zone and melt at the groove edges can lower the die strength, and the blade later gets caught on [[debris|debris]].\n- **Ultrashort pulses** bring in less heat. The equipment manufacturer DISCO reports a higher die strength after ultrafast grooving plus sawing than after sawing alone and than after conventional laser grooving plus sawing.\n- **For hybrid bonding** UV ultrafast grooving followed by plasma dicing was studied. The laser alone gives no burr-free edge, plasma needs a clean mask opening and a metal-free street. Together both work."
+        "In **[[laser-grooving|laser grooving]]** the laser first removes the sensitive layer stack (low-k, metal, passivation) in the street. Typical are **two outer grooves**, often with ablation in between. Their outer edges are further apart than the saw blade is wide. So the blade no longer touches the low-k layer of the chips.",
+        "- **ns pulses** are common in production. But their heat can lower the die strength. A water-soluble coating applied beforehand protects against [[debris|debris]].\n- **Ultrashort pulses** bring in less heat. The equipment manufacturer DISCO reports a higher die strength after ultrafast grooving plus sawing than after sawing alone and than after conventional laser grooving plus sawing.\n- **For hybrid bonding** UV ultrafast grooving followed by plasma dicing was studied (Evertsen et al. 2023). The laser alone may not give a burr-free edge, plasma needs a sharp mask and a metal-free street. So the authors rely on both together."
       ],
       "titel": "Two grooves for the saw"
     },
@@ -78,10 +78,10 @@
         "Protective coating on the wafer surface",
         "Laser two outer grooves",
         "Remove material between the grooves",
-        "Separate the silicon with the blade",
-        "Clean and remove the protective coating"
+        "Clean and remove the protective coating",
+        "Separate the silicon with the blade"
       ],
-      "erklaerung": "A water-soluble coating catches debris and is washed off at the end (common practice, details vary by machine).",
+      "erklaerung": "The water-soluble coating catches the debris from the laser. It is washed off before sawing.",
       "oben": "first",
       "unten": "last"
     },
@@ -101,7 +101,7 @@
     "k19.q06": {
       "frage": "Why is USP grooving combined with plasma dicing for hybrid bonding?",
       "optionen": [
-        "The laser cleanly opens metal and dielectric, the plasma separates the silicon burr-free and without mechanical damage",
+        "The laser removes metal and dielectric from the street with little burr, the plasma then etches through the silicon",
         "Because plasma alone is faster than any saw",
         "Because the laser cannot ablate silicon"
       ],
@@ -109,7 +109,7 @@
     },
     "k19.c02": {
       "vorne": "What does USP bring to laser grooving?",
-      "hinten": "Less heat input than ns grooving: less melt and debris, higher die strength according to a manufacturer report; can be combined with plasma for hybrid bonding."
+      "hinten": "Less heat input than ns grooving: less melt, less burr (Evertsen et al. 2023), higher die strength according to a manufacturer report; can be combined with plasma for hybrid bonding."
     },
     "k19.l03.b01": {
       "inhalt": [
@@ -231,7 +231,7 @@
     "k19.l05.b01": {
       "inhalt": [
         "Thin wafers and fan-out builds are glued to a glass carrier during processing (temporary bonding). Between adhesive and glass lies a thin **release layer**.",
-        "To release them, a UV laser shines **through the glass**. The release layer absorbs, its polymer bonds break, and the carrier can be lifted off easily ([[laser-debonding|laser debonding]]). The process has a threshold: with too little exposure nothing comes off. Uneven layers or a wrong focus can damage the component."
+        "To release them, usually a UV laser shines **through the glass**. The release layer absorbs, its polymer bonds break, and the carrier can be lifted off with little force ([[laser-debonding|laser debonding]], Mo et al. 2023). The process has a threshold: with too little exposure nothing comes off. Excess energy turns into heat and can carbonize the layer. This is why a top-hat profile has advantages."
       ],
       "titel": "Laser debonding"
     },
@@ -296,7 +296,7 @@
     },
     "k19.c05": {
       "vorne": "Laser debonding in one sentence?",
-      "hinten": "A UV laser through the glass carrier decomposes a thin release layer above a threshold, and the carrier releases from the thin component with low force."
+      "hinten": "A UV laser through the glass carrier decomposes a thin release layer above a threshold, and the carrier releases from the thin component with low force (Mo et al. 2023)."
     },
     "k19.l01.fig1": {
       "unterschrift": "Every grain leaves microcracks, shell-shaped chips break out at the edges, and the soft low-k layer lifts off."
@@ -329,7 +329,7 @@
     },
     "k19.l05.b02": {
       "titel": "Cutting glass, opening mold compound",
-      "inhalt": "- **Cutting glass:** glass carriers, glass cores and glass interposers are made in panels and cut later, with filaments and Bessel beams (K10). The edge strength is again evaluated with Weibull (K17).\n- **Opening mold compound:** the laser exposes contact pads under the mold compound or drills through it, for example for stacked packages. It works in a composite of epoxy and silica filler (K17).\n- **Marking:** the laser also marks the packages."
+      "inhalt": "- **Cutting glass:** glass carriers, glass cores and glass interposers are made in panels and cut later, for example with Bessel beams (K10). The edge strength is again evaluated with Weibull (K17, Markauskas et al. 2022).\n- **Opening mold compound:** the laser exposes contact pads under the mold compound or drills through it, for example for stacked packages (Kim et al. 2008). The silica fillers disturb the beam and make the wall rough (Yi 2020).\n- **Marking:** the laser also marks the packages (HIR 2025)."
     }
   }
 }

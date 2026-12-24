@@ -361,7 +361,7 @@
     },
     "k24.l05.b04": {
       "titel": "Direction and edge",
-      "inhalt": "- **Track direction:** at the start of the tracks, wall and floor often look different from the end, for example because the scanner accelerates or heat builds up. Turn the hatch from layer to layer or keep it fixed on purpose, and write it down.\n- **Edge:** [[debris|debris]] at the edge of the pocket also belongs in the log, with a picture."
+      "inhalt": "- **Track direction:** at the start of the tracks, wall and floor often look different from the end, for example because the pulses lie closer together while the scanner accelerates and brakes, or because heat builds up. Turn the hatch from layer to layer (Bischoff et al. 2022) or keep it fixed on purpose, and write it down.\n- **Edge:** [[debris|debris]] at the edge of the pocket also belongs in the log, with a picture."
     },
     "k24.l05.b05": {
       "titel": "Defocus in deep pockets",

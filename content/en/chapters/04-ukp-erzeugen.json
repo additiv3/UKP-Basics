@@ -151,7 +151,10 @@
       "ergebnis": "100 fs become about 2.8 ps; the peak power falls to about 3.6 %."
     },
     "k04.l03.b04": {
-      "inhalt": "In most transparent materials red runs ahead and blue lags behind (positive chirp). To shorten the pulse you need **negative GDD**: grating pairs, prism pairs or special mirrors (*chirped mirrors*). The stretcher and compressor in a CPA system are based on this.",
+      "inhalt": [
+        "In most transparent materials red runs ahead and blue lags behind (positive chirp). In fused silica this only reverses above a wavelength of about 1.3 µm.",
+        "To shorten the pulse you need **negative GDD**: grating pairs (Treacy 1969), prism pairs (Fork et al. 1984) or special mirrors (*chirped mirrors*, Szipőcs et al. 1994). In a CPA system the stretcher first pulls the pulse apart, and the compressor removes the chirp again after amplification."
+      ],
       "titel": "Making it short again"
     },
     "k04.l03.b05": {
@@ -188,7 +191,7 @@
     },
     "k04.l04.b04": {
       "inhalt": [
-        "- **Regenerative amplifier:** the pulse passes through the medium many times.\n- **Multipass amplifier:** a few passes on separate paths.\n- **Fibre amplifier:** high gain, compact.\n- **Thin-disk laser:** high average power.",
+        "- **Regenerative amplifier:** the pulse passes through the medium many times inside a resonator.\n- **Multipass amplifier:** a few passes on separate paths.\n- **Fibre amplifier:** high gain, compact, good for high repetition rates. Nonlinear effects in the fibre limit the pulse energy.\n- **Thin-disk laser:** high average power, for example 1.9 kW at 1 ps (Dietz et al. 2020).",
         "Which one fits depends on pulse energy, repetition rate and average power."
       ],
       "titel": "Amplifiers at a glance"

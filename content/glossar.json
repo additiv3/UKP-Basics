@@ -5,13 +5,13 @@
       "begriff": "Ablagerungen (Debris)",
       "englisch": "debris",
       "kurz": "Wieder abgelagertes Abtragsmaterial um die bearbeitete Stelle.",
-      "definition": "Debris besteht aus Partikeln, Tröpfchen und Kondensat. Er verschlechtert Kantenqualität und Rauheit und wird durch Absaugung oder Schutzgas reduziert.",
+      "definition": "Debris besteht aus Partikeln und wieder erstarrtem Material. Für tiefe Löcher muss es aus dem Loch heraus. Üblich ist ein Gasstrom über der Bearbeitungsstelle, der es wegspült.",
       "siehe": [
         "ablation",
         "rauheit"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "jia2022"
     },
     {
       "id": "ablation",
@@ -487,13 +487,13 @@
       "begriff": "Faserlaser",
       "englisch": "fibre laser",
       "kurz": "Laser mit dotierter Glasfaser als Verstärkungsmedium.",
-      "definition": "Faserlaser sind kompakt, robust und gut kühlbar; die hohe Intensität im kleinen Faserkern begrenzt die Pulsenergie durch Nichtlinearitäten.",
+      "definition": "Faserlaser lassen sich kompakt und robust bauen und liefern eine gute Strahlqualität. Im dünnen Faserkern ist die Intensität hoch, deshalb begrenzen nichtlineare Effekte die Pulsenergie.",
       "siehe": [
         "verstaerker",
         "selbstphasenmodulation"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-fiber-lasers"
     },
     {
       "id": "fluenz",
@@ -639,9 +639,9 @@
         "autokorrelation",
         "spider"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "mehr": "Die Autokorrelation liefert nur eine Breite. FROG zerlegt das Signal zusätzlich spektral: Für jede Verzögerung wird ein Spektrum aufgenommen. Aus diesem 2D-Bild (Spektrogramm) rekonstruiert ein Algorithmus Intensität und Phase des Pulses, also auch den Chirp.",
+      "verifiziert": true,
+      "quelle": "trebino1997",
+      "mehr": "Die Intensitäts-Autokorrelation liefert nur eine Breite. FROG zerlegt das Signal zusätzlich spektral: Für jede Verzögerung wird ein Spektrum aufgenommen. Aus diesem 2D-Bild (Spektrogramm) rekonstruiert ein Algorithmus Intensität und Phase des Pulses, also auch den Chirp.",
       "beispiel": "FROG measurements revealed a residual chirp after the compressor."
     },
     {
@@ -936,13 +936,13 @@
       "begriff": "Laser-Scanning-Mikroskop (LSM)",
       "englisch": "laser scanning microscope",
       "kurz": "Konfokales Mikroskop, das Oberflächen punktweise abrastert und 3D-Topografie liefert.",
-      "definition": "Liefert Höhenkarten für Durchmesser, Tiefe, Profil und [[rauheit|Rauheit]]. Steile Wände und tiefe, enge Löcher geben kaum Signal; bei transparenten Proben können Reflexe der Rückseite stören.",
+      "definition": "Liefert Höhenkarten für Durchmesser, Tiefe, Profil und [[rauheit|Rauheit]]. Von steilen Wänden kommt kaum Licht zurück, dort fehlen Daten. Misst du durch Glas hindurch, musst du die Tiefe mit der Brechzahl korrigieren.",
       "siehe": [
         "rauheit",
         "rem"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "das2026"
     },
     {
       "id": "zerstoerschwelle",
@@ -1301,14 +1301,14 @@
       "id": "rem",
       "begriff": "Rasterelektronenmikroskop (REM)",
       "englisch": "scanning electron microscope (SEM)",
-      "kurz": "Mikroskop, das die Oberfläche mit einem Elektronenstrahl abrastert; hohe Vergrößerung und Schärfentiefe.",
-      "definition": "Zeigt Risse, [[debris|Debris]], Schmelze und [[lipss|LIPSS]] im Detail. Nichtleitende Proben (Glas, Polymer) laden sich auf und werden dünn leitfähig beschichtet oder im Niedervakuum untersucht.",
+      "kurz": "Mikroskop, das die Oberfläche mit einem Elektronenstrahl abrastert; es löst deutlich feiner auf als ein Lichtmikroskop.",
+      "definition": "Zeigt Risse, [[debris|Debris]], Schmelze und [[lipss|LIPSS]] im Detail. Nichtleitende Proben (Glas, Polymer) laden sich auf und werden dünn leitfähig beschichtet oder im Niedervakuum untersucht (Jaques et al. 2022). Die Schicht verfälscht Rauheiten im Nanometerbereich.",
       "siehe": [
         "lsm",
         "querschliff"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "das2026"
     },
     {
       "id": "rauheit",
@@ -1385,14 +1385,14 @@
       "begriff": "Rissbildung",
       "englisch": "cracking",
       "kurz": "Entstehung von Rissen durch thermische oder mechanische Spannungen.",
-      "definition": "Beim Laserabtrag spröder Werkstoffe entstehen Risse durch steile Temperaturgradienten, Eigenspannungen oder Druckwellen. Gegenmaßnahmen: niedrigere Fluenz, weniger Wärmeakkumulation, angepasste Scanstrategie.",
+      "definition": "Beim Laserabtrag spröder Werkstoffe entstehen Risse durch steile Temperaturgradienten (Nedyalkov et al. 2023), Wärmestau (Franz et al. 2025) oder Druckwellen (Jia et al. 2022). Gegenmaßnahmen: Fluenz nahe der Schwelle, weniger Wärmeakkumulation, angepasste Scanstrategie.",
       "siehe": [
         "eigenspannung",
         "thermoschock",
         "waermeakkumulation"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "jia2022"
     },
     {
       "id": "slm",
@@ -1429,8 +1429,8 @@
       "siehe": [
         "verstaerker"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-thin-disk-lasers"
     },
     {
       "id": "schaerfentiefe",
@@ -1524,13 +1524,13 @@
       "begriff": "SPIDER",
       "englisch": "SPIDER (spectral phase interferometry for direct electric-field reconstruction)",
       "kurz": "Interferometrisches Verfahren zur Messung von Pulsform und Phase.",
-      "definition": "SPIDER rekonstruiert die spektrale Phase direkt aus einem Interferogramm und eignet sich für sehr kurze Pulse.",
+      "definition": "SPIDER überlagert den Puls mit einer spektral verschobenen Kopie. Aus dem Interferogramm folgt die spektrale Phase direkt, ohne Iteration.",
       "siehe": [
         "frog",
         "autokorrelation"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "iaconis1998"
     },
     {
       "id": "spitzenleistung",
@@ -1734,14 +1734,14 @@
       "id": "ti-saphir",
       "begriff": "Titan-Saphir-Laser",
       "englisch": "Ti:sapphire laser",
-      "kurz": "Festkörperlaser mit sehr großer Verstärkungsbandbreite um etwa 800 nm.",
-      "definition": "Wegen der großen Bandbreite sind Pulse von wenigen Femtosekunden möglich. Üblich ist Kerr-Linsen-Modenkopplung.",
+      "kurz": "Festkörperlaser mit sehr großer Verstärkungsbandbreite, meist bei etwa 800 nm betrieben.",
+      "definition": "Der Kristall verstärkt etwa von 650 bis 1100 nm. Wegen dieser großen Bandbreite sind Pulse von wenigen Femtosekunden möglich. Üblich ist Kerr-Linsen-Modenkopplung.",
       "siehe": [
         "modenkopplung",
         "verstaerkungsmedium"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-titanium-sapphire-lasers"
     },
     {
       "id": "transmission",
@@ -1761,13 +1761,13 @@
       "begriff": "Trepanieren",
       "englisch": "trepanning",
       "kurz": "Bohren durch Ausschneiden einer Kreiskontur; der Kern fällt heraus.",
-      "definition": "Der Strahl fährt eine Kreisbahn und trennt die Kontur durch. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Manche Arbeiten verwenden den Begriff auch für das [[wendelbohren|Wendelbohren]].",
+      "definition": "Der Strahl fährt eine Kreisbahn und trennt die Kontur durch. Der Durchmesser folgt aus der Bahn, nicht aus dem Fokus. Manche Arbeiten verwenden den Begriff auch für das [[wendelbohren|Wendelbohren]] (Wang et al. 2025).",
       "siehe": [
         "perkussionsbohren",
         "wendelbohren"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-laser-drilling"
     },
     {
       "id": "ukp",
@@ -1780,9 +1780,9 @@
         "ttm",
         "cpa"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "mehr": "Wo „ultrakurz“ beginnt, ist nicht scharf festgelegt. Entscheidend ist der Vergleich mit den Zeitskalen im Material: Ist der Puls kürzer als Elektron-Gitter-Kopplung und Wärmeleitung, läuft der Prozess grundlegend anders ab. Deshalb unterscheiden sich Piko- und Femtosekundenpulse je nach Werkstoff deutlich oder kaum.",
+      "verifiziert": true,
+      "quelle": "raciukaitis2021",
+      "mehr": "Wo „ultrakurz“ beginnt, ist nicht scharf festgelegt. Entscheidend ist der Vergleich mit den Zeitskalen im Material: Ist der Puls kürzer als Elektron-Gitter-Kopplung und Wärmeleitung, läuft der Prozess grundlegend anders ab (Förster et al. 2021). Deshalb unterscheiden sich Piko- und Femtosekundenpulse je nach Werkstoff deutlich oder kaum.",
       "beispiel": "Ultrashort pulse lasers enable precise ablation of brittle materials."
     },
     {
@@ -1817,13 +1817,13 @@
       "begriff": "Verstärkungsmedium",
       "englisch": "gain medium",
       "kurz": "Material, das Licht durch stimulierte Emission verstärkt.",
-      "definition": "Beispiele: Ytterbium-dotierte Kristalle und Fasern (um 1030 nm) und Titan-Saphir (um 800 nm). Die Bandbreite des Mediums begrenzt die kürzeste Pulsdauer.",
+      "definition": "Beispiele: Ytterbium-dotierte Kristalle und Fasern (um 1030 nm) und Titan-Saphir (um 800 nm, García-Lechuga et al. 2023). Die Bandbreite des Mediums begrenzt die kürzeste Pulsdauer.",
       "siehe": [
         "laser",
         "ti-saphir"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-gain-media"
     },
     {
       "id": "versuchsplanung",
@@ -1907,9 +1907,9 @@
         "ukp",
         "ttm"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "mehr": "Bei Metallen sieht man die WEZ als Gefügeänderung, Anlauffarben oder Schmelzsaum; in Glas und Keramik eher als Mikrorisse, Spannungen oder veränderte Brechzahl. „Minimal“ heißt nicht null: Bei hoher Rate oder vielen Pulsen kann auch mit UKP eine messbare WEZ entstehen.",
+      "verifiziert": true,
+      "quelle": "franz2022",
+      "mehr": "Bei Metallen sieht man die WEZ als Gefügeänderung oder Schmelzsaum, in Glas und Keramik eher als Mikrorisse oder Spannungen. „Minimal“ heißt nicht null: In Quarzglas entstand bei 200 bis 1000 kHz eine große WEZ um den Bohrkanal (Übersicht in Franz et al. 2022).",
       "beispiel": "No heat-affected zone was visible in the cross-section."
     },
     {
@@ -1917,14 +1917,14 @@
       "begriff": "Wendelbohren",
       "englisch": "helical drilling",
       "kurz": "Bohren mit vielen Kreisumläufen, schichtweise in die Tiefe.",
-      "definition": "Der Strahl kreist viele Male und trägt dabei Schicht für Schicht ab, oft mit einer Drehoptik, die zusätzlich den Anstellwinkel einstellt. Ergibt runde, präzise Löcher mit steuerbarer [[taper|Konizität]], ist aber langsamer als das [[perkussionsbohren|Perkussionsbohren]].",
+      "definition": "Der Strahl kreist viele Male und trägt dabei Schicht für Schicht ab, oft mit einer Drehoptik, die zusätzlich den Anstellwinkel einstellt (He et al. 2018). Ergibt runde, präzise Löcher mit steuerbarer [[taper|Konizität]], ist aber langsamer als das [[perkussionsbohren|Perkussionsbohren]] (Jia et al. 2022).",
       "siehe": [
         "perkussionsbohren",
         "trepanieren",
         "taper"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "rp-laser-drilling"
     },
     {
       "id": "zeit-bandbreite-produkt",
@@ -1947,13 +1947,13 @@
       "begriff": "Zwei-Temperatur-Modell (TTM)",
       "englisch": "two-temperature model",
       "kurz": "Modell mit getrennten Temperaturen für Elektronen- und Gittersystem.",
-      "definition": "Das Zwei-Temperatur-Modell (TTM) beschreibt Elektronen- und Gittersystem mit getrennten Temperaturen, die über eine Kopplung Energie austauschen. Es ist das Standardmodell für die Wechselwirkung von Ultrakurzpulsen mit Metallen.",
+      "definition": "Das Zwei-Temperatur-Modell (TTM) beschreibt Elektronen- und Gittersystem mit getrennten Temperaturen, die über eine Kopplung Energie austauschen. Es ist weit verbreitet, vor allem für Ultrakurzpulse auf Metallen.",
       "siehe": [
         "ukp"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
-      "mehr": "Warum zwei Temperaturen? Direkt nach dem Puls sind die Elektronen extrem heiß, die Atomrümpfe noch kalt; eine gemeinsame Temperatur gibt es nicht. Das TTM beschreibt beide Systeme mit eigenen Wärmegleichungen, gekoppelt über $G(T_\\mathrm{e}-T_\\mathrm{l})$. Nach einigen Pikosekunden haben sich beide angeglichen. Für Dielektrika muss das Modell erweitert werden, weil die freien Elektronen erst erzeugt werden müssen.",
+      "verifiziert": true,
+      "quelle": "marks2022",
+      "mehr": "Warum zwei Temperaturen? Direkt nach dem Puls sind die Elektronen extrem heiß, die Atomrümpfe noch kalt; eine gemeinsame Temperatur gibt es nicht. Das TTM beschreibt beide Systeme mit eigenen Wärmegleichungen, gekoppelt über $G(T_\\mathrm{e}-T_\\mathrm{l})$. Bis sich beide angleichen, vergeht je nach Metall rund 1 ps (Eisen) bis über 100 ps (Gold, Förster et al. 2021). Für Dielektrika muss das Modell erweitert werden, weil die freien Elektronen erst erzeugt werden müssen (Mirza et al. 2016).",
       "beispiel": "The two-temperature model predicts a strong non-equilibrium between electrons and lattice."
     },
     {
@@ -2135,14 +2135,14 @@
       "id": "moldmasse",
       "begriff": "Moldmasse (EMC)",
       "englisch": "epoxy mold compound",
-      "kurz": "Epoxid mit Siliziumdioxid-Füllstoff zum Verkapseln von Chips.",
+      "kurz": "Epoxid mit etwa 60 bis 90 Gewichtsprozent Siliziumdioxid-Füllstoff zum Verkapseln von Chips.",
       "definition": "Moldmasse schützt den Chip und bildet bei Fan-out den rekonstituierten Wafer. Für den Laser ist sie ein Verbund aus Polymer und transparentem Füllstoff.",
       "siehe": [
         "fan-out",
         "underfill"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "hir2025-15"
     },
     {
       "id": "bga",
@@ -2300,14 +2300,14 @@
       "begriff": "Hybrid Bonding",
       "englisch": "hybrid bonding",
       "kurz": "Direkte Verbindung von Kupfer zu Kupfer und Dielektrikum zu Dielektrikum, ohne Lot.",
-      "definition": "Hybrid Bonding erlaubt sehr enge Raster für Chipstapel. Es verlangt extrem saubere, ebene Flächen und damit partikelarme Trennverfahren.",
+      "definition": "Hybrid Bonding zielt bei Chipstapeln auf Raster von 10 µm und darunter. Es verlangt extrem saubere, ebene Flächen und damit partikelarme Trennverfahren (Evertsen et al. 2023).",
       "siehe": [
         "bump",
         "chiplet",
         "plasma-dicing"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "hir2025-08"
     },
     {
       "id": "chiplet",
@@ -2471,12 +2471,12 @@
       "begriff": "Laser-Debonding",
       "englisch": "laser debonding",
       "kurz": "Lösen eines Glasträgers durch Laserbestrahlung einer Trennschicht.",
-      "definition": "Ein UV-Laser strahlt durch den transparenten Träger; die Trennschicht zersetzt sich oberhalb einer Schwelle, der Träger löst sich mit geringer Kraft.",
+      "definition": "Meist strahlt ein UV-Laser durch den transparenten Träger; die Trennschicht zersetzt sich oberhalb einer Schwelle, der Träger löst sich mit geringer Kraft (Mo et al. 2023).",
       "siehe": [
         "fan-out"
       ],
-      "verifiziert": false,
-      "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+      "verifiziert": true,
+      "quelle": "semidigest-debond"
     },
     {
       "id": "lide",

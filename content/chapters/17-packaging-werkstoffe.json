@@ -26,25 +26,25 @@
           "typ": "text",
           "inhalt": [
             "**Halbleiter**",
-            "- **Silizium:** Chip, Interposer, Trägerwafer\n- **SiC und GaN:** große Bandlücke, sehr hart, für Leistungsbauteile",
+            "- **Silizium:** Chip, Interposer, Trägerwafer\n- **SiC und GaN:** große Bandlücke, für Leistungsbauteile; SiC ist dazu sehr hart und spröde (Özel & Ince 2026)",
             "**Metalle**",
             "- **Kupfer:** Leiterbahnen, Pads, Säulen, Vias\n- **Lote:** meist bleifreie Zinn-Silber-Kupfer-Legierungen",
             "**Polymere**",
             "- **Aufbaufolie** ([[abf]]): Epoxidharz mit viel Siliziumdioxid-Füllstoff, das Dielektrikum der Aufbaulagen\n- **[[moldmasse|Moldmasse]]** (*epoxy mold compound*, EMC) und **[[underfill|Underfill]]:** Epoxid mit Siliziumdioxid-Füllstoff\n- **Kernmaterial:** glasfaserverstärktes Epoxid, wie FR-4 in Leiterplatten\n- **Polyimid und ähnliche:** Passivierung und Dielektrikum der RDL",
             "**Glas, Keramik, Low-k**",
-            "- **Glas:** Träger, Interposer, [[glaskern-substrat|Glaskern-Substrate]]\n- **Keramik:** Aluminiumoxid, Aluminiumnitrid, Siliziumnitrid in der Leistungselektronik\n- **Low-k-Dielektrika:** im Chip (K15)"
+            "- **Glas:** Träger, Interposer, [[glaskern-substrat|Glaskern-Substrate]]\n- **Keramik:** Aluminiumoxid, Aluminiumnitrid, Siliziumnitrid in der Leistungselektronik (Nedyalkov et al. 2023)\n- **Low-k-Dielektrika:** im Chip (K15)"
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "hir2025-15",
           "titel": "Was alles drinsteckt"
         },
         {
           "id": "k17.l01.b03",
           "typ": "text",
           "titel": "Warum so viel Füllstoff?",
-          "inhalt": "Polymere dehnen sich beim Erwärmen stark aus und schrumpfen beim Aushärten. Harte Siliziumdioxid-Partikel dehnen sich kaum. Sie senken Ausdehnung und Schrumpf des Verbunds und bringen ihn näher an Silizium und Kupfer.",
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft"
+          "inhalt": "Polymere dehnen sich beim Erwärmen stark aus und schrumpfen beim Aushärten. Harte Siliziumdioxid-Partikel dehnen sich kaum. Sie senken Ausdehnung und Schrumpf des Verbunds (Hu et al. 2009) und bringen ihn näher an Silizium.",
+          "verifiziert": true,
+          "quelle": "hir2025-15"
         },
         {
           "id": "k17.l01.fig1",
@@ -169,10 +169,10 @@
             "Jeder Werkstoff dehnt sich mit seinem [[cte|Wärmeausdehnungskoeffizienten]] $\\alpha$ (*coefficient of thermal expansion*, CTE) aus. Sind zwei fest verbunden, entsteht beim Erwärmen eine Dehnungsdifferenz $\\Delta\\alpha\\,\\Delta T$. Sie wird zu **Spannung**, wenn der Verbund steif ist, oder zu **Biegung**. Im Package heißt sie [[verzug|Verzug]] (*warpage*).",
             "Zwei Folgen:",
             "- Jeder Temperaturwechsel schert die Lötstellen, sie **ermüden**.\n- Ein verzogenes Package lässt sich schlecht löten, weil nicht alle Kugeln gleichzeitig aufliegen.",
-            "**Größenordnung:** Silizium liegt bei wenigen ppm/K, Kupfer und organische Substrate deutlich über 10 ppm/K. Gläser lassen sich über die Zusammensetzung nahe an Silizium einstellen. Das spricht für Glaskern-Substrate."
+            "**Größenordnung:** Silizium liegt bei 2,6 ppm/K, organische Substrate bei 15 bis 18 ppm/K, Moldmasse bei 10 bis 20 ppm/K. Gläser lassen sich über die Zusammensetzung nahe an Silizium einstellen (Park et al. 2026). Das spricht für Glaskern-Substrate."
           ],
-          "verifiziert": false,
-          "quelle": "Grundlagenwissen, nicht an der Primärquelle geprüft",
+          "verifiziert": true,
+          "quelle": "hir2025-24",
           "titel": "Wie ein Bimetall"
         },
         {

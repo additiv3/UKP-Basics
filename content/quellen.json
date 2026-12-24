@@ -219,9 +219,10 @@
       "id": "hir",
       "kurz": "HIR (IEEE EPS)",
       "autoren": "IEEE Electronics Packaging Society u. a.",
-      "jahr": "Ausgaben 2019, 2021, 2024",
+      "jahr": "Ausgaben 2019, 2021, 2024, 2025",
       "titel": "Heterogeneous Integration Roadmap",
-      "ort": "frei verfügbar über die Webseite der IEEE EPS"
+      "ort": "frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/technology/heterogeneous-integration-roadmap/2025-edition/"
     },
     {
       "id": "maex2003",
@@ -234,11 +235,12 @@
     },
     {
       "id": "semieng-bumps",
-      "kurz": "Semiconductor Engineering",
-      "autoren": "Semiconductor Engineering (Fachpresse)",
-      "jahr": "Datum prüfen",
+      "kurz": "LaPedus 2021",
+      "autoren": "M. LaPedus",
+      "jahr": "2021",
       "titel": "Bumps vs. Hybrid Bonding For Advanced Packaging",
-      "ort": "Online-Fachartikel, Angaben aus der Industrie"
+      "ort": "Semiconductor Engineering (Fachpresse), 23. Juni 2021",
+      "url": "https://semiengineering.com/bumps-vs-hybrid-bonding-for-advanced-packaging/"
     },
     {
       "id": "schoenfelder2007",
@@ -297,8 +299,9 @@
       "kurz": "Intel 2023",
       "autoren": "Intel Corporation",
       "jahr": "2023",
-      "titel": "Intel unveils industry-leading glass substrates",
-      "ort": "Pressemitteilung, Intel Newsroom, September 2023"
+      "titel": "Intel Unveils Industry-Leading Glass Substrates to Meet Demand for More Powerful Compute",
+      "ort": "Pressemitteilung, 18. September 2023",
+      "url": "https://www.intc.com/news-events/press-releases/detail/1647/intel-unveils-industry-leading-glass-substrates-to-meet"
     },
     {
       "id": "nimbalkar2025",
@@ -341,15 +344,16 @@
       "autoren": "DISCO Corporation",
       "jahr": "2023",
       "titel": "Die Strength After Ultrashort Pulse Laser Processing",
-      "ort": "Technical Review TR23-01 (Herstellerbericht)"
+      "ort": "Technical Review TR23-01 (Herstellerbericht)",
+      "url": "https://www-hq.disco.co.jp/eg/solution/technical_review/doc/TR23-01_Die%20Strength%20After%20Ultrashort%20Pulse%20Laser%20Processing_20230515.pdf"
     },
     {
       "id": "evertsen2023",
       "kurz": "Evertsen et al. 2023",
-      "autoren": "R. Evertsen et al.",
+      "autoren": "R. Evertsen, J. Hopkins, O. Ansell, S. Kazemi, R. Mumford, R. Barnett, K. Biesheuvel, J. van Borkulo",
       "jahr": "2023",
       "titel": "Characterization of a UV-USP Laser Grooving Process Combined with Plasma Dicing to Support Next Generation Advanced Packaging Trends",
-      "ort": "IMAPS Symposium 2023, Proceedings",
+      "ort": "IMAPS Symposium 2023, Proceedings, 184–189",
       "doi": "10.4071/001c.94490"
     },
     {
@@ -362,11 +366,12 @@
     },
     {
       "id": "semidigest-debond",
-      "kurz": "Semiconductor Digest (Laser-Debonding)",
-      "autoren": "Semiconductor Digest (Fachpresse)",
-      "jahr": "Datum prüfen",
+      "kurz": "Brandl et al. 2017",
+      "autoren": "E. Brandl, T. Uhrmann, M. Eibelhuber",
+      "jahr": "2017",
       "titel": "Laser debonding for ultrathin and stacked fan out packages",
-      "ort": "Online-Fachartikel"
+      "ort": "Solid State Technology / Semiconductor Digest, Juli 2017 (Herstellerbericht der EV Group)",
+      "url": "https://sst.semiconductor-digest.com/2017/07/laser-debonding-for-ultrathin-and-stacked-fan-out-packages/"
     },
     {
       "id": "codata2022",
@@ -392,7 +397,8 @@
       "autoren": "D. Franz, D. Mücke, T. Kunz, S. Rung, C. Esen, R. Hellmann",
       "jahr": "2023",
       "titel": "UV picosecond laser drilling of ABF film material for printed circuit boards using laser burst mode and beam shaping",
-      "ort": "Publikationsserver der TH Aschaffenburg (OPUS, Dokument 2243); Zeitschrift bzw. Tagungsband und DOI dort prüfen"
+      "ort": "International Congress on Applications of Lasers & Electro-Optics (ICALEO) 2023, Konferenzbeitrag, nicht begutachtet; Publikationsserver der TH Aschaffenburg (OPUS, Dokument 2243)",
+      "url": "https://opus4.kobv.de/opus4-h-ab/frontdoor/index/index/docId/2243"
     },
     {
       "id": "bischoff2022",
@@ -914,6 +920,629 @@
       "titel": "Semiconductor saturable absorber mirrors (SESAM's) for femtosecond to nanosecond pulse generation in solid-state lasers",
       "ort": "IEEE Journal of Selected Topics in Quantum Electronics 2(3), 435–453",
       "doi": "10.1109/2944.571743"
+    },
+    {
+      "id": "hir2025-08",
+      "kurz": "HIR 2025 (Kap. 8)",
+      "autoren": "IEEE Electronics Packaging Society u. a.",
+      "jahr": "2025",
+      "titel": "Heterogeneous Integration Roadmap, 2025 Edition, Chapter 8: Advanced Manufacturing and Multichip Integration",
+      "ort": "online 2026, frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/wp-content/uploads/2026/10/HIR_8-Advanced-Manufacturing_MCI_DONE.pdf"
+    },
+    {
+      "id": "hir2025-15",
+      "kurz": "HIR 2025 (Kap. 15)",
+      "autoren": "IEEE Electronics Packaging Society u. a.",
+      "jahr": "2025",
+      "titel": "Heterogeneous Integration Roadmap, 2025 Edition, Chapter 15: Materials and Interfaces for Advanced Packaging",
+      "ort": "online 2026, frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/wp-content/uploads/2026/10/HIR_15_Materials-and-Interfaces_FINAL.pdf"
+    },
+    {
+      "id": "hir2025-21",
+      "kurz": "HIR 2025 (Kap. 21)",
+      "autoren": "IEEE Electronics Packaging Society u. a.",
+      "jahr": "2025",
+      "titel": "Heterogeneous Integration Roadmap, 2025 Edition, Chapter 21: System-in-Package (SiP) and Module Roadmap",
+      "ort": "online 2026, frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/wp-content/uploads/2026/11/HIR_21_SiP_FINAL.pdf"
+    },
+    {
+      "id": "hir2025-23",
+      "kurz": "HIR 2025 (Kap. 23)",
+      "autoren": "IEEE Electronics Packaging Society u. a.",
+      "jahr": "2025",
+      "titel": "Heterogeneous Integration Roadmap, 2025 Edition, Chapter 23: Wafer-Level Packaging (WLP)",
+      "ort": "online 2026, frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/wp-content/uploads/2026/10/HIR_23_WLP_FINAL.pdf"
+    },
+    {
+      "id": "hir2025-24",
+      "kurz": "HIR 2025 (Kap. 24)",
+      "autoren": "IEEE Electronics Packaging Society u. a.",
+      "jahr": "2025",
+      "titel": "Heterogeneous Integration Roadmap, 2025 Edition, Chapter 24: Reliability of Heterogeneous Integration (HI) Systems",
+      "ort": "online 2026, frei verfügbar über die Webseite der IEEE EPS",
+      "url": "https://eps.ieee.org/wp-content/uploads/2026/10/HIR_24-_Reliability-final.pdf"
+    },
+    {
+      "id": "yi2020",
+      "kurz": "Yi 2020",
+      "autoren": "H. Yi",
+      "jahr": "2020",
+      "titel": "Through Package Via: A bottom-up approach",
+      "ort": "Dissertation, TU Delft (Open Access)",
+      "doi": "10.4233/uuid:df917670-8d78-4021-b409-5b3961b00f66"
+    },
+    {
+      "id": "kim2022",
+      "kurz": "Kim 2022",
+      "autoren": "H.-W. Kim",
+      "jahr": "2022",
+      "titel": "Recent Trends in Copper Metallization",
+      "ort": "Electronics 11(18), 2914 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/electronics11182914"
+    },
+    {
+      "id": "rabie2018",
+      "kurz": "Rabie et al. 2018",
+      "autoren": "M. Rabie, N. A. Polomoff, M. K. Hassan, V. L. Calero-DdelC, D. Degraw, M. Hecker, M. Thiele, E. M. Bazizi",
+      "jahr": "2018",
+      "titel": "Innovative Design of Crackstop Wall for 14nm Technology Node and Beyond",
+      "ort": "2018 IEEE 68th Electronic Components and Technology Conference (ECTC), 460–466",
+      "doi": "10.1109/ECTC.2018.00074"
+    },
+    {
+      "id": "gupta2015",
+      "kurz": "Gupta 2015",
+      "autoren": "M. Gupta",
+      "jahr": "2015",
+      "titel": "Design and implementation of a scribe line measurement transistor test array structure in 14nm FinFET CMOS technology",
+      "ort": "Abschlussarbeit, University of Texas at Austin",
+      "doi": "10.15781/T2361F"
+    },
+    {
+      "id": "zhang2004",
+      "kurz": "Zhang & Wong 2004",
+      "autoren": "Z. Zhang, C. P. Wong",
+      "jahr": "2004",
+      "titel": "Recent Advances in Flip-Chip Underfill: Materials, Process, and Reliability",
+      "ort": "IEEE Transactions on Advanced Packaging 27(3), 515–524",
+      "doi": "10.1109/TADVP.2004.831870"
+    },
+    {
+      "id": "gunji2018",
+      "kurz": "Gunji & Hibarino 2018",
+      "autoren": "K. Gunji, T. Hibarino",
+      "jahr": "2018",
+      "titel": "Cost-effective Capacitive Testing for Fine Pitch RDL First",
+      "ort": "2018 IEEE 20th Electronics Packaging Technology Conference (EPTC), 561–564",
+      "doi": "10.1109/EPTC.2018.8654316"
+    },
+    {
+      "id": "hu2009",
+      "kurz": "Hu et al. 2009",
+      "autoren": "G. Hu, J.-E. Luan, S. Chew",
+      "jahr": "2009",
+      "titel": "Characterization of Chemical Cure Shrinkage of Epoxy Molding Compound With Application to Warpage Analysis",
+      "ort": "Journal of Electronic Packaging 131(1), 011010",
+      "doi": "10.1115/1.3068321"
+    },
+    {
+      "id": "ozel2026",
+      "kurz": "Özel & Ince 2026",
+      "autoren": "T. Özel, F. D. Ince",
+      "jahr": "2026",
+      "titel": "Laser Processing Methods in Precision Silicon Carbide Wafer Exfoliation: A Review",
+      "ort": "Journal of Manufacturing and Materials Processing 10(1), 2 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/jmmp10010002"
+    },
+    {
+      "id": "nedyalkov2023",
+      "kurz": "Nedyalkov et al. 2023",
+      "autoren": "N. Nedyalkov, A. Dikovska, P. Atanasov, G. Atanasova, L. Aleksandrov",
+      "jahr": "2023",
+      "titel": "Ablation and surface structuring of nitride ceramics induced by picosecond laser pulses",
+      "ort": "Nuclear Instruments and Methods in Physics Research Section B 543, 165092",
+      "doi": "10.1016/j.nimb.2023.165092"
+    },
+    {
+      "id": "narahashi2010",
+      "kurz": "Narahashi et al. 2010",
+      "autoren": "H. Narahashi, S. Nakamura, T. Yokota",
+      "jahr": "2010",
+      "titel": "Novel Thin Copper Transfer Films for Fine Line Formation on PCB Substrates",
+      "ort": "Transactions of The Japan Institute of Electronics Packaging 3(1), 86–90 (frei zugänglich)",
+      "doi": "10.5104/jiepeng.3.86"
+    },
+    {
+      "id": "cauwe2021",
+      "kurz": "Cauwe et al. 2021",
+      "autoren": "M. Cauwe, B. Vandevelde, C. Nawghane, M. Van De Slyeke, A. Coulon, S. Heltzel",
+      "jahr": "2021",
+      "titel": "Challenges in introducing high-density interconnect technology in printed circuit boards for space applications",
+      "ort": "CEAS Space Journal 15(1), 101–112 (Heft 2023)",
+      "doi": "10.1007/s12567-021-00403-2"
+    },
+    {
+      "id": "herald2026",
+      "kurz": "Herald Business 2026",
+      "autoren": "The Herald Business (Wirtschaftspresse, Südkorea)",
+      "jahr": "2026",
+      "titel": "Samsung Electro-Mechanics, LG Innotek race to lead glass substrate market as Japan's DNP joins fray",
+      "ort": "Online-Artikel, 6. Dezember 2026",
+      "url": "https://biz.heraldcorp.com/article/10959673"
+    },
+    {
+      "id": "james2026",
+      "kurz": "James 2026",
+      "autoren": "L. James",
+      "jahr": "2026",
+      "titel": "Glass substrate roadmaps examined — Absolics in final qualification and a first product that keeps slipping",
+      "ort": "Tom's Hardware (Fachpresse), 27. August 2026",
+      "url": "https://www.tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined"
+    },
+    {
+      "id": "disco-lowk",
+      "kurz": "DISCO (Low-k-Grooving)",
+      "autoren": "DISCO Corporation",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Low-k Grooving",
+      "ort": "Webseite des Herstellers mit Schnittbildern",
+      "url": "https://www.disco.co.jp/eg/solution/library/laser/low_k.html"
+    },
+    {
+      "id": "mo2023",
+      "kurz": "Mo et al. 2023",
+      "autoren": "Z. Mo, F. Wang, J. Li, Q. Liu, G. Zhang, W. Li, C. Yang, R. Sun",
+      "jahr": "2023",
+      "titel": "Temporary Bonding and Debonding in Advanced Packaging: Recent Progress and Applications",
+      "ort": "Electronics 12(7), 1666 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/electronics12071666"
+    },
+    {
+      "id": "dudutis2020",
+      "kurz": "Dudutis et al. 2020",
+      "autoren": "J. Dudutis, J. Pipiras, R. Stonys, E. Daknys, A. Kilikevičius, A. Kasparaitis, G. Račiukaitis, P. Gečys",
+      "jahr": "2020",
+      "titel": "In-depth comparison of conventional glass cutting technologies with laser-based methods by volumetric scribing using Bessel beam and rear-side machining",
+      "ort": "Optics Express 28(21), 32133 (Open Access)",
+      "doi": "10.1364/OE.402567"
+    },
+    {
+      "id": "markauskas2022",
+      "kurz": "Markauskas et al. 2022",
+      "autoren": "E. Markauskas, L. Zubauskas, B. Voisiat, P. Gečys",
+      "jahr": "2022",
+      "titel": "Efficient Water-Assisted Glass Cutting with 355 nm Picosecond Laser Pulses",
+      "ort": "Micromachines 13(5), 785 (Open Access)",
+      "doi": "10.3390/mi13050785"
+    },
+    {
+      "id": "kim2008",
+      "kurz": "Kim et al. 2008",
+      "autoren": "J. Kim, K. Lee, D. Park, T. Hwang, K. Kim, D. Kang, J. Kim, C. Lee, C. Scanlan, C. J. Berry, C. Zwenger, L. Smith, M. Dreiza, R. Darveaux",
+      "jahr": "2008",
+      "titel": "Application of through mold via (TMV) as PoP base package",
+      "ort": "2008 58th Electronic Components and Technology Conference (ECTC), 1089–1092",
+      "doi": "10.1109/ECTC.2008.4550110"
+    },
+    {
+      "id": "calce-microvia",
+      "kurz": "CALCE 2026 (Microvia)",
+      "autoren": "Center for Advanced Life Cycle Engineering (CALCE), University of Maryland",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Poor Bonding of Pad/Via Interface",
+      "ort": "Webseite, Beschreibung eines Fehlerbilds an Microvias",
+      "url": "https://calce.umd.edu/node/1386"
+    },
+    {
+      "id": "barbagallo2017",
+      "kurz": "Barbagallo et al. 2017",
+      "autoren": "C. Barbagallo, G. L. Malgioglio, G. Petrone, G. Cammarata",
+      "jahr": "2017",
+      "titel": "Thermal fatigue life evaluation of SnAgCu solder joints in a multi-chip power module",
+      "ort": "Journal of Physics: Conference Series 841, 012014 (Open Access)",
+      "doi": "10.1088/1742-6596/841/1/012014"
+    },
+    {
+      "id": "jimenez2009",
+      "kurz": "Jimenez 2009",
+      "autoren": "D. W. Jimenez",
+      "jahr": "2009",
+      "titel": "Cost of ownership and overall equipment efficiency: a photovoltaics perspective",
+      "ort": "Photovoltaics International, 6. Ausgabe (erläutert SEMI E35)",
+      "url": "https://www.pv-tech.org/wp-content/uploads/legacy-publication-pdfs/d502b421f5-cost-of-ownership-and-overall-equipment-efficiency-a-photovoltaics-perspective.pdf"
+    },
+    {
+      "id": "raciukaitis2021",
+      "kurz": "Račiukaitis 2021",
+      "autoren": "G. Račiukaitis",
+      "jahr": "2021",
+      "titel": "Ultra-Short Pulse Lasers for Microfabrication: A Review",
+      "ort": "IEEE Journal of Selected Topics in Quantum Electronics 27(6), 1–12 (Übersichtsarbeit)",
+      "doi": "10.1109/JSTQE.2021.3097009"
+    },
+    {
+      "id": "gafner2021",
+      "kurz": "Gafner et al. 2021",
+      "autoren": "M. Gafner, S. M. Remund, M. W. Chaja, B. Neuenschwander",
+      "jahr": "2021",
+      "titel": "High-rate laser processing with ultrashort laser pulses by combination of diffractive elements with synchronized galvo scanning",
+      "ort": "Advanced Optical Technologies 10(4–5), 333–352",
+      "doi": "10.1515/aot-2021-0035"
+    },
+    {
+      "id": "rp-laser-drilling",
+      "kurz": "Paschotta 2026 (Laser Drilling)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Laser Drilling",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/wjt"
+    },
+    {
+      "id": "jia2022",
+      "kurz": "Jia et al. 2022",
+      "autoren": "X. Jia, Y. Chen, L. Liu, C. Wang, J. Duan",
+      "jahr": "2022",
+      "titel": "Advances in Laser Drilling of Structural Ceramics",
+      "ort": "Nanomaterials 12(2), 230 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/nano12020230"
+    },
+    {
+      "id": "he2018",
+      "kurz": "He et al. 2018",
+      "autoren": "C. He, J. Bühring, F. Zibner, A. Gillner",
+      "jahr": "2018",
+      "titel": "Ultrafast Laser Helical Drilling of Three-Dimensional Shaped Holes using Synchronized Adaption of Energy Deposition",
+      "ort": "Journal of Laser Micro/Nanoengineering 13(1), 31–35 (Open Access)",
+      "doi": "10.2961/jlmn.2018.01.0007"
+    },
+    {
+      "id": "wang2025",
+      "kurz": "Wang et al. 2025",
+      "autoren": "L. Wang, Y. Rong, L. Xu, C. Wu, K. Xia",
+      "jahr": "2025",
+      "titel": "Process Optimization on Trepanning Drilling in Titanium Alloy Using a Picosecond Laser via an Orthogonal Experiment",
+      "ort": "Micromachines 16(8), 846 (Open Access)",
+      "doi": "10.3390/mi16080846"
+    },
+    {
+      "id": "foerster2018",
+      "kurz": "Förster et al. 2018",
+      "autoren": "D. J. Förster, R. Weber, D. Holder, T. Graf",
+      "jahr": "2018",
+      "titel": "Estimation of the depth limit for percussion drilling with picosecond laser pulses",
+      "ort": "Optics Express 26(9), 11546 (Open Access)",
+      "doi": "10.1364/OE.26.011546"
+    },
+    {
+      "id": "foerster2021",
+      "kurz": "Förster et al. 2021",
+      "autoren": "D. J. Förster, B. Jäggi, A. Michalowski, B. Neuenschwander",
+      "jahr": "2021",
+      "titel": "Review on Experimental and Theoretical Investigations of Ultra-Short Pulsed Laser Ablation of Metals with Burst Pulses",
+      "ort": "Materials 14(12), 3331 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/ma14123331"
+    },
+    {
+      "id": "kafka2020",
+      "kurz": "Kafka et al. 2020",
+      "autoren": "K. R. P. Kafka, B. N. Hoffman, H. Huang, S. G. Demos",
+      "jahr": "2020",
+      "titel": "Mechanisms of picosecond laser-induced damage from interaction with model contamination particles on a high reflector",
+      "ort": "Optical Engineering 60(3), 031009",
+      "doi": "10.1117/1.OE.60.3.031009"
+    },
+    {
+      "id": "gruner2019",
+      "kurz": "Gruner et al. 2019",
+      "autoren": "A. Gruner, L. Naumann, J. Schille, U. Loeschner",
+      "jahr": "2019",
+      "titel": "High Pulse Repetition Frequency Micro Hole Drilling of Silicon Using Ultrashort Pulse Laser Radiation",
+      "ort": "Journal of Laser Micro/Nanoengineering 14(3), 190–197 (Open Access)",
+      "doi": "10.2961/jlmn.2019.03.0001"
+    },
+    {
+      "id": "balage2024",
+      "kurz": "Balage et al. 2024",
+      "autoren": "P. Balage, M. Lafargue, T. Guilberteau, G. Bonamis, C. Hönninger, J. Lopez, I. Manek-Hönninger",
+      "jahr": "2024",
+      "titel": "Femtosecond Laser Percussion Drilling of Silicon Using Repetitive Single Pulse, MHz-, and GHz-Burst Regimes",
+      "ort": "Micromachines 15(5), 632 (Open Access)",
+      "doi": "10.3390/mi15050632"
+    },
+    {
+      "id": "green1995",
+      "kurz": "Green & Keevers 1995",
+      "autoren": "M. A. Green, M. J. Keevers",
+      "jahr": "1995",
+      "titel": "Optical properties of intrinsic silicon at 300 K",
+      "ort": "Progress in Photovoltaics: Research and Applications 3(3), 189–192 (Tabelle auch bei PVEducation)",
+      "doi": "10.1002/pip.4670030303",
+      "url": "https://www.pveducation.org/pvcdrom/materials/optical-properties-of-silicon"
+    },
+    {
+      "id": "zhang2021",
+      "kurz": "Zhang et al. 2021",
+      "autoren": "Y. Zhang, L. Zhang, F. Tan, Z. Xiao",
+      "jahr": "2021",
+      "titel": "Effect of laser irradiation on morphology and dielectric properties of quartz fiber reinforced epoxy resin composite",
+      "ort": "e-Polymers 21(1), 734–741 (Open Access)",
+      "doi": "10.1515/epoly-2021-0063"
+    },
+    {
+      "id": "jaques2022",
+      "kurz": "Jaques et al. 2022",
+      "autoren": "V. A. J. Jaques, E. Zikmundová, J. Holas, T. Zikmund, J. Kaiser, K. Holcová",
+      "jahr": "2022",
+      "titel": "Conductive cross-section preparation of non-conductive painting micro-samples for SEM analysis",
+      "ort": "Scientific Reports 12, 19650 (Open Access)",
+      "doi": "10.1038/s41598-022-21882-1"
+    },
+    {
+      "id": "corning2015",
+      "kurz": "Corning 2015 (HPFS 7980)",
+      "autoren": "Corning Incorporated",
+      "jahr": "2015",
+      "titel": "Corning HPFS 7979, 7980, 8655 Fused Silica",
+      "ort": "Produktdatenblatt, Juli 2015",
+      "url": "https://www.corning.com/media/worldwide/csm/documents/HPFS_Product_Brochure_All_Grades_2015_07_21.pdf"
+    },
+    {
+      "id": "lebugle2014",
+      "kurz": "Lebugle et al. 2014",
+      "autoren": "M. Lebugle, N. Sanner, N. Varkentina, M. Sentis, O. Utéza",
+      "jahr": "2014",
+      "titel": "Dynamics of femtosecond laser absorption of fused silica in the ablation regime",
+      "ort": "Journal of Applied Physics 116, 063105 (Volltext bei HAL)",
+      "doi": "10.1063/1.4892158"
+    },
+    {
+      "id": "rp-band-gap",
+      "kurz": "Paschotta 2026 (Band Gap)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Band Gap",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/9f5"
+    },
+    {
+      "id": "rp-chromatic-dispersion",
+      "kurz": "Paschotta 2026 (Chromatic Dispersion)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Chromatic Dispersion",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/bmw"
+    },
+    {
+      "id": "rp-ultrafast-amplifiers",
+      "kurz": "Paschotta 2026 (Ultrafast Amplifiers)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Ultrafast Amplifiers",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/bwz"
+    },
+    {
+      "id": "rp-fiber-lasers",
+      "kurz": "Paschotta 2026 (Fiber Lasers)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Fiber Lasers",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/tmd"
+    },
+    {
+      "id": "rp-thin-disk-lasers",
+      "kurz": "Paschotta 2026 (Thin-disk Lasers)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Thin-disk Lasers",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/u1c"
+    },
+    {
+      "id": "rp-titanium-sapphire-lasers",
+      "kurz": "Paschotta 2026 (Titanium–sapphire Lasers)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Titanium–sapphire Lasers",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/2j5"
+    },
+    {
+      "id": "rp-gain-media",
+      "kurz": "Paschotta 2026 (Laser Gain Media)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Laser Gain Media",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/z5z"
+    },
+    {
+      "id": "rp-optical-attenuators",
+      "kurz": "Paschotta 2026 (Optical Attenuators)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Optical Attenuators",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/asp"
+    },
+    {
+      "id": "rp-beam-expanders",
+      "kurz": "Paschotta 2026 (Beam Expanders)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Beam Expanders",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/r74"
+    },
+    {
+      "id": "rp-pulse-pickers",
+      "kurz": "Paschotta 2026 (Pulse Pickers)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Pulse Pickers",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/v1u"
+    },
+    {
+      "id": "rp-autocorrelators",
+      "kurz": "Paschotta 2026 (Autocorrelators)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Autocorrelators",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/y7n"
+    },
+    {
+      "id": "rp-laser-safety",
+      "kurz": "Paschotta 2026 (Laser Safety)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Laser Safety",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/5r8"
+    },
+    {
+      "id": "rp-laser-safety-classes",
+      "kurz": "Paschotta 2026 (Laser Safety Classes)",
+      "autoren": "R. Paschotta",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Laser Safety Classes",
+      "ort": "RP Photonics Encyclopedia (Nachschlagewerk, frei zugänglich)",
+      "doi": "10.61835/q3z"
+    },
+    {
+      "id": "treacy1969",
+      "kurz": "Treacy 1969",
+      "autoren": "E. B. Treacy",
+      "jahr": "1969",
+      "titel": "Optical pulse compression with diffraction gratings",
+      "ort": "IEEE Journal of Quantum Electronics 5(9), 454–458",
+      "doi": "10.1109/JQE.1969.1076303"
+    },
+    {
+      "id": "fork1984",
+      "kurz": "Fork et al. 1984",
+      "autoren": "R. L. Fork, O. E. Martinez, J. P. Gordon",
+      "jahr": "1984",
+      "titel": "Negative dispersion using pairs of prisms",
+      "ort": "Optics Letters 9(5), 150–152",
+      "doi": "10.1364/OL.9.000150"
+    },
+    {
+      "id": "szipoecs1994",
+      "kurz": "Szipőcs et al. 1994",
+      "autoren": "R. Szipőcs, C. Spielmann, F. Krausz, K. Ferencz",
+      "jahr": "1994",
+      "titel": "Chirped multilayer coatings for broadband dispersion control in femtosecond lasers",
+      "ort": "Optics Letters 19(3), 201",
+      "doi": "10.1364/OL.19.000201"
+    },
+    {
+      "id": "dietz2020",
+      "kurz": "Dietz et al. 2020",
+      "autoren": "T. Dietz, M. Jenne, D. Bauer, M. Scharun, D. Sutter, A. Killi",
+      "jahr": "2020",
+      "titel": "Ultrafast thin-disk multi-pass amplifier system providing 1.9 kW of average output power and pulse energies in the 10 mJ range at 1 ps of pulse duration for glass-cleaving applications",
+      "ort": "Optics Express 28(8), 11415 (Open Access)",
+      "doi": "10.1364/OE.383926"
+    },
+    {
+      "id": "liang2026",
+      "kurz": "Liang et al. 2026",
+      "autoren": "C. Liang, J. Feng, H. Liu, Y. Sun, Y. Zhang, Y. Tian",
+      "jahr": "2026",
+      "titel": "A Review of Femtosecond Laser Processing for Sapphire",
+      "ort": "Materials 19(1), 206 (Open Access, Übersichtsarbeit)",
+      "doi": "10.3390/ma19010206"
+    },
+    {
+      "id": "trebino1997",
+      "kurz": "Trebino et al. 1997",
+      "autoren": "R. Trebino, K. W. DeLong, D. N. Fittinghoff, J. N. Sweetser, M. A. Krumbügel, B. A. Richman, D. J. Kane",
+      "jahr": "1997",
+      "titel": "Measuring ultrashort laser pulses in the time-frequency domain using frequency-resolved optical gating",
+      "ort": "Review of Scientific Instruments 68(9), 3277–3295",
+      "doi": "10.1063/1.1148286"
+    },
+    {
+      "id": "iaconis1998",
+      "kurz": "Iaconis & Walmsley 1998",
+      "autoren": "C. Iaconis, I. A. Walmsley",
+      "jahr": "1998",
+      "titel": "Spectral phase interferometry for direct electric-field reconstruction of ultrashort optical pulses",
+      "ort": "Optics Letters 23(10), 792–794",
+      "doi": "10.1364/OL.23.000792"
+    },
+    {
+      "id": "he2021",
+      "kurz": "He et al. 2021",
+      "autoren": "B. He, H. Zheng, S. Ding, R. Yang, Z. Shi",
+      "jahr": "2021",
+      "titel": "A review of digital filtering in evaluation of surface roughness",
+      "ort": "Metrology and Measurement Systems 28(2), 217–253 (Open Access, Übersichtsarbeit)",
+      "doi": "10.24425/mms.2021.136606"
+    },
+    {
+      "id": "digitalsurf",
+      "kurz": "Digital Surf 2026 (Filtration Techniques)",
+      "autoren": "Digital Surf",
+      "jahr": "abgerufen 12/2026",
+      "titel": "Filtration techniques",
+      "ort": "Surface Metrology Guide (Webseite, frei zugänglich)",
+      "url": "https://guide.digitalsurf.com/en/guide-filtration-techniques.html"
+    },
+    {
+      "id": "thomas2026",
+      "kurz": "Thomas et al. 2026",
+      "autoren": "R. Thomas, H. Seitz, G. Schnell",
+      "jahr": "2026",
+      "titel": "Effect of Laser Scanning Parameters on Topography and Morphology of Femtosecond Laser-Structured Hot-Work Tool Steel Surfaces",
+      "ort": "Journal of Manufacturing and Materials Processing 10(2), 58 (Open Access)",
+      "doi": "10.3390/jmmp10020058"
+    },
+    {
+      "id": "woods2011",
+      "kurz": "Woods & Edstrom 2011",
+      "autoren": "M. B. Woods, S. Edstrom",
+      "jahr": "2011",
+      "titel": "Laser safety: A laser alignment practical training course",
+      "ort": "International Laser Safety Conference (ILSC) 2011, 92–97 (SLAC, frei zugänglich)",
+      "doi": "10.2351/1.5056776",
+      "url": "https://digital.library.unt.edu/ark:/67531/metadc841738/"
+    },
+    {
+      "id": "barcikowski2009",
+      "kurz": "Barcikowski et al. 2009",
+      "autoren": "S. Barcikowski, J. Walter, A. Hahn, J. Koch, H. Haloui, T. Herrmann, A. Gatti",
+      "jahr": "2009",
+      "titel": "Picosecond and Femtosecond Laser Machining May Cause Health Risks Related to Nanoparticle Emission",
+      "ort": "Journal of Laser Micro/Nanoengineering 4(3), 159–164 (Open Access)",
+      "doi": "10.2961/jlmn.2009.03.0003"
+    },
+    {
+      "id": "liu2019",
+      "kurz": "Liu et al. 2019",
+      "autoren": "F. Liu, G. Khurana, R. Zhang, A. Watanabe, B. H. DeProspo, C. Nair, R. R. Tummala, M. Swaminathan",
+      "jahr": "2019",
+      "titel": "Innovative Sub-5-µm Microvias by Picosecond UV Laser for Post-Moore Packaging Interconnects",
+      "ort": "IEEE Transactions on Components, Packaging and Manufacturing Technology 9(10), 2016–2023",
+      "doi": "10.1109/TCPMT.2019.2941866"
+    },
+    {
+      "id": "berenyi2026",
+      "kurz": "Berényi 2026",
+      "autoren": "R. Berényi",
+      "jahr": "2026",
+      "titel": "UV nanosecond laser processing of conventional and sustainable printed circuit boards",
+      "ort": "Discover Electronics 3(1), 164 (Open Access, Übersichtsarbeit)",
+      "doi": "10.1007/s44291-026-00313-9"
     }
   ]
 }

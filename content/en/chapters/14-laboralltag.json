@@ -286,8 +286,8 @@
     "k14.l01.b03": {
       "titel": "Safety on an open setup",
       "inhalt": [
-        "Open beam paths are mostly laser class 4. Check the risk assessment and the type plate.",
-        "- **Eyes:** goggles that match the wavelength, beam height below eye level, never put your head in the plane of the beam.\n- **Alignment:** only at reduced power, no watches or rings that reflect.\n- **Air:** ablation produces particles and nanoparticles, so switch the extraction on."
+        "Open beam paths are mostly laser class 4. There even diffuse reflections can harm the eye. Check the risk assessment and the type plate. This overview does not replace training on the machine.",
+        "- **Eyes:** goggles that match the wavelength, beam height below eye level, never put your head in the plane of the beam.\n- **Alignment:** only at reduced power, no watches or rings that reflect.\n- **Air:** ablation produces particles. More than 80 % of those in the air were nanoparticles (Barcikowski et al. 2009), so switch the extraction on."
       ]
     },
     "k14.l04.b04": {

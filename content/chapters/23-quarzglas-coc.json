@@ -64,15 +64,15 @@
           "id": "k23.l01.b02",
           "typ": "text",
           "titel": "Steckbriefe",
-          "verifiziert": false,
-          "quelle": "COC: Bischoff et al. 2022. Borofloat 33: Franz et al. 2025. Quarzglas: Datenblattwerte, nicht geprüft",
+          "verifiziert": true,
+          "quelle": "bischoff2022",
           "inhalt": [
             "**[[quarzglas|Quarzglas]]** (fused silica)",
-            "- amorphes, sehr reines SiO₂\n- Bandlücke etwa 9 eV (gängiger Literaturwert)\n- Erweichungstemperatur um 1600 °C, Wärmeleitfähigkeit etwa 1,38 W/(m·K) (Datenblattwerte für synthetisches Quarzglas)\n- **Risiko:** Risse und Ausbrüche",
+            "- amorphes, sehr reines SiO₂\n- Bandlücke etwa 9 eV (Guilberteau et al. 2024)\n- Erweichungstemperatur 1585 °C, Wärmeleitfähigkeit 1,38 W/(m·K) (Corning 2015, Sorte HPFS 7980)\n- **Risiko:** Risse und Ausbrüche",
             "**[[coc|COC]]** (in der Arbeit der AG alp: TOPAS 6017S, Platten 1,5 mm dick)",
             "- amorpher Thermoplast, glasklar\n- Bandlücke etwa 4 eV (aus Transmissionsmessung bestimmt)\n- [[glasuebergangstemperatur|Glasübergangstemperatur]] 175 °C\n- Temperaturleitfähigkeit $9\\cdot10^{-8}\\,\\mathrm{m^2/s}$, die Wärme fließt also sehr träge ab\n- **Risiko:** Schmelze, Verrundung und Verfärbung",
-            "**[[borosilikatglas|Borofloat 33]]** zum Vergleich, das Glas der TGV-Versuche",
-            "- Wärmeausdehnung $3{,}25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$, Transformationstemperatur 525 °C (Datenblatt)\n- verträgt Wärme deutlich schlechter als Quarzglas",
+            "**[[borosilikatglas|Borofloat 33]]** zum Vergleich, das Glas der TGV-Versuche (Franz et al. 2025)",
+            "- Wärmeausdehnung $3{,}25\\cdot10^{-6}\\,\\mathrm{K^{-1}}$, Transformationstemperatur 525 °C\n- erweicht schon bei 820 °C, verträgt Wärme also deutlich schlechter als Quarzglas",
             "Prüfe für deine Proben immer das Datenblatt der tatsächlichen Sorte."
           ]
         },
@@ -181,11 +181,11 @@
         {
           "id": "k23.l02.b01",
           "typ": "text",
-          "verifiziert": false,
-          "quelle": "Allgemeine Laborpraxis, ersetzt keine Unterweisung am Gerät",
+          "verifiziert": true,
+          "quelle": "lebugle2014",
           "inhalt": [
             "Versuch A überträgt die Schwellenmessung aus K22 auf einen transparenten Werkstoff. Den Strahlradius misst du vorher am Silizium-Wafer (K22) oder direkt am Glas: Ein Feld mit Einzelpulsen ($N=1$) über eine Energiereihe liefert $w_0$ und $F_\\mathrm{th}(1)$ zugleich (K24). Stell dich auf vier Dinge ein:",
-            "1. **Fokuslage finden:** Die polierte, klare Oberfläche sieht man kaum. Mach eine Fokusserie direkt auf der Probe (K14) oder taste eine aufgeraute Ecke an.\n2. **Flache Krater:** Einzelpulskrater sind in Glas oft nur wenige zehn bis hundert Nanometer tief und im Lichtmikroskop schwer zu erkennen. Plane das Laser-Scanning-Mikroskop oder ein Rasterkraftmikroskop ein.\n3. **Die Rückseite:** Der größte Teil der Pulsenergie geht durch die Probe hindurch. Prüfe nach jedem Versuch auch die Rückseite und die Auflage ([[rueckseitenabtrag|Rückseitenabtrag]]).\n4. **Sauberkeit:** Staub und Fingerabdrücke absorbieren linear und senken die Schwelle lokal. Reinige die Proben und fasse sie nur am Rand an."
+            "1. **Fokuslage finden:** Die polierte, klare Oberfläche sieht man kaum. Mach eine Fokusserie direkt auf der Probe (K14) oder taste eine aufgeraute Ecke an.\n2. **Flache Krater:** Ein einzelner Femtosekundenpuls hinterlässt in Quarzglas knapp über der Schwelle nur etwa 65 nm Tiefe. Auch bei hoher Fluenz ist bei rund 450 nm Schluss (García-Lechuga et al. 2023). Plane dafür das Laser-Scanning-Mikroskop oder ein Rasterkraftmikroskop ein.\n3. **Die Rückseite:** Der größte Teil der Pulsenergie geht durch die Probe hindurch, selbst bei knapp vierfacher Schwellenfluenz noch 73 %. Prüfe nach jedem Versuch auch die Rückseite und die Auflage ([[rueckseitenabtrag|Rückseitenabtrag]]).\n4. **Sauberkeit:** Schon einzelne Partikel verstärken das Lichtfeld örtlich. An einem Laserspiegel lösten sie Schäden weit unter der Schwelle der sauberen Oberfläche aus (Kafka et al. 2020). Reinige die Proben und fasse sie nur am Rand an."
           ],
           "fluenz": "mittel",
           "titel": "Was an Glas anders ist"
@@ -279,9 +279,9 @@
           "typ": "formel",
           "titel": "Inkubation mit Sättigung (Modell)",
           "latex": "F_\\mathrm{th}(N)=F_\\infty+\\left(F_1-F_\\infty\\right)e^{-k\\,(N-1)}",
-          "erklaerung": "Exponentielles Sättigungsmodell für Dielektrika: Start bei der Einzelpulsschwelle $F_1$, Grenzwert $F_\\infty$ für viele Pulse, $k$ beschreibt, wie schnell die Schwelle fällt. Die Form wird in der Literatur Ashkenasi et al. (1999) zugeschrieben; Gleichung am Volltext prüfen.",
-          "verifiziert": false,
-          "quelle": "ashkenasi1999",
+          "erklaerung": "Exponentielles Sättigungsmodell für Dielektrika: Start bei der Einzelpulsschwelle $F_1$, Grenzwert $F_\\infty$ für viele Pulse, $k$ beschreibt, wie schnell die Schwelle fällt. In dieser Form steht das Modell bei Nolasco et al. (2021), dort für Galliumnitrid und mit Verweis auf Ashkenasi et al. (1999).",
+          "verifiziert": true,
+          "quelle": "nolasco2021",
           "fluenz": "mittel"
         },
         {
@@ -449,8 +449,8 @@
           "titel": "Tief abtragen: den Fokus nachführen",
           "inhalt": [
             "Wie viel das Nachführen bringt, zeigt eine Arbeit der AG alp (Mücke et al. 2026): Quarzglas, 1030 nm, 191 fs, 1 MHz, Fokusdurchmesser $d=30\\,\\mu\\mathrm{m}$ ($1/e^2$), etwa 1 µm Abtrag je Lage.",
-            "- **Ergebnis:** bis zu **1900 µm tief**, die Solltiefe wurde auf rund 0,5 % genau getroffen.\n- **Mit Nachführen:** Fokus alle 100 µm nachgestellt, beginnend 50 µm unter der Oberfläche. So ist der Boden nie weiter als 50 µm vom Fokus entfernt.\n- **Ohne Nachführen:** Ab etwa 600 µm Abstand fiel die Fluenz unter die Abtragsschwelle. Die Rayleighlänge lag bei rund 680 µm.\n- **Tempo und Rauheit:** 4,2 mm³/min bei 1,48 J/cm² je Puls, $Sa$ blieb bis 1 mm Tiefe bei 0,3 bis 0,4 µm.",
-            "Vorsicht mit den 1,48 J/cm²: Die Arbeit sagt nicht ausdrücklich, ob Mittel- oder Spitzenfluenz gemeint ist. In ihrer Formel steht der Wert als Höchstwert des Gauß-Profils, das spräche für die Spitzenfluenz. Frag in der Gruppe nach, bevor du ihn übernimmst."
+            "- **Ergebnis:** bis zu **1900 µm tief**, die Solltiefe wurde auf rund 0,5 % genau getroffen.\n- **Mit Nachführen:** Fokus alle 100 µm nachgestellt, beginnend 50 µm unter der Oberfläche. So ist der Boden nie weiter als 50 µm vom Fokus entfernt.\n- **Ohne Nachführen:** Ab etwa 600 µm Abstand fiel die Fluenz unter die Abtragsschwelle. Die Rayleighlänge lag bei rund 680 µm.\n- **Tempo und Rauheit:** 4,2 mm³/min bei 1,48 J/cm² je Puls (Spitzenwert, siehe unten), $Sa$ blieb bis 1 mm Tiefe bei 0,3 bis 0,4 µm.",
+            "Vorsicht mit den 1,48 J/cm²: In der Formel der Arbeit ist dieser Wert der Höchstwert des Gauß-Profils, also die Spitzenfluenz. Nachgerechnet passt das zu ihrer Abb. 4b. Als Mittelfluenz sind es dann 0,74 J/cm². Die Pulsenergie nennt die Arbeit nicht. Frag deshalb in der Gruppe nach, bevor du den Wert übernimmst."
           ],
           "verifiziert": true,
           "quelle": "muecke2026"
@@ -948,9 +948,9 @@
           "id": "k23.l05.b05",
           "typ": "text",
           "titel": "Messen an transparenten Proben",
-          "verifiziert": false,
-          "quelle": "Vorgehen aus Bischoff et al. 2022, ergänzt um gängige Praxis (ungeprüft)",
-          "inhalt": "- **Reinigen:** Vor dem Messen ins Ultraschallbad (in der COC-Arbeit etwa zehn Minuten), sonst misst du lose Partikel mit.\n- **Laser-Scanning-Mikroskop:** Mittle die Tiefe über eine Fläche und bestimme die Rauheit auf einem kleineren Feld am Boden. An den Boden sehr tiefer Taschen kommt es nicht mehr heran. In der COC-Arbeit wurden die Proben dafür nach der Tiefenmessung abgeschliffen.\n- **Rasterelektronenmikroskop:** Glas und COC sind Isolatoren und werden vorher leitfähig besputtert.\n- **Spannungsoptik:** Zwischen gekreuzten Polarisatoren leuchten Eigenspannungen im Glas hell auf. Ein schneller Test, bevor Risse sichtbar werden.\n- **Beide Seiten:** Bei Glas gehört die Rückseite immer dazu."
+          "verifiziert": true,
+          "quelle": "bischoff2022",
+          "inhalt": "- **Reinigen:** Vor dem Messen ins Ultraschallbad (in der COC-Arbeit etwa zehn Minuten), sonst misst du lose Partikel mit.\n- **Laser-Scanning-Mikroskop:** Mittle die Tiefe über eine Fläche und bestimme die Rauheit auf einem kleineren Feld am Boden. An den Boden sehr tiefer Taschen kommt es nicht mehr heran. In der COC-Arbeit wurden die Proben dafür nach der Tiefenmessung abgeschliffen.\n- **Rasterelektronenmikroskop:** Glas und COC sind Isolatoren und werden vorher leitfähig besputtert. Die Schicht verfälscht aber Rauheiten im Nanometerbereich (Das et al. 2026).\n- **Spannungsoptik:** Zwischen gekreuzten Polarisatoren leuchten Eigenspannungen im Glas hell auf. So siehst du sie auch dort, wo noch kein Riss ist.\n- **Beide Seiten:** Bei Glas gehört die Rückseite immer dazu."
         },
         {
           "id": "k23.c09",
