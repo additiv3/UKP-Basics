@@ -6,6 +6,7 @@ Was die App kann, seit wann, und was als Nächstes sinnvoll ist. Einzelheiten je
 
 | Version | Datum | Was dazukam |
 |---|---|---|
+| 0.11.2 | Dezember 2026 | Knopfleisten in Animationen und Lektionen passen auf Handys ab 320 px, auch auf Englisch |
 | 0.11.1 | Dezember 2026 | Dritter Faktencheck: 2 statt 67 ungeprüfte Blöcke, 69 neue Quellen, Korrekturen siehe [offene Punkte](offene-punkte.md) |
 | **0.11** | Dezember 2026 | **Zuerst nachschlagen, alles offen** ([ADR 0012](adr/0012-nachschlagen-zuerst.md)), siehe unten |
 | 0.10 | 23.12.2026 | Mittelfluenz in der ganzen App ([ADR 0010](adr/0010-mittelfluenz.md)), 107 Abbildungen aus Code ([ADR 0011](adr/0011-abbildungen-aus-code.md)), 23 Simulationen mit Aufgaben, antippbare Quellen, zweiter Faktencheck |
