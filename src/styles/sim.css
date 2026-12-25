@@ -47,6 +47,16 @@
 .sim-group > .segmented {
   margin: 4px 0;
 }
+/* Here the bar fills the card, so the padding is only the smallest gap beside the words. A button that still does not fit wraps. */
+.sim-group > .segmented,
+.sim-body > .segmented {
+  flex-wrap: wrap;
+}
+.sim-group > .segmented > .seg,
+.sim-body > .segmented > .seg {
+  padding-left: 6px;
+  padding-right: 6px;
+}
 .sim-group > .sim-canvas-box:first-child {
   position: sticky;
   top: calc(var(--sat) + 6px);
